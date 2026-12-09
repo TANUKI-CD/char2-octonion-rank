@@ -1,0 +1,343 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\leanbreak}{\textunderscore\allowbreak}
+\newcommand{\lean}[1]{{\let\_\leanbreak\texttt{#1}}}
+\setlength{\emergencystretch}{6em}
+\newcommand{\Alt}{\mathrm{Alt}}
+\newcommand{\T}{\mathsf T}
+
+\title{Two paired quadric cones}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two. When both
+off-diagonal sides of a regular ten-label flat in a hypothetical decomposition
+of length $18$ of split octonion multiplication over $k$ have a quadric cone as
+polar quadric, the two sides can be brought to the same ten nodes on a rational
+quartic curve. This note shows that the Hodge pairing of the two sides is then
+incompatible with the dyads: the pairing must act on the mixed blocks by a
+twisted transposition, and eliminating the orientation of each dyad gives a
+polynomial of degree at most nine with ten roots whose derivative at the double
+root of the exceptional ruling does not vanish.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+In the exclusion of the regular ten-label flat, the case in which one of the two
+off-diagonal sides has a four-dimensional polar span with irreducible Pfaffian is
+reduced in \path{regular_pencil_paired_quadrics.tex} to a short list of pairings
+of Hodge-paired sides. One of them is a pair of \emph{cone sides}, whose polar
+spans are both, after congruences, the space of alternating matrices on which
+the Pfaffian is the quadric cone $b^2+cd$. This note excludes that pairing.
+
+\begin{theorem}
+\label{thm:main}
+Two Hodge-paired sides are never both cone sides.
+\end{theorem}
+
+This is \lean{RegularSide.cone\_cone\_pair\_false} in
+\lean{LowerBound/\allowbreak ConePairMain.lean}, and it is the case of two cones in
+\lean{four\_dim\_pair\_false\_of}, which proves the second statement of the main
+theorem of \path{regular_pencil_paired_quadrics.tex}. That note brings the two
+sides to the same nodes, with the first in a ruling chart, and shows that their
+last diagonal coefficients agree. Section~\ref{sec:node} computes the entries of a
+dyad at a node, Section~\ref{sec:block} shows that the pairing then has a block
+form and expresses the mixed blocks of the second side through those of the
+first, Section~\ref{sec:orient} derives two equations for the orientation of each
+dyad, and Section~\ref{sec:final} eliminates the orientation.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic two,
+and we use the notation of \path{regular_pencil_paired_quadrics.tex}. Matrices
+are $4\times4$ with indices $1,\dots,4$, $\Alt$ is the space of alternating
+matrices, $\pi(M)=M+M^\T$, and $\star$ is Hodge duality. A cone side is a side, in
+the sense of that note, with linearly independent dyads $D_t=x_ty_t^\T$, nonzero
+factors, and polar parts in the cone space, the alternating matrices with
+$M_{34}=0$ and $M_{13}=M_{24}$; its \emph{nodes} are the cone coordinates
+$w_t=(a_t,b_t,c_t,d_t)=(M_{12},M_{13},M_{14},M_{23})$ of the polar parts, and $L$ is
+the linear map with $L(w_t)=\operatorname{diag}(D_t)$. In a ruling chart, every node
+has $c_t\ne0$, and with $\xi_t:=b_t/c_t$ and $a'_t:=a_t/c_t$,
+\[
+w_t=c_t\,(a'_t,\xi_t,1,\xi_t^2)\,,\qquad
+L_j(w_t)=c_t\bigl(\alpha_ja'_t+f_j(\xi_t)\bigr)\,,
+\]
+with constants $\alpha_j$ and polynomials $f_j$ of degree at most two. Put
+$A:=\alpha_3+\alpha_4X^2$, $B:=f_3+X^2f_4$, $C:=\alpha_4f_3+\alpha_3f_4=\alpha_4B+Af_4$, and
+$N_j:=\alpha_jB+Af_j$. The ruling chart has $\alpha_4\ne0$, distinct $\xi_t$,
+$A(\xi_t)\ne0$, and $B(z)\ne0$ at the root $z$ of $A$; at every node,
+\begin{equation}
+\label{eq:chart}
+a'_t=\frac{B(\xi_t)}{A(\xi_t)}\,,\qquad
+L_2+\xi_ta'_t+\xi_t^2L_1+a_t'^2L_4=0\quad\text{with }L_j:=\alpha_ja'_t+f_j(\xi_t)\,,
+\end{equation}
+so that $L_j=N_j(\xi_t)/A(\xi_t)$ and $L_4=C(\xi_t)/A(\xi_t)$. These are the
+proposition on ruling charts and the chart form of the cone splitting equations
+in \path{regular_pencil_paired_quadrics.tex}.
+
+Two sides $s_1,s_2$ with the same forms $\alpha_t$ are Hodge-paired if
+$A_2(v)=\Psi(A_1(v))$ for all $v$, where $\Psi(M):=c\,Y(\star M)Y^\T$ with $Y$
+invertible and $c\ne0$. We use two consequences of the pairing from
+\path{regular_pencil_paired_quadrics.tex}: if linear maps $g_1,g_2$ on matrices
+satisfy $g_2(D^2_t)=g_1(D^1_t)$ for every label, then $g_2(\Psi(M))=g_1(M)$ for every
+$M\in\Alt$; and conversely, if $g_2(\Psi(M))=g_1(M)$ for every $M\in\Alt$, and the
+first side has independent dyads and a four-dimensional polar span, then there is
+a linear map $K$ with
+\begin{equation}
+\label{eq:factor}
+g_2(D^2_t)=g_1(D^1_t)+K\bigl(\pi(D^1_t)\bigr)\qquad\text{for every label }t\,.
+\end{equation}
+Here and below, superscripts $1$ and $2$ refer to $s_1$ and $s_2$.
+
+Throughout the rest of this note we assume, as we may by the proposition on the
+alignment of two cones and the comparison of the last diagonal coefficients in
+\path{regular_pencil_paired_quadrics.tex}, that $s_1$ and $s_2$ are Hodge-paired
+cone sides with the same nodes $w_t$, that $s_1$ is in a ruling chart, and that
+\begin{equation}
+\label{eq:conecomp-cited}
+L^2_4(w_t)=L^1_4(w_t)\qquad\text{for every label }t\,.
+\end{equation}
+
+\section{The dyads at a node}
+\label{sec:node}
+
+\begin{lemma}
+\label{lem:node}
+Let $D$ be the dyad of a cone side at a node with $c\ne0$, and write $\kappa:=c$,
+$\xi:=b/c$, $a':=a/c$, $S:=\alpha_1a'+f_1(\xi)$, and $T:=\alpha_4a'+f_4(\xi)$. Then
+\[
+D_{13}=\xi D_{14}\,,\quad D_{23}=\xi D_{24}\,,\quad D_{24}=\xi D_{14}+a'D_{44}\,,\quad
+D_{34}=\xi D_{44}\,,
+\]
+and with $r:=D_{14}/\kappa$,
+\[
+D_{11}=\kappa S\,,\qquad D_{44}=\kappa T\,,\qquad r^2+r=ST\,.
+\]
+\end{lemma}
+
+\begin{proof}
+The polar part of $D=xy^\T$ is $\kappa\,e\wedge f$ with $e:=(1,\xi,0,0)$ and
+$f:=(0,a',\xi,1)$, so $x$ and $y$ lie in the plane spanned by $e$ and $f$, and
+$D=\kappa(See^\T+r\,ef^\T+(r+1)fe^\T+Tff^\T)$ for scalars $S,T,r$, since the
+coefficients of $ef^\T$ and $fe^\T$ add up to the coefficient $\kappa$ of $e\wedge f$.
+Reading off entries gives the four linear relations, $D_{14}=\kappa r$,
+$D_{11}=\kappa S$, and $D_{44}=\kappa T$, and the latter two identify $S$ and $T$
+with the values of $L_1$ and $L_4$ given in Section~\ref{sec:setting}. The rank-one
+condition $D_{11}D_{44}=D_{14}D_{41}$ with $D_{41}=\kappa(r+1)$ gives $ST=r^2+r$.
+\end{proof}
+
+This is \lean{dyad\_chart\_factors} and \lean{RegularSide.ConeSide.node\_entries}
+in \lean{LowerBound/\allowbreak ConePairNode.lean}, where the relations are proved directly
+from the entries of $x$ and $y$; the scalar $r$ is the \emph{orientation} of the
+dyad. Applied to the two sides, whose nodes coincide, Lemma~\ref{lem:node} shows
+that $\xi$, $a'$, and $\kappa$ are the same for $D^1_t$ and $D^2_t$, and by
+\eqref{eq:conecomp-cited} so is $T$.
+
+\section{The block form of the pairing}
+\label{sec:block}
+
+\begin{lemma}
+\label{lem:block}
+For every $M\in\Alt$,
+\[
+\Psi(M)_{34}=M_{34}\,,\qquad \Psi(M)_{13}+\Psi(M)_{24}=M_{13}+M_{24}\,.
+\]
+Consequently $Y_{33}=Y_{34}=Y_{43}=Y_{44}=0$, $Y_{31}=Y_{24}$, $Y_{32}=Y_{23}$,
+$Y_{41}=Y_{14}$, $Y_{42}=Y_{13}$, and
+\begin{equation}
+\label{eq:det}
+c\,(Y_{13}Y_{24}+Y_{14}Y_{23})=1\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:node} and \eqref{eq:conecomp-cited},
+$D^2_{t,34}=\xi_tD^2_{t,44}=\xi_tD^1_{t,44}=D^1_{t,34}$ and
+$D^2_{t,13}+D^2_{t,24}=a'_tD^2_{t,44}=D^1_{t,13}+D^1_{t,24}$ for every label, and the
+first consequence of the pairing in Section~\ref{sec:setting} gives the two
+identities. For the consequences, note that $(YNY^\T)_{34}=y_3^\T Ny_4$ for the rows
+$y_3,y_4$ of $Y$, which for alternating $N$ is $\sum_{i<j}N_{ij}\,(y_3\wedge y_4)_{ij}$.
+With $N=\star M$, the first identity says that $c\,(y_3\wedge y_4)$ is $e_1\wedge e_2$,
+so $y_3,y_4$ span $\spn(e_1,e_2)$ and the lower right block of $Y$ vanishes. The
+second identity, evaluated at the six matrices $e_i\wedge e_j$ in the same way,
+says that $c$ times the transpose of the upper right block of $Y$ times its lower
+left block is the identity, which, together with the determinant of the lower left
+block given by the first identity, yields the remaining relations.
+\end{proof}
+
+This is \lean{pairing\_block} in \lean{LowerBound/\allowbreak ConePairTransfer.lean}, with the
+two identities obtained by \lean{pair\_transfer} inside
+\lean{cone\_cone\_aligned\_false} in \lean{LowerBound/\allowbreak ConePairAligned.lean}. In
+words, the pairing preserves $\spn(e_1,e_2)\wedge k^4$ and acts on the
+four-dimensional quotient of mixed blocks by a twisted transposition
+$X\mapsto GX^\T G^\T$ with $\det G=1$, where $G$ is built from the upper right block
+of $Y$.
+
+With the block form, the mixed entries of $\Psi(M)$, those with $i\in\{1,2\}$ and
+$j\in\{3,4\}$, are explicit. Since $Y_{j3}=Y_{j4}=0$ for $j\in\{3,4\}$, expanding
+$c\,Y(\star M)Y^\T$ gives
+\begin{equation}
+\label{eq:phi}
+\begin{gathered}
+\Psi(M)_{ij}=c\,\varphi_{ij}(M)\,,\\
+\varphi_{ij}(M):=M_{34}(Y_{i1}Y_{j2}+Y_{i2}Y_{j1})+Y_{i3}(M_{24}Y_{j1}+M_{14}Y_{j2})
++Y_{i4}(M_{23}Y_{j1}+M_{13}Y_{j2})\,,
+\end{gathered}
+\end{equation}
+which defines $\varphi_{ij}$ on all matrices. The term with $M_{34}$ is the
+contribution of the pure line $e_3\wedge e_4$, and the others are the twisted
+transposition. Let $\mu(M)$ denote the four mixed entries of a matrix. By
+\eqref{eq:phi}, $\mu(\Psi(M))=c\,\varphi(M)$ for every $M\in\Alt$, so
+\eqref{eq:factor} gives a linear map $K$ with
+\begin{equation}
+\label{eq:mixed}
+\mu(D^2_t)=c\,\varphi(D^1_t)+K\bigl(\pi(D^1_t)\bigr)\qquad\text{for every label }t\,.
+\end{equation}
+Since $\pi(D^1_t)$ is the cone matrix with coordinates $w_t=\kappa_t(a'_t,\xi_t,1,\xi_t^2)$,
+the last term is $\kappa_t$ times a linear function of $V_t:=(a'_t,\xi_t,1,\xi_t^2)$.
+This is \lean{hodgePsi\_altOf\_entry} in \lean{LowerBound/\allowbreak ConePairAligned.lean} and
+\lean{pair\_factor} in \lean{LowerBound/\allowbreak ConePairTransfer.lean}.
+
+\section{The orientation equations}
+\label{sec:orient}
+
+Write $y_{13},y_{14},y_{23},y_{24}$ for the entries of the upper right block of $Y$,
+so that \eqref{eq:det} reads $c(y_{13}y_{24}+y_{14}y_{23})=1$, and put
+\[
+Q_0(X):=c\bigl(X(y_{13}+Xy_{14})+y_{23}+Xy_{24}\bigr)\,,\qquad h(X):=c\,(Xy_{14}+y_{24})\,.
+\]
+
+\begin{proposition}
+\label{prop:orient}
+There are constants $\varepsilon_0,\varepsilon_1,\varepsilon'_0,\varepsilon'_1$ and linear forms
+$k_0,k_1,k'_0,k'_1$ on $k^4$ such that, at every node, with $\xi:=\xi_t$, $a':=a'_t$,
+$S,T$ as in Lemma~\ref{lem:node}, $V:=(a',\xi,1,\xi^2)$, and
+\[
+j:=c\,\xi T(\xi\varepsilon_0+\varepsilon_1)+\xi k_0(V)+k_1(V)\,,
+\]
+the orientation $r$ of $D^1_t$ satisfies
+\begin{gather}
+\label{eq:o1}
+r^2+r=ST\,,\\
+\label{eq:o2}
+Q_0(\xi)\,r=T\,a'h(\xi)+j\,,\\
+\label{eq:o3}
+\xi j+c\bigl(c\,\xi T(\xi\varepsilon'_0+\varepsilon'_1)+\xi k'_0(V)+k'_1(V)\bigr)=0\,.
+\end{gather}
+\end{proposition}
+
+\begin{proof}
+The first equation is Lemma~\ref{lem:node}. For the others, substitute the entries
+of Lemma~\ref{lem:node} for both dyads, with orientations $r$ and $r'$, into the
+four entries of \eqref{eq:mixed} and divide by $\kappa_t$. By
+Lemma~\ref{lem:node}, the mixed block of $D^2_t$ is
+$\kappa_t\bigl(r'\,(1,\xi)^\T(\xi,1)+a'T\,(0,1)^\T(\xi,1)\bigr)$, and the first term is
+killed on the left by $\ell:=(\xi,1)$, so contracting \eqref{eq:mixed} on the left
+with $\ell$ removes $r'$. Contracting further on the right with
+$u:=c(y_{14},y_{24})$ gives \eqref{eq:o2}, after using \eqref{eq:det} to identify the
+coefficient of $r$; and contracting on the right with
+$m:=(\xi y_{14}+y_{13},\ \xi y_{24}+y_{23})$, for which the coefficient of $r$
+vanishes, gives \eqref{eq:o3}. The constants $\varepsilon$ come from the term with $M_{34}$ in
+\eqref{eq:phi}, since $D^1_{t,34}=\kappa_t\xi_tT$, and the linear forms $k$ come from
+$K$. The identities are explicit linear combinations of the four entries.
+\end{proof}
+
+This is the last step of \lean{RegularSide.cone\_cone\_aligned\_false} in
+\lean{LowerBound/\allowbreak ConePairAligned.lean}, which verifies the contractions by explicit
+certificates.
+
+\section{Elimination of the orientation}
+\label{sec:final}
+
+\begin{proposition}
+\label{prop:final}
+In a ruling chart, the equations \eqref{eq:o1}, \eqref{eq:o2}, and \eqref{eq:o3}
+cannot hold at all ten nodes, for any constants with \eqref{eq:det}.
+\end{proposition}
+
+\begin{proof}
+For a linear form $k$ on $k^4$ let $k^\flat:=A\,k(B/A,X,1,X^2)$, a polynomial of
+degree at most four. At a node, $T=C/A$, $S=N_1/A$, $L_2=N_2/A$, and $a'=B/A$,
+evaluated at $\xi_t$, so $A(\xi_t)j=J(\xi_t)$ for the polynomial
+\[
+J:=c\,XC(X\varepsilon_0+\varepsilon_1)+Xk_0^\flat+k_1^\flat\,,
+\]
+and \eqref{eq:o3} multiplied by $A$ says that $XJ+cR$ vanishes at the ten $\xi_t$,
+where $R:=c\,XC(X\varepsilon'_0+\varepsilon'_1)+Xk_0'^\flat+k_1'^\flat$. This polynomial has
+degree at most six, so it vanishes, $XJ=cR$, and $\deg J\le4$.
+
+Multiply \eqref{eq:o1} by $Q_0^2$, substitute $Q_0r$ from \eqref{eq:o2}, and use
+$Ta'^2=L_2+\xi^2S+\xi a'$ from \eqref{eq:chart} to replace $(Ta'h)^2$. This gives
+\[
+Th^2(L_2+\xi a')+ST\,\Omega+j^2+Q_0hTa'+Q_0j=0\,,\qquad \Omega:=\xi^2h^2+Q_0^2\,,
+\]
+at every node, and multiplying by $A^2$ shows that the polynomial
+\[
+E:=h^2C(N_2+XB)+N_1C\,\Omega+J^2+Q_0hCB+Q_0JA
+\]
+vanishes at the ten $\xi_t$. A short computation gives
+$\Omega=\bigl(c(y_{13}X+y_{23})\bigr)^2$, of degree two, because the terms of degree
+four cancel; so every term of $E$ has degree at most nine, and $E=0$.
+
+Now differentiate $E$ at the root $z$ of $A$. In characteristic two the
+derivatives of squares vanish, so $A'=0$, $(J^2)'=0$, $(h^2)'=0$, and $\Omega'=0$.
+Since $C=\alpha_4B+Af_4$ and $N_j=\alpha_jB+Af_j$, at $z$ we have $C=\alpha_4B$,
+$N_j=\alpha_jB$, $C'=\alpha_4B'$, and $N'_j=\alpha_jB'$. Hence
+$(C(N_2+XB))'(z)=\alpha_4B(z)^2$, $(N_1C)'(z)=0$, and $(CB)'(z)=0$, the last term of
+$E$ has vanishing derivative at $z$ because $A(z)=A'(z)=0$, and
+\[
+E'(z)=\alpha_4B(z)^2\bigl(h(z)^2+(Q_0h)'(z)\bigr)=\alpha_4B(z)^2\cdot c^2(y_{13}y_{24}+y_{14}y_{23})
+=c\,\alpha_4B(z)^2\,,
+\]
+by \eqref{eq:det}. This is nonzero, since $c\ne0$, $\alpha_4\ne0$, and $B(z)\ne0$,
+which contradicts $E=0$.
+\end{proof}
+
+This is \lean{ConeNodes.cone\_pair\_final} in
+\lean{LowerBound/\allowbreak ConePairFinal.lean}, with the elimination \lean{elim\_key}. The
+argument treats every pairing matrix with \eqref{eq:det} at once: the value of
+$h^2+(Q_0h)'$ is the determinant of the twisted transposition, which is never zero,
+so no normal form of the twist and no further case distinction are needed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $s_1$ and $s_2$ be Hodge-paired cone sides. By the alignment of two cones in
+\path{regular_pencil_paired_quadrics.tex}, after a change of the ruling parameter
+of $s_1$ and a congruence of $s_2$, the two sides are Hodge-paired cone sides with
+the same nodes and $s_1$ is in a ruling chart, and by the comparison of the last
+diagonal coefficients in that note, \eqref{eq:conecomp-cited} holds.
+Proposition~\ref{prop:orient} then gives \eqref{eq:o1}, \eqref{eq:o2}, and
+\eqref{eq:o3} at every node, with \eqref{eq:det} from Lemma~\ref{lem:block}, and
+Proposition~\ref{prop:final} gives a contradiction.
+\end{proof}
+
+\end{document}

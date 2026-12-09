@@ -1,0 +1,7 @@
+# Actual labels in block substitution
+
+[SelectedEvaluations.lean](../OctonionRank/LowerBound/SelectedEvaluations.lean) formalizes the graph form of substitution. A family of covectors separates a vector space when each nonzero vector has nonzero value on at least one family member. The annihilator argument in `span_dual_eq_top_of_separates` turns separation into spanning the full dual space. Lean then selects an independent spanning subfamily with `exists_linearIndependent'`. The index map returned by `exists_selected_evaluation_equiv` is injective and takes values in the original label type. The selected evaluations together form a linear isomorphism onto the coordinate space with one coordinate per chosen label.
+
+In `block_substitution_graph`, the maps `p` and `q` give the pivot block and the retained block of the input. The selected evaluations on `q y` specify a vector of pivot coordinates. Applying the inverse isomorphism defines the linear correction `g y`. Every selected summand vanishes on `q y - p (g y)` because its value on each of the two terms agrees. The set in the conclusion contains exactly `finrank F P` distinct original labels. The theorem also works on a finite subtype of labels left by an earlier substitution. The restriction proofs check separately that the correction leaves their desired output component intact.
+
+[Written proof](../../proofs/totally_singular_four_space_exclusion.pdf)

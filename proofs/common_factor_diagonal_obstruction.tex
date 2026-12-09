@@ -1,0 +1,1052 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{Two common-factor sides: label parameters and the coincident case}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+In the proof that split octonion multiplication has tensor rank $19$ over an
+algebraically closed field of characteristic two, the last configuration to be
+excluded is a regular ten-label flat whose two sides both have polar images of
+common-factor type. This note turns such a flat into a small set of algebraic
+data: ten points of $k^4$, any four of them independent, together with linear
+forms whose values at the points are tied together by one parameter per label,
+by the splitting relations of the two sides, and by a quadric coming from Hodge
+duality. It then shows that the three pencils of linear forms that carry the
+parameters cannot be dependent at every parameter. The two companion notes
+show that the data force a cuspidal quartic and then a polynomial
+contradiction.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $k$ be an algebraically closed field of characteristic two, and suppose that
+split octonion multiplication over $k$ has a decomposition of length $18$ in
+which every six coefficients of each family are linearly independent. If every
+ten coefficients of each family span at least seven dimensions, such a
+decomposition is excluded in \path{no_ten_flat_mixed_covectors.tex}. Otherwise
+some ten coefficients of some family span exactly six dimensions, and by the
+results of \path{six_label_independence_and_maximal_flats.tex} and
+\path{maximal_flat_polar_obstructions.tex} these ten labels form a regular
+ten-label flat. In a canonical frame, the flat gives two families of ten
+rank-one matrices, the plus side and the minus side, whose combinations along a
+six-dimensional space of first inputs are the two off-diagonal blocks of
+octonion left multiplication. By the polar classification of a side in
+\path{maximal_flat_polar_obstructions.tex}, the span of the polar parts of the
+ten matrices of a side is zero, or four-dimensional with an irreducible
+Pfaffian, or three-dimensional with a common factor. The first two possibilities
+are excluded in \path{maximal_flat_polar_obstructions.tex},
+\path{regular_pencil_paired_quadrics.tex},
+\path{smooth_polar_pair_exclusion.tex}, \path{cone_polar_pair_exclusion.tex},
+and \path{cone_with_common_factor_exclusion.tex}, so it remains to exclude a flat
+whose two sides both have common-factor type.
+
+This note and two companion notes do so. This note extracts from the flat what
+we call parameter data (Definition~\ref{def:data}): ten points $r_t\in k^4$,
+any four of them linearly independent, and eleven linear forms whose values at
+the points satisfy a short list of identities. Its two results are the
+following.
+
+\begin{theorem}
+\label{thm:main}
+Let a canonical regular ten-label flat of a decomposition of length $18$, with
+every six coefficients of each family independent, have two sides of
+common-factor type. Then the square-root columns of the flat are the points of
+parameter data, and these parameter data are not coincident in the sense of
+Definition~\ref{def:coincident}.
+\end{theorem}
+
+The first part is Theorem~\ref{thm:core} and the second is
+Theorem~\ref{thm:coincident}, which holds for all parameter data. The note
+\path{common_factor_quartic_intersection.tex} shows that non-coincident
+parameter data lie on a cuspidal quartic in a normal form, and deduces normal
+forms for the two sides, and \path{six_label_dependence.tex} shows that these
+normal forms contradict each other.
+
+The construction runs as follows. On a side of common-factor type, the products
+of coordinates of the two factors of each rank-one matrix are squares of linear
+forms in the points $r_t$, which we call the diagonal and polar roots of the side
+(Section~\ref{sec:roots}). The two common factors are incident, and Hodge
+duality between the two blocks gives an identity linking the roots of the two
+sides; a dimension count then shows that the diagonal roots of the two sides
+share a plane (Section~\ref{sec:shared}). In coordinates adapted to this plane,
+the splitting relations of each side say that every label carries one parameter
+common to both sides (Section~\ref{sec:data}). Section~\ref{sec:coincident}
+excludes the degenerate case in which the three pencils that carry the parameter
+are dependent at every parameter; here the argument is a case analysis in
+coordinates, ending in either a Frobenius fixed-point count or a polynomial
+computation.
+
+In Lean, the parameter data are the structure \lean{CuspCore} in
+\lean{LowerBound/CuspQuarticCore.lean}, Theorem~\ref{thm:core} is
+\lean{exists\_bridgeIn} in \lean{LowerBound/CuspQuarticFinal.lean} followed by
+\lean{BridgeIn.exists\_core} in \lean{LowerBound/CuspQuarticBridgeBuild.lean},
+and Theorem~\ref{thm:coincident} is \lean{CuspCore.coincident\_false} in
+\lean{LowerBound/CoincidentReduceMain.lean}; the verification notes with the
+same names in \lean{lean/semantics} explain how the formal statements match the
+statements here.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two. All the spaces below are coordinate spaces, and we write both vectors and
+covectors of $k^4$ as elements of $k^4$, paired by $u\cdot v=\sum_iu_iv_i$; in
+particular a vector of one side will sometimes be used as a covector of the
+other. For a covector $u$ and a vector $z$ we also write $u(z):=u\cdot z$. Since
+the characteristic is two, signs play no role, and a square root, when it exists,
+is unique; for a vector $z$ we write $z^{[2]}$ for its coordinatewise square, and
+$\sqrt z$ for its coordinatewise square root.
+
+A $4\times4$ matrix $M$ is \emph{alternating} if it is symmetric with zero
+diagonal. It defines the bilinear form $M(u,v):=u^{\mathsf T}Mv$, which is
+symmetric and satisfies $M(u,u)=0$. For $u,v\in k^4$ we write
+$u\wedge v:=uv^{\mathsf T}+vu^{\mathsf T}$, so that
+$(u\wedge v)(\varphi,\psi)=(\varphi\cdot u)(\psi\cdot v)+(\varphi\cdot v)(\psi\cdot u)$.
+The \emph{Hodge dual} $\star M$ of an alternating matrix $M$ is the alternating
+matrix with $(\star M)_{ij}=M_{kl}$ for $\{i,j,k,l\}=\{1,2,3,4\}$. It satisfies
+$\star\star M=M$ and
+\begin{equation}
+\label{eq:hodge-det}
+(\star(u\wedge v))(\varphi,\psi)=\det(u,v,\varphi,\psi)\,,
+\end{equation}
+because, in characteristic two, the determinant is the sum over all
+permutations of the products of entries.
+
+\subsection*{The paired data of the flat}
+
+Fix a decomposition of length $18$ of split octonion multiplication over $k$
+with every six coefficients of each family linearly independent, and a
+canonical regular ten-label flat of it. The paired data of the flat, constructed
+in \path{six_label_independence_and_maximal_flats.tex}, consist of the ten
+labels of the flat, which we number $t=1,\dots,10$, and, for each label $t$, of a
+linear form $\alpha_t$ on a six-dimensional space $V$ of first inputs, and of
+four nonzero vectors $x_t$, $y_t$, $x'_t$, $y'_t$ of $k^4$. They have the
+following properties.
+\begin{enumerate}
+\item[(F1)] Every six of the forms $\alpha_t$ are linearly independent.
+\item[(F2)] There is a linear isomorphism $A_+$ from $V$ onto the space of
+alternating $4\times4$ matrices such that, for every $v\in V$,
+\[
+\sum_t\alpha_t(v)\,x_ty_t^{\mathsf T}=A_+(v)\,,\qquad
+\sum_t\alpha_t(v)\,x'_ty_t'^{\mathsf T}=A_-(v):=\star A_+(v)\,.
+\]
+\end{enumerate}
+The two identities of (F2) are the two off-diagonal blocks of left
+multiplication by $v$, and their relation by Hodge duality is a direct
+computation in the Zorn form. In Lean, the paired data are
+\lean{regularTenFlatPairedData} of \lean{LowerBound/RegularTenFlatBlocks.lean},
+the nonvanishing of the four vectors is \lean{regularTenFlat\_factors\_ne\_zero}
+in \lean{LowerBound/RegularTenFlatNonzero.lean},
+the Hodge relation is \lean{zornAltMinus\_eq\_hodge} in
+\lean{LowerBound/RegularTenFlatHodge.lean}, and the bijectivity of $A_+$ is
+\lean{zornAltPlus\_onto} in \lean{LowerBound/RegularTenFlatSides.lean} together
+with \lean{zornPlusL\_injective} in \lean{LowerBound/CuspQuarticBridgeKer.lean}.
+
+A \emph{relation} is a vector $h\in k^{10}$ with $\sum_th_t\alpha_t=0$. By (F1)
+the forms $\alpha_t$ span the dual of $V$, so the relations form a space of
+dimension four. Fix a basis $h^1,\dots,h^4$ of it, let $w_t:=(h^1_t,\dots,h^4_t)$
+be the \emph{column} of label $t$, and let $r_t:=\sqrt{w_t}$ be its
+\emph{square-root column}. Every relation is $t\mapsto c\cdot w_t=(\sqrt c\cdot
+r_t)^2$ for a unique $c\in k^4$. For $v\in V$ define
+\[
+\Omega(v):=\sum_t\alpha_t(v)\,r_tr_t^{\mathsf T}\,.
+\]
+Its diagonal entries are $\sum_t\alpha_t(v)w_{t,i}=0$, since each coordinate
+function of the columns is a relation, so $\Omega(v)$ is alternating. These
+objects are \lean{relKer}, \lean{w}, \lean{r}, and \lean{X} in
+\lean{LowerBound/RegularTenFlatCoords.lean}.
+
+\begin{lemma}
+\label{lem:four}
+A covector that vanishes at four of the points $r_t$ is zero. In particular every
+$r_t$ is nonzero, and no two of the $r_t$ are proportional.
+\end{lemma}
+
+\begin{proof}
+If $c\cdot r_t=0$ for four labels, then the relation $t\mapsto c^{[2]}\cdot w_t$
+is supported on the other six labels, so by (F1) it is zero, and $c^{[2]}=0$
+because the $h^i$ are independent. Hence $c=0$. If $r_t=0$ or $r_t$ were a
+multiple of $r_{t'}$, a nonzero covector vanishing at $r_{t'}$ and two further
+points would vanish at four points.
+\end{proof}
+
+This is \lean{r\_four} in \lean{LowerBound/CuspQuarticBridgeSide.lean}.
+
+\subsection*{Sides and common factors}
+
+A \emph{side} is either of the two families of rank-one matrices in (F2): the
+\emph{plus side} $(x_ty_t^{\mathsf T})_t$ with the map $A_+$, or the \emph{minus
+side} $(x'_ty_t'^{\mathsf T})_t$ with the map $A_-$; for a statement about a
+side we write $x_t$, $y_t$, and $A$ for its factors and its map. The \emph{polar
+part} of label $t$ is $x_t\wedge y_t$, and the \emph{polar span} $U$ of the side
+is the span of the ten polar parts. The side has \emph{common-factor type} if
+$\dim U=3$ and there is a nonzero vector $a$, a \emph{common factor} of the side,
+that lies in $\spn(x_t,y_t)$ for every label $t$ at which $x_t$ and $y_t$ are
+linearly independent. This is \lean{RegularSide.CommonFactor} in
+\lean{LowerBound/RegularTenFlatStages.lean}.
+
+Throughout this note both sides have common-factor type. The plus and minus
+common factors are then incident, by the analysis of two common factors in
+\path{maximal_flat_polar_obstructions.tex}.
+
+\begin{proposition}
+\label{prop:incidence}
+There are common factors $a$ of the plus side and $b$ of the minus side such that
+$a\cdot b=0$ and such that every $v\in V$ with $\Omega(v)=0$ satisfies
+$A_+(v)=a\wedge u$ for some $u$ with $u\cdot b=0$.
+\end{proposition}
+
+This is \lean{regularTenFlat\_commonFactor\_incidence} in
+\lean{LowerBound/RegularTenFlatIncidence.lean}. We fix $a$ and $b$ as in
+Proposition~\ref{prop:incidence}. A \emph{plus covector} is a covector $\varphi$
+with $\varphi\cdot a=0$, and a \emph{minus covector} is a covector $\psi$ with
+$\psi\cdot b=0$; we write $a^\perp$ and $b^\perp$ for the three-dimensional
+spaces they form. Since $a\cdot b=0$, the vector $a$ is a minus covector and $b$
+is a plus covector.
+
+\section{The roots of one side}
+\label{sec:roots}
+
+In this section we fix one side, with factors $x_t,y_t$, map $A$, and common
+factor $a$, and we describe its products of coordinates through the points $r_t$.
+
+\begin{lemma}
+\label{lem:relations}
+For all covectors $\varphi$ and $\psi$, the functions
+$t\mapsto(\varphi\cdot x_t)(\varphi\cdot y_t)$ and
+$t\mapsto(\varphi\cdot x_t)(\psi\cdot y_t)+(\psi\cdot x_t)(\varphi\cdot y_t)$
+are relations. If $\varphi$ and $\psi$ are both orthogonal to $a$, then
+$(\varphi\cdot x_t)(\psi\cdot y_t)=(\psi\cdot x_t)(\varphi\cdot y_t)$ for every
+label $t$.
+\end{lemma}
+
+\begin{proof}
+By (F2), $\sum_t\alpha_t(v)(\varphi\cdot x_t)(\psi\cdot y_t)=A(v)(\varphi,\psi)$
+for every $v$, and the bilinear form of the alternating matrix $A(v)$ is
+symmetric and vanishes on the diagonal; this gives the first statement. For the
+second, if $x_t$ and $y_t$ are dependent the claim is clear, and otherwise
+$a=px_t+qy_t$ for scalars $p,q$, so that $\varphi\cdot a=\psi\cdot a=0$ says that
+the restrictions of $\varphi$ and $\psi$ to $\spn(x_t,y_t)$ both vanish at the
+nonzero vector $a$. They are therefore proportional on this plane, and the
+determinant $(\varphi\cdot x_t)(\psi\cdot y_t)+(\psi\cdot x_t)(\varphi\cdot y_t)$
+vanishes.
+\end{proof}
+
+\begin{proposition}
+\label{prop:roots}
+Fix a covector $\chi$. There are a linear map $\gamma\colon a^\perp\to k^4$ and a
+map $\ell\colon k^4\to k^4$ with $\ell(\varphi+c^2\psi)=\ell\varphi+c\,\ell\psi$
+for all covectors $\varphi,\psi$ and scalars $c$, such that for every label $t$
+\begin{align}
+\label{eq:diag-root}
+(\varphi\cdot x_t)(\psi\cdot y_t)&=(\gamma\varphi\cdot r_t)(\gamma\psi\cdot r_t)
+\qquad(\varphi,\psi\in a^\perp)\,,\\
+\label{eq:polar-root}
+(\chi\cdot x_t)(\varphi\cdot y_t)+(\varphi\cdot x_t)(\chi\cdot y_t)&=(\ell\varphi\cdot r_t)^2
+\qquad(\varphi\in k^4)\,,
+\end{align}
+and such that the \emph{splitting relations}
+\begin{equation}
+\label{eq:split-side}
+(\ell\varphi\cdot r_t)^2\,(\gamma\psi\cdot r_t)=(\ell\psi\cdot r_t)^2\,(\gamma\varphi\cdot r_t)
+\qquad(\varphi,\psi\in a^\perp)
+\end{equation}
+hold at every label. For every $v\in V$ and all $\varphi,\psi\in a^\perp$,
+\begin{equation}
+\label{eq:pullback}
+A(v)(\varphi,\psi)=\Omega(v)(\gamma\varphi,\gamma\psi)\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $\varphi\in a^\perp$, Lemma~\ref{lem:relations} gives a unique $c(\varphi)$
+with $(\varphi\cdot x_t)(\varphi\cdot y_t)=c(\varphi)\cdot w_t$ for all $t$. By
+the symmetry of Lemma~\ref{lem:relations}, the cross terms in
+$((\varphi+\psi)\cdot x_t)((\varphi+\psi)\cdot y_t)$ cancel for
+$\varphi,\psi\in a^\perp$, so $c$ is additive on $a^\perp$, and
+$c(\lambda\varphi)=\lambda^2c(\varphi)$; hence $\gamma\varphi:=\sqrt{c(\varphi)}$
+is linear on $a^\perp$. The square of the left side of \eqref{eq:diag-root} is
+$(\varphi\cdot x_t)(\varphi\cdot y_t)(\psi\cdot x_t)(\psi\cdot y_t)$, again by the
+symmetry, and this is the square of the right side, so the two sides agree. In
+the same way, the polar function of \eqref{eq:polar-root} is a relation
+$e(\varphi)\cdot w_t$ with $e$ linear in $\varphi$, and $\ell\varphi:=\sqrt{e(\varphi)}$
+satisfies \eqref{eq:polar-root} and is additive and Frobenius-semilinear as
+stated. For the splitting relations, put $p=\varphi\cdot x_t$, $q=\varphi\cdot y_t$,
+$p'=\psi\cdot x_t$, $q'=\psi\cdot y_t$, $X=\chi\cdot x_t$, $Y=\chi\cdot y_t$,
+$g=\gamma\varphi\cdot r_t$, and $g'=\gamma\psi\cdot r_t$, so that $pq'=p'q$,
+$pq=g^2$, and $p'q'=g'^2$. Then
+\[
+(Xq+pY)^2g'^2=X^2q^2p'q'+p^2Y^2p'q'=X^2q'^2pq+p'^2Y^2pq=(Xq'+p'Y)^2g^2\,,
+\]
+and taking square roots gives \eqref{eq:split-side}. Finally,
+\eqref{eq:pullback} follows by multiplying \eqref{eq:diag-root} by
+$\alpha_t(v)$ and summing over $t$.
+\end{proof}
+
+We call $\gamma\varphi$ the \emph{diagonal root} and $\ell\varphi$ the \emph{polar
+root} of $\varphi$. Proposition~\ref{prop:roots} is \lean{side\_roots} and
+\lean{side\_polar\_prop} in \lean{LowerBound/TwoQuadricsPolarRoot.lean}, with the
+splitting relations stated as \lean{SideFrame.split} in
+\lean{LowerBound/CuspQuarticBridgeFields.lean} and the semilinearity as
+\lean{SideFrame.$\ell$\_semi} in \lean{LowerBound/CuspQuarticBridgeInj.lean}. In
+the rest of this note we fix such data for both sides: $\gamma_+$ and $\ell_+$ for
+the plus side, with a covector $\chi_+$ such that $\chi_+\cdot a\ne0$, and
+$\gamma_-$ and $\ell_-$ for the minus side, with $\chi_-\cdot b\ne0$.
+
+\begin{lemma}
+\label{lem:injective}
+Suppose that $\chi\cdot a\ne0$. Then $\gamma$ is injective on $a^\perp$, and a
+covector $\varphi\in a^\perp$ with $\ell\varphi=0$ is zero. Consequently, if
+$\varphi_1,\varphi_2,\varphi_3\in a^\perp$ are linearly independent, then so are
+their diagonal roots and so are their polar roots.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi\in a^\perp$ be nonzero with $\gamma\varphi=0$. Choose
+$\varphi'\in a^\perp$ independent of $\varphi$, vectors $u,u'$ with
+$\varphi\cdot u=\varphi'\cdot u'=1$ and $\varphi\cdot u'=\varphi'\cdot u=0$, and,
+by (F2), some $v$ with $A(v)=u\wedge u'$. Then $A(v)(\varphi,\varphi')=1$, while
+\eqref{eq:pullback} gives $A(v)(\varphi,\varphi')=\Omega(v)(0,\gamma\varphi')=0$.
+
+Now let $\varphi\in a^\perp$ have $\ell\varphi=0$. By \eqref{eq:polar-root}, every
+polar part $M=x_t\wedge y_t$ satisfies $M(\chi,\varphi)=0$, and hence so does
+every $M$ in the polar span $U$. If $x_t$ and $y_t$ are independent then
+$a=px_t+qy_t$ with, say, $p\ne0$, and $x_t\wedge y_t=p^{-1}(a\wedge y_t)$; so $U$
+lies in $\{a\wedge u:u\in k^4\}$, a space of dimension three because the kernel of
+$u\mapsto a\wedge u$ is the line $ka$. Since $\dim U=3$, the space $U$ contains
+$a\wedge e_i$ for every standard basis vector $e_i$, and
+$(a\wedge e_i)(\chi,\varphi)=(\chi\cdot a)\varphi_i$ because $\varphi\cdot a=0$.
+Hence $\varphi=0$.
+
+For the last statement, a relation $\sum_ic_i\gamma\varphi_i=0$ gives
+$\gamma(\sum_ic_i\varphi_i)=0$, and a relation $\sum_ic_i\ell\varphi_i=0$ gives
+$\ell(\sum_ic_i^2\varphi_i)=0$ by semilinearity; in both cases the independence of
+the $\varphi_i$ forces all $c_i$ to vanish.
+\end{proof}
+
+This is \lean{SideFrame.$\gamma$\_inj} and \lean{SideFrame.$\ell$\_inj} in
+\lean{LowerBound/CuspQuarticBridgeInj.lean}, with the consequences
+\lean{SideFrame.$\gamma$\_indep3} and \lean{SideFrame.$\ell$\_indep3} in
+\lean{LowerBound/CuspQuarticBridgeBasis.lean}. The second part is the only place
+where the condition $\dim U=3$ is used. The next lemma says that the diagonal
+roots of a side, evaluated at the ten points, are not confined to a conic.
+
+\begin{lemma}
+\label{lem:no-conic}
+Let $\varphi_1,\varphi_2,\varphi_3$ be a basis of $a^\perp$, and put
+$g_i(t):=\gamma\varphi_i\cdot r_t$. If a quadratic form
+$q(z)=\sum_{i\le j}D_{ij}z_iz_j$ in three variables vanishes at the ten points
+$(g_1(t),g_2(t),g_3(t))$, then $q=0$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:diag-root}, $q(g(t))=\sum_{i\le j}D_{ij}(\varphi_i\cdot x_t)(\varphi_j\cdot y_t)$,
+and multiplying by $\alpha_t(v)$ and summing gives
+$\sum_{i\le j}D_{ij}A(v)(\varphi_i,\varphi_j)=0$ for every $v$. Let $z_1,z_2,z_3$
+be vectors with $\varphi_i\cdot z_j=\delta_{ij}$. For $k<l$, choosing $v$ with
+$A(v)=z_k\wedge z_l$ shows that $D_{kl}=0$. Hence $q(z)=(\sum_iw_iz_i)^2$ with
+$w_i^2=D_{ii}$, and $\sum_iw_ig_i(t)=0$ at every label. For any $l$, this gives
+$\sum_iw_i(\varphi_i\cdot x_t)(\varphi_l\cdot y_t)=(\sum_iw_ig_i(t))g_l(t)=0$, and
+summing against $\alpha_t(v)$ yields $\sum_iw_iA(v)(\varphi_i,\varphi_l)=0$ for
+every $v$. Choosing, for each $k$, an index $l\ne k$ and $v$ with
+$A(v)=z_k\wedge z_l$ gives $w_k=0$.
+\end{proof}
+
+This is \lean{side\_no\_conic} in \lean{LowerBound/CuspBridgeConic.lean}.
+
+\section{The shared plane of the two sides}
+\label{sec:shared}
+
+The two sides are tied together by Hodge duality. To express this through the
+roots, fix a vector $w$ with $b\cdot w=1$, and for a minus covector $\psi$ let
+$\nu_\psi$ be the covector $z\mapsto\det(w,a,\psi,z)$, the \emph{Hodge partner} of
+$\psi$. It depends linearly on $\psi$, it vanishes at $a$, so it is a plus
+covector, and it vanishes at $w$. Since $b\cdot w=1$ while $a$ and $\psi$ are
+orthogonal to $b$, the vector $w$ is not in $\spn(a,\psi)$, so $\nu_\psi=0$ only
+if $\psi$ is a multiple of $a$.
+
+\begin{lemma}
+\label{lem:partner}
+For every $v\in V$ and every minus covector $\psi$,
+\[
+A_-(v)(a,\psi)=A_+(v)(b,\nu_\psi)\,.
+\]
+\end{lemma}
+
+\begin{proof}
+Both sides are linear in the alternating matrix $M:=A_+(v)$, since
+$A_-(v)=\star M$, so it suffices to take $M=u_1\wedge u_2$. For five vectors
+$z_0,\dots,z_4$ of $k^4$, the $5\times5$ matrix whose columns are the vectors
+$(b\cdot z_i,z_i)$ has first row equal to a combination of the other rows, so its
+determinant vanishes, and expanding along the first row gives
+$\sum_i(b\cdot z_i)\det(z_0,\dots,\widehat{z_i},\dots,z_4)=0$. Apply this to
+$(u_1,u_2,w,a,\psi)$. Since $b\cdot w=1$ and $b\cdot a=b\cdot\psi=0$, it gives
+\[
+\det(u_1,u_2,a,\psi)=(b\cdot u_1)\det(w,a,\psi,u_2)+(b\cdot u_2)\det(w,a,\psi,u_1)\,.
+\]
+By \eqref{eq:hodge-det} the left side is $(\star M)(a,\psi)$, and the right side
+is $(u_1\wedge u_2)(b,\nu_\psi)$.
+\end{proof}
+
+This is \lean{hodge\_partner} in \lean{LowerBound/CuspQuarticBridgeHodge.lean}. It
+turns into an identity among the roots of the two sides, which we call the
+\emph{Hodge quadric} of $\psi$.
+
+\begin{lemma}
+\label{lem:hodge-quadric}
+For every minus covector $\psi$ and every $v\in V$,
+\begin{equation}
+\label{eq:hodge-omega}
+\Omega(v)(\gamma_-a,\gamma_-\psi)=\Omega(v)(\gamma_+b,\gamma_+\nu_\psi)\,,
+\end{equation}
+and there is $c\in k^4$ such that, at every label $t$,
+\begin{equation}
+\label{eq:hodge-quadric}
+(\gamma_-a\cdot r_t)(\gamma_-\psi\cdot r_t)+(\gamma_+b\cdot r_t)(\gamma_+\nu_\psi\cdot r_t)+(c\cdot r_t)^2=0\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $a$ and $\psi$ are minus covectors and $b$ and $\nu_\psi$ are plus
+covectors, \eqref{eq:pullback} for the two sides turns Lemma~\ref{lem:partner}
+into \eqref{eq:hodge-omega}. Expanding $\Omega(v)$, this identity says that the
+sum of the first two terms of \eqref{eq:hodge-quadric} is a relation, and every
+relation has the form $(c\cdot r_t)^2$.
+\end{proof}
+
+This is \lean{BridgeIn.hodgeX} and \lean{BridgeIn.hodge\_label} in
+\lean{LowerBound/CuspQuarticBridgeIn.lean}. The kernel of $\Omega$ is controlled
+by the incidence of the two common factors. Let
+\[
+V_Z:=\{v\in V:\ A_+(v)=a\wedge u\text{ for some }u\text{ with }u\cdot b=0\}\,.
+\]
+
+\begin{lemma}
+\label{lem:vz}
+The space $V_Z$ has dimension at most two and contains the kernel of $\Omega$.
+Moreover, if $\Omega(v)$ vanishes on $\gamma_+(a^\perp)\times\gamma_+(a^\perp)$
+and on $\gamma_-(b^\perp)\times\gamma_-(b^\perp)$, then $v\in V_Z$.
+\end{lemma}
+
+\begin{proof}
+Since $A_+$ is injective, $\dim V_Z$ is at most the dimension of the image of
+$u\mapsto a\wedge u$ on the three-dimensional space $b^\perp$, which contains $a$
+in its kernel; so $\dim V_Z\le2$. The kernel of $\Omega$ lies in $V_Z$ by
+Proposition~\ref{prop:incidence}.
+
+Suppose $\Omega(v)$ vanishes on both root spaces. By \eqref{eq:pullback} for the
+plus side, $M:=A_+(v)$ vanishes on $a^\perp\times a^\perp$. Completing $a$ to a
+basis $f_1=a,f_2,f_3,f_4$ with dual basis $\varphi_1,\dots,\varphi_4$, the
+alternating matrix $M$ is $\sum_{i<j}M(\varphi_i,\varphi_j)f_i\wedge f_j$, and the
+terms with $i,j\ge2$ vanish, so $M=a\wedge u$ for some $u$. By \eqref{eq:pullback}
+for the minus side, $\star M$ vanishes on $b^\perp\times b^\perp$, so in the same
+way $\star M=b\wedge u'$, and then $\varphi\cdot Mb=M(\varphi,b)=\det(b,u',\varphi,b)=0$
+for every $\varphi$ by \eqref{eq:hodge-det}. Hence
+$0=Mb=(u\cdot b)a+(a\cdot b)u=(u\cdot b)a$, and $u\cdot b=0$.
+\end{proof}
+
+This is \lean{BridgeIn.finrank\_VZ}, \lean{BridgeIn.ker\_le\_VZ}, and
+\lean{BridgeIn.mem\_VZ} in \lean{LowerBound/CuspQuarticBridgeKer.lean}. The main
+result of this section says that the diagonal roots of the two sides share a
+plane.
+
+\begin{proposition}
+\label{prop:shared}
+There are minus covectors $\psi_0,\psi_3$ and plus covectors $\varphi_A,\varphi_B$
+with the following properties: $a,\psi_0,\psi_3$ is a basis of $b^\perp$;
+$\varphi_A,\varphi_B,\nu_{\psi_3}$ is a basis of $a^\perp$;
+$\gamma_+\varphi_A=\gamma_-a$ and $\gamma_+\varphi_B=\gamma_-\psi_0$; and
+$\gamma_+b=\alpha'\gamma_-a+\beta'\gamma_-\psi_0$ for some scalars $\alpha'$ and
+$\beta'$.
+\end{proposition}
+
+\begin{proof}
+For a minus covector $\psi$, let
+$B(\psi):=\gamma_-a\wedge\gamma_-\psi+\gamma_+b\wedge\gamma_+\nu_\psi$, an
+alternating matrix that depends linearly on $\psi$ and vanishes at $\psi=a$. Let
+$f_\psi$ be the linear form
+$N\mapsto N(\gamma_-a,\gamma_-\psi)+N(\gamma_+b,\gamma_+\nu_\psi)$ on alternating
+matrices $N$; on the coordinate matrices $e_k\wedge e_l$ it takes the values of the
+entries of $B(\psi)$, so $f_\psi$ and $B(\psi)$ determine each other linearly, and
+by \eqref{eq:hodge-omega} every $f_\psi$ vanishes on the image of $\Omega$.
+
+Choose minus covectors $\psi_1,\psi_2$ such that $a,\psi_1,\psi_2$ is a basis of
+$b^\perp$. We first show that $B(\psi_1)$ and $B(\psi_2)$ are linearly dependent.
+Suppose not. Then $f_{\psi_1}$ and $f_{\psi_2}$ are independent, so their common
+kernel $K$ on the six-dimensional space of alternating matrices has dimension
+four. It contains the image of $\Omega$, whose dimension is at least
+$6-\dim\ker\Omega\ge4$ by Lemma~\ref{lem:vz}; hence the image of $\Omega$ is $K$,
+the kernel of $\Omega$ has dimension two, and it equals $V_Z$. It follows that an
+alternating matrix $N\in K$ that vanishes on both root spaces is zero: such an $N$
+is $\Omega(v)$ for some $v$, which lies in $V_Z=\ker\Omega$ by
+Lemma~\ref{lem:vz}. Now let $K_+\ne0$ be a vector killed by the three-dimensional
+image of $\gamma_+$, and $K_-\ne0$ one killed by the image of $\gamma_-$. The
+matrix $K_+\wedge K_-$ vanishes on pairs from either root space, and since
+$f_\psi$ evaluates its argument on pairs from one root space at a time, it lies in
+$K$. Hence $K_+\wedge K_-=0$, so $K_-$ is a multiple of $K_+$, and $K_+$ is killed
+by both root spaces. But then, for any vector $m$, the matrix $K_+\wedge m$ has the
+same properties and is therefore zero, which is false for $m$ independent of
+$K_+$.
+
+Therefore $lB(\psi_1)+mB(\psi_2)=0$ for some $(l,m)\ne(0,0)$, and
+$\psi_0:=l\psi_1+m\psi_2$ is a minus covector independent of $a$ with
+$B(\psi_0)=0$, that is,
+$\gamma_-a\wedge\gamma_-\psi_0=\gamma_+b\wedge\gamma_+\nu_{\psi_0}$. By
+Lemma~\ref{lem:injective}, $\gamma_-a$ and $\gamma_-\psi_0$ are independent, so
+this bivector is nonzero, and $\gamma_+b$ and $\gamma_+\nu_{\psi_0}$ span the same
+plane as $\gamma_-a$ and $\gamma_-\psi_0$. Since $\gamma_+$ is linear on $a^\perp$
+and $b,\nu_{\psi_0}\in a^\perp$, there are plus covectors $\varphi_A,\varphi_B$ in
+$\spn(b,\nu_{\psi_0})$ with $\gamma_+\varphi_A=\gamma_-a$ and
+$\gamma_+\varphi_B=\gamma_-\psi_0$, and $\gamma_+b$ lies in this plane.
+
+Choose a minus covector $\psi_3$ such that $a,\psi_0,\psi_3$ is a basis of
+$b^\perp$. Suppose that $c_0\varphi_A+c_1\varphi_B+c_2\nu_{\psi_3}=0$. The
+combination $c_0\varphi_A+c_1\varphi_B$ is $db+d'\nu_{\psi_0}$ for some scalars
+$d,d'$, and pairing with $w$, where $b\cdot w=1$ and every Hodge partner vanishes,
+gives $d=0$. Then $\nu_{d'\psi_0+c_2\psi_3}=0$, so $d'\psi_0+c_2\psi_3$ is a
+multiple of $a$, and $d'=c_2=0$. Finally $c_0\gamma_-a+c_1\gamma_-\psi_0=0$ gives
+$c_0=c_1=0$. Hence $\varphi_A,\varphi_B,\nu_{\psi_3}$ are independent, and they
+form a basis of $a^\perp$.
+\end{proof}
+
+This is \lean{BridgeIn.claimA} in \lean{LowerBound/CuspQuarticBridgeClaimA2.lean}
+together with \lean{BridgeIn.exists\_frame} in
+\lean{LowerBound/CuspQuarticBridgeFrame.lean}. We call
+$\spn(\gamma_-a,\gamma_-\psi_0)$ the \emph{shared plane}. The two diagonal root
+spaces $\gamma_+(a^\perp)$ and $\gamma_-(b^\perp)$ contain it, and they are
+different.
+
+\begin{lemma}
+\label{lem:distinct}
+The covectors $\gamma_-a$, $\gamma_-\psi_0$, $\gamma_+\nu_{\psi_3}$, and
+$\gamma_-\psi_3$ form a basis of $k^4$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:shared} and Lemma~\ref{lem:injective}, the first three
+span $\gamma_+(a^\perp)$ and are independent, and $\gamma_-a$, $\gamma_-\psi_0$,
+$\gamma_-\psi_3$ span $\gamma_-(b^\perp)$. If $\gamma_-\psi_3$ lay in the span $U'$
+of the first three, the two root spaces would both equal $U'$. The linear map from
+$V$ to $k^3$ that sends $v$ to the values of $\Omega(v)$ on the three pairs of a
+basis of $U'$ has a kernel of dimension at least three, and for $v$ in this
+kernel the alternating form $\Omega(v)$ vanishes on $U'\times U'$, hence on both
+root spaces, so $v\in V_Z$ by Lemma~\ref{lem:vz}. This contradicts $\dim V_Z\le2$.
+\end{proof}
+
+This is \lean{BridgeIn.y3\_not\_in\_span} in
+\lean{LowerBound/CuspQuarticBridgeIndep.lean}, with the conclusion
+\lean{BridgeIn.indep4} in \lean{LowerBound/CuspQuarticBridgeFields.lean}.
+
+\section{Parameter data}
+\label{sec:data}
+
+We now package what the two sides give at the ten labels.
+
+\begin{definition}
+\label{def:data}
+\emph{Parameter data} consist of ten vectors $r_1,\dots,r_{10}\in k^4$, any four of
+them linearly independent; of covectors $x_A,x_B,x_3,y_3$, $l_A,l_B,l_3$,
+$m_A,m_B,m_3$, and $c_0$; of scalars $\alpha,\beta,\alpha',\beta'$ with
+$(\alpha',\beta')\ne(0,0)$; and of a scalar $\tau_t$ for each label, the
+\emph{parameter} of $t$, such that the following hold.
+\begin{enumerate}
+\item[(D1)] At every label, $x_B(r_t)=\tau_t^2x_A(r_t)$, $l_B(r_t)=\tau_tl_A(r_t)$,
+and $m_B(r_t)=\tau_tm_A(r_t)$.
+\item[(D2)] At every label,
+$x_A(r_t)\,l_3(r_t)^2=x_3(r_t)\,l_A(r_t)^2$ and
+$x_A(r_t)\,m_3(r_t)^2=y_3(r_t)\,m_A(r_t)^2$.
+\item[(D3)] At every label,
+$(\alpha x_A+\beta x_B)(r_t)\,y_3(r_t)+x_3(r_t)\,(\alpha'x_A+\beta'x_B)(r_t)+c_0(r_t)^2=0$.
+\item[(D4)] No nonzero quadratic form in three variables vanishes at all ten
+points $(x_A(r_t),x_B(r_t),x_3(r_t))$, and none vanishes at all ten points
+$(x_A(r_t),x_B(r_t),y_3(r_t))$.
+\item[(D5)] The covectors $x_A,x_B,x_3,y_3$ form a basis, and each of the triples
+$l_A,l_B,l_3$ and $m_A,m_B,m_3$ is linearly independent.
+\end{enumerate}
+\end{definition}
+
+In the data coming from the flat, $(x_A,x_B,x_3)$ will be diagonal roots of a
+basis of $a^\perp$ and $(l_A,l_B,l_3)$ the polar roots of the same basis, and
+$(x_A,x_B,y_3)$ and $(m_A,m_B,m_3)$ will play the same roles for $b^\perp$; the
+relations (D1) say that the shared plane and both pairs of polar roots carry one
+common parameter, (D2) are the remaining splitting relations, and (D3) is a Hodge
+quadric. This is the structure \lean{CuspCore} in
+\lean{LowerBound/CuspQuarticCore.lean}. The parameter of a label is produced by
+the following scalar lemma.
+
+\begin{lemma}
+\label{lem:parameter}
+Let $X_1,X_2,X_3,Y_3,L_1,L_2,L_3,M_1,M_2,M_3$ be scalars with
+$(X_1,X_2,X_3,Y_3)\ne0$, such that $X_iL_j^2=X_jL_i^2$ for $i,j\in\{1,2,3\}$, and
+$X_1M_2^2=X_2M_1^2$, $X_1M_3^2=Y_3M_1^2$, and $X_2M_3^2=Y_3M_2^2$. Then there is
+$(s_0,s_1)\ne(0,0)$ with
+\[
+s_0^2X_2+s_1^2X_1=0\,,\qquad s_0L_2+s_1L_1=0\,,\qquad s_0M_2+s_1M_1=0\,.
+\]
+\end{lemma}
+
+\begin{proof}
+If $(X_1,X_2)\ne0$, take $s_0=\sqrt{X_1}$ and $s_1=\sqrt{X_2}$; the first identity
+is clear, and the squares of the other two are $X_1L_2^2+X_2L_1^2=0$ and
+$X_1M_2^2+X_2M_1^2=0$. If $X_1=X_2=0$ and $X_3\ne0$, then $X_3L_i^2=X_iL_3^2=0$
+gives $L_1=L_2=0$, and $(s_0,s_1)=(M_1,M_2)$ works, or $(1,0)$ if both vanish. If
+$X_1=X_2=X_3=0$, then $Y_3\ne0$, the minus relations give $M_1=M_2=0$, and
+$(s_0,s_1)=(L_1,L_2)$ or $(1,0)$ works.
+\end{proof}
+
+This is \lean{param\_exists} in \lean{LowerBound/CuspQuarticBridgeScalar.lean}.
+
+\begin{theorem}
+\label{thm:core}
+Let a canonical regular ten-label flat of a decomposition of length $18$, with
+every six coefficients of each family linearly independent, have two sides of
+common-factor type. Then there are parameter data whose ten points are the
+square-root columns $r_t$ of the flat.
+\end{theorem}
+
+\begin{proof}
+Take $a$, $b$, the roots, and the covectors of Proposition~\ref{prop:shared}. At
+a label $t$, let $X_1,X_2,X_3,Y_3$ be the values at $r_t$ of $\gamma_-a$,
+$\gamma_-\psi_0$, $\gamma_+\nu_{\psi_3}$, and $\gamma_-\psi_3$; let $L_1,L_2,L_3$ be
+the values of $\ell_+\varphi_A$, $\ell_+\varphi_B$, and $\ell_+\nu_{\psi_3}$; and
+let $M_1,M_2,M_3$ be the values of $\ell_-a$, $\ell_-\psi_0$, and $\ell_-\psi_3$.
+Since $\gamma_+\varphi_A=\gamma_-a$ and $\gamma_+\varphi_B=\gamma_-\psi_0$, the
+diagonal roots of the plus basis $\varphi_A,\varphi_B,\nu_{\psi_3}$ take the values
+$X_1,X_2,X_3$, and the splitting relations \eqref{eq:split-side} of the two sides
+are the hypotheses of Lemma~\ref{lem:parameter}. The four values $X_1,X_2,X_3,Y_3$
+do not all vanish, since by Lemma~\ref{lem:distinct} they are the coordinates of
+the nonzero vector $r_t$ in a basis. Lemma~\ref{lem:parameter} gives a homogeneous
+parameter $(s_{0,t},s_{1,t})\ne(0,0)$ at every label.
+
+Choose $\mu\in k$ with $s_{0,t}+\mu s_{1,t}\ne0$ for every label, which is
+possible since $k$ is infinite, and put $\tau_t:=s_{1,t}/(s_{0,t}+\mu s_{1,t})$.
+Define
+\[
+\begin{gathered}
+x_A:=\gamma_-(a+\mu^2\psi_0)=\gamma_+(\varphi_A+\mu^2\varphi_B)\,,\qquad
+x_B:=\gamma_-\psi_0\,,\qquad x_3:=\gamma_+\nu_{\psi_3}\,,\qquad y_3:=\gamma_-\psi_3\,,\\
+l_A:=\ell_+(\varphi_A+\mu^2\varphi_B)\,,\qquad l_B:=\ell_+\varphi_B\,,\qquad l_3:=\ell_+\nu_{\psi_3}\,,\\
+m_A:=\ell_-(a+\mu^2\psi_0)\,,\qquad m_B:=\ell_-\psi_0\,,\qquad m_3:=\ell_-\psi_3\,.
+\end{gathered}
+\]
+By semilinearity, $l_A=\ell_+\varphi_A+\mu\,\ell_+\varphi_B$ and
+$m_A=\ell_-a+\mu\,\ell_-\psi_0$. At a label, the relation $s_0^2X_2=s_1^2X_1$,
+multiplied out, gives
+$(s_0+\mu s_1)^2\bigl(X_2+\tau^2(X_1+\mu^2X_2)\bigr)=s_0^2X_2+s_1^2X_1=0$, which is
+$x_B(r_t)=\tau_t^2x_A(r_t)$, and in the same way $s_0L_2=s_1L_1$ and
+$s_0M_2=s_1M_1$ give $l_B(r_t)=\tau_tl_A(r_t)$ and $m_B(r_t)=\tau_tm_A(r_t)$. This
+is (D1).
+
+The relations (D2) are the splitting relations \eqref{eq:split-side} for the
+plus pair $\varphi_A+\mu^2\varphi_B,\nu_{\psi_3}$ and the minus pair
+$a+\mu^2\psi_0,\psi_3$. For (D3), apply Lemma~\ref{lem:hodge-quadric} to
+$\psi_3$, which gives $c_0$. In it, $\gamma_-a=x_A+\mu^2x_B$, and by
+Proposition~\ref{prop:shared}
+$\gamma_+b=\alpha'\gamma_-a+\beta'\gamma_-\psi_0=\alpha'x_A+(\beta'+\alpha'\mu^2)x_B$,
+so (D3) holds with $(\alpha,\beta)=(1,\mu^2)$ and the coefficients
+$(\alpha',\beta'+\alpha'\mu^2)$, which do not both vanish because $\gamma_+b\ne0$
+by Lemma~\ref{lem:injective}.
+
+The covectors $\varphi_A+\mu^2\varphi_B,\varphi_B,\nu_{\psi_3}$ form a basis of
+$a^\perp$ with diagonal roots $x_A,x_B,x_3$, and
+$a+\mu^2\psi_0,\psi_0,\psi_3$ form a basis of $b^\perp$ with diagonal roots
+$x_A,x_B,y_3$, so (D4) is Lemma~\ref{lem:no-conic} for the two sides. The first
+part of (D5) is Lemma~\ref{lem:distinct}, after the invertible change
+$\gamma_-a\mapsto x_A$, and the other two parts are Lemma~\ref{lem:injective}.
+Finally, any four of the $r_t$ are independent by Lemma~\ref{lem:four}.
+\end{proof}
+
+This is \lean{BridgeIn.exists\_core} in
+\lean{LowerBound/CuspQuarticBridgeBuild.lean}, applied to the input that
+\lean{exists\_bridgeIn} in \lean{LowerBound/CuspQuarticFinal.lean} builds from the
+two common-factor hypotheses. The parameters $\tau_t$ produced here need not be
+distinct; for non-coincident data this is proved in
+\path{common_factor_quartic_intersection.tex}.
+
+\section{The coincident case}
+\label{sec:coincident}
+
+For parameter data and $\tau\in k$, consider the three covectors
+\[
+c_1(\tau):=x_B+\tau^2x_A\,,\qquad c_2(\tau):=l_B+\tau l_A\,,\qquad c_3(\tau):=m_B+\tau m_A\,.
+\]
+By (D1), all three vanish at $r_t$ when $\tau=\tau_t$. The covector $c_1(\tau)$ is
+never zero, by (D5).
+
+\begin{definition}
+\label{def:coincident}
+Parameter data are \emph{coincident} if $c_1(\tau)$, $c_2(\tau)$, and $c_3(\tau)$
+are linearly dependent for every $\tau\in k$.
+\end{definition}
+
+In Lean this is \lean{CuspCore.Coincident}, stated as the vanishing of the
+cross product of the three covectors. The aim of this section is the following
+theorem.
+
+\begin{theorem}
+\label{thm:coincident}
+Parameter data are never coincident.
+\end{theorem}
+
+Throughout this section we fix parameter data. We use repeatedly the following
+count, which follows from the independence of any four of the points: if $m$
+linearly independent covectors all vanish at a set of labels, then the set has at
+most $4-m$ elements. Indeed, if it had $5-m$ elements, a nonzero combination of
+the $m$ covectors vanishing at $m-1$ further points would vanish at four points.
+This is \lean{kill\_card} in \lean{LowerBound/TwoQuadricsCoincident.lean}. In
+particular, the labels with a given parameter $e$ all lie in the kernel of
+$c_1(e)\ne0$, so at most three labels share a parameter.
+
+\subsection*{Proportional pencils}
+
+The first case is the one in which the minus polar roots of the shared plane are
+proportional to the plus ones. It is excluded by a count of Frobenius fixed
+points.
+
+\begin{lemma}
+\label{lem:frobenius}
+Let $M$ be an invertible $4\times4$ matrix and $N$ any $4\times4$ matrix over a
+field of characteristic two. There are no six vectors $r_1,\dots,r_6$, any four of
+them linearly independent, with $Mr_i=\kappa_i(Nr_i)^{[2]}$ for nonzero scalars
+$\kappa_i$.
+\end{lemma}
+
+\begin{proof}
+Write $r_5=\sum_{i\le4}c_ir_i$. Every $c_i$ is nonzero, since otherwise $r_5$ and
+three of $r_1,\dots,r_4$ would be dependent. Since coordinatewise squaring is
+additive and $(cz)^{[2]}=c^2z^{[2]}$,
+\[
+Mr_5=\kappa_5\Bigl(\sum_ic_iNr_i\Bigr)^{[2]}=\kappa_5\sum_ic_i^2(Nr_i)^{[2]}
+=M\sum_i\frac{\kappa_5c_i^2}{\kappa_i}r_i\,,
+\]
+and since $M$ is invertible and the $r_i$ with $i\le4$ are independent,
+$c_i=\kappa_5c_i^2/\kappa_i$, that is, $c_i=\kappa_i/\kappa_5$. In the same way
+the coordinates of $r_6$ are $\kappa_i/\kappa_6$, so $r_6=(\kappa_5/\kappa_6)r_5$,
+and $r_5,r_6,r_1,r_2$ are dependent.
+\end{proof}
+
+This is \lean{frobenius\_fixed\_six} in
+\lean{LowerBound/TwoQuadricsFrobenius.lean}.
+
+\begin{lemma}
+\label{lem:scroll}
+There is no scalar $c$ with $m_A=c\,l_A$ and $m_B=c\,l_B$.
+\end{lemma}
+
+\begin{proof}
+Suppose there is. Then $c\ne0$ by (D5). Write $g(r):=(x_A,x_B,x_3)(r)$,
+$g'(r):=(x_A,x_B,y_3)(r)$, and $L(r):=(l_A,l_B,l_3)(r)$. Combining (D1) with
+(D2) shows that at every label all three $2\times2$ minors of $g(r_t)$ and
+$L(r_t)^{[2]}$ vanish; for instance
+$x_B(r)l_3(r)^2=\tau^2x_A(r)l_3(r)^2=\tau^2x_3(r)l_A(r)^2=x_3(r)l_B(r)^2$. In the same
+way all minors of $g'(r_t)$ and $(c\,l_A,c\,l_B,m_3)(r_t)^{[2]}$ vanish. By the
+count above, $g(r_t)=0$ for at most one label, $g'(r_t)=0$ for at most one, and
+$l_A(r_t)=l_B(r_t)=0$ for at most two, so at least six labels have none of these
+properties. At such a label $g(r_t)=\kappa_tL(r_t)^{[2]}$ with
+$\kappa_t\ne0$, and $g'(r_t)$ is a nonzero multiple of
+$(c^2l_A^2,c^2l_B^2,m_3^2)(r_t)$; comparing the first two coordinates, where
+$L(r_t)$ is not zero, shows that this multiple is $\kappa_t/c^2$. Hence
+$Mr_t=\kappa_t(Nr_t)^{[2]}$ for the matrix $M$ with rows $x_A,x_B,x_3,y_3$, which is
+invertible by (D5), and the matrix $N$ with rows $l_A,l_B,l_3,c^{-1}m_3$.
+Lemma~\ref{lem:frobenius} gives a contradiction.
+\end{proof}
+
+This is \lean{CuspCore.prop\_false} in
+\lean{LowerBound/CoincidentReduceMain.lean}, which applies
+\lean{coincident\_scroll\_false} of \lean{LowerBound/TwoQuadricsCoincident.lean}.
+
+\subsection*{The cases of a coincident pencil}
+
+We now write the polar roots of the shared plane in the basis $x_A,x_B,x_3,y_3$
+of (D5): $l_A=\sum_ia_iu_i$, $l_B=\sum_ib_iu_i$, $m_A=\sum_ip_iu_i$, and
+$m_B=\sum_iq_iu_i$, where $(u_0,u_1,u_2,u_3)=(x_A,x_B,x_3,y_3)$. For a vector
+$z=(z_0,z_1,z_2,z_3)$ of coordinates write $\bar z:=(z_2,z_3)$, and put
+\[
+\Phi(\tau):=b_0+\tau a_0+\tau^2b_1+\tau^3a_1\,,\qquad
+\Psi(\tau):=q_0+\tau p_0+\tau^2q_1+\tau^3p_1\,.
+\]
+Then $\Phi(\tau)=0$ exactly when the part of $c_2(\tau)$ in $\spn(x_A,x_B)$ is a
+multiple of $c_1(\tau)$, and similarly for $\Psi$ and $c_3(\tau)$. In these
+coordinates $c_1(\tau)=(\tau^2,1,0,0)$, and the three covectors are dependent
+exactly when the $3\times3$ minors of the matrix with rows $(\tau^2,1,0,0)$,
+$b+\tau a$, and $q+\tau p$ vanish. Up to the factor $\tau^2$ in one of them, these
+minors are
+\begin{equation}
+\label{eq:minors}
+\det\bigl(\bar b+\tau\bar a,\ \bar q+\tau\bar p\bigr)\,,\qquad
+(b_j+\tau a_j)\Psi(\tau)+(q_j+\tau p_j)\Phi(\tau)\quad(j=2,3)\,.
+\end{equation}
+
+\begin{lemma}
+\label{lem:plane}
+If $l_A,l_B,m_A,m_B$ all lie in $\spn(x_A,x_B)$, then $m_A=c\,l_A$ and
+$m_B=c\,l_B$ for some scalar $c$.
+\end{lemma}
+
+\begin{proof}
+By (D1), a label with $x_A(r_t)=0$ also has $x_B(r_t)=0$, so there are at most two
+such labels. At a label with $x_A(r_t)\ne0$, the relations (D1) give
+$l_A(r_t)=(a_0+a_1\tau_t^2)x_A(r_t)$ and
+$l_B(r_t)=(b_0+b_1\tau_t^2)x_A(r_t)=\tau_tl_A(r_t)$, that is, $\Phi(\tau_t)=0$, and
+in the same way $\Psi(\tau_t)=0$. At least eight labels have $x_A(r_t)\ne0$, and at
+most three share a parameter, so $\Phi$ and $\Psi$ have three distinct common
+roots. If $a_1=0$, then $\Phi$ has degree at most two and three roots, so $\Phi=0$
+and $l_A=0$, contrary to (D5). With $c:=p_1/a_1$, the polynomial $\Psi-c\Phi$ has
+degree at most two and three roots, so it vanishes, which gives
+$(p,q)=c(a,b)$.
+\end{proof}
+
+This is \lean{CuspCore.plane\_prop} in
+\lean{LowerBound/CoincidentReduceDimTwo.lean}.
+
+\begin{lemma}
+\label{lem:cases}
+If the parameter data are coincident, then one of the following holds:
+\begin{enumerate}
+\item $m_A=c\,l_A$ and $m_B=c\,l_B$ for some scalar $c$;
+\item there are scalars $\mu$, $\lambda\ne0$, $P\ne0$, and $Q$ with
+$l_B+\mu l_A=\lambda c_1(\mu)$, $m_A=\lambda Px_A+Ql_A$, and
+$m_B+\mu m_A=\lambda Q\,c_1(\mu)+Pl_A$;
+\item there are scalars $\lambda\ne0$, $Q\ne0$, and $P$ with $l_A=\lambda x_A$,
+$m_A=\lambda Px_A+Ql_B$, and $m_B=\lambda Qx_B+Pl_B$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $k$ is infinite, each expression \eqref{eq:minors} vanishes as a polynomial
+in $\tau$. We use that $a\ne0$, since $l_A\ne0$, and that $b+\nu a\ne0$ for every
+$\nu$, since $l_A$ and $l_B$ are independent. There are four cases.
+
+If $\bar a$ and $\bar b$ are independent, the three coefficients of the first
+minor say that $\bar p$ is a multiple of $\bar a$, that $\bar q$ is a multiple of
+$\bar b$, and that the two multiples agree; so $\bar p=c\bar a$ and $\bar q=c\bar
+b$. The other minors become $(b_j+\tau a_j)(\Psi+c\Phi)$, and since
+$(b_j,a_j)\ne(0,0)$ for some $j\in\{2,3\}$, we get $\Psi=c\Phi$, which gives the
+remaining coordinates of $p=ca$ and $q=cb$. This is case (1).
+
+If $\bar a\ne0$ and $\bar b=\mu\bar a$, the first minor is
+$(\mu+\tau)\det(\bar a,\bar q+\tau\bar p)$, so $\bar p=\pi\bar a$ and $\bar
+q=\rho\bar a$ for scalars $\pi,\rho$, and the other minors reduce to
+$G(\tau):=(\rho+\tau\pi)\Phi(\tau)+(\mu+\tau)\Psi(\tau)=0$. At $\tau=\mu$ this gives
+$(\rho+\mu\pi)\Phi(\mu)=0$. If $\rho=\mu\pi$, then
+$G=(\mu+\tau)(\pi\Phi+\Psi)$, so $\Psi=\pi\Phi$, and $(p,q)=\pi(a,b)$, which is case
+(1). Otherwise $\Phi(\mu)=0$. Put $\lambda:=b_1+\mu a_1$; then
+$b_0+\mu a_0=\lambda\mu^2$, so $b+\mu a=\lambda(\mu^2,1,0,0)$, that is,
+$l_B+\mu l_A=\lambda c_1(\mu)$, and $\lambda\ne0$. Dividing by $\mu+\tau$ gives
+$\Phi(\tau)=(\mu+\tau)(\lambda\mu+a_0+\lambda\tau+a_1\tau^2)$ and hence
+$\Psi(\tau)=(\rho+\tau\pi)(\lambda\mu+a_0+\lambda\tau+a_1\tau^2)$. Comparing
+coefficients, with $P:=\rho+\mu\pi\ne0$ and $Q:=\pi$, gives
+$p_1=Qa_1$, $p_0=\lambda P+Qa_0$, $q_1+\mu p_1=Pa_1+\lambda Q$, and
+$q_0+\mu p_0=Pa_0+\lambda Q\mu^2$; together with $\bar p=Q\bar a$ and
+$\bar q+\mu\bar p=P\bar a$ this is case (2).
+
+If $\bar a=0$ and $\bar b\ne0$, the first minor gives $\bar p=\pi\bar b$ and
+$\bar q=\rho\bar b$, and the others reduce to $\Psi=(\rho+\tau\pi)\Phi$. The
+coefficient of $\tau^4$ gives $\pi a_1=0$. If $\pi=0$, then $\Psi=\rho\Phi$ and
+$(p,q)=\rho(a,b)$, which is case (1). Otherwise $a_1=0$, so $a=(a_0,0,0,0)$ with
+$\lambda:=a_0\ne0$, that is, $l_A=\lambda x_A$; comparing coefficients with
+$P:=\rho$ and $Q:=\pi$ gives $p=(\lambda P,0,0,0)+Qb$ and $q=(0,\lambda Q,0,0)+Pb$,
+which is case (3).
+
+If $\bar a=\bar b=0$, the last two minors read $(q_j+\tau p_j)\Phi(\tau)=0$, and
+$\Phi\ne0$ because $a\ne0$, so $\bar p=\bar q=0$. Then $l_A,l_B,m_A,m_B$ all lie in
+$\spn(x_A,x_B)$, and Lemma~\ref{lem:plane} gives case (1).
+\end{proof}
+
+This is \lean{CuspCore.coincident\_cases} in
+\lean{LowerBound/CoincidentReduceMain.lean}, with the coordinate analysis
+\lean{coord\_cases} in \lean{LowerBound/CoincidentReduceScalar.lean}. Case (1) is
+excluded by Lemma~\ref{lem:scroll}. Cases (2) and (3) are brought to one normal
+form by a change of the parameter.
+
+\begin{lemma}
+\label{lem:mobius}
+Let $a,b,c,d$ be scalars with $ad+bc\ne0$ and $b\tau_t+d\ne0$ for every label.
+Replacing $x_A,x_B,l_A,l_B,m_A,m_B$ by
+\[
+d^2x_A+b^2x_B,\ c^2x_A+a^2x_B,\ d\,l_A+b\,l_B,\ c\,l_A+a\,l_B,\ d\,m_A+b\,m_B,\ c\,m_A+a\,m_B\,,
+\]
+the parameters by $\tau'_t:=(a\tau_t+c)/(b\tau_t+d)$, and $\alpha,\beta,\alpha',\beta'$
+by the coefficients of $\alpha x_A+\beta x_B$ and $\alpha'x_A+\beta'x_B$ in the new
+pair $x_A,x_B$, and keeping all other data, gives again parameter data.
+\end{lemma}
+
+\begin{proof}
+At a label, write $\tau=\tau_t$ and $\tau'=\tau'_t$. By (D1) the new $x_A$ takes the
+value $(d+b\tau)^2x_A(r_t)$ and the new $l_A$ the value $(d+b\tau)l_A(r_t)$, so the
+new relations (D1) and (D2) follow from the old ones; for example the new
+$x_B+\tau'^2x_A$ takes the value
+$\bigl((c+a\tau)^2+\tau'^2(d+b\tau)^2\bigr)x_A(r_t)=0$. The new pairs $x_A,x_B$,
+$l_A,l_B$, and $m_A,m_B$ span the same planes as the old ones, which gives (D3),
+(D4), and (D5).
+\end{proof}
+
+This is \lean{CuspCore.mobius} in \lean{LowerBound/CoincidentReduceMobius.lean}.
+In case (2) of Lemma~\ref{lem:cases}, the substitution $(a,b,c,d)=(1,0,\mu,1)$,
+which shifts every parameter by $\mu$, turns the relations into
+\begin{equation}
+\label{eq:g2}
+l_B=\lambda x_B\,,\qquad m_A=\lambda Px_A+Ql_A\,,\qquad m_B=\lambda Qx_B+Pl_A\,,
+\qquad\lambda\ne0\,,\ P\ne0\,.
+\end{equation}
+In case (3), choose $s$ different from all the parameters, which is possible
+since $k$ is infinite, and use $(a,b,c,d)=(0,1,1,s)$, so that
+$\tau'_t=1/(\tau_t+s)$; a direct computation shows that the new data satisfy
+\eqref{eq:g2} with $\lambda$ unchanged and with $(P,Q)$ replaced by $(Q,P+sQ)$.
+This is \lean{CuspCore.coincident\_false\_of\_g2}. It remains to exclude
+\eqref{eq:g2}, and we first record a polynomial lemma.
+
+\begin{lemma}
+\label{lem:quotient}
+Let $A,B,N,D$ be polynomials over $k$ with $D\ne0$ and $N^2+ADN+BD^2=0$. Then $N=Dk$ for a polynomial $k$ with $k^2+Ak+B=0$. If moreover
+$\deg A\le n$ and $\deg B\le2n$, then $\deg k\le n$.
+\end{lemma}
+
+\begin{proof}
+If $D$ is constant, take $k=N/D$. Otherwise let $e$ be a root of $D$. Then
+$(X-e)$ divides $N^2$, hence $N$, and dividing $N$ and $D$ by $X-e$ preserves the
+identity; induction on $\deg D$ finishes the first statement. For the degree,
+$2\deg k$ would otherwise exceed both $n+\deg k$ and $2n$.
+\end{proof}
+
+This is \lean{g2\_poly\_quotient} and \lean{g2\_natDegree\_le\_of\_quad} in
+\lean{LowerBound/CoincidentG2Poly.lean}.
+
+\begin{proposition}
+\label{prop:g2}
+No parameter data satisfy \eqref{eq:g2}.
+\end{proposition}
+
+\begin{proof}
+Suppose they do. At a label $t$, write $\tau=\tau_t$ and $u(r)$ for $u(r_t)$.
+By (D1) and \eqref{eq:g2}, $x_B(r)=\tau^2x_A(r)$ and
+$\tau l_A(r)=l_B(r)=\lambda\tau^2x_A(r)$, so $\tau(l_A(r)+\lambda\tau x_A(r))=0$, and
+the third relation of (D1) becomes $(P+Q\tau)(l_A(r)+\lambda\tau x_A(r))=0$. If
+$\tau\ne0$ the first of these, and if $\tau=0$ the second together with $P\ne0$,
+gives $l_A(r_t)=\lambda\tau_tx_A(r_t)$; this holds at every label, and then
+$m_A(r_t)=\lambda(P+Q\tau_t)x_A(r_t)$.
+
+First, $x_A,x_B,l_A$ are independent. A relation $g_0x_A+g_1x_B+g_2l_A=0$ gives
+$x_A(r_t)f(\tau_t)=0$ at every label, with $f=g_0+g_2\lambda\tau+g_1\tau^2$, which
+is nonzero if the relation is. At most three labels have $x_A(r_t)=0$, and the
+others have $f(\tau_t)=0$, so there are at most $3\cdot2$ of them, since at most
+three labels share a parameter; and $3+6<10$. Second, $l_3\notin\spn(x_A,x_B,l_A)$.
+Otherwise $l_3=e_0x_A+e_1x_B+e_2l_A$, and since $l_A(r)^2=\lambda^2x_A(r)x_B(r)$ the
+first relation of (D2) becomes
+$x_A(r)\bigl(e_0^2x_A^2+e_1^2x_B^2+e_2^2\lambda^2x_Ax_B+\lambda^2x_Bx_3\bigr)(r)=0$;
+at a label with $x_A(r_t)=0$ also $x_B(r_t)=0$, so the quadratic form in
+parentheses vanishes at all ten points $(x_A,x_B,x_3)(r_t)$, and (D4) forces
+$\lambda^2=0$. Hence $x_A,x_B,l_A,l_3$ is a basis, and we write
+\[
+x_3=p_0x_A+p_1x_B+p_2l_A+\xi l_3\,,\quad
+y_3=p'_0x_A+p'_1x_B+p'_2l_A+\eta l_3\,,\quad
+m_3=p''_0x_A+p''_1x_B+p''_2l_A+\varepsilon l_3\,.
+\]
+
+Let $S$ be the set of labels with $x_A(r_t)\ne0$, and for $t\in S$ put
+$Z_t:=l_3(r_t)/x_A(r_t)$. A label outside $S$ is killed by $x_A$, $x_B$, and
+$l_A$, so $|S|\ge9$. Dividing by $x_A(r_t)$ and using the label values above, the
+polynomials $X:=p_0+p_2\lambda\tau+p_1\tau^2$, $Y:=p'_0+p'_2\lambda\tau+p'_1\tau^2$,
+and $M:=p''_0+p''_2\lambda\tau+p''_1\tau^2$ satisfy, for $t\in S$,
+$x_3(r_t)/x_A(r_t)=X(\tau_t)+\xi Z_t$, $y_3(r_t)/x_A(r_t)=Y(\tau_t)+\eta Z_t$, and
+$m_3(r_t)/x_A(r_t)=M(\tau_t)+\varepsilon Z_t$, while $m_A(r_t)/x_A(r_t)=m(\tau_t)$
+with $m(\tau):=\lambda(P+Q\tau)$, so that $m(0)\ne0$. Dividing (D2) by
+$x_A(r_t)^3$ gives, for $t\in S$,
+\begin{equation}
+\label{eq:g2-rel}
+Z^2=\lambda^2\tau^2(X(\tau)+\xi Z)\,,\qquad(M(\tau)+\varepsilon Z)^2=m(\tau)^2(Y(\tau)+\eta Z)\,.
+\end{equation}
+Two labels of $S$ with the same parameter $e$ are killed by $x_B+e^2x_A$ and
+$l_A+\lambda ex_A$, so a parameter is shared by at most two labels of $S$, and two
+labels of $S$ with the same parameter and the same value of $Z$ are killed by a
+third covector $l_3+Zx_A$, hence coincide.
+
+The three outcomes we aim for are each contradictory. If $Z_t=g(\tau_t)$ for a
+polynomial $g=g_0+g_1\tau+g_2\tau^2$ at four labels of $S$, then
+$l_3+g_0x_A+g_2x_B+(g_1/\lambda)l_A$ vanishes at four points, so it is zero,
+contrary to $l_3\notin\spn(x_A,x_B,l_A)$. If $\xi=\eta=0$, then $x_3$ and $y_3$ lie
+in $\spn(x_A,x_B,l_A)$, contrary to (D5). If $\varepsilon=0$ and $M=mg$ for a
+polynomial $g=g_0+g_1\tau$, then $m_3(r_t)=g_0m_A(r_t)+g_1m_B(r_t)$ at the at least
+nine labels of $S$, so $m_3=g_0m_A+g_1m_B$, contrary to (D5).
+
+Now add $\varepsilon^2$ times the first relation of \eqref{eq:g2-rel} to the
+second. The terms in $Z^2$ cancel, and $E(\tau_t)Z_t+F(\tau_t)=0$ for $t\in S$, with
+\[
+E:=\varepsilon^2\lambda^2\xi\tau^2+\eta m^2\,,\qquad
+F:=\varepsilon^2\lambda^2\tau^2X+M^2+m^2Y\,,
+\]
+of degrees at most two and four. If two labels of $S$ share a parameter $e$, their
+values of $Z$ differ, so $E(e)=F(e)=0$.
+
+Suppose $E\ne0$, and let $I:=F^2+\lambda^2\xi\tau^2EF+\lambda^2\tau^2XE^2$, of degree
+at most eight. In characteristic two,
+$I=E^2\bigl(Z^2+\lambda^2\xi\tau^2Z+\lambda^2\tau^2X\bigr)+(EZ+F)(EZ+F+\lambda^2\xi\tau^2E)$
+for any $Z$, so $I(\tau_t)=0$ for $t\in S$ by \eqref{eq:g2-rel}, and $(\tau-e)^2$
+divides $I$ whenever two labels of $S$ share the parameter $e$, since every term
+of $I$ is a product of two of $E$ and $F$. Counting roots with multiplicity, $I$
+has at least $|S|\ge9$ roots, so $I=0$. Lemma~\ref{lem:quotient} now gives
+$F=Eg$ with $\deg g\le2$. At most $2\deg E\le4$ labels of $S$ have
+$E(\tau_t)=0$, and at the at least five others $Z_t=g(\tau_t)$, the first
+contradictory outcome.
+
+Suppose $E=0$. Evaluating at $\tau=0$ gives $\eta m(0)^2=0$, so $\eta=0$, and then
+$\varepsilon\xi=0$. The polynomial $F$ vanishes at the parameters of $S$, which
+are at least five distinct values since each is shared by at most two labels;
+having degree at most four, $F=0$. If $\xi=0$ we have the second outcome. If
+$\varepsilon=0$, then $M^2=m^2Y$, and Lemma~\ref{lem:quotient} with $A=0$ and $B=Y$
+gives $M=mg$ with $\deg g\le1$, the third outcome.
+\end{proof}
+
+This is \lean{CuspCore.g2\_normal\_false} in
+\lean{LowerBound/CoincidentG2Main.lean}, whose core is \lean{g2\_core} in
+\lean{LowerBound/CoincidentG2Core.lean}; the independence statements are
+\lean{g2\_dependent\_false} and \lean{g2\_conic\_false} in
+\lean{LowerBound/CoincidentG2Labels.lean}, and the polynomial case analysis is
+\lean{g2\_cases} in \lean{LowerBound/CoincidentG2Cases.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:coincident}]
+If parameter data were coincident, Lemma~\ref{lem:cases} would give one of its
+three cases. Case (1) contradicts Lemma~\ref{lem:scroll}. In cases (2) and (3),
+Lemma~\ref{lem:mobius} with the substitutions described after it produces
+parameter data satisfying \eqref{eq:g2}, which contradicts
+Proposition~\ref{prop:g2}. In Lean this is \lean{CuspCore.coincident\_false} in
+\lean{LowerBound/CoincidentReduceMain.lean}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The first part is Theorem~\ref{thm:core} and the second is
+Theorem~\ref{thm:coincident}.
+\end{proof}
+
+\end{document}

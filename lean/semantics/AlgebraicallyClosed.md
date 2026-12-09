@@ -1,0 +1,9 @@
+# Reduction of the lower bound to the binary closure
+
+`DecompositionVariable m n p r` distinguishes the (m+n+p) scalar coordinates of each of the (r) terms by a disjoint sum of three index types. The variables for the two input covectors and output vector are independent. For each of the (mnp) input-output coefficient positions, `coefficientEquation` subtracts the prescribed tensor coefficient from its proposed sum of (r) triple products.
+
+`mem_zeroLocus_coefficientIdeal` identifies a point of the zero locus with an assignment to all factor coordinates satisfying those equations. The theorem includes assignments with zero rows, as does the ordinary tensor rank definition. `hasDecomposition_over_algebraicallyClosed` starts with a solution over one extension of the coefficient field. Such a solution implies the span ideal of the coordinate equations is proper. A maximal ideal containing it is a point ideal in any algebraically closed extension by Mathlib's weak Nullstellensatz. Reading the new point's coordinates gives a length-(r) decomposition there. This proves the descent statement for any finite format.
+
+`zorn_decomposition_over_binary_closure` takes the coefficient field to be `ZMod 2`. The hypothesis `CharP F 2` provides its canonical algebra structure on the source field. Zorn multiplication commutes with both coefficient maps, so the source and target tensors are the actual multiplication tensors in their respective fields.
+
+The hypothesis of `rank_eq_19_characteristicTwo_of_no_eighteen` is the full lower-bound obligation. If the rank were below nineteen, the attained minimum could be padded with zero summands to length exactly eighteen. Descent would contradict that hypothesis. Together with the checked upper bound this gives exact rank for any characteristic-two field once the lower-bound hypothesis is proved. [Lean statements and proofs](../OctonionRank/Reductions/AlgebraicallyClosed.lean)

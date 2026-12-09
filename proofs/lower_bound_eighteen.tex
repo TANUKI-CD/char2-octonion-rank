@@ -1,0 +1,462 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{R}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Mat}{\operatorname{Mat}_2}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{Restrictions of the first input and the lower bound eighteen}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+This note collects the lower bounds for restrictions of split octonion
+multiplication that the proof of rank $19$ in characteristic two is built on.
+Restricting the first input to a two-dimensional subspace leaves rank at least
+eight, restricting it to a subspace that contains a non-null vector and an
+orthogonal null vector leaves rank at least twelve, and restricting it to a
+four-dimensional subspace on which the polar form of the norm is nondegenerate
+leaves rank at least fourteen. Since every decomposition has four first
+coefficients that vanish on a subspace of the last kind, the tensor rank of
+split octonion multiplication over every field of characteristic two is at
+least $18$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $T$ be the multiplication tensor of the split octonions over a field $K$.
+A lower bound for the rank of $T$ can be obtained by restricting its first input
+to a subspace $U$: every first coefficient of a decomposition that vanishes on
+$U$ removes one term, and the terms that remain decompose the restricted tensor
+$T_U$. The proof that $T$ has rank $19$ in characteristic two uses three
+restriction bounds of this kind, collected in the following theorem, and it
+uses them repeatedly, on subspaces cut out by the first coefficients of a
+hypothetical decomposition of length $18$.
+
+\begin{theorem}
+\label{thm:restrictions}
+Let $K$ be a field and $U$ a subspace of the split octonions over $K$.
+\begin{enumerate}
+\item If $K$ has characteristic two and $\dim U\ge2$, then $\rk(T_U)\ge8$.
+\item If $U$ contains a vector $u$ with $N(u)\ne0$ and a nonzero vector $p$
+with $N(p)=0$ and $B(u,p)=0$, then $\rk(T_U)\ge12$. If $K$ is algebraically
+closed, $\dim U=d\ge3$, and $U$ contains a vector with nonzero norm, then
+$\rk(T_U)\ge d+9$.
+\item If $K$ has characteristic two, $\dim U=4$, and the polar form $B$ is
+nondegenerate on $U$, then $\rk(T_U)\ge14$.
+\end{enumerate}
+\end{theorem}
+
+The bound of Theorem~\ref{thm:restrictions}(3) is attained by the standard
+quaternion subalgebra, and it gives the lower bound $18$.
+
+\begin{theorem}
+\label{thm:eighteen}
+Over every field of characteristic two, the tensor rank of split octonion
+multiplication is at least $18$.
+\end{theorem}
+
+The bound of Theorem~\ref{thm:eighteen} is
+\lean{OctonionRank.rank\_ge\_18\_characteristicTwo} in
+\lean{LowerBound/UniformLower.lean}. The three parts of
+Theorem~\ref{thm:restrictions} are \lean{zorn\_two\_restriction\_lower} in
+\lean{LowerBound/PlaneRestriction.lean}, the tangent and non-null bounds
+\lean{zorn\_tangent\_pair\_restriction\_lower},
+\lean{zorn\_nonnull\_three\_restriction\_lower}, and
+\lean{zorn\_nonnul\_injective\_restriction\_lower} in
+\lean{LowerBound/TangentRestriction.lean} and
+\lean{LowerBound/NonNullRestriction.lean}, and
+\lean{OctonionRank.zorn\_regular\_restriction\_lower} in
+\lean{LowerBound/RegularQuaternion.lean}. Section~\ref{sec:setting} fixes
+notation and the basic inequalities, Section~\ref{sec:autotopies} describes
+the symmetries used to move one restriction to another,
+Section~\ref{sec:pencils} proves parts~(1) and~(2),
+Section~\ref{sec:quaternion} proves part~(3), and Section~\ref{sec:eighteen}
+proves Theorem~\ref{thm:eighteen}.
+
+\section{Setting and basic inequalities}
+\label{sec:setting}
+
+Throughout this note, $K$ is a field and $\Oc=K^8$ is the split octonion algebra
+over $K$ in Zorn's vector-matrix form, with product
+\[
+(a,u,v,b)(c,x,y,d)=(ac+u\cdot y,\ ax+du-v\times y,\ cv+by+u\times x,\ v\cdot x+bd)\,,
+\]
+norm $N(a,u,v,b)=ab-u\cdot v$, polar form $B(x,y)=N(x+y)-N(x)-N(y)$, and
+conjugation $(a,u,v,b)\mapsto(b,-u,-v,a)$, written $x\mapsto\cj x$. The
+polar form is nondegenerate in every characteristic, and in characteristic two
+it is alternating. A vector $x$ is \emph{null} if $N(x)=0$, a subspace is
+\emph{totally singular} if $N$ vanishes on it, and a subspace is
+\emph{regular} if $B$ is nondegenerate on it. Write $L_x$ and $R_x$ for left and
+right multiplication by $x$. The algebra is alternative, and for all
+$x,y,z\in\Oc$,
+\begin{equation}
+\label{eq:identities}
+x(\cj xz)=(z\cj x)x=N(x)z\,,\qquad
+\cj x(yz)+\cj y(xz)=B(x,y)z\,,\qquad
+B(xy,z)=B(y,\cj xz)\,.
+\end{equation}
+The first identity, with $x$ replaced by $\cj x$, gives $L_{\cj x}L_x=N(x)$, so
+$L_x$ is invertible when $N(x)\ne0$. If $x$ is
+null and nonzero, then $L_xL_{\cj x}=0$ gives $\rank L_x+\rank L_{\cj x}\le8$,
+and with $w$ such that $B(x,w)=1$ the second identity writes the identity map as
+$L_{\cj x}L_w+L_{\cj w}L_x$, a sum of two maps of rank at most $\rank L_x$, since
+$L_{\cj x}$ is the adjoint of $L_x$ for $B$ by the third identity. Hence
+\begin{equation}
+\label{eq:rank-four}
+\rank L_x=4\quad\text{and}\quad\ker L_x=\im L_{\cj x}
+\qquad\text{for every nonzero null }x\,.
+\end{equation}
+
+A decomposition of length $r$ of $T$, or of a restriction of $T$, is an identity
+$xy=\sum_{t=1}^r\alpha_t(x)\beta_t(y)\gamma_t$ with linear forms $\alpha_t$ and
+$\beta_t$, and vectors $\gamma_t$; the indices $t$ are its \emph{labels}, and
+$\alpha_t$, $\beta_t$, and $\gamma_t$ are the first, second, and third
+coefficients of the label $t$. For a subspace $U\subseteq\Oc$, the restriction
+$T_U$ is the bilinear map $U\times\Oc\to\Oc$, $(x,y)\mapsto xy$. Restricting a
+decomposition of $T$ to $U$ gives a decomposition of $T_U$ in which every label
+whose first coefficient vanishes on $U$ can be deleted, so
+\begin{equation}
+\label{eq:restriction}
+\rk(T_U)\le\#\{t:\alpha_t|_U\ne0\}\,.
+\end{equation}
+This is \lean{restriction\_subspace\_bound} and
+\lean{capacity\_subspace\_inequality} in \lean{Reductions/Restriction.lean} and
+\lean{Reductions/Capacity.lean}. A decomposition over $K$ remains one over
+every extension field, so lower bounds may be proved after extending $K$ to its
+algebraic closure.
+
+At a first input $x$, the decomposition factors left multiplication as
+$L_x=\Gamma D_x\mathcal B$, where $\mathcal B$ evaluates the second coefficients,
+$D_x$ is the diagonal matrix of the values $\alpha_t(x)$, and $\Gamma$ sums the
+third coefficients. Only the labels \emph{active} at $x$, those with
+$\alpha_t(x)\ne0$, contribute, and Sylvester's inequality gives, for the set $I$
+of these labels,
+\begin{equation}
+\label{eq:sylvester}
+\rank L_x\le\min\bigl(\rank\{\beta_t\}_{t\in I},\rank\{\gamma_t\}_{t\in I}\bigr)\,,
+\qquad
+\rank\{\beta_t\}_{t\in I}+\rank\{\gamma_t\}_{t\in I}\le\rank L_x+|I|\,,
+\end{equation}
+where the rank of a family is the dimension of its span. This is
+\lean{Reductions/SliceSupport.lean}.
+
+\section{Autotopies and reflections}
+\label{sec:autotopies}
+
+The bounds of Theorem~\ref{thm:restrictions} are proved for one convenient
+subspace and transported to the others by symmetries of $T$. An
+\emph{autotopy} is a triple $(f,g,h)$ of invertible linear maps of $\Oc$ with
+$f(x)g(y)=h(xy)$ for all $x$ and $y$. Composing a decomposition of $T_{f(U)}$
+with $f$, $g$, and $h^{-1}$ gives a decomposition of $T_U$ of the same length, and
+conversely, so
+\begin{equation}
+\label{eq:autotopy}
+\rk(T_{f(U)})=\rk(T_U)\qquad\text{for every autotopy }(f,g,h)\,.
+\end{equation}
+
+The autotopies used here come from the Moufang identity
+$(axa)y=a(x(ay))$. If $N(a)\ne0$, then $a^{-1}=N(a)^{-1}\cj a$, and replacing $y$
+by $a^{-1}y$ shows that $(L_aR_a,L_{a^{-1}},L_a)$ is an autotopy. The
+\emph{reflection} in a vector $a$ with $N(a)\ne0$ is
+\[
+s_a(x):=x-\frac{B(x,a)}{N(a)}\,a\,,
+\]
+an isometry of $N$. Linearizing the identity $(z\cj x)x=N(x)z$ in $x$ gives
+$(z\cj x)y+(z\cj y)x=B(x,y)z$, and setting $z=y=a$ and using flexibility gives
+$a\cj xa=B(x,a)a-N(a)x$, so that $s_a(x)=-N(a)^{-1}a\cj xa$. Thus $s_a$ is conjugation followed by the first
+component of a scaled Moufang autotopy, and conjugating the corresponding map
+for $\cj b$ shows that $s_as_b$ is the first component of an autotopy for all
+$a$ and $b$ with nonzero norm. A single reflection also preserves ranks of
+restrictions: conjugation of the first input, combined with the exchange of the
+second and third inputs through the identity $B(xy,z)=B(y,\cj xz)$, transforms a
+decomposition of $T_U$ into one of $T_{\cj U}$ of the same length. Hence
+\begin{equation}
+\label{eq:reflections}
+\rk(T_{g(U)})=\rk(T_U)\qquad\text{for every product $g$ of reflections}\,.
+\end{equation}
+These are \lean{zornMoufangAutotopy} and \lean{zornReflection\_pair} in
+\lean{Autotopy.lean}, and \lean{zorn\_restriction\_rank\_le\_of\_reflectionProduct}
+in \lean{LowerBound/ReflectionRestrictions.lean}.
+
+Products of reflections act transitively on the configurations needed below. A
+\emph{hyperbolic pair} is a pair of null vectors $(p,q)$ with $B(p,q)=1$, and a
+\emph{frame} is a pair of hyperbolic pairs that are orthogonal to each other.
+
+\begin{lemma}
+\label{lem:transport}
+Let $K$ be algebraically closed of characteristic two.
+\begin{enumerate}
+\item Every regular four-dimensional subspace is spanned by a frame, and for any
+two frames there is a product of an even number of reflections mapping the
+first to the second.
+\item For any two totally singular subspaces of the same dimension there is a
+product of reflections mapping the first onto the second.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A regular subspace of dimension at least two contains a nonzero null vector $p$,
+because $K$ is algebraically closed, and a vector $m$ with $B(p,m)=1$; then
+$q:=m+N(m)p$ is null with $B(p,q)=1$, and the orthogonal complement of $(p,q)$ in
+the subspace is again regular. Applying this twice gives the frame in~(1).
+
+A linear map between the spans of two frames that sends one frame to the other
+is an isometry, and so is any linear isomorphism between two totally singular
+subspaces, since $N$ vanishes on both. By Witt's extension theorem, each such
+isometry extends to an isometry of $(\Oc,N)$, and by Dieudonn\'e's theorem every
+isometry of an eight-dimensional nondegenerate quadratic space over an
+algebraically closed field is a product of reflections. This proves~(2). For~(1),
+if the number of reflections is odd, composing with the reflection in a vector
+of nonzero norm orthogonal to the target frame, which fixes the frame, makes it
+even.
+\end{proof}
+
+Part~(1) is \lean{zorn\_exists\_quad\_frame} and
+\lean{zorn\_autotopy\_maps\_quad\_frame} in
+\lean{LowerBound/HyperbolicFrames.lean}, and part~(2) is
+\lean{LowerBound/SingularTransport.lean}. The Lean proofs do not use Witt's
+theorem or Dieudonn\'e's theorem; they construct the reflections explicitly,
+moving one vector at a time and passing to the orthogonal complement of a
+hyperbolic pair.
+
+\section{Pencil bounds}
+\label{sec:pencils}
+
+The bounds of parts (1) and (2) of Theorem~\ref{thm:restrictions} come from
+two-dimensional restrictions. The main tool is a lower bound for a pencil of
+two slices, one of which is the identity.
+
+\begin{lemma}
+\label{lem:nilpotent}
+Let $V$ be a vector space of dimension $2m$ and $M$ an endomorphism of $V$ of
+rank $m$ with $\ker M=\im M$. Every decomposition
+\[
+v=\sum_t a_t\beta_t(v)\gamma_t\,,\qquad Mv=\sum_t b_t\beta_t(v)\gamma_t
+\qquad(v\in V)
+\]
+of the pencil $(1,M)$, with scalars $a_t,b_t$, linear forms $\beta_t$, and
+vectors $\gamma_t$, has at least $3m$ labels.
+\end{lemma}
+
+\begin{proof}
+Let $A$ be the set of labels with $b_t\ne0$ and $Z$ the set of the others, and
+let $\beta_A$ and $\gamma_A$ denote the spans of the coefficients on $A$. The
+second identity factors $M$ through $K^A$, so Sylvester's inequality gives
+$|A|\ge\dim\beta_A+\dim\gamma_A-m$. Consider the synthesis map
+$\Sigma_Z\colon K^Z\to V/\gamma_A$, $u\mapsto\sum_{t\in Z}u_t\gamma_t$. It is
+surjective, because the first identity expresses every $v$ as a combination of
+the $\gamma_t$. Every $v$ in the common kernel $\beta_A^\perp$ of the forms of
+$\beta_A$ satisfies $Mv=0$, so $v\in\ker M=\im M\subseteq\gamma_A$; for such $v$
+the first identity reads $v=\sum_{t\in Z}a_t\beta_t(v)\gamma_t$, which shows that
+$v\mapsto(a_t\beta_t(v))_{t\in Z}$ is injective on $\beta_A^\perp$ and maps it into
+$\ker\Sigma_Z$. Hence
+$|Z|\ge(2m-\dim\gamma_A)+(2m-\dim\beta_A)$, and adding the two inequalities gives
+$|A|+|Z|\ge3m$.
+\end{proof}
+
+This is \lean{nilpotentPencil\_length} in \lean{LowerBound/NilpotentPencil.lean}.
+
+\begin{proposition}
+\label{prop:tangent}
+If $u,p\in\Oc$ satisfy $N(u)\ne0$, $p\ne0$, $N(p)=0$, and $B(u,p)=0$, then the
+restriction of $T$ to $\spn(u,p)$ has rank at least $12$. If $K$ is algebraically
+closed and $U$ is a subspace of dimension $d\ge3$ containing a vector with
+nonzero norm, then $\rk(T_U)\ge d+9$; if moreover $B$ vanishes on $U$, then
+$\rk(T_U)\ge d+10$.
+\end{proposition}
+
+\begin{proof}
+Composing the output with $L_u^{-1}$ turns the restriction to $\spn(u,p)$ into
+the pencil $(1,M)$ with $M:=L_u^{-1}L_p=N(u)^{-1}L_{\cj u}L_p$. The second identity
+of \eqref{eq:identities} gives $L_{\cj p}L_u+L_{\cj u}L_p=B(u,p)=0$ and
+$L_pL_{\cj u}+L_uL_{\cj p}=0$, so
+$N(u)^2M^2=L_{\cj u}L_pL_{\cj u}L_p=-L_{\cj u}L_uL_{\cj p}L_p=-N(u)N(p)=0$. By
+\eqref{eq:rank-four}, $M$ has rank four, and $M^2=0$ gives $\ker M=\im M$, so
+Lemma~\ref{lem:nilpotent} with $m=4$ gives the first statement.
+
+For the second, take a decomposition of $T_U$ of length $r$. Its first
+coefficients span the dual of $U$, since $x=x\cdot1$, so $d$ of them are
+independent and give coordinates $x_1,\dots,x_d$ on $U$. In these coordinates
+$N|_U$ is a nonzero quadratic form, so it has a nonzero coefficient on a
+monomial $x_i^2$ or $x_ix_j$. Let $W\subseteq U$ be the span of three dual basis
+vectors whose indices include those of the monomial. Then $N|_W\ne0$, and the
+other $d-3$ selected first coefficients vanish on $W$, so
+$\rk(T_W)\le r-(d-3)$ by \eqref{eq:restriction}. Choose $u\in W$ with
+$N(u)\ne0$; the subspace $W\cap u^\perp$ has dimension at least two and so
+contains a nonzero null vector $p$, because $K$ is algebraically closed, and
+$u$ and $p$ are independent since their norms differ. The first statement gives
+$12\le\rk(T_W)\le r-d+3$. If $B$ vanishes on $U$, then $N|_U$ has no mixed
+monomials, $W$ can be taken two-dimensional, and the same argument gives
+$12\le r-d+2$.
+\end{proof}
+
+These are \lean{zorn\_tangent\_pair\_restriction\_lower},
+\lean{zorn\_nonnull\_three\_restriction\_lower},
+\lean{zorn\_nonnul\_injective\_restriction\_lower}, and
+\lean{zorn\_polarZero\_nonnul\_injective\_restriction\_lower}; the Lean proof of
+the last two proceeds by induction on $d$, deleting a label whose kernel still
+contains a non-null vector.
+
+\begin{proposition}
+\label{prop:plane}
+If $K$ has characteristic two and $\dim U\ge2$, then $\rk(T_U)\ge8$.
+\end{proposition}
+
+\begin{proof}
+It suffices to treat a two-dimensional $U$, and after extending $K$ it may be
+assumed that $K$ is algebraically closed. If $U$ contains a vector $x$ with
+$N(x)\ne0$, then $L_x$ has rank eight and \eqref{eq:sylvester} gives the bound.
+Otherwise $U$ is totally singular. By Lemma~\ref{lem:transport}(2) and
+\eqref{eq:reflections}, it may be assumed that $U$ is spanned by the coordinate
+vectors of $v_1$ and $v_2$; a direct
+computation then shows that the slices $L_x$ for $x\in U$ have a common kernel
+of dimension two and images that together span a space of dimension six. In a
+decomposition of $T_U$ of length $r$, discard the labels whose first
+coefficient vanishes on $U$, and choose $x\in U$ at which all the remaining
+first coefficients are nonzero, which is possible because $K$ is infinite. The
+second coefficients must separate the complement of the common kernel and the
+third coefficients must span the images, so both families have rank at least
+six, and \eqref{eq:sylvester} at $x$ gives $6+6\le4+r$.
+\end{proof}
+
+This is \lean{zorn\_two\_restriction\_lower} in
+\lean{LowerBound/PlaneRestriction.lean}.
+
+\section{The quaternion restriction}
+\label{sec:quaternion}
+
+This section proves Theorem~\ref{thm:restrictions}(3). The standard quaternion
+subalgebra $H_0$ is the span of the coordinates $a$, $u_0$, $v_0$, and $b$. The
+map $(a,u_0,v_0,b)\mapsto\left(\begin{smallmatrix}a&u_0\\v_0&b\end{smallmatrix}\right)$
+identifies $H_0$ with $\Mat(K)$, with $N|_{H_0}$ corresponding to the
+determinant, and identifies $\Oc$ with $\Mat\oplus\Mat$ in such a way that
+$h(C,D)=(hC,Dh)$ for $h\in H_0$. This is the polynomial identity
+\lean{quaternionRestriction\_frame} of
+\lean{LowerBound/QuaternionRestriction.lean}, checked by expansion. The
+restriction $T_{H_0}$ is therefore the bilinear map
+\[
+S\colon\Mat\times(\Mat\oplus\Mat)\to\Mat\oplus\Mat\,,\qquad
+S(a,(c,d))=(ac,da)\,,
+\]
+two matrix multiplications that share the input $a$. Two copies of Strassen's
+algorithm compute $S$ with $14$ terms, and the following theorem shows that
+fewer terms are impossible.
+
+\begin{theorem}
+\label{thm:fourteen}
+Over every field, every decomposition of $S$ has at least $14$ terms.
+\end{theorem}
+
+\begin{proof}
+It may be assumed that $K$ is infinite. Take a decomposition
+$S(a,v)=\sum_{t=1}^r\alpha_t(a)\beta_t(v)\gamma_t$, with every $\alpha_t$ nonzero.
+For invertible $P$ and $Q$,
+$S(PaQ,(Q^{-1}c,dP^{-1}))=(Pac,daQ)$, so the triple
+$(a\mapsto PaQ,(c,d)\mapsto(Q^{-1}c,dP^{-1}),(c,d)\mapsto(Pc,dQ))$ transforms
+decompositions into decompositions of the same length. A nonzero linear form on
+$\Mat$ does not vanish identically on the rank-one matrices
+$\left(\begin{smallmatrix}1\\s\end{smallmatrix}\right)(1\ t)$, since its value is a
+nonzero polynomial in $s$ and $t$, so, $K$ being infinite, one such matrix is a
+common non-zero of all the $\alpha_t$. A symmetry of the above form moves it to
+the matrix unit $E_{11}$, and rescaling the terms gives $\alpha_t(E_{11})=1$ for
+every $t$.
+
+Write $V=\Mat\oplus\Mat$, let $\mathcal B\colon V\to K^r$ evaluate the second
+coefficients and $\Gamma\colon K^r\to V$ sum the third ones, and let
+$X:=D_{E_{12}}$ and $Y:=D_{E_{21}}$ be the diagonal matrices of the values of the
+first coefficients at the two off-diagonal matrix units, so that
+$\Gamma\mathcal B=S(E_{11},\cdot)$, $\Gamma X\mathcal B=S(E_{12},\cdot)$, and
+$\Gamma Y\mathcal B=S(E_{21},\cdot)$, and $X$ and $Y$ commute. Since
+$S(1,\cdot)$ is the identity, $\mathcal B$ is injective and $\Gamma$ surjective,
+so $Z:=\ker\Gamma$ has dimension $r-8$.
+
+The kernel $V_0$ of $S(E_{11},\cdot)$ is $V_L\oplus V_R$, where $V_L$ consists of
+the $(c,0)$ whose first row vanishes and $V_R$ of the $(0,d)$ whose first column
+vanishes. It has dimension four, and $Z_0:=\mathcal B(V_0)$ is a four-dimensional
+subspace of $Z$. Let $E$ be the complement of $V_0$ consisting of the $(c,d)$
+whose second row of $c$ and second column of $d$ vanish. Direct computation
+gives $S(E_{12},V_0)\subseteq E$ and $S(E_{21},V_0)\subseteq E$, so
+$\Gamma XZ_0$ and $\Gamma YZ_0$ lie in $E$.
+
+For $u=(c,0)\in V_L$, put $u'=S(E_{12},u)$. Then $Y\mathcal Bu\in Z$, since
+$S(E_{21},u)=0$, and $X\mathcal Bu-\mathcal Bu'\in Z$, since
+$S(E_{12},u)=S(E_{11},u')$. Because $X$ and $Y$ commute,
+$X(Y\mathcal Bu)-Y(X\mathcal Bu-\mathcal Bu')=Y\mathcal Bu'$, and applying $\Gamma$
+gives $S(E_{21},u')=u$. Hence $u\in\Gamma XZ+\Gamma YZ$, and the symmetric
+argument with $E_{12}$ and $E_{21}$ exchanged gives the same for $V_R$, so
+$V_0\subseteq\Gamma XZ+\Gamma YZ$. In $V/E$ the image of $V_0$ has dimension
+four, while the images of $\Gamma XZ$ and $\Gamma YZ$ are images of $Z/Z_0$ and
+have dimension at most $r-12$ each. Hence $4\le2(r-12)$, that is, $r\ge14$.
+\end{proof}
+
+This is \lean{OctonionRank.zorn\_standard\_quaternion\_restriction\_lower} in
+\lean{LowerBound/QuaternionRestriction.lean}, with the matrix-unit calculation
+in \lean{LowerBound/NormalizedQuaternion.lean} and the dimension count in
+\lean{LowerBound/CommutingLifts.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:restrictions}(3)]
+After extending $K$ to its algebraic closure, $U$ is still regular. By
+Lemma~\ref{lem:transport}(1), $U$ and $H_0$ are spanned by frames, and an even
+product of reflections maps the frame of $H_0$ to that of $U$, hence $H_0$ onto
+$U$. An even product of reflections is a product of the maps $s_as_b$, each the
+first component of an autotopy, so \eqref{eq:autotopy} and
+Theorem~\ref{thm:fourteen} give $\rk(T_U)=\rk(T_{H_0})\ge14$.
+\end{proof}
+
+This is \lean{OctonionRank.zorn\_regular\_restriction\_lower} in
+\lean{LowerBound/RegularQuaternion.lean}.
+
+\section{The lower bound eighteen}
+\label{sec:eighteen}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eighteen}]
+Let $K$ have characteristic two, and take a decomposition of $T$ of length $r$.
+The first coefficients span the dual space, since a vector $x$ at which all of
+them vanish satisfies $x=x\cdot1=0$. Write $\alpha_t=B(n_t,\cdot)$, so that the
+normals $n_t$ span $\Oc$. Since $B$ is nondegenerate, some two normals have
+$B(n_{t_1},n_{t_2})\ne0$, and because $B$ is alternating its Gram matrix on
+$P_1:=\spn(n_{t_1},n_{t_2})$ is
+$\left(\begin{smallmatrix}0&\lambda\\\lambda&0\end{smallmatrix}\right)$ with
+$\lambda\ne0$, so $P_1$ is regular. The projections of the normals to the
+six-dimensional regular space $P_1^\perp$ span it, so for the same reason two of
+them span a regular plane $P_2\subseteq P_1^\perp$. The span of the four normals
+$n_{t_1},\dots,n_{t_4}$ is $P_1\oplus P_2$, which is regular, and so is its
+orthogonal complement $H$, a four-dimensional subspace on which the four
+corresponding first coefficients vanish. By \eqref{eq:restriction} and
+Theorem~\ref{thm:restrictions}(3), $r-4\ge\rk(T_H)\ge14$.
+\end{proof}
+
+In Lean, the four labels are chosen by \lean{zorn\_regular\_annihilator\_of\_four\_labels}
+and the bound is \lean{OctonionRank.rank\_ge\_18\_characteristicTwo} in
+\lean{LowerBound/UniformLower.lean}, which first descends the decomposition to
+the algebraic closure of $\mathbb F_2$.
+
+\end{document}

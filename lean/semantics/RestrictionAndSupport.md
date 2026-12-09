@@ -1,0 +1,9 @@
+# Restriction, support, and rank inequalities
+
+The columns of `W` in `restrictTensor T W` represent vectors in the first input space. Restriction substitutes their linear combination into the first tensor factor, evaluating each first covector on the columns. Its rank cannot exceed the surviving number of labels after deleting each restricted zero summand. The two other factors stay unchanged. `killedTerms` counts positions, including separate summands with coincident covectors.
+
+`restriction_subspace_bound` additionally assumes the image of the column map is the coannihilator of the supplied dual subspace. It identifies the killed positions with those whose first covectors belong to that subspace by double annihilation. `capacity_subspace_inequality` takes an independently given lower bound on the restricted tensor rank and adds it to the count of killed positions. Neither the subspace dimension nor a numerical octonion restriction bound is part of this implication. [Restriction](../OctonionRank/Reductions/Restriction.lean), [capacity](../OctonionRank/Reductions/Capacity.lean)
+
+`activeLabels d x` is the set of summand positions whose first covector evaluates nonzero at (x). The matrix `firstSlice T x` has output basis coordinates as its rows and second input basis vectors as its columns. It factors as the output columns, the diagonal active coefficients, and the second covectors as rows. The diagonal is invertible on this exact index type. Consequently the slice rank is bounded above by each opposing coefficient rank, and the sum of the two opposing ranks is bounded above by the slice rank plus the number of active terms. The row and column rank lemmas identify the matrix ranks in these inequalities with the actual vector spans of the selected coefficient families. [Slice factorization and rank](../OctonionRank/Reductions/SliceSupport.lean)
+
+[Written proof](../../proofs/lower_bound_eighteen.pdf)

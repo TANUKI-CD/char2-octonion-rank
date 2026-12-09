@@ -1,0 +1,1563 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\Kb}{\overline{\mathbb F}_2}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\newcommand{\Rel}{\operatorname{Rel}}
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{3em}
+\newcommand{\leanbreak}{\textunderscore\allowbreak}
+\newcommand{\leanslash}{/\allowbreak}
+{\catcode`\/=\active \gdef\leanactiveslash{\let/\leanslash}}
+\renewcommand{\lean}[1]{{\ttfamily\let\_\leanbreak\catcode`\/=\active\leanactiveslash\scantokens{#1\noexpand}}}
+
+\title{Six-circuits with a smooth annihilator}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two, and consider a
+decomposition of length $18$ of split octonion multiplication over $k$ in which
+every five coefficients of each family are linearly independent and no
+six-element circuit of coefficients has a totally singular annihilator. This
+note shows that every six coefficients of each family are then linearly
+independent. The annihilator of a six-element circuit is a three-dimensional
+space whose norm form is either reducible or a smooth conic, and the reducible
+case is excluded in a companion note. In the smooth case the labels that
+survive on the annihilator vanish at pairs of points of the conic, and the
+proof analyses the resulting graph of roots: a root at which four labels vanish
+is excluded by a count of degrees followed by a support argument on a pencil,
+and in its absence the roots are forced into four triples of labels whose
+contributions split along four copy lines of a spin frame, which is
+incompatible with the full octonion product.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The proof that split octonion multiplication has tensor rank $19$ in
+characteristic two excludes a decomposition of length $18$ by showing,
+step by step, that small sets of coefficients in each family are linearly
+independent. A dependent set of coefficients contains a \emph{circuit}, a
+minimal dependent set. Circuits with at most five elements are excluded in
+\path{five_circuit_compression.tex}, and six-element circuits whose annihilator
+is totally singular are excluded in \path{singular_six_circuit_supports.tex}.
+This note completes the exclusion of six-element circuits, and its main result
+is the following theorem.
+
+\begin{theorem}
+\label{thm:main}
+Let $k$ be an algebraically closed field of characteristic two, and fix a
+decomposition of length $18$ of split octonion multiplication over $k$. Suppose
+that, in each of the three coefficient families, every five coefficients are
+linearly independent and no six-element circuit has a totally singular
+annihilator. Then in each family every six coefficients are linearly
+independent.
+\end{theorem}
+
+This is \lean{zorn\_all\_modes\_six\_wise\_independent\_of\_five\_wise\_and\_no\_singular\_six}
+in \lean{LowerBound/SixCircuitComplete.lean}.
+
+A six-element circuit of first coefficients spans five dimensions, so its
+annihilator $W$ is a three-dimensional subspace of the octonions. The polar
+form of the norm is alternating, so its restriction to $W$ has a nonzero
+radical, and three cases arise. If the polar form vanishes on $W$, then $W$ is
+totally singular (Lemma~\ref{lem:trichotomy}), and this case is excluded by
+hypothesis. If the radical contains a nonzero null vector while the polar form
+is nonzero on $W$, then the norm on $W$ is a product of two linear forms, and
+this case is excluded by the exclusion of six-circuits with a null radical in
+\path{reducible_six_circuit.tex}. In the remaining case $W$ is \emph{smooth}:
+its projective norm conic is a smooth conic. The main work of this note is the
+exclusion of the smooth case.
+
+\begin{theorem}
+\label{thm:smooth}
+Let $k$ be an algebraically closed field of characteristic two, and fix a
+decomposition of length $18$ of split octonion multiplication over $k$ with
+the following properties: in each family every five coefficients are linearly
+independent; no nonzero null input of any mode is active on exactly five, six,
+or seven labels; and every six-element circuit of second or of third
+coefficients has a smooth annihilator. Then no six-element circuit of first
+coefficients has a smooth annihilator.
+\end{theorem}
+
+This is \lean{zorn\_smooth\_six\_circuit\_impossible} in
+\lean{LowerBound/SmoothCircuitComplete.lean}.
+
+The proof of Theorem~\ref{thm:smooth} works with the twelve labels that do not
+belong to the circuit. Each of them vanishes at exactly two points of the conic
+(Lemma~\ref{lem:roots}), and the \emph{degree} of a point of the conic is the
+number of these labels that vanish there. Linear algebra of the relations among
+the coefficients, in the form of two Gale families of rows, shows that the
+nonzero degrees are $2$, $3$, $4$, and $8$ (Section~\ref{sec:roots}). A point of
+degree eight is a null first input with four active labels, a \emph{short}
+input. The argument then splits according to the degrees that occur.
+
+\begin{enumerate}
+\item A point of degree four is impossible (Theorem~\ref{thm:quartic},
+Section~\ref{sec:quartic}). Counting degrees in the graph of roots shows that
+there would be exactly two points of degree eight and two of degree four, and
+then the pencil of second inputs annihilated by the labels active at a point
+of degree four leads to a totally singular pencil of third inputs supported on
+eight labels, which is impossible.
+\item Without points of degree four or eight, the twelve labels fall into four
+triples (Section~\ref{sec:triads}), and the contributions of the triples split
+along the four copy lines of a spin frame. Section~\ref{sec:extension} shows
+that such a splitting cannot extend to a decomposition of the full product.
+\item With exactly one short input on the conic, the same four triples arise
+from a companion matrix (Proposition~\ref{prop:one-short}). Two short inputs
+force a point of degree four (Proposition~\ref{prop:two-short}), and three
+short inputs on the conic are impossible (Proposition~\ref{prop:three-short}).
+\end{enumerate}
+
+Section~\ref{sec:setting} fixes notation and collects consequences of the
+hypotheses, and Section~\ref{sec:frames} introduces the smooth frame and the
+spin coordinates in which all computations take place.
+Section~\ref{sec:proofs} assembles the proofs of Theorems~\ref{thm:smooth}
+and~\ref{thm:main}. Restriction bounds, autotopies, and Sylvester's inequality
+are taken from \path{lower_bound_eighteen.tex}.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two and $\Oc=k^8$ is the split octonion algebra over $k$ in Zorn's
+vector-matrix form, with product
+\[
+(a,u,v,b)(c,x,y,d)=(ac+u\cdot y,\ ax+du+v\times y,\ cv+by+u\times x,\ v\cdot x+bd)\,.
+\]
+We write $x=(x_0,x_1,\dots,x_7)$ for the coordinates of a vector, so that
+$a=x_0$, $u=(x_1,x_2,x_3)$, $v=(x_4,x_5,x_6)$, and $b=x_7$, and $e_0,\dots,e_7$
+for the standard basis. The norm is $N(x)=x_0x_7+x_1x_4+x_2x_5+x_3x_6$, its
+polar form is $B(x,y)=N(x+y)+N(x)+N(y)$, which is nondegenerate and
+alternating, and the conjugate of $x=(a,u,v,b)$ is $\cj x=(b,u,v,a)$. A vector
+$x$ is \emph{null} if $N(x)=0$, a subspace is \emph{totally singular} if $N$
+vanishes on it, and $L_x$ and $R_x$ denote left and right multiplication by $x$.
+For a nonzero null $x$, the maps $L_x$ and $R_x$ have rank four and
+$\ker L_x=\im L_{\cj x}$, by the octonion identities and the rank-four
+statement for null slices in \path{lower_bound_eighteen.tex}. Polarizing $N(xy)=N(x)N(y)$ in $x$ gives
+$B(xy,wy)=B(x,w)N(y)$, so
+\begin{equation}
+\label{eq:zero-product}
+\text{if } x\ne0 \text{ and } xy=0\text{, then } N(y)=0\,,
+\end{equation}
+as one sees by choosing $w$ with $B(x,w)=1$. This is
+\lean{zornNorm\_eq\_zero\_of\_mul\_eq\_zero\_right} in \lean{LowerBound/Pencils.lean}.
+
+Fix a decomposition of length $18$ of the octonion product,
+\[
+xy=\sum_{t=1}^{18}\alpha_t(x)\,\beta_t(y)\,\gamma_t\qquad(x,y\in\Oc)\,,
+\]
+with linear forms $\alpha_t$ and $\beta_t$ on $\Oc$ and vectors
+$\gamma_t\in\Oc$. The indices $t$ are called \emph{labels}, and $\alpha_t$,
+$\beta_t$, and $\gamma_t$ are the first, second, and third coefficients of the
+label $t$. A label $t$ is \emph{active} at a first input $x$ if
+$\alpha_t(x)\ne0$, at a second input $y$ if $\beta_t(y)\ne0$, and at a third
+input, which is a linear form $\zeta$ on $\Oc$, if $\zeta(\gamma_t)\ne0$; the set
+of active labels is the \emph{support} of the input. A third input is written
+$\zeta=B(w,\cdot)$ and called null if $w$ is null. An input is \emph{short} if it
+is nonzero and active on exactly four labels. For a set $S$ of labels, $K(S)$
+denotes the common kernel of the first coefficients on $S$, and the analogous
+annihilators of the second and third coefficients are written $K_2(S)$ and
+$K_3(S)$. The \emph{rank} of a family of vectors or forms is the dimension of
+its span, and $\rk_1(S)$, $\rk_2(S)$, and $\rk_3(S)$ denote the ranks of the
+first, second, and third coefficients on $S$. A \emph{six-circuit} of a family
+is a set of six labels whose coefficients span five dimensions while every five
+of them are independent. Since every vector satisfies $x=x\cdot 1$, the first
+coefficients separate points, and likewise each family spans its space.
+
+The three families play symmetric roles. The trilinear form
+$(x,y,\zeta)\mapsto\zeta(xy)$ is invariant, up to norm-preserving linear changes
+of coordinates in each argument, under the cyclic permutation of its three
+arguments, and this turns a decomposition of length $18$ into another one whose
+first, second, and third families are the second, third, and first families of
+the original, transported by these coordinate changes. The changes preserve
+the ranks of coefficient spans, supports of inputs, nullity, and annihilators of
+label sets, so every statement below about one mode holds in each of the three.
+In Lean these transports are \lean{zorn\_output\_cycle\_preserves\_circuit\_conditions}
+and \lean{zorn\_circuit\_smoothness\_transport} of
+\lean{LowerBound/SixCircuitComplete.lean}, together with
+\lean{zorn\_cycle\_output\_to\_first\_supports} of
+\lean{LowerBound/EightLabelPencils.lean}. In each mode, the slice at a nonzero
+input factors through its support, and the slice Sylvester inequality of
+\path{lower_bound_eighteen.tex} applies with the two
+\emph{opposing} families of that mode: at a nonzero null input with support
+$I$ the two opposing ranks on $I$ are at least four and add up to at most
+$4+|I|$.
+
+The proof uses the following hypotheses on a decomposition of length $18$:
+\begin{enumerate}
+\item[(H5)] in each family every five coefficients are linearly independent;
+\item[(HS)] in each family no six-circuit has a totally singular annihilator.
+\end{enumerate}
+Together they are \lean{ZornFiveIndependentNoSingularSix} in
+\lean{LowerBound/ThreeModeNullActivity.lean}.
+
+\begin{proposition}
+\label{prop:basic}
+For every decomposition of length $18$, the following hold in each mode.
+\begin{enumerate}
+\item Every subspace of dimension at least three has at least eleven active
+labels, and any eight coefficients of a family span at least six dimensions.
+\item Two short inputs of the same mode that are not proportional have
+disjoint supports.
+\item If a nonzero null input is active on exactly eight labels, then both
+opposing ranks on its support equal six, and the two opposing annihilators of
+its support are totally singular planes.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), a subspace of dimension $d\ge3$ that contains a vector of nonzero norm
+has at least $d+9\ge12$ active labels by the tangent bound and the restriction
+inequality of \path{lower_bound_eighteen.tex}; a totally
+singular one contains a totally singular three-space, which has at least
+twelve active labels by the bound on totally singular three-spaces in
+\path{singular_three_space_gale_poles.tex}. If eight first coefficients spanned
+at most five dimensions, their annihilator would have dimension at least three
+and at most ten active labels. For (2), the span of the two inputs is a plane,
+which has at least eight active labels by the plane bound of
+\path{lower_bound_eighteen.tex}, and its support lies in the union of the two
+supports. For (3), let $x$ be the input and $I$ its support. Both opposing
+ranks on $I$ are at least six by (1), and their sum is at most $4+8$ by
+Sylvester's inequality. A second input $y$ in $K_2(I)$ satisfies
+$xy=\sum_{t\in I}\alpha_t(x)\beta_t(y)\gamma_t=0$, so $K_2(I)$ is a plane of null
+vectors by \eqref{eq:zero-product}. A third input $\zeta=B(w,\cdot)$ in $K_3(I)$
+vanishes on $xy$ for every $y$, so $B(y,\cj xw)=B(xy,w)=0$ for all $y$; hence
+$\cj xw=0$ and $w$ is null, again by \eqref{eq:zero-product}.
+\end{proof}
+
+In Lean, (1) is \lean{zorn\_three\_subspace\_support\_lower} and
+\lean{zorn\_first\_eight\_label\_rank} in \lean{LowerBound/EightLabelSlices.lean},
+where the totally singular cases use the restriction bounds of
+\lean{LowerBound/SingularThree.lean} and \lean{LowerBound/SingularFour.lean};
+(2) is \lean{zorn\_short\_pair\_disjoint} in \lean{LowerBound/SubspaceSupport.lean};
+and (3) is \lean{zorn\_null\_eight\_label\_exact\_ranks} in
+\lean{LowerBound/EightLabelSlices.lean} together with
+\lean{active\_second\_kernel\_totallySingular} and
+\lean{complementary\_output\_kernel\_totallySingular} in
+\lean{LowerBound/Pencils.lean}.
+
+\begin{lemma}
+\label{lem:activity}
+Under (H5) and (HS), a nonzero null input of any mode is active on at least
+four labels and not on exactly five, six, or seven labels.
+\end{lemma}
+
+\begin{proof}
+By the symmetry of the modes it suffices to treat a nonzero null first input
+$x$ with support $I$. Its slice $L_x$ has rank four, so $|I|\ge4$ and both
+opposing ranks on $I$ are at least four. If $|I|\in\{5,6,7\}$, then (H5) makes
+both opposing ranks at least five, and Sylvester's inequality bounds their sum
+by $4+|I|$. For $|I|=5$ this is already impossible. For $|I|=6$ both ranks equal
+five, so $I$ is a six-circuit of the second family, and its annihilator
+$K_2(I)$ is totally singular by the argument of
+Proposition~\ref{prop:basic}(3), which contradicts (HS). For $|I|=7$ one of the
+two ranks, say the second, equals five. Then $K_2(I)$ is a totally singular
+three-space, and any six labels of $I$ form a six-circuit of the second family
+whose annihilator contains $K_2(I)$ and therefore equals it, which again
+contradicts (HS). The case of the third rank is the same.
+\end{proof}
+
+This is \lean{zorn\_exclude\_null\_activities\_all\_modes} in
+\lean{LowerBound/ThreeModeNullActivity.lean}, built on
+\lean{LowerBound/NullActivity.lean} and \lean{LowerBound/SixLabelCircuit.lean}.
+
+The next lemma compares supports in two different modes. It uses the following
+consequence of Zorn's formula: if $x$ and $y$ are nonzero null vectors with
+$xy=0$, then
+\begin{equation}
+\label{eq:five-space}
+\dim\bigl(x\Oc+\Oc y\bigr)\le5\,.
+\end{equation}
+Indeed, by the transport lemma of \path{lower_bound_eighteen.tex} some product
+of reflections maps $e_0$ to a nonzero multiple of $x$; composing it with the
+reflection in $e_3+e_6$, which has norm one and fixes $e_0$, if necessary makes
+the number of reflections even, and an even product of reflections is the first
+component of an autotopy, as shown there. After rescaling, an autotopy whose
+first component maps $e_0$ to $x$ reduces the claim to $x=e_0$. Then
+$e_0\Oc$ is spanned by $e_0,\dots,e_3$, the equation $e_0y=0$ says that
+$y_0=\dots=y_3=0$, and the product formula shows that every $x'y$ lies in the
+span of $e_0,\dots,e_3$ and $y$. In Lean this is
+\lean{zorn\_disjoint\_product\_output\_space} in \lean{LowerBound/DisjointShorts.lean}.
+
+\begin{lemma}
+\label{lem:opposite}
+Suppose that no nonzero null input of any mode is active on exactly five or six
+labels. Let $u$ and $v$ be nonzero null inputs of two different modes, with $u$
+short and $v$ active on exactly four or exactly eight labels. Then the
+supports of $u$ and $v$ meet.
+\end{lemma}
+
+\begin{proof}
+By the symmetry of the modes we may take $u=x$ in the first mode and $v=y$ in
+the second, with supports $I$ and $J$, and suppose $I\cap J=\emptyset$. Then
+$xy=\sum_t\alpha_t(x)\beta_t(y)\gamma_t=0$, since every term has a factor that
+vanishes. The third coefficients on $I$ span a space containing $x\Oc$, of
+dimension four, so they span exactly $x\Oc$; likewise those on $J$ span a space
+containing $\Oc y$. If $|J|=4$, they span exactly $\Oc y$, and the eight third
+coefficients on $I\cup J$ span at most five dimensions by \eqref{eq:five-space},
+contrary to Proposition~\ref{prop:basic}(1). If $|J|=8$, they span six
+dimensions by Proposition~\ref{prop:basic}(3), and since the four-dimensional
+spaces $x\Oc$ and $\Oc y$ meet in dimension at least three by
+\eqref{eq:five-space}, the twelve third coefficients on $I\cup J$ span at most
+seven dimensions. A nonzero third input $\zeta=B(w,\cdot)$ annihilating them
+vanishes on $\Oc y$, so $B(x',w\cj y)=0$ for all $x'$, hence $w\cj y=0$ and
+$\zeta$ is null by \eqref{eq:zero-product}. Its support lies among the six
+remaining labels, so by hypothesis it is short, and its support is disjoint
+from that of the short first input $x$. This contradicts the first case,
+applied to the first and third modes.
+\end{proof}
+
+This is \lean{zorn\_opposite\_short\_supports\_intersect} and
+\lean{zorn\_short\_eight\_supports\_intersect\_of\_no\_five\_six} in
+\lean{LowerBound/DisjointShorts.lean}; the same comparison appears in the
+disjoint-support lemma in \path{singular_six_circuit_supports.tex}, under
+five-wise independence instead of the exclusion of activities five and six.
+
+\begin{lemma}
+\label{lem:pencil}
+Suppose that no nonzero null input of any mode is active on exactly five, six,
+or seven labels. Then in each mode every totally singular plane of inputs has
+at least nine active labels.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat a totally singular plane $\Pi$ of first inputs. Its
+support $S$ has at least eight labels by the plane bound of
+\path{lower_bound_eighteen.tex}; suppose that $|S|=8$, and let $R$ be the ten
+labels outside $S$. A nonzero vector of $\Pi$ at which one label of $S$
+vanishes is a null input with at most seven active labels, hence a short input
+$x$ whose support lies in $S$. Since $k$ is infinite, some $x_0\in\Pi$ is
+active on all of $S$, and by Proposition~\ref{prop:basic}(3) its second
+annihilator $Y:=K_2(S)$ is a plane. Every $y\in Y$ is annihilated by every
+$x'\in\Pi$, because the labels outside $S$ vanish on $\Pi$. By the transport lemma of \path{lower_bound_eighteen.tex}, some product of
+reflections maps $\spn(e_0,e_1)$ onto $\Pi$, and composing it with the
+reflection in $e_3+e_6$, which has norm one and fixes $e_0$ and $e_1$, if
+necessary makes it an even product, hence the first component of an autotopy;
+so we may compute with $\Pi=\spn(e_0,e_1)$, and a direct computation
+with Zorn's formula shows that the common right annihilator of $\Pi$ is the
+plane spanned by $e_5$ and $e_6$, and that $\Oc Y$ is the six-dimensional space
+$\sum_{x'\in\Pi}x'\Oc$ spanned by $e_0,e_1,e_2,e_3,e_5,e_6$. Thus $Y$ is the
+whole common right annihilator, and $\Oc Y$ equals the span of the third
+coefficients on $S$, which contains $\sum_{x'\in\Pi}x'\Oc$ and has dimension six
+by Proposition~\ref{prop:basic}(3).
+
+The third coefficients on $R$ span $\Oc$. Indeed, a third input $\zeta$
+annihilating them satisfies $\zeta(x'y)=0$ for all $x'\in\Oc$ and $y\in Y$, since
+the labels of $S$ vanish at $y$, so $\zeta$ annihilates $\Oc Y$ and with it every
+third coefficient, and therefore $\zeta=0$. Every nonzero $y\in Y$ is null by
+\eqref{eq:zero-product}, its support lies in $R$, and it is active on at least
+four labels and not on five, six, or seven. Its support is disjoint from the
+support of the short input $x$, so by Lemma~\ref{lem:opposite} it is active on
+neither four nor eight labels. Hence $y$ is active on nine or ten labels. For
+each $i\in R$ a nonzero $y\in Y$ with $\beta_i(y)=0$ therefore has support
+exactly $R\setminus\{i\}$. Its first rank there is at least six by
+Proposition~\ref{prop:basic}(1), and Sylvester's inequality bounds the sum of
+its two opposing ranks by $4+9$, so $\rk_3(R\setminus\{i\})\le7<8=\rk_3(R)$.
+Every label of $R$ is therefore essential for the third coefficients on $R$, so
+these ten coefficients are linearly independent in the eight-dimensional space
+$\Oc$, which is absurd.
+\end{proof}
+
+This is \lean{zorn\_null\_pencil\_support\_ge\_nine} and
+\lean{zorn\_output\_null\_pencil\_support\_ge\_nine} in
+\lean{LowerBound/EightLabelPencils.lean}, with the coordinate computation in
+\lean{zorn\_null\_pencil\_geometry} of \lean{LowerBound/NullPencilGeometry.lean}
+and the minimum activity in \lean{zorn\_second\_kernel\_min\_activity} of
+\lean{LowerBound/DisjointShorts.lean}.
+
+\section{Smooth three-spaces and spin coordinates}
+\label{sec:frames}
+
+A three-dimensional subspace $W\subseteq\Oc$ is \emph{smooth} if every nonzero
+null vector $x\in W$ satisfies $B(x,w)\ne0$ for some $w\in W$, that is, if the
+radical of $B|_W$ contains no nonzero null vector. This is the condition
+\lean{zornSixCircuitSmooth} of \lean{LowerBound/SixCircuitComplete.lean}.
+
+\begin{lemma}
+\label{lem:trichotomy}
+Let $E$ be a six-circuit of first coefficients of a decomposition of length
+$18$, and let $W:=K(E)$. Then $\dim W=3$, and exactly one of the following
+holds.
+\begin{enumerate}
+\item $W$ is totally singular.
+\item $B|_W\ne0$ and the radical of $B|_W$ contains a nonzero null vector $x$.
+Then there are null vectors $p,q\in W$ with $B(p,q)=1$ such that
+$W=\spn(p,q,x)$ and $N(sp+tq+rx)=st$ for all $s,t,r\in k$.
+\item $W$ is smooth.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The six first coefficients of $E$ span five dimensions, so $\dim W=3$, and the
+labels of $E$ vanish on $W$, so at most twelve labels are active on $W$. If
+$B|_W=0$ and $W$ contained a vector of nonzero norm, then the restriction to $W$
+would have rank at least $3+10$ by the tangent bound of \path{lower_bound_eighteen.tex}
+for subspaces on which $B$ vanishes,
+which is impossible with twelve labels. Hence $B|_W=0$ forces case (1). Suppose
+that $B|_W\ne0$ and that $x$ is a nonzero null vector in the radical. Choose
+$u,v\in W$ with $B(u,v)=1$. The binary quadratic form $N$ on $\spn(u,v)$ has a
+nonzero zero $p$ because $k$ is algebraically closed, and since $B$ is
+nondegenerate on $\spn(u,v)$ there is $w$ there with $B(p,w)=1$; then
+$q:=w+N(w)p$ is null with $B(p,q)=1$. The vector $x$ is orthogonal to $p$ and
+$q$, so it does not lie in their span, and $W=\spn(p,q,x)$. In these
+coordinates $N(sp+tq+rx)=st$, since $x$ is null and orthogonal to $W$. If
+neither (1) nor (2) holds, then $B|_W\ne0$ and no nonzero null vector lies in
+the radical, which is (3); conversely, in cases (1) and (2) the radical
+contains a nonzero null vector, so $W$ is not smooth.
+\end{proof}
+
+The first part is \lean{zorn\_six\_circuit\_polar\_zero\_implies\_totallySingular}
+and the second is \lean{zorn\_three\_with\_null\_radical\_frame}, both in
+\lean{LowerBound/SixCircuitGeometry.lean}.
+
+\begin{lemma}
+\label{lem:frame}
+Let $W$ be a smooth three-space. There are $p,q,z\in W$ spanning $W$ with
+\[
+N(p)=N(q)=0\,,\qquad B(p,q)=1\,,\qquad B(p,z)=B(q,z)=0\,,\qquad N(z)=1\,,
+\]
+and for every such triple $N(sp+tq+rz)=st+r^2$. For $\tau\in k$ put
+$x_\tau:=\tau^2p+q+\tau z$, and put $x_\infty:=p$. Then every nonzero null vector
+of $W$ is a nonzero multiple of exactly one $x_\tau$ with
+$\tau\in\PP^1=k\cup\{\infty\}$, every $x_\tau$ is orthogonal to $z$, and
+$B(x_\tau,x_\sigma)\ne0$ whenever $\tau\ne\sigma$. In particular every totally
+singular subspace of $W$ has dimension at most one.
+\end{lemma}
+
+\begin{proof}
+Since $k$ is algebraically closed, $W$ contains a nonzero null vector $p$, and
+by smoothness some $w\in W$ has $B(p,w)=1$; then $q:=w+N(w)p$ is null with
+$B(p,q)=1$. The orthogonal complement of $\spn(p,q)$ in $W$ is a line spanned by
+some $z_0$, and $z_0$ is orthogonal to all of $W$. If $N(z_0)=0$, then $z_0$
+would be a nonzero null vector in the radical of $B|_W$, so $N(z_0)\ne0$, and
+we put $z:=N(z_0)^{-1/2}z_0$. The norm formula follows from the relations
+among $p$, $q$, and $z$, and $B(z,\cdot)$ vanishes on $W$. If
+$N(sp+tq+rz)=st+r^2=0$ with $t\ne0$, then after scaling $t=1$, $s=r^2$, and the
+vector is $x_r$; if $t=0$, then $r=0$ and the vector is a multiple of $p$.
+Finally $B(x_\tau,x_\sigma)=\tau^2+\sigma^2=(\tau+\sigma)^2$ for finite
+$\tau,\sigma$ and $B(x_\infty,x_\sigma)=1$.
+\end{proof}
+
+This is \lean{zorn\_exists\_smooth\_conic\_frame},
+\lean{zorn\_conic\_parameters\_properties},
+\lean{zorn\_null\_in\_smooth\_frame\_is\_scaled\_parameter}, and
+\lean{zorn\_smooth\_three\_contains\_no\_singular\_plane} in
+\lean{LowerBound/SmoothConicFrame.lean}.
+
+A triple $(p,q,z)$ as in Lemma~\ref{lem:frame} is a \emph{smooth frame} of $W$,
+and the projective points of the norm conic of $W$ are the \emph{conic points}
+$x_\tau$, $\tau\in\PP^1$. A different smooth frame changes only the
+parametrization of the conic. In particular, for $\tau\ne\sigma$ the triple
+$(x_\tau,\,B(x_\tau,x_\sigma)^{-1}x_\sigma,\,z)$ is again a smooth frame of $W$, in
+which $x_\tau$ and $x_\sigma$ become the points at $\infty$ and $0$. This
+recentring is \lean{zorn\_smooth\_conic\_recenter} in
+\lean{LowerBound/SmoothCircuitComplete.lean}.
+
+All computations take place in the following coordinates. Write
+$\mathbb S:=k^4\oplus k^4$ and define $\sigma\colon\mathbb S\to\Oc$ by
+$\sigma(u,v)=(u_0,u_1,u_2,u_3,v_0,v_3,v_2,v_1)$. For $x\in\Oc$ let
+$\Sigma_x:=\sigma^{-1}L_x\sigma$, the \emph{standard spin slice} of $x$. Write
+$\kappa(x):=x_1+x_4$, and define the \emph{copy operator} $A_x$ of $x$ on $k^4$ by
+\[
+A_x u=\bigl(x_4u_0+x_2u_3+x_3u_2,\ x_4u_1+x_5u_2+x_6u_3,\ x_6u_0+x_1u_2+x_2u_1,\
+x_5u_0+x_3u_1+x_1u_3\bigr)\,.
+\]
+A direct computation with Zorn's formula gives
+\begin{equation}
+\label{eq:spin-slice}
+\Sigma_x(u,v)=\bigl(x_0u+A_xv+\kappa(x)v,\ A_xu+x_7v\bigr)\,.
+\end{equation}
+In particular $\Sigma_{e_0}(u,v)=(u,0)$, $\Sigma_{e_7}(u,v)=(0,v)$, and
+$A_{e_1+e_4}$ is the identity with $\kappa(e_1+e_4)=0$, so that
+\begin{equation}
+\label{eq:spin-frame}
+\Sigma_{se_0+te_7+r(e_1+e_4)}(u,v)=(su+rv,\ ru+tv)\,.
+\end{equation}
+The vectors $e_0,e_7,e_1+e_4$ form a smooth frame of the three-space they span.
+
+\begin{lemma}
+\label{lem:spin}
+Let $(p,q,z)$ be a smooth frame of a smooth three-space. There is an
+autotopy $(f,g,h)$ of $\Oc$ with $f(e_0)=p$, $f(e_7)=q$, and $f(e_1+e_4)=z$, and
+$f$ preserves the norm. Consequently, with $\sigma_2:=g\sigma$ and
+$\sigma_3:=h\sigma$, we have $\sigma_3^{-1}L_{f(x)}\sigma_2=\Sigma_x$ for every
+$x\in\Oc$, and in particular
+\[
+\sigma_3^{-1}L_{sp+tq+rz}\,\sigma_2(u,v)=(su+rv,\ ru+tv)\qquad(s,t,r\in k)\,.
+\]
+\end{lemma}
+
+\begin{proof}
+The orthogonal complement $U$ of $\spn(p,q)$ is regular and contains $z$. Choose
+$w\in U$ with $B(w,z)=1$ and a root $c$ of $c^2+c+N(w)$, and put $u_2:=w+cz$ and
+$v_2:=z+u_2$. Then $N(u_2)=c^2+c+N(w)=0$, $N(v_2)=N(z)+B(z,u_2)=0$, and
+$B(u_2,v_2)=1$, so $(p,q)$ and $(u_2,v_2)$ form a frame in the sense of
+\path{lower_bound_eighteen.tex}, as do $(e_0,e_7)$ and $(e_1,e_4)$. The
+transport lemma there gives an even product of reflections mapping the second
+frame to the first, and such a product is the first component of an autotopy.
+It maps $e_1+e_4$ to $u_2+v_2=z$. The remaining statements follow from
+$f(x)g(\sigma w)=h(x\,\sigma w)$ and \eqref{eq:spin-frame}.
+\end{proof}
+
+This is \lean{zorn\_smooth\_frame\_from\_standard\_autotopy} in
+\lean{LowerBound/StandardSpinSlices.lean}, and \eqref{eq:spin-slice} and
+\eqref{eq:spin-frame} are \lean{standard\_spin\_slice\_blocks} there and
+\lean{standard\_spin\_frame\_slice} in \lean{LowerBound/ActualFourCopyExtension.lean}.
+
+We call $\sigma_2$ and $\sigma_3$ the \emph{spin coordinates} of the frame, and
+write second inputs as $\sigma_2(u,v)$ and third coefficients as
+$\sigma_3(u,v)$. The two summands of $\mathbb S$ are the \emph{top} and
+\emph{bottom} blocks. In spin coordinates, multiplication by $p$, $q$, and $z$
+is $(u,v)\mapsto(u,0)$, $(u,v)\mapsto(0,v)$, and $(u,v)\mapsto(v,u)$, and
+multiplication by $x_\tau$ is $(u,v)\mapsto(\tau(\tau u+v),\ \tau u+v)$. In
+particular, for every conic point $x$,
+\begin{equation}
+\label{eq:derivative}
+z\cdot\ker L_x\subseteq\im L_x\,,
+\end{equation}
+since the kernel of multiplication by $x_\tau$ is $\{(u,\tau u)\}$ and its image
+is $\{(\tau w,w)\}$, while the kernel at $p$ is the bottom block and the image
+is the top block. This is \lean{zorn\_smooth\_conic\_derivative\_in\_image} in
+\lean{LowerBound/SmoothConicFrame.lean}.
+
+\section{Roots of the local labels}
+\label{sec:roots}
+
+Throughout Sections~\ref{sec:roots}--\ref{sec:shorts}, we fix a decomposition
+of length $18$ and a six-circuit $E$ of first coefficients whose annihilator
+$W=K(E)$ is smooth, with a smooth frame $(p,q,z)$ and conic points $x_\tau$,
+and we assume:
+\begin{enumerate}
+\item[(S1)] in each family every five coefficients are linearly independent;
+\item[(S2)] no nonzero null input of any mode is active on exactly five, six,
+or seven labels.
+\end{enumerate}
+The twelve labels outside $E$ are the \emph{local} labels, and their set is
+denoted $L$. For $\tau\in\PP^1$, the \emph{zero set} $Z_\tau\subseteq L$ is the set
+of local labels that vanish at $x_\tau$, and its size $|Z_\tau|$ is the
+\emph{degree} of $x_\tau$. The labels of $E$ vanish on $W$, so the support of
+$x_\tau$ is $L\setminus Z_\tau$ and
+\begin{equation}
+\label{eq:activity}
+\#\{\text{labels active at }x_\tau\}=12-|Z_\tau|\,.
+\end{equation}
+This is \lean{conic\_active\_count\_eq} in
+\lean{LowerBound/SmoothConicRootData.lean}.
+
+\begin{lemma}
+\label{lem:roots}
+Every local label is active at $z$ and vanishes at exactly two conic points.
+\end{lemma}
+
+\begin{proof}
+Suppose that a local label $i$ vanishes at $z$. The restriction of $\alpha_i$ to
+$W$ is nonzero, since otherwise $W$ would have at most eleven active labels,
+contrary to Proposition~\ref{prop:basic}(1). Its kernel in $W$ is therefore a
+plane $\spn(z,w)$, and $N(az+bw)=a^2+b^2N(w)$ because $z$ is orthogonal to $W$,
+so this plane contains a nonzero null vector $x$, which is orthogonal to $z$. The
+plane $\spn(x,z)$ is then killed by the seven labels of $E\cup\{i\}$, so at most
+eleven labels are active on it, while its restriction has rank at least twelve
+by the tangent bound of
+\path{lower_bound_eighteen.tex}. Hence $c:=\alpha_i(z)\ne0$. With
+$a:=\alpha_i(p)$ and $b:=\alpha_i(q)$ we get $\alpha_i(x_\tau)=a\tau^2+c\tau+b$ and
+$\alpha_i(x_\infty)=a$. If $a=0$, the label vanishes at $\infty$ and at
+$\tau=b/c$ only. If $a\ne0$, it does not vanish at $\infty$, and its two finite
+roots are distinct because the derivative of $a\tau^2+c\tau+b$ is the nonzero
+constant $c$.
+\end{proof}
+
+This is \lean{zorn\_conic\_local\_label\_nonzero\_on\_radical} and
+\lean{zorn\_conic\_local\_roots\_finite} in
+\lean{LowerBound/SmoothConicSecants.lean}.
+
+For a family $(v_i)_{i\in L}$ of vectors or linear forms, write $\Rel(v)$ for the
+space of linear relations $\lambda\in k^L$ with $\sum_i\lambda_iv_i=0$. The
+\emph{Gale row} of a label $i$ is the coordinate function $\lambda\mapsto\lambda_i$
+on $\Rel(v)$, and for $A\subseteq L$ the \emph{Gale rank} of $A$ is the rank of
+the Gale rows of the labels in $A$, that is, the dimension of the restriction of
+$\Rel(v)$ to the coordinates in $A$. We use the second and third coefficients on
+$L$, and write $g_i$ and $f_i$ for their Gale rows, $\rk_g(A)$ and $\rk_f(A)$
+for the Gale ranks, and $G:=\Rel(\beta|_L)$ and $F:=\Rel(\gamma|_L)$. Counting the
+relations supported outside $A$ gives, for either family,
+\begin{equation}
+\label{eq:cut}
+\rk\{v_i:i\in L\setminus A\}=\rk\{v_i:i\in L\}-|A|+\rk_{\mathrm{Gale}}(A)\,.
+\end{equation}
+The Gale row of $i$ is zero exactly when $v_i$ is not in the span of the other
+$v_j$, $j\in L$. In Lean the rows are \lean{conicInputGaleRow} and
+\lean{conicOutputGaleRow} of \lean{LowerBound/SmoothConicGaleRanks.lean}, defined
+through the annihilator of the evaluation map and the kernel of the synthesis
+map, which are the relation spaces above, and \eqref{eq:cut} is
+\lean{conic\_input\_gale\_rank\_after\_cut} and
+\lean{conic\_output\_gale\_rank\_after\_cut} in
+\lean{LowerBound/QuarticConic.lean}.
+
+\begin{proposition}
+\label{prop:gale}
+The local second coefficients and the local third coefficients each have rank
+eight, so $\dim G=\dim F=4$ and $\rk_g(L)=\rk_f(L)=4$. Every Gale row is nonzero.
+For every conic point $x_\tau$, with $Z:=Z_\tau$,
+\begin{equation}
+\label{eq:rank-sum}
+\rk_g(Z)+\rk_f(Z)=|Z|\,,\qquad
+\sum_{i\in Z}\frac{\lambda_i\mu_i}{\alpha_i(z)}=0\quad(\lambda\in G,\ \mu\in F)\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $x\in W$ the labels of $E$ vanish, so $L_x=\sum_{i\in L}\alpha_i(x)\gamma_i\beta_i$.
+At $x=z$ this map is invertible, so the twelve local second coefficients span
+the dual of $\Oc$ and the local third coefficients span $\Oc$; hence both
+relation spaces have dimension $12-8=4$, and the Gale rows of all of $L$ span
+their duals.
+
+Suppose that $g_i=0$, so that some $y$ has $\beta_i(y)=1$ and $\beta_j(y)=0$ for the
+other local $j$. Then $xy=\alpha_i(x)\gamma_i$ for every $x\in W$, so $py$, $qy$,
+and $zy$ lie on one line. In spin coordinates, with $y=\sigma_2(u,v)\ne0$, these
+products are $(u,0)$, $(0,v)$, and $(v,u)$, and two of them are independent: $py$
+and $qy$ if $u$ and $v$ are both nonzero, and $py$ and $zy$ or $qy$ and $zy$
+otherwise. If $f_i=0$, some linear form $\zeta$ has $\zeta(\gamma_i)=1$ and
+$\zeta(\gamma_j)=0$ for the other local $j$, so $\zeta L_x=\alpha_i(x)\beta_i$ for
+$x\in W$, and the same computation with the forms $\zeta L_p$, $\zeta L_q$, and
+$\zeta L_z$ shows $\zeta=0$, a contradiction.
+
+Now fix $\tau$ and $x:=x_\tau$. Let $U\subseteq k^Z$ be the set of restrictions to
+$Z$ of the vectors $(\beta_j(y))_{j\in L}$ that vanish outside $Z$, and let
+$\Delta$ be the diagonal map on $k^Z$ with entries $\alpha_i(z)$, which are
+nonzero by Lemma~\ref{lem:roots}. We show that the restriction $F|_Z$ of the
+relation space $F$ equals $\Delta U$. If $\lambda\in U$ comes from $y$, then
+$xy=0$, because the labels of $Z$ vanish at $x$ and the others vanish at $y$. By
+\eqref{eq:derivative} there is $y'$ with $zy=xy'$, that is,
+\[
+\sum_{i\in Z}\alpha_i(z)\lambda_i\gamma_i=\sum_{j\in L}\alpha_j(x)\beta_j(y')\gamma_j\,,
+\]
+and the difference of the two coefficient vectors is a relation in $F$ whose
+restriction to $Z$ is $\Delta\lambda$, because $\alpha_j(x)=0$ for $j\in Z$. Hence
+$\Delta U\subseteq F|_Z$. Conversely, $y\mapsto(\alpha_j(x)\beta_j(y))_{j\in L}$ maps
+the four-dimensional space $\ker L_x$ into the relations of $F$ that vanish on
+$Z$, with kernel the vectors $y$ whose local second coefficients vanish outside
+$Z$; this kernel is isomorphic to $U$, since the local second coefficients
+separate points. So $F$ has at least $4-\dim U$ dimensions of relations
+vanishing on $Z$, and $\dim F|_Z\le\dim U$. Therefore $F|_Z=\Delta U$ and
+$\rk_f(Z)=\dim U$. On the other side, $U$ is exactly the orthogonal complement
+of $G|_Z$ in $k^Z$, so $\rk_g(Z)=|Z|-\dim U$. This gives the rank sum, and for
+$\lambda\in G$ and $\mu\in F$ the restriction of $\mu$ to $Z$ is $\Delta\nu$ with
+$\nu\in U$, so $\sum_{i\in Z}\lambda_i\mu_i/\alpha_i(z)=\sum_{i\in Z}\lambda_i\nu_i=0$.
+\end{proof}
+
+This is \lean{conic\_local\_factorization}, \lean{zorn\_simple\_conic\_root\_gale\_image},
+and \lean{zorn\_conic\_gale\_rows\_nonzero} in \lean{LowerBound/SmoothConicGale.lean},
+\lean{zorn\_conic\_gale\_row\_rank\_sum} in
+\lean{LowerBound/SmoothConicGaleRanks.lean},
+\lean{zorn\_conic\_gale\_weighted\_pairing\_zero} in
+\lean{LowerBound/GaleResidues.lean}, and
+\lean{zorn\_conic\_actual\_gale\_rows\_nonzero} and
+\lean{zorn\_conic\_full\_gale\_row\_ranks} in \lean{LowerBound/QuarticConic.lean}.
+
+\begin{corollary}
+\label{cor:degrees}
+\begin{enumerate}
+\item Every nonzero degree is $2$, $3$, $4$, or $8$, and a conic point has degree
+eight exactly when it is a short input.
+\item Distinct conic points of nonzero degree have distinct zero sets.
+\item Any four local labels have Gale rank at least two on each side.
+\item At a point of degree two both Gale ranks of the zero set are one. At a
+point of degree three one Gale rank is one, and on the other side every two of
+the three Gale rows are independent.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+A conic point is a nonzero null first input, so by \eqref{eq:activity} and
+(S2) its degree is at most eight and not five, six, or seven, and degree eight
+means four active labels. Degree one is impossible by the rank sum
+\eqref{eq:rank-sum}, since both Gale rows of the single label are nonzero. For
+(2), suppose that $Z_\tau=Z_\sigma\ne\emptyset$ with $\tau\ne\sigma$, and let $I$ be the
+common support, so $|I|\le11$. The vector $x_\tau+x_\sigma$ has nonzero norm
+$B(x_\tau,x_\sigma)$ and its support lies in $I$, so its slice, of rank eight,
+factors through $I$ and both opposing ranks on $I$ are eight. At $x_\tau$
+Sylvester's inequality then gives $16\le4+|I|\le15$. For (3), remove the four
+labels: the remaining eight coefficients of $L$ span at least six dimensions by
+Proposition~\ref{prop:basic}(1), and \eqref{eq:cut} gives Gale rank at least
+$6-8+4=2$. For (4), both Gale rows of each label are nonzero, so the rank sum
+forces ranks $(1,1)$ at degree two and $(1,2)$ or $(2,1)$ at degree three.
+At degree three suppose that the rows $g_i$ have rank one. They are nonzero
+multiples of one linear form, so some $\lambda\in G$ has $\lambda_i\ne0$ for all
+$i\in Z$, and the weighted pairing in \eqref{eq:rank-sum} is a relation
+$\sum_{i\in Z}(\lambda_i/\alpha_i(z))f_i=0$ with all coefficients nonzero. If two
+of the rows $f_i$ were dependent, this relation would put the third on the same
+line, and the rank would be one.
+\end{proof}
+
+This is \lean{zorn\_conic\_root\_ne\_one} and \lean{zorn\_conic\_root\_degrees} in
+\lean{LowerBound/SmoothConicGale.lean}, \lean{zorn\_conic\_nonempty\_zero\_sets\_unique}
+and \lean{zorn\_conic\_four\_gale\_rows\_rank\_at\_least\_two} in
+\lean{LowerBound/QuarticConic.lean}, and \lean{zorn\_conic\_cubic\_rank\_two\_side\_pairs}
+in \lean{LowerBound/GaleResidues.lean}.
+
+The \emph{root graph} has as vertices the conic points of nonzero degree and as
+edges the local labels, each joining its two roots. By Lemma~\ref{lem:roots}
+it is a multigraph without loops, with twelve edges, the degree of a vertex is
+the size of its zero set, and the number of edges between two vertices is the
+size of the intersection of their zero sets.
+
+\section{A point of degree four}
+\label{sec:quartic}
+
+In this section we add the hypothesis
+\begin{enumerate}
+\item[(S3)] every six-circuit of second or of third coefficients has a smooth
+annihilator,
+\end{enumerate}
+and show that no conic point has degree four. A point of degree four is a
+null first input with eight active labels, and (S3) makes the opposing
+coefficients on its support six-wise independent.
+
+\begin{proposition}
+\label{prop:quartic-overlaps}
+Let $x_\sigma$ be a conic point of degree four. Then
+$\rk_g(Z_\sigma)=\rk_f(Z_\sigma)=2$, and for any two distinct labels $i,j\in
+L\setminus Z_\sigma$ the rows $g_i,g_j$ are linearly independent modulo the span
+of the rows $g_l$, $l\in Z_\sigma$, and likewise for $f_i,f_j$. Consequently, for
+every conic point $x_\tau\ne x_\sigma$ of nonzero degree,
+\begin{enumerate}
+\item if $|Z_\tau|=2$, then $|Z_\tau\cap Z_\sigma|\ge1$;
+\item if $|Z_\tau|=3$, then $|Z_\tau\cap Z_\sigma|\ge2$;
+\item if $|Z_\tau|=4$, then $|Z_\tau\cap Z_\sigma|$ is $0$ or $3$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $S:=L\setminus Z_\sigma$ be the support of $x_\sigma$, with eight labels. By
+Proposition~\ref{prop:basic}(3) the second and third coefficients on $S$ have
+rank six, so \eqref{eq:cut} gives $\rk_f(Z_\sigma)=6-8+4=2$, and the rank sum
+gives $\rk_g(Z_\sigma)=2$. Every six second coefficients on $S$ are independent:
+otherwise (S1) would make six of them a six-circuit of the second family whose
+annihilator contains the totally singular plane $K_2(S)$ of
+Proposition~\ref{prop:basic}(3), while by (S3) and Lemma~\ref{lem:frame} a
+smooth annihilator contains no totally singular plane. The same holds for the
+third coefficients. The relations among the second coefficients on $S$ form a
+plane $G'\subseteq G$, consisting of the relations that vanish on $Z_\sigma$, and
+for $i\ne j$ in $S$ the map $G'\to k^2$, $\lambda\mapsto(\lambda_i,\lambda_j)$, is
+injective, because a relation vanishing at $i$ and $j$ would be a relation
+among the other six coefficients on $S$. It is therefore bijective, which says
+exactly that no nonzero combination of $g_i$ and $g_j$ lies in the span of the
+rows of $Z_\sigma$, since that span is the annihilator of $G'$ in the dual of $G$.
+The same argument applies to the third coefficients.
+
+For the consequences, note that if a set $A$ of labels has Gale rank at most
+one on one side modulo the rows of $Z_\sigma$, then at most one label of $A$ lies
+outside $Z_\sigma$, by the independence just proved. If $|Z_\tau|=2$, then
+$\rk_f(Z_\tau)=1$ by Corollary~\ref{cor:degrees}(4), so at most one of its two
+labels lies outside $Z_\sigma$. If $|Z_\tau|=3$, one of its Gale ranks is one,
+and at most one of its three labels lies outside $Z_\sigma$. If $|Z_\tau|=4$ and
+$Z_\tau$ meets $Z_\sigma$ in a label $l$, then the rows $f_i$, $i\in Z_\tau$, span a
+plane containing the nonzero row $f_l$, which lies in the span of the rows of
+$Z_\sigma$; modulo that span they have rank at most one, so
+$|Z_\tau\cap Z_\sigma|\ge3$, and equality $Z_\tau=Z_\sigma$ is excluded by
+Corollary~\ref{cor:degrees}(2).
+\end{proof}
+
+This is \lean{zorn\_quartic\_conic\_gale\_row\_ranks},
+\lean{independent\_six\_labels\_in\_singular\_kernel\_support}, and
+\lean{zorn\_quartic\_conic\_gale\_projected\_pairs} in
+\lean{LowerBound/QuarticConic.lean}, using
+\lean{gale\_rows\_outside\_cut\_are\_independent\_in\_pairs} of
+\lean{LowerBound/GaleCoordinateCut.lean} and \lean{LowerBound/ConicOpposingColumns.lean},
+and \lean{quartic\_root\_adjacency\_from\_gale\_rows} in
+\lean{LowerBound/GaleOverlap.lean}.
+
+\begin{lemma}
+\label{lem:graph}
+If some conic point has degree four, then exactly two conic points have degree
+eight, exactly two have degree four, and no point has degree two or three.
+\end{lemma}
+
+\begin{proof}
+Let $u$, $v$, $w$, and $h$ be the numbers of vertices of degree $2$, $3$, $4$, and
+$8$ in the root graph, so that $w\ge1$ and, counting the twelve edges at both
+ends,
+\[
+2u+3v+4w+8h=24\,.
+\]
+Two vertices of degree eight are short inputs, which have disjoint supports by
+Proposition~\ref{prop:basic}(2); their zero sets, the complements in $L$ of
+their supports, therefore share exactly four labels. By
+Proposition~\ref{prop:quartic-overlaps}, every vertex of degree two has an
+edge to every vertex of degree four, every vertex of degree three has at least
+two edges to every vertex of degree four, and two vertices of degree four
+share no edge or exactly three edges.
+
+These incidences give the following restrictions. If $w=1$, the vertex of
+degree four receives at least $u+2v$ edges, so $u+2v\le4$. If $w=2$, a vertex of
+degree three would need four edges to the two vertices of degree four, so
+$v=0$, and each vertex of degree two has one edge to each of them, so $u\le4$.
+If $w\ge3$, a vertex of degree two or three would need at least three or six
+edges, so $u=v=0$. If $h=0$ and $u=v=0$, every edge of a vertex of degree four
+goes to another vertex of degree four, in groups of three, which is impossible
+for four edges. If $h=1$, $w=2$, $u=4$, and $v=0$, the four vertices of degree
+two use all eight edge ends of the two vertices of degree four, leaving no edge
+for the vertex of degree eight. If $h=1$ and $w=4$, then $u=v=0$, the vertex of
+degree eight has all its eight edges to vertices of degree four, and the
+remaining eight edge ends at vertices of degree four form edges among them in
+groups of three, so their number would be divisible by six. If $h=2$, the two
+vertices of degree eight share four edges and have eight further edge ends,
+while the other vertices have $2u+3v+4w=8$ edge ends, so every edge at a vertex
+of degree two or three goes to a vertex of degree eight, and the required
+edges to a vertex of degree four force $u=v=0$.
+
+Now $8h\le24-4w\le20$, so $h\le2$. Suppose that $h\le1$. If $w=1$, then
+$2u+3v\le2(u+2v)\le8$, and the degree sum is at most $4+8+8<24$. If $w=2$, then
+$v=0$ and $2u=16-8h$ with $u\le4$, so $h=1$ and $u=4$, which was excluded. If
+$w\ge3$, then $u=v=0$ and $4w+8h=24$, so $(w,h)$ is $(6,0)$ or $(4,1)$, both
+excluded. Hence $h=2$, so $u=v=0$, and the degree sum gives $w=2$.
+\end{proof}
+
+The arithmetic is \lean{smoothRootCounts} in \lean{LowerBound/RootCounts.lean},
+and the graph statement is \lean{smooth\_root\_graph\_degrees} in
+\lean{LowerBound/SmoothRootGraph.lean}, applied to the actual zero sets in
+\lean{LowerBound/SmoothRootIncidence.lean} and
+\lean{zorn\_smooth\_conic\_root\_data\_contradiction} of
+\lean{LowerBound/SmoothConicRootData.lean}.
+
+The configuration of Lemma~\ref{lem:graph} is excluded by the following lemma,
+in which the two points of degree eight become the axes of the spin frame.
+
+\begin{lemma}
+\label{lem:terminal}
+There is no configuration of the following kind: a smooth frame $(p,q,z)$ of
+$W$ in which $p$ and $q$ are short inputs with supports $P$ and $Q$, so that
+$L$ is the disjoint union of $P$, $Q$, and a set $C$ of four labels, together
+with a nonzero null first input $x$ with eight active labels whose support $S$
+contains $C$ and does not meet $E$.
+\end{lemma}
+
+\begin{proof}
+The supports $P$ and $Q$ are disjoint by Proposition~\ref{prop:basic}(2). Since
+$S\subseteq L$ contains $C$ and has eight labels, the sets $A:=P\setminus S$ and
+$B:=Q\setminus S$ have four labels together, and the ten labels outside $S$ form
+the set $D:=E\cup A\cup B$. By Proposition~\ref{prop:basic}(3) the plane
+$Y:=K_2(S)$ of second inputs is totally singular.
+
+Every nonzero $y\in Y$ is active at some label of $A$ and at some label of $B$.
+Suppose that $y$ vanishes on $A$, and hence on all of $P$. Then
+$py=\sum_{i\in P}\alpha_i(p)\beta_i(y)\gamma_i=0$. Write $y=\sigma_2(u,v)$ in the
+spin coordinates of the frame; then $py=(u,0)$, so $u=0$. The labels active at
+$z$ lie in $L$, and $y$ vanishes on $P$ and on $C\subseteq S$, so $zy$ lies in the
+span of the third coefficients on $Q$, which is the image of $L_q$, the bottom
+block, because $q$ has four active labels and $L_q$ has rank four. But
+$zy=(v,u)=(v,0)$ lies in the top block, so $v=0$ and $y=0$. The case of $B$ is
+the same with the blocks exchanged.
+
+Every nonzero $y\in Y$ is null by Proposition~\ref{prop:basic}(3), its support
+lies in $D$, and it is active on at least eight labels. Indeed, it is active on
+at least four labels and not on five, six, or seven by (S2), and it is not
+short, by Lemma~\ref{lem:opposite} applied to $y$ and to the first input $x$,
+whose supports are disjoint.
+
+The first coefficients on any set $U$ that contains five labels of $E$, a label
+$i\in A$, and a label $j\in B$ span at least seven dimensions. Indeed, the five
+labels of $E$ span five dimensions by (S1) and vanish at $p$ and $q$, while
+$\alpha_i(p)\ne0=\alpha_i(q)$ and $\alpha_j(q)\ne0=\alpha_j(p)$.
+
+Fix a label $i\in A\cup B$ and a nonzero $y\in Y$ with $\beta_i(y)=0$. Its support
+lies in $D\setminus\{i\}$ and has at least eight labels, of which at most three
+lie in $A\cup B$, so it contains at least five labels of $E$ and, by the second
+paragraph, a label of $A$ and a label of $B$. Its first rank is therefore at
+least seven, so it is not active on exactly eight labels, by
+Proposition~\ref{prop:basic}(3), and its support is $D\setminus\{i\}$. Sylvester's
+inequality at $y$ bounds the sum of its two opposing ranks by $4+9$, so
+$\rk_3(D\setminus\{i\})\le6$. If $\rk_3(D)\ge7$, each of the four labels of
+$A\cup B$ would be essential for the third coefficients on $D$, so
+$\rk_3(D)=\rk_3(E)+4\ge9$ by (S1), while restoring one label to
+$D\setminus\{i\}$ gives $\rk_3(D)\le7$. Hence $\rk_3(D)\le6$, and
+$\rk_3(D)\ge6$ by Proposition~\ref{prop:basic}(1), so the third annihilator
+$K_3(D)$ is a plane. A third input $\zeta=B(w,\cdot)$ in $K_3(D)$ satisfies
+$\zeta(x'y)=0$ for all $x'$ and a fixed nonzero $y\in Y$, because every label
+vanishes at $y$ or at $\zeta$; as in the proof of Lemma~\ref{lem:opposite} this
+gives $w\cj y=0$, so $\zeta$ is null. Thus $K_3(D)$ is a totally singular plane of
+third inputs whose support lies in the eight labels of $S$, which contradicts
+Lemma~\ref{lem:pencil}.
+\end{proof}
+
+This is \lean{zorn\_smooth\_six\_support\_contradiction} in
+\lean{LowerBound/SmoothConicSupports.lean}, with the two support facts
+\lean{spin\_bridge\_support\_hits\_both\_shorts} and
+\lean{rank\_seven\_of\_five\_circuit\_labels\_and\_two\_short\_labels} there, the
+erasure argument \lean{smooth\_pencil\_erasure\_contradiction} in
+\lean{LowerBound/SmoothPencilErasure.lean}, the essential-label count
+\lean{finrank\_labelSpan\_le\_of\_erasures} in \lean{EssentialLabels.lean}, and
+\lean{output\_pencil\_of\_four\_erasures} in \lean{LowerBound/Pencils.lean}.
+
+\begin{theorem}
+\label{thm:quartic}
+Under (S1), (S2), and (S3), no conic point has degree four.
+\end{theorem}
+
+\begin{proof}
+If some conic point has degree four, Lemma~\ref{lem:graph} gives two short
+conic points and two conic points of degree four. By the recentring of
+Section~\ref{sec:frames} we may choose the smooth frame so that the two short
+points are $p$ and $q$; the third frame vector $z$ is unchanged. Their supports
+$P$ and $Q$ are disjoint, and the four labels $C$ of $Z_p\cap Z_q$ make $L$ the
+disjoint union of $P$, $Q$, and $C$. Every label of $C$ has its two roots at
+$p$ and $q$, so it is active at a point $x$ of degree four. The support of $x$
+has eight labels, contains $C$, and does not meet $E$, because $x\in W$. This
+contradicts Lemma~\ref{lem:terminal}.
+\end{proof}
+
+This is \lean{zorn\_smooth\_conic\_with\_quartic\_impossible} in
+\lean{LowerBound/SmoothCircuitReduction.lean}.
+
+\section{The extension obstruction}
+\label{sec:extension}
+
+This section is pure linear algebra in the spin coordinates
+\eqref{eq:spin-slice}. It shows that the standard spin slices $\Sigma_x$,
+$x\in\Oc$, cannot be written as combinations of eighteen rank-one maps of which
+twelve have a block structure adapted to four copy lines, when the remaining
+six labels carry first coefficients of rank five.
+
+For an endomorphism $D$ of $\mathbb S=k^4\oplus k^4$, its \emph{lower-left block}
+$\lambda(D)$ and its \emph{off-diagonal sum} $\xi(D)$ are the endomorphisms of
+$k^4$ given by
+\[
+\lambda(D)v:=D(v,0)_2\,,\qquad \xi(D)v:=D(0,v)_1+D(v,0)_2\,,
+\]
+where the subscripts denote the top and bottom components. A \emph{dyad} is a
+map $D(w)=\beta(w)c$ with $\beta\in\mathbb S^*$ and $c=(c_1,c_2)\in\mathbb S$; then
+$\xi(D)v=\beta(0,v)c_1+\beta(v,0)c_2$ and $\lambda(D)v=\beta(v,0)c_2$, so $\xi(D)$
+has rank at most two. On $k^4$ we use the \emph{copy form}
+$\langle u,w\rangle:=u_0w_1+u_1w_0+u_2w_3+u_3w_2$, which is symmetric,
+nondegenerate, and alternating. An endomorphism $A$ of $k^4$ is
+\emph{alternating} if $\langle u,Au\rangle=0$ for all $u$; polarizing shows
+that an alternating $A$ is self-adjoint, so that $\im A=(\ker A)^\perp$. A vector
+$x\in\Oc$ is \emph{primitive} if $x_0=x_7=0$ and $x_1=x_4$; the primitive vectors
+form a five-dimensional space containing $e_1+e_4$. For a basis $e$ of $k^4$,
+an endomorphism is \emph{diagonal in $e$} if every vector of $e$ is an
+eigenvector, and for complementary planes $U,V\subseteq k^4$ we write $Z(U,V)$
+for the space of endomorphisms preserving both $U$ and $V$.
+
+\begin{lemma}
+\label{lem:copy}
+For every $x\in\Oc$,
+\begin{enumerate}
+\item $\xi(\Sigma_x)=\kappa(x)\cdot1$ and $\lambda(\Sigma_x)=A_x$;
+\item $A_x$ is alternating, and $A_x^2=\kappa(x)A_x+\nu(x)\cdot1$ with
+$\nu(x):=x_1x_4+x_2x_5+x_3x_6$;
+\item every alternating endomorphism of $k^4$ is $A_y$ for some $y$ with
+$y_0=y_7=0$;
+\item the map $x\mapsto A_x$ is injective on primitive vectors, and
+$A_{e_1+e_4}=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (1) follows from \eqref{eq:spin-slice}, since the two terms $A_xv$ cancel
+in characteristic two. Parts (2) and (4) are direct computations from the
+formula for $A_x$; in $\langle u,A_xu\rangle$ every monomial occurs twice. For
+(3), the alternating endomorphisms correspond, through the nondegenerate copy
+form, to the alternating bilinear forms on $k^4$, a space of dimension six, and
+the six coordinates $y_1,\dots,y_6$ give six independent operators $A_y$, as
+one sees from the images of the basis vectors.
+\end{proof}
+
+This is \lean{standard\_spin\_xi\_scalar}, \lean{standard\_spin\_copy\_operator\_alternating},
+\lean{standard\_spin\_copy\_operator\_square}, and
+\lean{standard\_spin\_copy\_operator\_of\_alternating} in
+\lean{LowerBound/StandardSpinSlices.lean}, \lean{standard\_spin\_lower\_left} in
+\lean{LowerBound/FourCopyExtension.lean}, and
+\lean{primitive\_spin\_operator\_injective} and
+\lean{primitive\_spin\_operator\_identity} in
+\lean{LowerBound/PrimitiveCopyObstruction.lean}.
+
+\begin{lemma}
+\label{lem:shifts}
+Let $T$ be an endomorphism of $k^4$ and $c_1\ne c_2$ scalars such that $T+c_1$
+and $T+c_2$ have rank at most two. Then $U:=\ker(T+c_1)$ and $V:=\ker(T+c_2)$
+are complementary planes, $\im(T+c_1)=V$, $\im(T+c_2)=U$, and $T+c$ is
+invertible for every other scalar $c$.
+\end{lemma}
+
+\begin{proof}
+A vector in both kernels is killed by $c_1-c_2$, so the kernels meet in zero,
+and each has dimension at least two; hence they are complementary planes. On
+$V$ the map $T+c_1$ acts as the nonzero scalar $c_1-c_2$, so its image contains
+$V$ and, having rank at most two, equals $V$; likewise $\im(T+c_2)=U$. For any
+other $c$, the map $T+c$ acts on $U$ and on $V$ by the nonzero scalars $c-c_1$ and
+$c-c_2$.
+\end{proof}
+
+This is \lean{complementary\_kernels\_of\_two\_shift\_ranks} and
+\lean{low\_rank\_shift\_matches\_one\_of\_two} in \lean{LowerBound/SpinXi.lean}.
+
+\begin{lemma}
+\label{lem:perturb}
+Let $x$ be primitive, and suppose that $A_x=\Delta+\rho$ with $\Delta$ diagonal in a
+basis $e$ and $\rho$ of rank at most one. Then $A_x$ is a scalar.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:copy}, $A:=A_x$ is alternating with $A^2=\nu(x)$. Let $s$ be the
+square root of $\nu(x)$ and $N:=A+s$, so that $N^2=0$ and $N$ is alternating. Then
+$\im N=(\ker N)^\perp$ and $\im N\subseteq\ker N$, so $N$ has rank at most two.
+It does not have rank one: if $Nv=\mu(v)w$, then $\mu(v)\langle v,w\rangle=0$ for
+all $v$, and a product of two linear forms vanishing identically has a zero
+factor. Suppose that $N$ has rank two, so $\im N=\ker N$, and write
+$N=\Delta'+\rho$ with $\Delta':=\Delta+s$ diagonal and $\rho(v)=\mu(v)w$. On the space
+$K:=\ker\mu\cap\ker(\mu N)$, of dimension at least two, we have $\Delta'v=Nv$ and
+$\Delta'Nv=N^2v+\mu(Nv)w=0$, so $\Delta'^2v=0$. A diagonal map has the same kernel
+as its square, so $\Delta'v=0$ and $Nv=0$. Thus $K\subseteq\ker N$, and since
+$\dim\ker N=2$, $K=\ker N=\im N$. Then $\mu$ vanishes on $\im N$, so $\mu N=0$ and
+$K=\ker\mu$, which has dimension at least three, a contradiction. Hence $N=0$ and
+$A=s$.
+\end{proof}
+
+This is \lean{square\_zero\_rank\_two\_no\_rank\_one\_diagonal\_lift} and
+\lean{primitive\_spin\_operator\_scalar\_of\_rank\_one\_diagonal\_lift} in
+\lean{LowerBound/CopyRankOnePerturbation.lean}.
+
+\begin{lemma}
+\label{lem:primitive}
+Let $U$ and $V$ be complementary planes in $k^4$ and $e$ a basis of $k^4$. Then
+some primitive $x$ has $A_x\notin\mathcal D_e+Z(U,V)$, where $\mathcal D_e$ is the
+space of endomorphisms diagonal in $e$.
+\end{lemma}
+
+\begin{proof}
+A plane is either regular or isotropic for the copy form, since the form is
+alternating. Suppose first that $U$ is regular, and let $x$ be primitive with
+$A:=A_x\in Z(U,V)$. If $p,q\in U$ satisfy $\langle p,q\rangle=1$ and
+$Ap=ap+bq$, $Aq=cp+dq$, then alternation at $p$, $q$, and $p+q$ gives $b=0$,
+$c=0$, and $a=d$, so $A$ acts on $U$ as a scalar $s$. If $V$ is regular, $A$
+acts on $V$ as a scalar $s'$, and $s^2=\nu(x)=s'^2$ gives $s=s'$. If $V$ is
+isotropic, then for $v\in V$ the vector $(A+s)v$ lies in $V$ and satisfies
+$\langle u,(A+s)v\rangle=\langle(A+s)u,v\rangle=0$ for $u\in U$ and
+$\langle v',(A+s)v\rangle=0$ for $v'\in V$, so it is zero. In both cases $A$ is a
+scalar, so by Lemma~\ref{lem:copy}(4) the primitive vectors $x$ with $A_x\in
+Z(U,V)$ form at most the line through $e_1+e_4$. Their images modulo $Z(U,V)$
+therefore span at least four dimensions, while $\mathcal D_e$ is
+four-dimensional and contains the identity, which lies in $Z(U,V)$, so its
+image modulo $Z(U,V)$ has dimension at most three. Hence not every $A_x$ lies in
+$\mathcal D_e+Z(U,V)$. The case where $V$ is regular is the same.
+
+Suppose now that $U$ and $V$ are both isotropic. Then the copy form pairs $U$
+and $V$ perfectly, so there are bases $u_1,u_2$ of $U$ and $v_1,v_2$ of $V$ with
+$\langle u_a,v_b\rangle=\delta_{ab}$. Define $N$ and $M$ by $N(U)=0$, $Nv_1=u_2$,
+$Nv_2=u_1$, $M(V)=0$, $Mu_1=v_2$, and $Mu_2=v_1$. Both are alternating, since
+$\langle u+c_1v_1+c_2v_2,\ c_1u_2+c_2u_1\rangle=2c_1c_2=0$, both square to zero,
+and $NM$ is the identity on $U$. By Lemma~\ref{lem:copy}(3) and (2), $N=A_y$
+with $y_0=y_7=0$ and $0=N^2=\kappa(y)N+\nu(y)$; since $N$ is not a scalar,
+$\kappa(y)=0$ and $y$ is primitive. Suppose that every $A_x$ with $x$ primitive
+lies in $\mathcal D_e+Z(U,V)$. Then $N=\Delta+D$ and $M=\Gamma+D'$ with $\Delta,\Gamma$
+diagonal in $e$ and $D,D'\in Z(U,V)$. For $u\in U$ we get $\Delta u=Du\in U$, so $\Delta$
+preserves $U$ and has an eigenvector $u\in U$ with eigenvalue $c$; some coordinate
+$u_i$ of $u$ in the basis $e$ is nonzero, and then the $i$th diagonal entry of
+$\Delta$ is $c$. The maps $\Delta$ and $\Gamma$ commute. Now $\Gamma u=D'u+Mu$ with
+$D'u\in U$ and $Mu\in V$, and $\Delta Mu=DMu+NMu=DMu+u$ with $DMu\in V$. Comparing the
+$U$-components of $\Delta\Gamma u=\Gamma\Delta u=c\Gamma u$ along the decomposition
+$k^4=U\oplus V$ gives $\Delta D'u+u=cD'u$, that is, $u=(\Delta+c)D'u$. The $i$th
+coordinate of the right side is zero, while $u_i\ne0$.
+\end{proof}
+
+This is \lean{primitive\_copy\_operators\_not\_lifted} in
+\lean{LowerBound/PrimitiveCopyObstruction.lean}, with the regular plane in
+\lean{LowerBound/AlternatingCopyOperators.lean}, the maps $N$ and $M$ in
+\lean{alternating\_off\_blocks\_of\_isotropic\_copy\_planes} of
+\lean{LowerBound/IsotropicCopyPlanes.lean}, and the final step in
+\lean{diagonal\_lifts\_of\_opposite\_off\_blocks\_impossible} of
+\lean{LowerBound/CopyDiagonalObstruction.lean}.
+
+\begin{theorem}
+\label{thm:extension}
+Let $a_1,\dots,a_{18}$ be linear forms on $\Oc$ and $D_1,\dots,D_{18}$ dyads on
+$\mathbb S$ with
+\[
+\Sigma_x=\sum_{t=1}^{18}a_t(x)D_t\qquad(x\in\Oc)\,,
+\]
+let $E$ be a set of six labels such that the forms $a_t$, $t\in E$, span five
+dimensions, and let $e$ be a basis of $k^4$. Then it is impossible that
+$\xi(D_t)=0$ and $\lambda(D_t)$ is diagonal in $e$ for every $t\notin E$.
+\end{theorem}
+
+\begin{proof}
+Suppose the contrary. For $x\in\Oc$ write $a_E(x):=(a_t(x))_{t\in E}\in k^E$; the
+image $\mathcal V$ of $a_E$ is a hyperplane of $k^E$. Define
+$\varphi\colon k^E\to\operatorname{End}(k^4)$ by
+$\varphi(c):=\sum_{t\in E}c_t\xi(D_t)$. Since $\xi(D_t)=0$ for $t\notin E$,
+Lemma~\ref{lem:copy}(1) gives $\varphi(a_E(x))=\xi(\Sigma_x)=\kappa(x)\cdot1$, so
+$\varphi(\mathcal V)$ is the line of scalars, as $\kappa(e_1)=1$. The preimage of
+the scalars under $\varphi$ is a subspace containing $\mathcal V$. If it were all
+of $k^E$, every $\xi(D_t)$ with $t\in E$ would be a scalar of rank at most two,
+hence zero, and $\varphi$ would vanish. So the preimage is exactly $\mathcal V$,
+and two consequences follow: the span $\Xi$ of all $\xi(D_t)$ has dimension at
+most two and contains the identity, and if $\xi(D_t)=0$ for some $t\in E$, then
+the unit vector of $t$ lies in $\mathcal V$, so that $a_E(x)$ is that unit vector
+for some $x\in\Oc$.
+
+No nonzero $\xi(D_t)$ is a scalar, because it has rank at most two. Since the
+identity lies in $\Xi$, there are labels $i$ and $j$ with $\xi(D_i)$ and $\xi(D_j)$
+independent, $\Xi$ is their span, and $1=a\,\xi(D_i)+b\,\xi(D_j)$ with $a,b\ne0$.
+With $T:=\xi(D_j)$, the maps $T$ and $T+b^{-1}$ have rank at most two, and
+Lemma~\ref{lem:shifts} gives complementary planes $U:=\ker T$ and
+$V:=\ker(T+b^{-1})$. Every nonzero $\xi(D_t)$ lies in $\Xi$ and has rank at most
+two, so by the same lemma it is a nonzero multiple of $T$ or of $T+b^{-1}$, with
+kernel $U$ and image $V$ or the reverse. Writing $D_t(w)=\beta(w)c$, the vectors
+$c_1$ and $c_2$ then span the image of $\xi(D_t)$, and $\beta(v,0)=0$ on its
+kernel. Hence $\lambda(D_t)v=\beta(v,0)c_2$ preserves $U$ and $V$. Thus
+$\lambda(D_t)\in Z(U,V)$ whenever $\xi(D_t)\ne0$.
+
+Next let $\xi(D_t)=0$. If $t\notin E$, then $\lambda(D_t)$ is diagonal by
+hypothesis. If $t\in E$, choose $x$ with $a_E(x)$ the unit vector of $t$, so that
+$\Sigma_x=D_t+\sum_{s\notin E}a_s(x)D_s$. Applying $\xi$ gives $\kappa(x)=0$, and
+applying $\lambda$ gives $A_x=\lambda(D_t)+\Delta$ with $\Delta$ diagonal. The
+operator $A_x$ depends only on $x_1,\dots,x_6$, so $x$ may be replaced by the
+primitive vector $x-x_0e_0-x_7e_7$, and $\lambda(D_t)$ has rank at most one.
+Lemma~\ref{lem:perturb} makes $A_x$ a scalar, so $\lambda(D_t)$ is diagonal.
+
+Consequently $\lambda(D_t)\in\mathcal D_e+Z(U,V)$ for every label $t$, and for
+every primitive $x$ Lemma~\ref{lem:copy}(1) gives
+$A_x=\lambda(\Sigma_x)=\sum_ta_t(x)\lambda(D_t)\in\mathcal D_e+Z(U,V)$, which
+contradicts Lemma~\ref{lem:primitive}.
+\end{proof}
+
+This is \lean{locally\_diagonal\_lower\_left\_obstructs\_full\_spin\_decomposition}
+in \lean{LowerBound/LocalDiagonalExtension.lean}, with the first paragraph
+\lean{spin\_erased\_xi\_dimension\_and\_zero\_lifts} in
+\lean{LowerBound/SpinXiErasedLabels.lean} and the second
+\lean{spin\_dyad\_nonzero\_xi\_share\_two\_planes} in
+\lean{LowerBound/SpinXiSpan.lean}. Lean also proves a variant,
+\lean{four\_copy\_local\_obstructs\_full\_spin\_decomposition} in
+\lean{LowerBound/FourCopyExtension.lean}, under the stronger hypothesis that each
+$D_t$ with $t\notin E$ has $\xi(D_t)=0$ and maps each of the planes
+$\{(au_m,bu_m)\}$, for the vectors $u_m$ of the basis $e$, into itself. In that variant the third paragraph is replaced by a shorter
+argument: for $t\in E$ with $\xi(D_t)=0$ and $x$ as above, the block of $D_t$ from
+the plane of $u_m$ to the plane of $u_{m'}$, $m\ne m'$, equals that of $\Sigma_x$,
+which is a multiple of the exchange of the two coordinates by
+\eqref{eq:spin-slice}; it has determinant zero because $D_t$ has rank one, so it
+vanishes, and $\lambda(D_t)$ is diagonal. The variant is the one applied in
+Section~\ref{sec:triads}.
+
+\section{Triads}
+\label{sec:triads}
+
+We return to the setting of Section~\ref{sec:roots}. A \emph{triad partition}
+is a partition of the twelve local labels into four sets of three labels, the
+\emph{triads}, each of which has Gale rank one on both sides. This section
+shows that a triad partition arises when all degrees are at most three, and
+that it is impossible.
+
+\begin{proposition}
+\label{prop:triads-small}
+If every conic point has degree at most three, then $L$ has a triad
+partition.
+\end{proposition}
+
+\begin{proof}
+By Corollary~\ref{cor:degrees} every vertex of the root graph has degree two
+or three; at a vertex of degree two both Gale ranks are one, and at a vertex
+of degree three one Gale rank is one, its \emph{type}, while every two rows on
+the other side are independent. Two facts about Gale rows on one side are used
+repeatedly. If two zero sets have rank one on that side and share a label, their
+union has rank one, because the shared row is nonzero, so by
+Corollary~\ref{cor:degrees}(3) their union has at most three labels. If one zero
+set has rank one and another has independent rows in pairs on that side, they
+share at most one label.
+
+We first show that the root graph is simple, that no edge joins a vertex of
+degree two to one of degree three, and that adjacent vertices of degree three
+have different types. Two vertices of degree two cannot share two labels, since
+their zero sets would coincide, contrary to Corollary~\ref{cor:degrees}(2).
+Let a vertex of degree two share a label with a vertex of degree three of type
+$f$. On the $f$ side both have rank one, so their union has at most three labels
+and they share at least two; on the $g$ side the first has rank one and the
+second has independent pairs, so they share at most one. Two vertices of degree
+three of the same type that share a label would have a union of at most three
+labels and hence equal zero sets. Two vertices of degree three of different
+types share at most one label by the second fact.
+
+Let $P$ and $Q$ be the sets of vertices of degree three of types $f$ and $g$, and
+$U$ the set of vertices of degree two. Each vertex of $P$ has three distinct
+neighbours, all in $Q$, and conversely, so the edges between $P$ and $Q$ are
+counted by $3|P|=3|Q|$, these edges are all the labels at vertices of degree
+three, and $3|P|\le12$. The degree sum gives $2|U|+6|P|=24$. Suppose that
+$P\ne\emptyset$; then $|Q|\ge3$, so $|P|=|Q|\in\{3,4\}$. On the $f$ side the rows
+of the labels in the star of $x\in P$ are multiples of one nonzero form $\phi_x$,
+and every label at a vertex of degree three lies in exactly one such star. A
+vertex $y\in Q$ is joined to three vertices of $P$ by one label each, and its
+$f$ rows have rank two, so the forms $\phi_x$ of its three neighbours span at
+most two dimensions. If $|P|=3$, every $y\in Q$ is adjacent to all of $P$. If
+$|P|=4$, the bipartite graph between $P$ and $Q$ is three-regular on four plus
+four vertices, so every three vertices of $P$ are the neighbours of some $y$.
+In both cases every three of the forms $\phi_x$ span at most two dimensions, and
+therefore all of them do. The labels at vertices of degree three thus have $f$
+rank at most two. If $|P|=4$ these are all twelve labels, and if $|P|=3$ the
+remaining three labels join the three vertices of degree two in a triangle,
+along which the $f$ rows are proportional, adding at most one dimension. In
+either case $\rk_f(L)\le3$, contrary to Proposition~\ref{prop:gale}. So every
+vertex has degree two.
+
+Finally, let $l$ be a label with endpoints $x$ and $y$, with $Z_x=\{l,l'\}$ and
+$Z_y=\{l,l''\}$, so that $l'\ne l''$ because the graph is simple. The rows $f_{l'}$,
+$f_l$, and $f_{l''}$ are proportional, and since four labels have $f$ rank at
+least two, the labels whose $f$ rows are proportional to $f_l$ are exactly
+$l,l',l''$. On the $g$ side both zero sets have rank one and share the nonzero
+row $g_l$, so the same three labels have $g$ rank one. These classes of
+proportional $f$ rows partition $L$ into four triads.
+\end{proof}
+
+This is \lean{zorn\_small\_conic\_roots\_give\_four\_triads} in
+\lean{LowerBound/ConicRootTriads.lean}, with \lean{small\_gale\_stars\_compatible}
+in \lean{LowerBound/SmallRootIncidence.lean}, the counts
+\lean{small\_root\_three\_color\_counts}, the rank bound
+\lean{gale\_rank\_on\_cubic\_color\_labels\_le\_two}, the exclusion
+\lean{small\_root\_gale\_rank\_four\_excludes\_cubic}, and the classes
+\lean{gale\_lines\_of\_double\_roots\_are\_triads} and
+\lean{triad\_classes\_give\_four\_groups} in \lean{LowerBound/SmallRootGraph.lean},
+and \lean{LowerBound/RootIncidenceCounts.lean}.
+
+\begin{proposition}
+\label{prop:triads}
+The local labels have no triad partition.
+\end{proposition}
+
+\begin{proof}
+Let $T_1,\dots,T_4$ be a triad partition. The Gale rows of the nine labels
+outside $T_m$ span at most three dimensions on each side, so \eqref{eq:cut}
+bounds the rank of the second and of the third coefficients on $T_m$ by
+$8-9+3=2$. The local second coefficients and the local third coefficients each
+have rank eight, so each triad has rank exactly two on both sides, and the
+spans of the third coefficients on the four triads form a direct sum.
+
+Use the spin coordinates $\sigma_2,\sigma_3$ of the frame and the autotopy
+$(f,g,h)$ of Lemma~\ref{lem:spin}, and write $c_i:=\sigma_3^{-1}\gamma_i$ and
+$b_i:=\beta_i\sigma_2$, so that for $x\in W$ multiplication by $x$ becomes
+$\sum_{i\in L}\alpha_i(x)\,b_i(\cdot)\,c_i$. Let $U_m\subseteq\mathbb S$ be the plane
+spanned by the $c_i$ with $i\in T_m$, so that $\mathbb S=U_1\oplus\dots\oplus U_4$.
+Multiplication by $p+q$ is the identity of $\mathbb S$, and it is the sum of the
+contributions $\Pi_m:=\sum_{i\in T_m}\alpha_i(p+q)b_i(\cdot)c_i$, whose images lie
+in $U_m$. Since the sum is direct, $\Pi_m$ is the projection onto $U_m$ along the
+other three planes. Its kernel, of dimension six, contains the common kernel of
+the $b_i$ with $i\in T_m$, which has dimension six because these forms have rank
+two; so the two kernels agree, and the forms $b_i$, $i\in T_m$, vanish on every
+$U_{m'}$ with $m'\ne m$. It follows that multiplication by every $x\in W$ maps
+each $U_m$ into itself, since only the labels of $T_m$ contribute on $U_m$.
+
+A plane of $\mathbb S$ invariant under $(u,v)\mapsto(u,0)$, $(u,v)\mapsto(0,v)$,
+and $(u,v)\mapsto(v,u)$ is the sum of its intersections with the two blocks,
+and the exchange identifies these intersections, so it has the form
+$\{(au_m,bu_m):a,b\in k\}$ for a nonzero $u_m\in k^4$. Since the $U_m$ form a
+direct sum, $u_1,\dots,u_4$ is a basis of $k^4$. In the basis $(u_m,0),(0,u_m)$ of
+$U_m$, multiplication by $sp+tq+rz$ acts by the symmetric matrix
+$\bigl(\begin{smallmatrix}s&r\\r&t\end{smallmatrix}\bigr)$. The map
+$x\mapsto(\alpha_i(x))_{i\in T_m}$ from $W$ to $k^3$ is injective, because a vector
+killed by these three labels acts as zero on $U_m$, and it is therefore
+bijective. Choosing $x$ with $\alpha_i(x)=1$ and $\alpha_{i'}(x)=0$ for the other
+labels of $T_m$ shows that each dyad $D_i:=b_i(\cdot)c_i$, $i\in T_m$, acts on
+$U_m$ by a symmetric matrix and vanishes on the other planes. Consequently
+$\xi(D_i)u_m=D_i(0,u_m)_1+D_i(u_m,0)_2=0$, because the two off-diagonal entries
+are equal, $\xi(D_i)$ vanishes on the other $u_{m'}$, and $D_i$ maps each plane
+$\{(au_{m'},bu_{m'})\}$ into itself; in particular $\lambda(D_i)$ is diagonal in
+the basis $u_1,\dots,u_4$.
+
+By Lemma~\ref{lem:spin}, $\Sigma_x=\sigma_3^{-1}L_{f(x)}\sigma_2=\sum_{t=1}^{18}
+\alpha_t(f(x))\,b_t(\cdot)\,c_t$ for every $x\in\Oc$, with $b_t$ and $c_t$ defined
+as above for all eighteen labels. The forms $\alpha_t\circ f$, $t\in E$, span five
+dimensions because $f$ is invertible. Theorem~\ref{thm:extension} now gives a
+contradiction.
+\end{proof}
+
+This is \lean{zorn\_conic\_triads\_impossible} in
+\lean{LowerBound/ActualFourCopyExtension.lean}, applying
+\lean{four\_copy\_local\_obstructs\_full\_spin\_decomposition}, with the ranks
+\lean{triad\_partition\_opposing\_column\_ranks} in
+\lean{LowerBound/TriadColumnRanks.lean}, the projections
+\lean{grouped\_spin\_slices\_preserve\_identity\_summands} and the invariant planes
+\lean{spin\_invariant\_twoSpace\_is\_copy\_line} in
+\lean{LowerBound/SpinInvariantPlanes.lean}, the rank-sum step in
+\lean{LowerBound/ExactRankSum.lean}, the symmetric dyads
+\lean{conic\_triad\_spin\_split} in \lean{LowerBound/TriadSpinSplit.lean}, and the
+synthesis of all slices in \lean{spin\_term\_sum\_on\_active} of
+\lean{LowerBound/SpinTermGroups.lean}.
+
+\section{Short conic points}
+\label{sec:shorts}
+
+We continue in the setting of Section~\ref{sec:roots} and treat the short conic
+points, that is, the points of degree eight. By the recentring of
+Section~\ref{sec:frames}, a short conic point may be taken to be $p$ and a second
+one to be $q$. The following normalization is used for each of them.
+
+\begin{lemma}
+\label{lem:resolve}
+Suppose that $p$ is short with support $P$, and use spin coordinates, writing
+$c_i:=\sigma_3^{-1}\gamma_i$ and $b_i:=\beta_i\sigma_2$. There is a basis
+$(e_i)_{i\in P}$ of $k^4$ with $c_i=(e_i,0)$ and $\alpha_i(p)b_i(u,v)=e_i^*(u)$ for
+$i\in P$, where $(e_i^*)$ is the dual basis. Consequently, for every $x\in\Oc$,
+\[
+\sum_{i\in P}\alpha_i(x)\,b_i(u,v)\,c_i=(\Delta_xu,\,0)\,,
+\]
+where $\Delta_x$ is diagonal in the basis $(e_i)$ with entries
+$\alpha_i(x)/\alpha_i(p)$. If $q$ is short with support $Q$, the same holds with
+the blocks exchanged: $c_j=(0,f_j)$ and $\alpha_j(q)b_j(u,v)=f_j^*(v)$ for a basis
+$(f_j)_{j\in Q}$.
+\end{lemma}
+
+\begin{proof}
+Only the labels of $P$ are active at $p$, so
+$\sum_{i\in P}\alpha_i(p)b_i(u,v)c_i=(u,0)$. The image is the top block, of
+dimension four, so the four vectors $c_i$ form a basis of it, say $c_i=(e_i,0)$,
+and comparing coefficients gives $\alpha_i(p)b_i(u,v)=e_i^*(u)$.
+\end{proof}
+
+This is \lean{spin\_group\_resolved\_factors} and
+\lean{spin\_group\_resolved\_factors\_bottom} in
+\lean{LowerBound/ActualSpinBridge.lean}, and \lean{spin\_term\_sum\_on\_active} in
+\lean{LowerBound/SpinTermGroups.lean}.
+
+\begin{proposition}
+\label{prop:one-short}
+Suppose that $p$ is the only short conic point and that no conic point has
+degree four. Then $L$ has a triad partition.
+\end{proposition}
+
+\begin{proof}
+Let $P$ be the support of $p$ and $J:=L\setminus P$, the eight local labels that
+vanish at $p$. In the notation of Lemma~\ref{lem:resolve} put $X:=\Delta_z$ and
+$Y:=\Delta_q$. Subtracting the contributions of $P$ from multiplication by $z$
+and by $q$, which are $(u,v)\mapsto(v,u)$ and $(u,v)\mapsto(0,v)$, gives
+\[
+H:=\sum_{j\in J}\alpha_j(z)\,b_j(\cdot)\,c_j=\bigl((u,v)\mapsto(v+Xu,\ u)\bigr)\,,\qquad
+M:=\sum_{j\in J}\alpha_j(q)\,b_j(\cdot)\,c_j=\bigl((u,v)\mapsto(Yu,\ v)\bigr)\,.
+\]
+The map $H$ is invertible, with inverse $(u,v)\mapsto(v,\ u+Xv)$, and it factors
+through $k^J$, which has dimension eight. Hence the forms $b_j$ and the vectors
+$c_j$, $j\in J$, are bases, all $\alpha_j(z)$ are nonzero, and
+\[
+MH^{-1}=C\,\operatorname{diag}\bigl(\alpha_j(q)/\alpha_j(z)\bigr)\,C^{-1}\,,\qquad
+MH^{-1}(u,v)=(Yv,\ u+Xv)\,,
+\]
+where $C$ is the matrix with columns $c_j$. For $\tau\in k$, the eigenvectors of
+$MH^{-1}$ with eigenvalue $\tau$ are the pairs with $u=(\tau+X)v$ and
+$(\tau^2+\tau X+Y)v=0$. Since $X$ and $Y$ are diagonal in the basis $(e_i)$, the
+eigenspace has dimension $\#\{i\in P:\tau^2+X_i\tau+Y_i=0\}$, and by the
+diagonalization it also has dimension $\#\{j\in J:\alpha_j(q)/\alpha_j(z)=\tau\}$.
+Now $\alpha_i(x_\tau)=\alpha_i(p)(\tau^2+X_i\tau+Y_i)$ for $i\in P$, and
+$\alpha_j(x_\tau)=\alpha_j(q)+\tau\alpha_j(z)$ for $j\in J$, so at every finite
+$\tau$ the zero set $Z_\tau$ contains equally many labels of $P$ and of $J$, and the
+degree of $x_\tau$ is even. By hypothesis and Corollary~\ref{cor:degrees} it is
+not four, six, or eight, so every finite conic point of nonzero degree has
+degree two, with one label from $P$ and one from $J$.
+
+A label $i\in P$ is active at $p$, so it has two distinct finite roots by
+Lemma~\ref{lem:roots}, and at each of them exactly one label of $J$ vanishes. A
+label of $J$ vanishes at $\infty$ and at exactly one finite point, where it is
+paired with exactly one label of $P$. Hence the sets consisting of $i\in P$ and
+the two labels of $J$ paired with it partition $L$ into four sets of three. At a
+point of degree two both Gale ranks are one, so the rows of $i$ and of each of
+its two partners are proportional on both sides, and each set is a triad.
+\end{proof}
+
+This is \lean{zorn\_one\_short\_without\_quartic\_gives\_four\_triads} in
+\lean{LowerBound/OneShortTriads.lean}, with the companion data
+\lean{zorn\_one\_short\_companion\_data}, the counts
+\lean{zorn\_one\_short\_finite\_root\_color\_counts}, and the parity
+\lean{zorn\_one\_short\_finite\_root\_even} in \lean{LowerBound/OneShortConic.lean},
+and the eigenspace dimensions \lean{spin\_companion\_eigenspace\_finrank} and
+\lean{finrank\_eigenspace\_of\_conjugate\_diagonal} in
+\lean{LowerBound/SpinCompanion.lean}.
+
+\begin{proposition}
+\label{prop:two-short}
+Suppose that $p$ and $q$ are short conic points and that no $x_\tau$ with
+$\tau\in k\setminus\{0\}$ is short. Then some conic point has degree four.
+\end{proposition}
+
+\begin{proof}
+The supports $P$ of $p$ and $Q$ of $q$ are disjoint by
+Proposition~\ref{prop:basic}(2), and the four remaining local labels form the
+set $C$ of \emph{bridge} labels, which vanish at $p$ and at $q$. Use
+Lemma~\ref{lem:resolve} for both points, and put $D:=\Delta_z$, diagonal in the
+basis $(e_i)$, and $D':=\Delta'_z$, the diagonal map in the basis $(f_j)$ with
+entries $\alpha_j(z)/\alpha_j(q)$. Subtracting the contributions of $P$ and $Q$ from
+multiplication by $z$ gives
+\[
+\sum_{l\in C}\alpha_l(z)\,b_l(\cdot)\,c_l=\bigl((u,v)\mapsto(v+Du,\ u+D'v)\bigr)\,.
+\]
+The left side has rank at most four, and the kernel of the right side consists
+of the pairs $(u,Du)$ with $D'Du=u$. Hence $D'D=1$, so $D$ is invertible with
+$D^{-1}=D'$, the kernel is the graph $\{(u,Du)\}$, of dimension four, and it is
+the common kernel of the four bridge forms $b_l$.
+
+For $\tau\in k\setminus\{0\}$ we have $\alpha_i(x_\tau)=\alpha_i(p)\tau(\tau+d_i)$ for
+$i\in P$, where $d_i$ is the eigenvalue of $D$ at $e_i$, and
+$\alpha_j(x_\tau)=\alpha_j(q)(1+\tau d'_j)$ for $j\in Q$, where $d'_j$ is the
+eigenvalue of $D^{-1}$ at $f_j$, while $\alpha_l(x_\tau)=\tau\alpha_l(z)\ne0$ for
+$l\in C$. The multiplicity of $\tau$ as an eigenvalue of $D$ equals that of
+$\tau^{-1}$ as an eigenvalue of $D^{-1}$, so the degree of $x_\tau$ is twice the
+multiplicity of $\tau$ as an eigenvalue of $D$. Suppose that no conic point has
+degree four. Degree eight is excluded at nonzero finite $\tau$ by hypothesis and
+degree six by Corollary~\ref{cor:degrees}, so the four eigenvalues $d_i$ are
+distinct.
+
+For $i\in P$ let $y_i:=\sigma_2(e_i,d_ie_i)$. It lies in the kernel of
+multiplication by $x_{d_i}$, which is $\{(u,d_iu)\}$, so it is a nonzero null
+second input by \eqref{eq:zero-product}. It annihilates the bridge forms, and
+$b_{i'}(y_i)=0$ for $i'\in P\setminus\{i\}$. The eigenvalue $d_i^{-1}$ of
+$D^{-1}$ is simple, so $e_i$ is a multiple of $f_{j(i)}$ for a unique $j(i)\in Q$,
+and $b_j(y_i)=0$ for the other $j\in Q$. Thus the support of $y_i$ lies in
+$E\cup\{i,j(i)\}$. If it had eight labels, it would contain $E$, $i$, and $j(i)$,
+and the first coefficients on it would span at least seven dimensions: five
+labels of $E$ span five dimensions by (S1) and vanish at $p$ and $q$, while
+$\alpha_i(p)\ne0=\alpha_i(q)$ and $\alpha_{j(i)}(q)\ne0=\alpha_{j(i)}(p)$. This
+contradicts Proposition~\ref{prop:basic}(3) for the second mode. By (S2), each
+$y_i$ is therefore a short second input. The four $y_i$ are pairwise
+non-proportional, so by Proposition~\ref{prop:basic}(2) their supports are
+pairwise disjoint and contain sixteen labels, all in the fourteen labels of
+$E\cup P\cup Q$.
+\end{proof}
+
+This is \lean{zorn\_two\_short\_without\_third\_has\_quartic} in
+\lean{LowerBound/ActualSpinBridge.lean}, with the bridge factorization
+\lean{zorn\_two\_short\_actual\_bridge}, the counts
+\lean{zorn\_two\_short\_finite\_root\_counts}, the eigenline inputs
+\lean{zorn\_two\_short\_with\_distinct\_radical\_ratios\_impossible} there and in
+\lean{LowerBound/SpinTermGroups.lean}, and the support count
+\lean{zorn\_two\_short\_four\_bridge\_inputs\_impossible} in
+\lean{LowerBound/TwoShortConic.lean}.
+
+\begin{proposition}
+\label{prop:three-short}
+For every decomposition of length $18$, there are no three short first inputs
+whose pairwise polar pairings are nonzero. In particular no smooth three-space
+contains three distinct short conic points.
+\end{proposition}
+
+\begin{proof}
+Let $p$, $q_0$, and $r$ be such inputs, with supports $P$, $Q$, and $R$; they are
+null, and their supports are pairwise disjoint by
+Proposition~\ref{prop:basic}(2). Put $q:=B(p,q_0)^{-1}q_0$, so that $B(p,q)=1$, and
+$a:=B(r,q)$ and $b:=B(r,p)$, both nonzero. The vector $r':=r+ap+bq$ is orthogonal
+to $p$ and $q$ and has norm $ab$, so $z:=(ab)^{-1/2}r'$ completes a smooth frame
+$(p,q,z)$ of the smooth three-space $W':=\spn(p,q,z)$, and
+$r=b(\tau^2p+q+\tau z)$ with $\tau:=(ab)^{1/2}/b\ne0$. Let $E'$ be the six labels
+outside $P\cup Q\cup R$. They vanish at $p$, $q$, and $r$, hence on $W'$, so
+$K(E')$ contains $W'$. It contains the vector $p+q$ of nonzero norm and has at
+most twelve active labels, so it has dimension three by
+the tangent bound of \path{lower_bound_eighteen.tex}, and the first
+coefficients on $E'$ span five dimensions.
+
+Use the spin coordinates of the frame $(p,q,z)$ and the autotopy of
+Lemma~\ref{lem:spin}, and let $D_t:=b_t(\cdot)c_t$ for all labels $t$. By
+Lemma~\ref{lem:resolve}, the dyads of $P$ have the form $(u,v)\mapsto(\ast\,e_i^*(u)e_i,0)$
+and those of $Q$ the form $(u,v)\mapsto(0,\ast\,f_j^*(v)f_j)$, so $\xi(D_t)=0$ and
+$\lambda(D_t)=0$ for $t\in P\cup Q$. Multiplication by $x_\tau$ is
+$(u,v)\mapsto(\tau w,w)$ with $w=\tau u+v$, so the four vectors $c_l$, $l\in R$, form
+a basis of its image, $c_l=(\tau g_l,g_l)$ for a basis $(g_l)$ of $k^4$, and
+$\alpha_l(x_\tau)b_l(u,v)=g_l^*(\tau u+v)$. Hence
+\[
+\xi(D_l)v=\alpha_l(x_\tau)^{-1}\bigl(g_l^*(v)\,\tau g_l+\tau g_l^*(v)\,g_l\bigr)=0\,,\qquad
+\lambda(D_l)v=\alpha_l(x_\tau)^{-1}\tau g_l^*(v)\,g_l\,,
+\]
+so $\lambda(D_l)$ is diagonal in the basis $(g_l)$. All twelve labels outside $E'$
+thus satisfy the hypotheses of Theorem~\ref{thm:extension} for the basis $(g_l)$,
+which gives a contradiction. The last statement follows because distinct conic
+points have nonzero polar pairing by Lemma~\ref{lem:frame}.
+\end{proof}
+
+This is \lean{zorn\_three\_pairwise\_nonorthogonal\_shorts\_impossible},
+\lean{zorn\_three\_short\_conic\_frame\_impossible}, and
+\lean{zorn\_three\_short\_frame\_impossible} in \lean{LowerBound/ThreeShortSpin.lean},
+which applies \lean{locally\_diagonal\_lower\_left\_obstructs\_full\_spin\_decomposition}.
+
+\section{Proofs of the main theorems}
+\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:smooth}]
+Let $E$ be a six-circuit of first coefficients with smooth annihilator $W$, and
+fix a smooth frame of $W$ by Lemma~\ref{lem:frame}. The hypotheses of
+Theorem~\ref{thm:smooth} are (S1), (S2), and (S3). If some conic point has
+degree four, Theorem~\ref{thm:quartic} gives a contradiction, so assume that no
+conic point has degree four. If no conic point is short, every degree is at most
+three by Corollary~\ref{cor:degrees}, and Propositions~\ref{prop:triads-small}
+and~\ref{prop:triads} give a contradiction. Otherwise recentre the frame so that
+a short conic point is $p$. If it is the only one, Propositions~\ref{prop:one-short}
+and~\ref{prop:triads} give a contradiction. If there is a second one, recentre
+again so that it is $q$, keeping $p$. A third short conic point would
+contradict Proposition~\ref{prop:three-short}, so no $x_\tau$ with $\tau\ne0$
+finite is short, and Proposition~\ref{prop:two-short} produces a point of degree
+four, contrary to the assumption.
+\end{proof}
+
+In Lean, the case analysis is \lean{zorn\_smooth\_conic\_frame\_impossible} in
+\lean{LowerBound/SmoothCircuitComplete.lean}, which is applied in
+\lean{zorn\_smooth\_six\_circuit\_impossible} after the frame is chosen.
+
+\begin{proposition}
+\label{prop:all-smooth}
+Under (H5) and (HS), every six-circuit of each family has a smooth annihilator.
+\end{proposition}
+
+\begin{proof}
+By the symmetry of the modes it suffices to treat a six-circuit $E$ of first
+coefficients. Case (1) of Lemma~\ref{lem:trichotomy} is excluded by (HS). In
+case (2) the frame $(p,q,x)$ of that lemma, with the nonzero null radical
+vector $x$, is excluded by the exclusion of six-circuits with a null radical in
+\path{reducible_six_circuit.tex}, whose hypotheses are (H5) and (HS). Hence case
+(3) holds.
+\end{proof}
+
+This is \lean{zorn\_six\_circuits\_in\_first\_mode\_are\_smooth} and
+\lean{zorn\_six\_circuits\_in\_all\_modes\_are\_smooth} in
+\lean{LowerBound/SixCircuitComplete.lean}, which apply
+\lean{zorn\_reducible\_six\_circuit\_frame\_impossible} of
+\lean{LowerBound/ReducibleCircuitContradiction.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume (H5) and (HS). Then (S1) holds, (S2) holds by Lemma~\ref{lem:activity},
+and every six-circuit of each family has a smooth annihilator by
+Proposition~\ref{prop:all-smooth}, which gives (S3). Let $I$ be a set of six
+labels whose first coefficients are dependent. By (H5) every five of them are
+independent, so they span exactly five dimensions and $I$ is a six-circuit,
+whose annihilator is smooth by Proposition~\ref{prop:all-smooth}. This
+contradicts Theorem~\ref{thm:smooth}. The second and third families are
+treated in the same way after applying the cyclic symmetry of the modes, which
+preserves (H5) and (HS).
+\end{proof}
+
+In Lean this is \lean{zorn\_six\_wise\_independent\_of\_smooth\_circuit\_conditions}
+and \lean{zorn\_six\_wise\_independent\_of\_five\_wise\_and\_no\_singular\_six},
+followed by \lean{zorn\_all\_modes\_six\_wise\_independent\_of\_five\_wise\_and\_no\_singular\_six},
+all in \lean{LowerBound/SmoothCircuitComplete.lean} and
+\lean{LowerBound/SixCircuitComplete.lean}.
+
+\end{document}

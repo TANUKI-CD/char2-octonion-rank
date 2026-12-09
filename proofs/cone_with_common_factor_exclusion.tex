@@ -1,0 +1,230 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\leanbreak}{\textunderscore\allowbreak}
+\newcommand{\lean}[1]{{\let\_\leanbreak\texttt{#1}}}
+\setlength{\emergencystretch}{6em}
+\newcommand{\T}{\mathsf T}
+\newcommand{\sq}{^{[2]}}
+
+\title{A quadric cone paired with a common factor}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two. This note shows
+that, among the two off-diagonal sides of a regular ten-label flat in a
+hypothetical decomposition of length $18$ of split octonion multiplication over
+$k$, a side whose polar quadric is a cone cannot be paired with a side whose polar
+parts share a common factor. The projected diagonals and polar rows of the
+common-factor side become polynomials along the rational quartic of the cone,
+and their cross relation, divided by the polynomial of the ten nodes, leaves an
+identity in which an odd term at the double root of the exceptional ruling
+cannot be matched.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+In the exclusion of the regular ten-label flat, each of the two off-diagonal
+sides of the flat is either of common-factor type, with a three-dimensional polar
+span whose decomposable elements share a factor, or four-dimensional, and in
+\path{regular_pencil_paired_quadrics.tex} a four-dimensional side is brought by a
+congruence to a smooth side or to a cone side. The same note excludes a smooth
+side paired with a side of common-factor type. This note excludes the analogous
+pairing for a cone side.
+
+\begin{theorem}
+\label{thm:main}
+Let $s_1$ and $s_2$ be Hodge-paired sides, with $s_1$ a cone side and $s_2$ of
+common-factor type with nonzero factors. This is impossible.
+\end{theorem}
+
+This is \lean{RegularSide.cone\_cf\_pair\_false} in
+\lean{LowerBound/\allowbreak PairedQuadricConeCF.lean}, with the polynomial argument
+\lean{ConeNodes.cf\_core} in \lean{LowerBound/\allowbreak PairedQuadricConeCFCore.lean}. It is
+the case of a cone and a common factor in \lean{four\_dim\_pair\_false\_of}, which
+proves the second statement of the main theorem of
+\path{regular_pencil_paired_quadrics.tex}. The common-factor side supplies, at each
+node of the cone side, two vectors in $k^3$ related by a cross relation, and the
+dichotomy for common-factor partners in \path{regular_pencil_paired_quadrics.tex}
+either puts them on a conic, which is impossible, or produces three identities
+along the rational quartic of the cone. Section~\ref{sec:setup} recalls these
+inputs and Section~\ref{sec:proof} derives the contradiction from the three
+identities.
+
+\section{Setting and the cross identity}
+\label{sec:setup}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic two,
+and we use the notation of \path{regular_pencil_paired_quadrics.tex}: matrices are
+$4\times4$ with indices $1,\dots,4$, the polar part of $M$ is $M+M^\T$, and a cone
+side is a side with independent dyads, nonzero factors, and polar parts in the
+cone space, whose elements have cone coordinates $(a,b,c,d)$. Its \emph{nodes}
+are the cone coordinates $w_t$ of the polar parts of its ten dyads, and the
+linear map $L$ sends $w_t$ to the diagonal of the dyad. In a ruling chart,
+\[
+w_t=\kappa_t\,V(\xi_t)\,,\qquad V:=(B,\ XA,\ A,\ X^2A)\,,\qquad\kappa_t\ne0\,,
+\]
+with distinct $\xi_t$, where $A=\alpha_3+\alpha_4X^2$ with $\alpha_4\ne0$, $B=f_3+X^2f_4$
+with $\deg f_j\le2$, and $A$ and $B$ have no common root. Let $z$ be the root of
+$A$, so that $A=\alpha_4(X+z)^2$ and $B(z)\ne0$. With $C:=\alpha_4f_3+\alpha_3f_4=\alpha_4B+Af_4$
+and $N_j:=\alpha_jB+Af_j$, the polynomial
+\[
+\mathcal P:=A^2N_2+XBA^2+X^2A^2N_1+B^2C
+\]
+equals $v\,\mathcal N$ for a scalar $v\ne0$, where $\mathcal N:=\prod_t(X-\xi_t)$. For a
+linear form $\ell$ on $k^4$, written $\ell(a,b,c,d)=\ell_aa+\ell_bb+\ell_cc+\ell_dd$, put
+\[
+\ell^\flat:=\ell(V)=\ell_aB+A\,\hat\ell\,,\qquad \hat\ell:=\ell_bX+\ell_c+\ell_dX^2\,,
+\]
+a polynomial of degree at most four with $\ell(w_t)=\kappa_t\ell^\flat(\xi_t)$. These are
+the proposition on ruling charts and its consequences in
+\path{regular_pencil_paired_quadrics.tex} (\lean{exists\_chart\_graph},
+\lean{ConeNodes.curve}, and \lean{P10\_eq\_node} in Lean), and the identity
+$C=\alpha_4B+Af_4$ is \lean{Cc\_eq}.
+
+The side $s_2$ is normalized by a congruence so that its common factor is $e_1$.
+For its dyads $D'_t$, let $\Lambda(t)\in k^3$ be the diagonal of the lower right
+$3\times3$ block and $M(t)\in k^3$ the first row of the polar part, without the
+entry $(1,1)$. By the section on a partner of common-factor type in
+\path{regular_pencil_paired_quadrics.tex}, these satisfy
+$\Lambda(t)_kM(t)_l^2=\Lambda(t)_lM(t)_k^2$, both families span $k^3$, and the
+$\Lambda(t)$ are not of the form $\rho_tg_t\sq$, where $g_t\sq$ is the vector of
+squares of the coordinates of $g_t$, with all $g_t$ on a nonzero conic.
+Both are linear functions of the dyads that vanish on alternating matrices, so,
+the polar span of $s_1$ being four-dimensional, they are linear functions of the
+nodes of $s_1$: there are linear maps $\hat\Lambda,\hat M\colon k^4\to k^3$ with
+$\hat\Lambda(w_t)=\Lambda(t)$ and $\hat M(w_t)=M(t)$.
+
+The nodes of $s_1$ in a ruling chart form a node curve, so the dichotomy for
+common-factor partners in \path{regular_pencil_paired_quadrics.tex} applies to
+$\hat\Lambda$ and $\hat M$, and its first alternative is excluded by the conic
+statement above. The second alternative gives vectors $a,c\in k^3$, with
+coordinatewise square roots $\tilde a,\tilde c$, and an index $k$ with
+$\delta:=(c\times a)_k\ne0$. Define the linear forms
+\[
+p:=c\cdot\hat\Lambda\,,\qquad q:=a\cdot\hat\Lambda\,,\qquad
+m:=\tilde c\cdot\hat M\,,\qquad n:=\tilde a\cdot\hat M\,,\qquad
+\lambda:=\hat\Lambda_k\,,\qquad \mu:=\hat M_k\,.
+\]
+The two node relations of the dichotomy say that $X^2p^\flat+q^\flat$ and
+$n^\flat+Xm^\flat$, polynomials of degree at most six, vanish at the ten $\xi_t$, so
+\begin{equation}
+\label{eq:O12}
+X^2p^\flat+q^\flat=0\,,\qquad n^\flat+Xm^\flat=0\,,
+\end{equation}
+and its cross identity, in coordinate $k$, is
+\begin{equation}
+\label{eq:cross}
+p^\flat\,(\mu^\flat)^2+\lambda^\flat\,(m^\flat)^2=\delta\,\mathcal N\,.
+\end{equation}
+In Lean this is \lean{NodeCurve.curve\_cross} in
+\lean{LowerBound/\allowbreak PairedQuadricCurveCross.lean}, applied in
+\lean{RegularSide.cone\_cf\_pair\_false}.
+
+\section{The contradiction}
+\label{sec:proof}
+
+Two elementary facts about polynomials in characteristic two are used. First, if
+$X^2g$ has degree at most two, then $g$ is constant. Second, the derivative of a
+square vanishes, so for every polynomial $g$ the derivative of $(X+z)^2g$ at $z$
+is zero.
+
+\begin{lemma}
+\label{lem:deriv}
+Let $B,T,g_1,g_2$ be polynomials and $a_1,a_2,\beta_1,\beta_2,\delta$ scalars with
+$B(z)\ne0$ and $\delta\ne0$. Then
+\[
+B\cdot\bigl(a_1g_1^2+a_2g_2^2+\delta(\beta_2+X+\beta_1X^2)\bigr)+(X+z)^2T\ne0\,.
+\]
+\end{lemma}
+
+\begin{proof}
+If the expression vanished, its value at $z$ would give that the bracket vanishes
+at $z$. Its derivative at $z$ is then $B(z)$ times the derivative of the bracket
+at $z$, because the derivative of $(X+z)^2T$ vanishes at $z$. The squares and the
+terms $\beta_2$ and $\beta_1X^2$ have zero derivative, so the derivative of the bracket
+is $\delta$, and $B(z)\delta=0$ is a contradiction.
+\end{proof}
+
+This is \lean{value\_deriv\_contra} in
+\lean{LowerBound/\allowbreak PairedQuadricConeCFCore.lean}. The odd term $\delta X$ comes from
+the term $XBA^2$ of $\mathcal P$, that is, from the cross term $\xi a'$ of the second
+splitting equation of the cone side.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We use \eqref{eq:O12}, \eqref{eq:cross}, and the notation of
+Section~\ref{sec:setup}.
+
+\emph{The form $p$.} Write the first identity of \eqref{eq:O12} as
+$(X^2p_a+q_a)B+A(X^2\hat p+\hat q)=0$. At $z$ it gives $q_a=z^2p_a$, so
+$X^2p_a+q_a=p_a(X+z)^2=tA$ with $t:=p_a/\alpha_4$, and after division by $A$,
+$tB+X^2\hat p+\hat q=0$. Since $tB=t(f_3+X^2f_4)$, the polynomial
+$X^2(\hat p+tf_4)=tf_3+\hat q$ has degree at most two, so $\hat p+tf_4=\varepsilon$ is a
+constant. With $C=\alpha_4B+Af_4$ this gives
+\[
+p^\flat=p_aB+A\hat p=tC+\varepsilon A\,.
+\]
+
+\emph{The form $m$.} Write the second identity of \eqref{eq:O12} as
+$(n_a+Xm_a)B+A(\hat n+X\hat m)=0$. At $z$ it gives $n_a=zm_a$, so
+$n_a+Xm_a=m_a(X+z)$; dividing by $X+z$ and evaluating at $z$ again gives
+$m_aB(z)=0$, so $m_a=0$ and $m^\flat=A\hat m$.
+
+\emph{The cross identity modulo $A^2$.} Multiply \eqref{eq:cross} by $v$, so that
+its right side becomes $\delta\mathcal P$. With $\mu^\flat=\mu_aB+A\hat\mu$, the left side is
+\[
+v(tC+\varepsilon A)\bigl(\mu_a^2B^2+A^2\hat\mu^2\bigr)+v\lambda^\flat A^2\hat m^2
+\equiv v(tC+\varepsilon A)\mu_a^2B^2\pmod{A^2}\,,
+\]
+and the right side is $\delta B^2C$ modulo $A^2$. So $A^2$ divides
+$B^2\bigl((vt\mu_a^2+\delta)C+v\varepsilon\mu_a^2A\bigr)$. Since $B(z)\ne0$ and
+$C(z)=\alpha_4B(z)\ne0$, evaluating at $z$ gives $vt\mu_a^2=\delta$; then $A$ divides
+$v\varepsilon\mu_a^2B^2$, so $v\varepsilon\mu_a^2=0$. Both terms cancel against $\delta B^2C$, and
+dividing the remaining identity by $A^2$ gives
+\[
+v\,(tC+\varepsilon A)\,\hat\mu^2+v\,\lambda^\flat\,\hat m^2=\delta\,(N_2+XB+X^2N_1)\,.
+\]
+
+\emph{The odd term.} Substitute $C=\alpha_4B+Af_4$, $\lambda^\flat=\lambda_aB+A\hat\lambda$, and
+$N_j=\alpha_jB+Af_j$, and collect the terms with a factor $B$:
+\[
+B\bigl(vt\alpha_4\,\hat\mu^2+v\lambda_a\,\hat m^2+\delta(\alpha_2+X+\alpha_1X^2)\bigr)
++A\bigl(v(tf_4+\varepsilon)\hat\mu^2+v\hat\lambda\,\hat m^2+\delta(f_2+X^2f_1)\bigr)=0\,.
+\]
+Since $A=\alpha_4(X+z)^2$, this has the form excluded by Lemma~\ref{lem:deriv}, with
+$\delta\ne0$ and $B(z)\ne0$. This contradiction proves the theorem.
+\end{proof}
+
+In Lean these four steps make up the proof of \lean{ConeNodes.cf\_core}, which
+works in the coordinates of the ruling chart with an arbitrary double root $z$ of
+$A$.
+
+\end{document}

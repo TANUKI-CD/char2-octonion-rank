@@ -1,0 +1,782 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{R}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{A second-order obstruction at a null radical input}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two, and consider a
+decomposition of split octonion multiplication over $k$. Suppose that a
+subspace $W$ of first inputs carries a nonzero polar form and contains a
+nonzero null vector $x$ orthogonal to all of $W$. This note shows that the
+labels whose first coefficients do not vanish on $W$ must then be numerous:
+there are at least fourteen of them if all are active at $x$, and the
+inactive labels can lower this bound only under strong conditions on their
+opposing coefficients. The proof expands left multiplication along a line
+through $x$ to second order and polarizes the resulting identity, which in
+characteristic two removes the square terms. The same argument applies to
+compressions of left multiplication, which is how it is used for
+five-element circuits.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The proof that split octonion multiplication has tensor rank $19$ in
+characteristic two excludes, in a hypothetical decomposition of length $18$,
+small linear dependences among the coefficients of each family. Four and five
+first coefficients that are dependent have a common kernel $W$ of dimension
+five or four on which the polar form $B$ of the norm is degenerate but not
+zero, and only the remaining fourteen or thirteen labels are nonzero on $W$.
+The radical of $B$ on $W$ contains null vectors, and at such a null vector $x$
+left multiplication $L_x$ has rank four while $L_{x+sw}$ is invertible for a
+generic direction $w$ and small $s\ne0$. This note shows that a decomposition
+of the restriction to $W$ cannot follow this jump in rank with as few labels
+as are available.
+
+The basic statement is Theorem~\ref{thm:schur}: if every label nonzero on $W$
+is active at $x$, there are at least fourteen of them, and if $\delta$ of them
+are inactive at $x$ but each has a second or third input supported on it
+alone, then $4-\delta\le2(|L|-12)$. Theorem~\ref{thm:residue} replaces the
+condition on the inactive labels by a weaker cancellation of residues and gives
+exact rank relations. From these, Corollary~\ref{cor:threshold} derives that a
+null vector orthogonal to a hyperbolic pair is inactive on at least three of
+twelve local labels when the inactive labels split into two classes of a
+particular kind.
+Corollary~\ref{cor:central} applies these bounds to the radical of a subspace
+whose norm does not vanish on its radical. The results are used in
+\path{twelve_singular_and_four_circuits.tex} and
+\path{five_circuit_compression.tex} to exclude dependences among four and
+among five first coefficients. The abstract form of the argument in
+Section~\ref{sec:abstract} also applies to compressions of left
+multiplication, and this is how it is used in the second of these notes.
+
+Section~\ref{sec:setting} fixes notation and records the geometry of totally
+singular planes. Section~\ref{sec:abstract} proves the second-order identity
+and the rank inequalities in an abstract setting,
+Section~\ref{sec:schur} applies them to left multiplication,
+Section~\ref{sec:residue} proves the version with cancelling residues, and
+Section~\ref{sec:central} treats central labels.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two and $\Oc=k^8$ is the split octonion algebra over $k$ in Zorn's
+vector-matrix form, with elements $(a,u,v,b)$ for $a,b\in k$ and $u,v\in k^3$
+and product
+\[
+(a,u,v,b)(c,x,y,d)=(ac+u\cdot y,\ ax+du+v\times y,\ cv+by+u\times x,\ v\cdot x+bd)\,.
+\]
+Its norm is $N(a,u,v,b)=ab+u\cdot v$, its polar form is
+$B(x,y)=N(x+y)+N(x)+N(y)$, and its conjugation is $(a,u,v,b)\mapsto(b,u,v,a)$,
+written $x\mapsto\cj x$. The polar form is nondegenerate and alternating. A
+vector $x$ is \emph{null} if $N(x)=0$, a subspace is \emph{totally singular}
+if $N$ vanishes on it, and a \emph{hyperbolic pair} is a pair of null vectors
+$p,q$ with $B(p,q)=1$. Write $L_x$ for left multiplication by $x$. For all
+$x,y,z\in\Oc$,
+\begin{equation}
+\label{eq:identities}
+\cj x(xz)=N(x)z\,,\qquad
+\cj x(yz)+\cj y(xz)=B(x,y)z\,,\qquad
+B(xy,z)=B(y,\cj xz)\,,
+\end{equation}
+so that $L_{\cj x}L_x=L_xL_{\cj x}=N(x)$. If $x$ is null and nonzero, then
+$L_x$ and $L_{\cj x}$ have rank four and
+\begin{equation}
+\label{eq:null-kernel}
+\ker L_x=\im L_{\cj x}\,,\qquad \ker L_{\cj x}=\im L_x\,,
+\end{equation}
+as shown in \path{lower_bound_eighteen.tex}.
+
+Fix a decomposition of length $18$ of the octonion product,
+\[
+xy=\sum_{t=1}^{18}\alpha_t(x)\,\beta_t(y)\,\gamma_t\qquad(x,y\in\Oc)\,,
+\]
+with linear forms $\alpha_t$ and $\beta_t$ and vectors $\gamma_t$. The indices
+$t$ are \emph{labels}, and $\alpha_t$, $\beta_t$, and $\gamma_t$ are the first,
+second, and third coefficients of $t$. A label $t$ is \emph{active} at a first
+input $x$ if $\alpha_t(x)\ne0$. A third input is a linear form $\zeta$ on $\Oc$,
+and $t$ is active at it if $\zeta(\gamma_t)\ne0$.
+
+Let $L$ be a set of labels. Define the evaluation map $B_L\colon\Oc\to k^L$
+and the synthesis map $C_L\colon k^L\to\Oc$ by
+\[
+B_L(y):=(\beta_t(y))_{t\in L}\,,\qquad C_L(u):=\sum_{t\in L}u_t\gamma_t\,,
+\]
+and for $c\in k^L$ let $D_c$ be the diagonal endomorphism of $k^L$ with entries
+$c_t$. Write $e_t$ for the coordinate vectors of $k^L$ and, for a first input
+$w$, write $\alpha(w):=(\alpha_t(w))_{t\in L}$. If every label outside $L$
+vanishes at $w$, then the decomposition reads
+\begin{equation}
+\label{eq:local}
+L_w=C_L\,D_{\alpha(w)}\,B_L\,.
+\end{equation}
+In this case $L$ is said to be \emph{local} for $w$, and $L$ is local for a
+subspace if it is local for each of its vectors. If $L$ is local for a vector
+$w$ with $N(w)\ne0$, then $L_w$ is invertible, so $B_L$ is injective and $C_L$
+is surjective.
+
+A label $j\in L$ has a \emph{sparse second input} relative to $L$ if there is
+$y\in\Oc$ with $\beta_j(y)=1$ and $\beta_t(y)=0$ for $t\in L\setminus\{j\}$,
+that is, if $e_j\in\im B_L$. It has a \emph{sparse third input} relative to $L$
+if there is a linear form $\zeta$ with $\zeta(\gamma_j)=1$ and $\zeta(\gamma_t)=0$
+for $t\in L\setminus\{j\}$, that is, if $\gamma_j$ is not in the span of the
+other $\gamma_t$, or equivalently if $u_j=0$ for every $u\in\ker C_L$.
+
+For a set $I$ of labels, the second coefficients on $I$ and the third
+coefficients on $I$ satisfy Sylvester's inequality at every first input $x$
+whose active labels form the set $I$,
+\begin{equation}
+\label{eq:sylvester}
+\rank\{\beta_t\}_{t\in I}+\rank\{\gamma_t\}_{t\in I}\le\rank L_x+|I|\,,
+\end{equation}
+which is proved in \path{lower_bound_eighteen.tex}; here the rank of a family is
+the dimension of its span.
+
+The following description of totally singular planes is used here and in the
+two notes on circuits.
+
+\begin{lemma}
+\label{lem:pencil}
+Let $P$ be a totally singular plane, spanned by $p_1$ and $p_2$, and let
+$Y_P:=\ker L_{p_1}\cap\ker L_{p_2}$ be the common kernel of the maps $L_p$ for
+$p\in P$. Then $Y_P$ has dimension two, the space $L_{p_1}(\Oc)+L_{p_2}(\Oc)$ has
+dimension six, and it is spanned by the products $xy$ with $x\in\Oc$ and
+$y\in Y_P$. Consequently, if a linear form $\zeta$ vanishes on $L_p(\Oc)$ for
+every $p\in P$, then $\zeta(xy)=0$ for all $x\in\Oc$ and $y\in Y_P$.
+\end{lemma}
+
+\begin{proof}
+If $(f,g,h)$ is an autotopy, so that $f(x)g(y)=h(xy)$, then
+$L_{f(x)}=hL_xg^{-1}$, so the three assertions for $P$ follow from those for
+$f^{-1}(P)$. By the transport lemma in \path{lower_bound_eighteen.tex} there is
+a product of reflections mapping the plane $P_0$ spanned by $(1,0,0,0)$ and
+$(0,\varepsilon_1,0,0)$ onto $P$, where $\varepsilon_1$ is the first coordinate
+vector of $k^3$. If the number of reflections is odd, composing with the
+reflection in a vector of nonzero norm in $P^\perp$, which fixes $P$
+pointwise and exists because $P^\perp/P$ is a regular space of dimension
+four, makes it even, and an even product of reflections is the first component
+of an autotopy, again by \path{lower_bound_eighteen.tex}. It therefore suffices
+to treat $P_0$. By the product formula,
+$(1,0,0,0)(c,x,y,d)=(c,x,0,0)$ and
+$(0,\varepsilon_1,0,0)(c,x,y,d)=(y_1,d\varepsilon_1,(0,x_3,x_2),0)$, so the
+common kernel consists of the vectors $(0,0,(0,y_2,y_3),0)$, and the two images
+together span the six coordinates other than $v_1$ and $b$. For
+$y=(0,0,(0,y_2,y_3),0)$ and any $x=(a,u,v,b)$,
+\[
+xy=\bigl(u_2y_2+u_3y_3,\ (v_2y_3+v_3y_2,\,v_1y_3,\,v_1y_2),\ (0,by_2,by_3),\ 0\bigr)\,,
+\]
+and these products span the same six coordinates. The last statement follows,
+since $\zeta$ vanishes on $L_{p_1}(\Oc)+L_{p_2}(\Oc)$.
+\end{proof}
+
+This is \lean{zorn\_null\_pencil\_geometry} in
+\lean{LowerBound/NullPencilGeometry.lean}, and the last statement, applied to
+the common kernels of the opposing coefficients on a set of labels containing
+the support of $P$, is \lean{zorn\_pencil\_opposing\_kernels\_contract\_zero} in
+\lean{LowerBound/ReducibleGroupGale.lean}.
+
+\section{An abstract second-order identity}
+\label{sec:abstract}
+
+This section works with an arbitrary family of maps that factor through a
+diagonal, as left multiplication does in \eqref{eq:local}, and that have an
+adjugate whose product with them vanishes to second order at a base point.
+Throughout the section, $I$ is a finite set, $Y$ and $Z$ are
+finite-dimensional vector spaces over $k$, and $B\colon Y\to k^I$ and
+$C\colon k^I\to Z$ are linear maps. Fix base weights $a\in k^I$, let
+$J:=\{j\in I:a_j=0\}$ be the set of \emph{inactive} indices, and let
+$a^+\in k^I$ have entries $a_i^{-1}$ for $i\notin J$ and $0$ for $i\in J$. Fix a
+vector space $V$ of directions and a linear map $\alpha\colon V\to k^I$. Write
+$D:=D_a$ and, for $w\in V$, $E_w:=D_{\alpha(w)}$.
+
+Suppose given a linear map $G_0\colon Z\to Y$, a linear map
+$w\mapsto G_1(w)$ from $V$ to the space of linear maps $Z\to Y$, and for each
+$w\in V$ a linear map $G_2(w)\colon Z\to Y$ and a scalar $n(w)$, such that for
+every $w\in V$
+\begin{align}
+\label{eq:h0}
+CDBG_0&=0\,, & G_0CDB&=0\,,\\
+\label{eq:h1}
+CDBG_1(w)+CE_wBG_0&=0\,, & G_1(w)CDB+G_0CE_wB&=0\,,\\
+\label{eq:h2}
+CDBG_2(w)+CE_wBG_1(w)&=n(w)\,, & G_2(w)CDB+G_1(w)CE_wB&=n(w)\,.
+\end{align}
+These identities say that the maps $A(s):=CD_{a+s\alpha(w)}B$ and
+$G(s):=G_0+sG_1(w)+s^2G_2(w)$ satisfy $A(s)G(s)\equiv s^2n(w)$ and
+$G(s)A(s)\equiv s^2n(w)$ modulo $s^3$. Define the endomorphisms
+\[
+X_0:=DBG_0CD\,,\qquad
+X_1(w):=E_wBG_0CD+DBG_1(w)CD+DBG_0CE_w
+\]
+of $k^I$, which are the coefficients of $1$ and $s$ in $D_sBG(s)CD_s$ for
+$D_s:=D_{a+s\alpha(w)}$, and the \emph{comparison map}
+\[
+K_0\colon\ker C\to k^I/\im B\,,\qquad u\mapsto D_{a^+}u+\im B\,.
+\]
+An index $j$ is \emph{isolated in $B$} if $e_j\in\im B$, and \emph{isolated in
+$C$} if $u_j=0$ for every $u\in\ker C$.
+
+\begin{proposition}
+\label{prop:identity}
+Let $w\in V$, and suppose that every $j\in J$ either satisfies $G_0Ce_j=0$ and
+$DBG_1(w)Ce_j=0$, or is isolated in $C$. Then
+\[
+X_0\,D_{(a^+)^3\alpha(w)^2}\,X_0+X_1(w)\,D_{a^+}\,X_1(w)=n(w)\,X_0\,,
+\]
+where powers and products of vectors in $k^I$ are taken entrywise.
+\end{proposition}
+
+\begin{proof}
+Write $E:=E_w$, $X_1:=X_1(w)$, $P:=D_{a^+}$, and let $\Pi:=DP$ be the
+coordinate projection that kills $e_j$ for $j\in J$ and fixes the other
+coordinate vectors. Put
+\[
+X_2:=n(w)D+DBG_2(w)CD+EBG_1(w)CD+DBG_1(w)CE+EBG_0CE\,.
+\]
+The left-hand identities of \eqref{eq:h0}--\eqref{eq:h2} give $CX_1=0$ and
+$CX_2=n(w)CD+n(w)CD=0$, and the right-hand identities give $X_0B=0$, so
+$X_1$ and $X_2$ take values in $\ker C$.
+
+For $u\in\ker C$, the vector $\Pi u$ differs from $u$ by
+$\sum_{j\in J}u_je_j$, so $C\Pi u=\sum_{j\in J}u_jCe_j$. Each term is killed by
+$G_0$ and by $DBG_1(w)$: for $j$ of the first kind by hypothesis, and for $j$
+isolated in $C$ because $u_j=0$. Hence
+\begin{equation}
+\label{eq:kernel-terms}
+G_0C\Pi u=0\quad\text{and}\quad DBG_1(w)C\Pi u=0\qquad(u\in\ker C)\,.
+\end{equation}
+The first gives $X_0Pu=DBG_0C\Pi u=0$. Since $DD_{(a^+)^2\alpha(w)}=EP$, the same
+two identities give
+\[
+X_0D_{(a^+)^2\alpha(w)}u+X_1Pu
+=DBG_0CEPu+EBG_0C\Pi u+DBG_1(w)C\Pi u+DBG_0CEPu=0\,.
+\]
+Next, a computation coordinate by coordinate, using $\Pi=0$ on $J$ and
+$a_ia_i^{-1}=1$ elsewhere, gives
+\[
+PX_2+D_{(a^+)^2\alpha(w)}X_1+D_{(a^+)^3\alpha(w)^2}X_0
+=n(w)\Pi+\Pi B\bigl(G_2(w)CD+G_1(w)CE\bigr)\,,
+\]
+the cross terms cancelling in pairs in characteristic two. Since $D\Pi=D$, the
+map $X_0$ satisfies $X_0\Pi=X_0$, and $X_0\Pi B=X_0B=0$. Applying $X_0$ therefore
+gives
+\[
+X_0PX_2+X_0D_{(a^+)^2\alpha(w)}X_1+X_0D_{(a^+)^3\alpha(w)^2}X_0=n(w)X_0\,.
+\]
+Because $X_2$ and $X_1$ take values in $\ker C$, the first term vanishes and the
+second equals $X_1PX_1$ by the two identities of the previous paragraph, which
+proves the proposition.
+\end{proof}
+
+This is \lean{schur\_second\_order\_identity} in
+\lean{LowerBound/FiveCircuitSchur.lean}.
+
+\begin{proposition}
+\label{prop:polarized}
+Suppose that every $j\in J$ either is isolated in $B$ and satisfies
+$\alpha_j(w_0)\ne0$ for some $w_0\in V$, or is isolated in $C$. If $p,q\in V$
+satisfy $n(p+q)+n(p)+n(q)\ne0$, then
+\[
+\rank X_0\le2\rank K_0\,.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $j\in J$ be isolated in $B$, with $By=e_j$ and $\alpha_j(w_0)\ne0$. Then
+$DBy=a_je_j=0$ and $E_{w}By=\alpha_j(w)e_j$ for every $w$. The right-hand identity
+of \eqref{eq:h1} at $w_0$ gives $\alpha_j(w_0)G_0Ce_j=0$, so $G_0Ce_j=0$. For $w$
+with $\alpha_j(w)\ne0$, the right-hand identity of \eqref{eq:h2} gives
+$\alpha_j(w)G_1(w)Ce_j=n(w)y$, so $DBG_1(w)Ce_j=\alpha_j(w)^{-1}n(w)DBy=0$; if
+$\alpha_j(w)=0$, the same holds at $w+w_0$ and at $w_0$, and
+$G_1(w)=G_1(w+w_0)+G_1(w_0)$. Thus Proposition~\ref{prop:identity} applies at
+every $w\in V$.
+
+The map $w\mapsto X_1(w)$ is linear, and $w\mapsto D_{(a^+)^3\alpha(w)^2}$ is
+additive because squaring is additive in characteristic two. Adding the
+identities of Proposition~\ref{prop:identity} at $p$, $q$, and $p+q$ therefore
+gives
+\[
+X_1(p)D_{a^+}X_1(q)+X_1(q)D_{a^+}X_1(p)=\bigl(n(p+q)+n(p)+n(q)\bigr)X_0\,.
+\]
+Each $X_1(w)$ takes values in $\ker C$, as shown in the proof of
+Proposition~\ref{prop:identity}, and vanishes on $\im B$ by the right-hand
+identities of \eqref{eq:h0} and \eqref{eq:h1}. Hence $X_1(p)D_{a^+}X_1(q)$ factors
+as $X_1(q)$, followed by $K_0$, followed by the map $k^I/\im B\to k^I$ induced by
+$X_1(p)$, and so has rank at most $\rank K_0$. The same holds for the other
+product, and the scalar on the right is nonzero.
+\end{proof}
+
+This is \lean{schur\_polarized\_rank\_bound} in
+\lean{LowerBound/FiveCircuitSchur.lean}. To use it, $X_0$ is bounded below and
+$K_0$ above. Let $a'\in k^I$ agree with $a$ outside $J$ and have entries $1$ on
+$J$, and write $A_0:=CDB$.
+
+\begin{proposition}
+\label{prop:counts}
+Suppose that $B$ is injective, that \eqref{eq:h0}--\eqref{eq:h2} hold, and that
+$n(p+q)+n(p)+n(q)\ne0$ for some $p,q\in V$. Suppose that every $j\in J$ satisfies
+$\alpha_j(w)\ne0$ for some $w\in V$.
+\begin{enumerate}
+\item (Input count.) If every $j\in J$ is isolated in $B$, the map $CD$ is
+surjective, and $\ker G_0\subseteq\im A_0$, then
+\[
+\rank G_0+2\dim Y\le2\bigl(\dim\ker C+\rank A_0\bigr)+|J|\,.
+\]
+\item (Output count.) If every $j\in J$ is isolated in $C$, the map $DB$ is
+injective, and $\ker A_0\subseteq\im G_0$, then
+\[
+\rank(G_0CD)\le2\bigl(\dim\ker C-\dim\ker A_0\bigr)\,.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First, if every $j\in J$ is isolated in $B$ or in $C$, then
+\begin{equation}
+\label{eq:comparison-bound}
+\rank K_0+\dim\ker(CD_{a'}B)\le\dim\ker C\,.
+\end{equation}
+Indeed, for $v\in\ker(CD_{a'}B)$ the vector $u:=D_{a'}Bv$ lies in $\ker C$, and
+$D_{a^+}u=\Pi Bv=Bv+\sum_{j\in J}(Bv)_je_j$. For $j$ isolated in $B$ the term
+$(Bv)_je_j$ lies in $\im B$, and for $j$ isolated in $C$ it vanishes because
+$(Bv)_j=u_j=0$. So $K_0u=0$, and $v\mapsto D_{a'}Bv$ is injective, which gives
+\eqref{eq:comparison-bound}.
+
+For (1), the proof of Proposition~\ref{prop:polarized} gives $G_0Ce_j=0$ for
+$j\in J$, so $Ce_j\in\im A_0$. Since $CD_{a'}B=A_0+\sum_{j\in J}Ce_j\,(B\,\cdot\,)_j$,
+the image of $CD_{a'}B$ lies in $\im A_0$ and
+$\dim\ker(CD_{a'}B)\ge\dim Y-\rank A_0$. On the other side,
+$X_0=(DB)(G_0CD)$, where $G_0CD$ has rank $\rank G_0$ because $CD$ is surjective
+and $DB$ has kernel $B^{-1}(\spn\{e_j:j\in J\})$, of dimension at most $|J|$.
+Hence $\rank X_0\ge\rank G_0-|J|$, and Proposition~\ref{prop:polarized} with
+\eqref{eq:comparison-bound} gives
+$\rank G_0-|J|\le2(\dim\ker C-\dim Y+\rank A_0)$.
+
+For (2), injectivity of $DB$ gives $\rank X_0=\rank(G_0CD)$. Let
+$y\in\ker A_0$, so $y=G_0t$ for some $t$, and let $j\in J$ and $w$ with
+$\alpha_j(w)\ne0$. By the left-hand identity of \eqref{eq:h1}, the vector
+$DBG_1(w)t+E_wBG_0t$ lies in $\ker C$, so its $j$-th entry
+$\alpha_j(w)(By)_j$ vanishes because $j$ is isolated in $C$. Thus $(By)_j=0$ for
+$j\in J$, so $CD_{a'}By=A_0y=0$ and $\ker A_0\subseteq\ker(CD_{a'}B)$.
+Proposition~\ref{prop:polarized} and \eqref{eq:comparison-bound} give the
+claim.
+\end{proof}
+
+These are \lean{schur\_count\_input} and \lean{schur\_count\_output} in
+\lean{LowerBound/FiveCircuitSchurCount.lean}, with the auxiliary bounds
+\lean{schur\_comparison\_rank\_add\_le},
+\lean{completed\_slice\_kernel\_ge\_of\_columns},
+\lean{completed\_slice\_kernel\_ge\_of\_vanishing}, and
+\lean{schur\_lead\_rank\_ge} in \lean{LowerBound/FiveCircuitSchurRanks.lean}.
+
+\section{Labels at a null radical input}
+\label{sec:schur}
+
+The propositions of Section~\ref{sec:abstract} apply to left multiplication
+through \eqref{eq:local}, with $L_{\cj x}$ as the adjugate. The following
+theorem is the resulting bound on labels.
+
+\begin{theorem}
+\label{thm:schur}
+Let $W\subseteq\Oc$ be a subspace containing vectors $p$ and $q$ with
+$B(p,q)\ne0$, let $L$ be a set of labels local for $W$, and let $x\in W$ be a
+nonzero null vector with $B(x,w)=0$ for every $w\in W$. Let $J\subseteq L$ be
+the set of labels of $L$ inactive at $x$, put $\delta:=|J|$, and suppose that
+every label of $J$ is nonzero somewhere on $W$. Suppose moreover that one of
+the following holds:
+\begin{enumerate}
+\item[(I)] every label of $J$ has a sparse second input relative to $L$, and
+the third coefficients of the labels of $L\setminus J$ span $\Oc$;
+\item[(O)] every label of $J$ has a sparse third input relative to $L$, and the
+second coefficients of the labels of $L\setminus J$ have no common kernel.
+\end{enumerate}
+Then
+\[
+4-\delta\le2\bigl(|L|-12\bigr)\,.
+\]
+In particular, if every label of $L$ is active at $x$, then $|L|\ge14$.
+\end{theorem}
+
+\begin{proof}
+Since $N(p+q)+N(p)+N(q)=B(p,q)\ne0$, one of $p$, $q$, and $p+q$ has nonzero
+norm, so $B_L$ is injective and $C_L$ is surjective. Apply
+Section~\ref{sec:abstract} with $I:=L$, $Y:=Z:=\Oc$, $B:=B_L$, $C:=C_L$,
+$a:=\alpha(x)$, directions $V:=W$ with the map $w\mapsto\alpha(w)$, and
+\[
+G_0:=L_{\cj x}\,,\qquad G_1(w):=L_{\cj w}\,,\qquad G_2(w):=0\,,\qquad n(w):=N(w)\,.
+\]
+By \eqref{eq:local}, $A(s)=L_{x+sw}$ for $w\in W$, and $G(s)=L_{\cj{x+sw}}$, so
+$A(s)G(s)=G(s)A(s)=N(x+sw)=sB(x,w)+s^2N(w)=s^2N(w)$, which gives
+\eqref{eq:h0}--\eqref{eq:h2}. Moreover $n(p+q)+n(p)+n(q)=B(p,q)\ne0$, the map
+$A_0=L_x$ has rank four, and $\ker L_{\cj x}=\im L_x$ and $\ker L_x=\im L_{\cj x}$
+by \eqref{eq:null-kernel}. Also $\dim\ker C_L=|L|-8$.
+
+In case (I), the hypothesis on the third coefficients says that $C_LD$ is
+surjective, and Proposition~\ref{prop:counts}(1) gives
+$4+16\le2(|L|-8+4)+\delta$, which is the claim. In case (O), the hypothesis on
+the second coefficients says that $DB_L$ is injective, and
+Proposition~\ref{prop:counts}(2) gives
+$\rank(L_{\cj x}C_LD)\le2(|L|-8-4)$. The image of $C_LD$ is the span of the third
+coefficients of $L\setminus J$, which has dimension at least $8-\delta$ because
+$C_L$ is surjective, and it contains $\im L_x=\ker L_{\cj x}$, of dimension four.
+Hence $\rank(L_{\cj x}C_LD)\ge4-\delta$, and the claim follows. If $J$ is empty,
+both conditions hold, because $B_L$ is injective and $C_L$ is surjective.
+\end{proof}
+
+This is \lean{zorn\_radical\_label\_count} in
+\lean{LowerBound/FiveCircuitRadical.lean} for case (I) and
+\lean{zorn\_radical\_label\_count\_C} in \lean{LowerBound/FiveCircuitRadicalC.lean}
+for case (O). The geometric content of the inactive case is the following:
+for $j\in J$ with sparse second input $y_j$ and $w\in W$ with
+$\alpha_j(w)\ne0$, \eqref{eq:local} gives $wy_j=\alpha_j(w)\gamma_j$ and
+$xy_j=0$, so the polarized identity \eqref{eq:identities} gives
+$\alpha_j(w)\cj x\gamma_j=\cj x(wy_j)+\cj w(xy_j)=B(x,w)y_j=0$, and $\gamma_j$ lies in
+$\im L_x$; this is the step $Ce_j\in\im A_0$ of the proof.
+
+\section{Inactive labels with cancelling residues}
+\label{sec:residue}
+
+Theorem~\ref{thm:schur} requires each inactive label to have a sparse input.
+The exclusion of circuits also needs the case in which the inactive labels
+fall into classes whose contributions cancel. This section proves a version
+of the bound for that case, using a fixed completion of the evaluation and
+synthesis maps and orders of vanishing of determinants. For a matrix $M(s)$
+whose entries are rational functions of $s$ without pole at $0$, write $M(0)$
+for its value at $0$ and $\ord\det M$ for the order of vanishing of its
+determinant at $s=0$.
+
+\begin{lemma}
+\label{lem:orders}
+Let $M(s)$ and $H(s)$ be square matrices of size $m$ whose entries are rational
+functions without pole at $s=0$, and suppose that $MH=HM=s^2c$ for a rational
+function $c$ with $c(0)\ne0$. Then
+\[
+\ord\det M=\bigl(m-\rank M(0)\bigr)+\rank H(0)\,.
+\]
+\end{lemma}
+
+\begin{proof}
+The rational functions without pole at $0$ form a discrete valuation ring
+$\mathcal O$, and by the Smith normal form over $\mathcal O$ there are
+matrices $U,U'$ invertible over $\mathcal O$ with
+$M=U\operatorname{diag}(s^{d_1},\dots,s^{d_m})U'$. Then
+$H=s^2c\,U'^{-1}\operatorname{diag}(s^{-d_1},\dots,s^{-d_m})U^{-1}$ has entries in
+$\mathcal O$, so every $d_i\le2$, and $\rank M(0)$ and $\rank H(0)$ are the
+numbers of indices with $d_i=0$ and with $d_i=2$. The order of $\det M$ is
+$\sum_id_i$, which is the number of $d_i\ge1$ plus the number of $d_i=2$.
+\end{proof}
+
+This is \lean{polynomial\_det\_orders\_of\_complementary\_product} in
+\lean{LowerBound/PolynomialMatrixOrder.lean}, which proves it for polynomial
+matrices without the Smith normal form.
+
+\begin{theorem}
+\label{thm:residue}
+Let $p,q$ be a hyperbolic pair, let $x$ be a nonzero null vector with
+$B(x,p)=B(x,q)=0$, and let $L$ be a set of $8+h$ labels that is local for $x$,
+$p$, and $q$. Let $J\subseteq L$ be the set of labels of $L$ inactive at $x$,
+put $k_0:=|J|$, and suppose that every label of $J$ is nonzero at $p$ or at
+$q$. Let $d_B$ and $d_C$ be the dimensions of the common kernels of the second
+coefficients and of the third coefficients, viewed as linear forms on third
+inputs, of the labels active at $x$. Suppose that the residues at $J$ cancel:
+for every $w\in\spn(p,q)$ at which no label of $J$ vanishes,
+\begin{equation}
+\label{eq:residue}
+\sum_{j\in J}\alpha_j(w)^{-1}f_j\,g(e_j)=0
+\quad\text{for all $f\in\ker C_L$ and all linear forms $g$ on $k^L$ vanishing on
+$\im B_L$.}
+\end{equation}
+Then there are integers $u,\ell\ge0$ with
+\[
+u+8=\ell+k_0+h\,,\qquad \ell\le2u\,,\qquad \ell+d_B\le4\,,\qquad \ell+d_C\le4\,.
+\]
+\end{theorem}
+
+The condition \eqref{eq:residue} holds for $j$ with a sparse second input,
+because then $g(e_j)=0$, and for $j$ with a sparse third input, because then
+$f_j=0$; it holds for a whole set $J$ when each label of $J$ has a sparse input
+on one side.
+
+\begin{proof}
+The plane $\spn(p,q)$ has norm $N(ap+bq)=ab$ and polar form
+$B(a_1p+b_1q,a_2p+b_2q)=a_1b_2+a_2b_1$, and each label of $J$ restricts to a
+nonzero linear form on it. Since $k$ is infinite, there are $w_1,w_2$ in this
+plane such that $w_1$, $w_2$, and $w_1+w_2$ have nonzero norm, no label of $J$
+vanishes at any of the three, and $B(w_1,w_2)\ne0$: choose $w_1$ off finitely
+many lines through $0$, and then $w_2$ off finitely many lines, including the
+line through $w_1$ and the translates by $-w_1$ of the lines to be avoided by
+$w_1+w_2$. Because $L$ is local for $w_1$ and $N(w_1)\ne0$, the map $B:=B_L$ is
+injective and $C:=C_L$ is surjective.
+
+Fix coordinates on $\Oc$, and choose linear maps $U\colon k^h\to k^L$ and
+$V\colon k^L\to k^h$ such that $(B\ U)\colon k^8\oplus k^h\to k^L$ and
+$(C;V)\colon k^L\to k^8\oplus k^h$ are invertible. Let $F\colon k^h\to k^L$ be the
+restriction of $(C;V)^{-1}$ to $0\oplus k^h$, which is an isomorphism onto
+$\ker C$, and let $G\colon k^L\to k^h$ be the second component of $(B\ U)^{-1}$,
+which is surjective with kernel $\im B$. For $c\in k^L$, or with entries in
+the field $k(s)$, put
+\[
+M(c):=(C;V)\,D_c\,(B\ U)=\begin{pmatrix}CD_cB&CD_cU\\ VD_cB&VD_cU\end{pmatrix}\,.
+\]
+If $D_c$ is invertible, then $M(c)^{-1}=(B\ U)^{-1}D_c^{-1}(C;V)^{-1}$, whose
+lower right block of size $h$ is $GD_c^{-1}F$.
+
+Fix $w\in\{w_1,w_2,w_1+w_2\}$ and put $c(s):=\alpha(x)+s\alpha(w)$ and
+$M(s):=M(c(s))$, written in blocks as $\left(\begin{smallmatrix}A&M_{12}\\
+M_{21}&M_{22}\end{smallmatrix}\right)$. Every entry $c_t(s)$ is a nonzero
+polynomial, of order $0$ at $s=0$ for active $t$ and of order $1$ for $t\in J$,
+so $\det M(s)$ is a nonzero constant times $\prod_tc_t(s)$ and has order
+$k_0$. By \eqref{eq:local}, $A(s)=L_{x+sw}$, and
+$A(s)L_{\cj{x+sw}}=L_{\cj{x+sw}}A(s)=N(x+sw)=s^2N(w)$; since $L_x$ and $L_{\cj x}$
+have rank four, Lemma~\ref{lem:orders} gives $\ord\det A=8$.
+
+Let $K(s):=GD_{c(s)}^{-1}F$, the lower right block of $M(s)^{-1}$. Expanding
+$c_t(s)^{-1}$ gives
+\[
+K(s)=\sum_{t\notin J}c_t(s)^{-1}\,Ge_t\,e_t^{\mathsf T}F
++s^{-1}\sum_{j\in J}\alpha_j(w)^{-1}\,Ge_j\,e_j^{\mathsf T}F\,,
+\]
+and the last sum vanishes by \eqref{eq:residue}, because the rows of $G$ are
+linear forms vanishing on $\im B$ and the columns of $F$ lie in $\ker C$. Hence
+$K$ has no pole at $0$, and $K=K_0+sK_1+s^2K_2+O(s^3)$ with
+\[
+K_0=GD_{a^+}F\,,\qquad K_2=K_2(w)=GD_{(a^+)^3\alpha(w)^2}F\,,
+\]
+where $a:=\alpha(x)$ and $a^+$ is as in Section~\ref{sec:abstract}. In
+particular $K_0$ does not depend on $w$, it is the matrix of the comparison map
+of Section~\ref{sec:abstract} in the bases given by $F$ and $G$, and $K_2$ is
+additive in $w$.
+
+By the block inverse formula, $K^{-1}=M_{22}-M_{21}A^{-1}M_{12}$. Put
+\[
+\Sigma(s):=s^2N(w)M_{22}(s)+M_{21}(s)\,L_{\cj{x+sw}}\,M_{12}(s)\,,
+\]
+a polynomial matrix with $K\Sigma=\Sigma K=s^2N(w)$. From
+$\det M=\det A\cdot\det K^{-1}$ we get
+$\ord\det\Sigma=2h+k_0-8$, and Lemma~\ref{lem:orders} applied to $\Sigma$ and
+$K$ gives $\ord\det\Sigma=(h-\rank\Sigma(0))+\rank K_0$. With $\ell:=\rank\Sigma(0)$
+and $u:=\rank K_0$ this is $u+8=\ell+k_0+h$.
+
+Write $\Sigma=\Sigma_0+s\Sigma_1+O(s^2)$. Here
+$\Sigma_0=M_{21}(0)L_{\cj x}M_{12}(0)$ does not depend on $w$, and $\Sigma_1$ is
+linear in $w$, since $M_{12}$, $M_{21}$, and $L_{\cj{x+sw}}$ are affine in $s$ with
+linear coefficients of $s$. Comparing coefficients in $K\Sigma=\Sigma K=s^2N(w)$
+gives $\Sigma_0K_0=K_0\Sigma_0=0$, $K_1\Sigma_0+K_0\Sigma_1=0$, and
+$\Sigma_0K_2+\Sigma_1K_1+\Sigma_2K_0=N(w)$; multiplying the last on the right by
+$\Sigma_0$ and using the first two gives
+\[
+\Sigma_0K_2(w)\Sigma_0+\Sigma_1(w)K_0\Sigma_1(w)=N(w)\Sigma_0\,.
+\]
+Adding this identity at $w_1$, $w_2$, and $w_1+w_2$, the terms with $K_2$ cancel
+and
+$\Sigma_1(w_1)K_0\Sigma_1(w_2)+\Sigma_1(w_2)K_0\Sigma_1(w_1)=B(w_1,w_2)\Sigma_0$, so
+$\ell\le2u$.
+
+Finally, $M_{21}(0)=VD_aB$ and $M_{12}(0)=CD_aU$. The kernel of $D_aB$ is the
+common kernel of the second coefficients of the labels active at $x$, of
+dimension $d_B$, and it lies in $\ker L_x=\im L_{\cj x}$, which has dimension
+four, so $\rank(M_{21}(0)L_{\cj x})\le4-d_B$. The image of $M_{12}(0)$ lies in the
+span of the third coefficients of the labels active at $x$, of dimension
+$8-d_C$, which contains the four-dimensional space $\im L_x=\ker L_{\cj x}$, so
+$\rank(L_{\cj x}M_{12}(0))\le4-d_C$. Both bound $\ell=\rank\Sigma_0$.
+\end{proof}
+
+This is \lean{four\_circuit\_radical\_rank\_counts} in
+\lean{LowerBound/FourCircuitRadicalThreshold.lean}, with the choice of
+directions \lean{four\_circuit\_direction\_pair} there; the completed frames,
+the determinant orders, and the second-order identity are in
+\lean{LowerBound/FourCircuitCompletion.lean} and
+\lean{LowerBound/FourCircuitRadicalPencil.lean}. The twelve-label case $h=4$
+is also formalized as \lean{zorn\_reducible\_radical\_schur\_polarization} in
+\lean{LowerBound/ReducibleRadicalPolarization.lean}, with the arithmetic in
+\lean{LowerBound/RadicalSchurApplication.lean}.
+
+\begin{corollary}
+\label{cor:thirteen}
+In the setting of Theorem~\ref{thm:residue}, suppose that $|L|=13$. Then some
+label of $L$ is inactive at $x$, and if exactly one label $j$ of $L$ is
+inactive at $x$, then $j$ has neither a sparse second input nor a sparse third
+input relative to $L$.
+\end{corollary}
+
+\begin{proof}
+Here $h=5$. If $k_0=0$, the residue condition is vacuous, and $u=\ell-3$ with
+$\ell\le2u$ gives $\ell\ge6$, against $\ell\le4$. If $k_0=1$ and $j$ has a sparse
+input, the residue condition holds, $u=\ell-2$, and $\ell\le2u$ gives $\ell\ge4$,
+so $\ell=4$ and $d_B=d_C=0$. But a sparse second input of $j$ lies in the common
+kernel of the second coefficients of the twelve active labels, and a sparse
+third input in the common kernel of their third coefficients, so $d_B\ge1$ or
+$d_C\ge1$.
+\end{proof}
+
+These are \lean{four\_circuit\_thirteen\_label\_all\_active\_impossible} and
+\lean{four\_circuit\_thirteen\_label\_one\_inactive\_impossible} in
+\lean{LowerBound/FourCircuitRadicalObstructions.lean}. For twelve labels, the
+residues cancel when the inactive labels split into two classes, each
+vanishing on a totally singular plane. The cancellation for one class is the
+following lemma.
+
+\begin{lemma}
+\label{lem:class-residue}
+Let $x_0$ and $p$ be linearly independent null vectors with $B(x_0,p)=0$, let
+$q\in\Oc$, and let $L$ be a set of twelve labels, local for $x_0$, $p$, and $q$,
+such that $B_L$ is injective and $C_L$ is surjective. Let $A$ be the set of
+labels of $L$ that vanish at $x_0$ and at $p$, and suppose that every label of $A$
+is nonzero at $q$. Then
+\[
+\sum_{i\in A}\alpha_i(q)^{-1}f_i\,g(e_i)=0
+\]
+for every $f\in\ker C_L$ and every linear form $g$ on $k^L$ vanishing on
+$\im B_L$.
+\end{lemma}
+
+\begin{proof}
+The plane $P:=\spn(x_0,p)$ is totally singular, and the labels nonzero on it
+are exactly those of $S:=L\setminus A$. Let $Y$ be the common kernel of the
+second coefficients on $S$, and $Z$ the space of linear forms $\zeta$ with
+$\zeta(\gamma_t)=0$ for $t\in S$. A point $x'\in P$ at which every label of $S$ is
+nonzero exists because $k$ is infinite, and it is nonzero and null, with $S$
+as its set of active labels; it is nonzero because a plane is not killed by all
+first coefficients, which separate points. Sylvester's inequality
+\eqref{eq:sylvester} at $x'$ gives $(8-\dim Y)+(8-\dim Z)\le4+12-|A|$, that is,
+$|A|\le\dim Y+\dim Z$.
+
+The maps $\beta\colon Y\to k^A$, $y\mapsto(\beta_i(y))_{i\in A}$, and
+$\gamma\colon Z\to k^A$, $\zeta\mapsto(\zeta(\gamma_i))_{i\in A}$, are injective,
+because $B_L$ is injective and $C_L$ is surjective. For $y\in Y$ and $\zeta\in Z$,
+every $x\in P$ satisfies $xy=\sum_{t\in S}\alpha_t(x)\beta_t(y)\gamma_t=0$, so $y$
+lies in the common kernel $Y_P$ of Lemma~\ref{lem:pencil}, and $\zeta$ vanishes on
+$L_x(\Oc)$ for $x\in P$ by the same expansion. Lemma~\ref{lem:pencil} therefore
+gives
+\[
+\sum_{i\in A}\alpha_i(q)\beta_i(y)\zeta(\gamma_i)=\zeta(qy)=0\,,
+\]
+where the first equality expands $qy$ by \eqref{eq:local} and uses
+$\beta_t(y)=0$ for $t\in S$. So the image of $D_\kappa\beta$, for
+$\kappa:=(\alpha_i(q))_{i\in A}$, is orthogonal to the image of $\gamma$ for the
+coordinate dot product of $k^A$, and comparing dimensions shows that it is the
+whole orthogonal complement. The restriction $f|_A$ of $f\in\ker C_L$ is
+orthogonal to the image of $\gamma$, since
+$\sum_{i\in A}f_i\zeta(\gamma_i)=\zeta(C_Lf)=0$ for $\zeta\in Z$, the terms with
+$t\in S$ being zero, so
+$f_i=\alpha_i(q)\beta_i(y)$ for some $y\in Y$ and all $i\in A$. Then
+$\sum_{i\in A}\alpha_i(q)^{-1}f_ig(e_i)=\sum_{i\in A}\beta_i(y)g(e_i)=g(B_Ly)=0$.
+\end{proof}
+
+This is \lean{zorn\_class\_residue}, with the linear algebra
+\lean{weighted\_pairing\_residue}, in \lean{LowerBound/FiveCircuitResidue.lean};
+the same cancellation is \lean{zorn\_radical\_pure\_group\_residue} in
+\lean{LowerBound/RadicalExceptionalResidues.lean}.
+
+\begin{corollary}
+\label{cor:threshold}
+Let $p,q$ be a hyperbolic pair, let $z$ be a nonzero null vector with
+$B(z,p)=B(z,q)=0$, and let $L$ be a set of twelve labels, local for $z$, $p$, and
+$q$, such that no label of $L$ vanishes at all three of $z$, $p$, and $q$, and
+every label of $L$ that vanishes at $z$ vanishes at $p$ or at $q$. Then at least
+three labels of $L$ vanish at $z$.
+\end{corollary}
+
+\begin{proof}
+The set $J$ of labels of $L$ vanishing at $z$ is the disjoint union of the set
+$J_p$ of those vanishing at $p$, which are nonzero at $q$, and the set $J_q$ of
+those vanishing at $q$, which are nonzero at $p$. Since $N(p+q)=1$ and $L$ is
+local for $p+q$, the map $B_L$ is injective and $C_L$ is surjective. For
+$w=ap+bq$ with no label of $J$ vanishing at $w$, the sum \eqref{eq:residue} is
+$b^{-1}$ times the sum of Lemma~\ref{lem:class-residue} for $(x_0,p,q)=(z,p,q)$,
+plus $a^{-1}$ times that sum for $(x_0,p,q)=(z,q,p)$, so it vanishes; the
+vectors $z,p$ and $z,q$ are independent because $B(p,q)=1$ while $B(z,\cdot)$
+vanishes on $p$ and $q$. Theorem~\ref{thm:residue} applies with $h=4$ and gives
+$u=\ell+k_0-4$, so $\ell\le2u$ becomes $\ell\ge8-2k_0$. The labels active at $z$
+are the $12-k_0$ labels of $L\setminus J$, and Sylvester's inequality
+\eqref{eq:sylvester} at $z$ gives $(8-d_B)+(8-d_C)\le4+12-k_0$, that is,
+$d_B+d_C\ge k_0$. Adding $\ell+d_B\le4$ and $\ell+d_C\le4$ gives
+$2(8-2k_0)\le2\ell\le8-k_0$, so $k_0\ge3$.
+\end{proof}
+
+This is \lean{four\_circuit\_twelve\_label\_reducible\_threshold} in
+\lean{LowerBound/FourCircuitRadicalObstructions.lean}, which concludes that at
+most nine labels are active at $z$. The same count, with the residues
+cancelled by Lemma~\ref{lem:class-residue}, is the last step of
+\lean{FiveFrame.central\_ge\_four} in
+\lean{LowerBound/FiveCircuitCentralCount.lean}.
+
+\section{Central labels}
+\label{sec:central}
+
+Let $W$ be a subspace, and let $R\subseteq W$ be a subspace with $B(r,w)=0$ for
+all $r\in R$ and $w\in W$. On $R$ the norm is additive, since
+$N(r+r')=N(r)+N(r')+B(r,r')$, and $N(cr)=c^2N(r)$. If $N$ does not vanish on
+$R$, its square root is therefore a nonzero linear form $\nu$ on $R$, because
+$k$ is perfect, and the null vectors of $R$ form the hyperplane $R_0:=\ker\nu$
+of $R$. A label of a set $L$ is \emph{central} if it vanishes on $R_0$.
+
+\begin{corollary}
+\label{cor:central}
+Let $W$ be a subspace on which $B$ is not identically zero, let $L$ be a set
+of labels local for $W$, and let $R\subseteq W$ be a subspace of dimension at
+least two, orthogonal to $W$, on which $N$ does not vanish identically.
+\begin{enumerate}
+\item If $|L|\le13$, then some label of $L$ is central.
+\item If $|L|\le14$ and every central label of $L$ is nonzero somewhere on
+$R$, then $L$ does not contain exactly one central label.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The hyperplane $R_0$ is nonzero because $\dim R\ge2$. For (1), if no label of
+$L$ is central, each restricts to a nonzero linear form on $R_0$, and since $k$
+is infinite some $x\in R_0$ is nonzero and active on all of $L$. It is null and
+orthogonal to $W$, so Theorem~\ref{thm:schur} gives $|L|\ge14$.
+
+For (2), suppose that $t$ is the only central label of $L$, and put
+$W':=W\cap\ker\alpha_t$ and $L':=L\setminus\{t\}$, which is local for $W'$. Since
+$\alpha_t$ does not vanish on $R$, we have $W=W'+R$, and since $R$ is orthogonal
+to $W$, the form $B$ does not vanish identically on $W'$. The space $R_0$ lies in
+$W'$, and as in (1) some nonzero $x\in R_0$ is active on every label of $L'$.
+Theorem~\ref{thm:schur} for $W'$, $L'$, and $x$ gives $|L'|\ge14$, so
+$|L|\ge15$.
+\end{proof}
+
+In Lean, (1) is \lean{FiveFrame.no\_central\_impossible} in
+\lean{LowerBound/FiveCircuitCentralCount.lean} for the thirteen labels outside
+a dependent set of five first coefficients, and (2) is
+\lean{four\_circuit\_one\_central\_impossible} in
+\lean{LowerBound/FourCircuitCentral.lean} for the fourteen labels outside a
+dependent set of four; both apply Corollary~\ref{cor:thirteen} with all thirteen
+labels active, through \lean{four\_circuit\_radical\_rank\_counts}.
+
+\end{document}

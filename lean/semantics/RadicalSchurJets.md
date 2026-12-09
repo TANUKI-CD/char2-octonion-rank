@@ -1,0 +1,5 @@
+# Polarization of the inverse-comparison coefficients
+
+`normalized_inverse_second_order_identity` takes the constant, linear, and quadratic coefficient equations of the two products of a comparison map and its normalized inverse. The names `K` and `R` are the constant coefficients, and the digits on the other maps give the coefficient orders. Left multiplication and substitution of the first-order identity give the stated order-two identity without a choice of basis for either kernel.
+
+`polarized_inverse_rank_bound` assumes the quadratic coefficient is additive and the inverse numerator's first coefficient is linear in the direction. Subtracting the identities at the two directions from that at their sum gives two products through the constant map `K`. Their combined rank is at most twice its rank. The nonzero scalar polar value makes that an upper bound on the rank of `R`. The application to the octonion Gale comparison needs the corresponding coefficient identities and determinant order.

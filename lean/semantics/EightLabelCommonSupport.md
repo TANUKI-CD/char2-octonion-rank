@@ -1,0 +1,7 @@
+# Three modes on the same eight-label support
+
+The slice supported on eight labels has rank-six opposing coefficient spans. If a nonzero vector in an opposing mode uses only those eight labels, its multiplication image lies in a six-space. It is therefore null. Its product with the first input vanishes by the common-image theorem. In `zorn_nonzero_second_input_on_eight_support`, a short in the second mode would have independent output factors on its contained support and all first and second evaluations nonzero there, making the product nonzero. The other prohibited activities leave exactly the original eight labels. The output version transports the argument through transposition.
+
+`zorn_eight_label_common_support_inputs` starts with rank seven in both opposing coefficient spans on the ten inactive labels. Their one-dimensional kernels supply nonzero second and output vectors supported on the eight active labels. The preceding result gives the full support and two of the pairwise zero contractions. Swapping the first and second arguments, with conjugation, gives the third contraction. The first coefficient span of the eight labels has rank six, so its annihilator is a pencil. Every point of that pencil has zero product with the common-support second input by disjointness, and so does its sum with the original radical. This proves both total singularity of the pencil and vanishing of its polar pairing with the radical.
+
+[Written proof](../../proofs/reducible_six_circuit.pdf)

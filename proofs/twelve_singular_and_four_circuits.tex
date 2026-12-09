@@ -1,0 +1,810 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{R}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{Twelve-term singular restrictions and four-element circuits}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two, and consider a
+decomposition of length $18$ of split octonion multiplication over $k$. This
+note proves two lemmas about restrictions of the first input: on a totally
+singular three-space whose restriction uses exactly twelve labels, one of the
+two opposing coefficient families has rank at most seven, and at a null input
+orthogonal to a subspace using thirteen labels, a single inactive label with a
+sparse opposing input is impossible. With these lemmas it shows that every
+four first coefficients are linearly independent, and it describes the
+annihilator of five dependent first coefficients: it is a four-space of polar
+rank two, and if its radical is totally singular, two exceptional labels carry
+sparse inputs in opposite modes whose full contraction vanishes.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The proof that split octonion multiplication has tensor rank $19$ over an
+algebraically closed field $k$ of characteristic two shows that, in a
+decomposition of length $18$, every six coefficients of each family are
+linearly independent. This note and \path{five_circuit_compression.tex} treat
+dependences among at most five first coefficients; the three families play
+symmetric roles, so this suffices for all of them. The main results are the
+following.
+
+\begin{theorem}
+\label{thm:four}
+Let $k$ be an algebraically closed field of characteristic two. In every
+decomposition of length $18$ of split octonion multiplication over $k$, every
+four first coefficients are linearly independent.
+\end{theorem}
+
+Corollary~\ref{cor:five} describes the common kernel of five dependent first
+coefficients, and it is the starting point of
+\path{five_circuit_compression.tex}, which shows that five dependent first
+coefficients do not exist either. Since adding a label to a dependent set
+keeps it dependent, that result also implies Theorem~\ref{thm:four}; the
+direct proof of Theorem~\ref{thm:four} given here is formalized separately,
+and its two lemmas and several of its steps are used again for five
+coefficients.
+
+The proof uses two support bounds proved in other notes: the bound on totally
+singular three-spaces (Theorem \lean{thm:main} of
+\path{singular_three_space_gale_poles.tex}), which says that a totally singular
+three-space of inputs of any mode has at least twelve active labels, and the
+bound on totally singular four-spaces (Corollary \lean{cor:fourteen} of
+\path{totally_singular_four_space_exclusion.tex}), which says that a totally
+singular four-space has at least fourteen active labels. It also uses
+the restriction bounds of \path{lower_bound_eighteen.tex} and the second-order
+obstruction of \path{null_radical_schur_obstruction.tex}.
+
+The note is organized as follows. Section~\ref{sec:setting} fixes notation and
+collects the support bounds. Section~\ref{sec:concise} proves that a
+totally singular three-space using exactly twelve labels has an opposing family
+of rank at most seven (Lemma~\ref{lem:concise}), and
+Section~\ref{sec:one-inactive} proves the bound with one inactive label
+(Lemma~\ref{lem:one-inactive}). Sections~\ref{sec:annihilator}
+to~\ref{sec:groups} prove Theorem~\ref{thm:four}: a dependent set of four
+labels has a five-dimensional common kernel $W$ whose polar radical $R$ has
+dimension three, the case of a totally singular $R$ is excluded in
+Section~\ref{sec:singular}, and otherwise the labels vanishing on the null
+vectors of $R$ are counted in Theorem~\ref{thm:central} and
+Theorem~\ref{thm:groups}. Section~\ref{sec:five} proves
+Corollary~\ref{cor:five}.
+
+The proofs are formalized in Lean, with the two support bounds as hypotheses
+\lean{ZornSingularThreeUsesTwelve} and \lean{ZornNoThirteenLabelSingularFour}.
+Theorem~\ref{thm:four} is \lean{zorn\_no\_four\_circuit} in
+\lean{LowerBound/FourCircuitExclusion.lean}, and the names of the other
+declarations are given after each result.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two and $\Oc=k^8$ is the split octonion algebra over $k$ in Zorn's
+vector-matrix form, with elements $(a,u,v,b)$ and product
+\[
+(a,u,v,b)(c,x,y,d)=(ac+u\cdot y,\ ax+du+v\times y,\ cv+by+u\times x,\ v\cdot x+bd)\,.
+\]
+Its norm is $N(a,u,v,b)=ab+u\cdot v$, its polar form is
+$B(x,y)=N(x+y)+N(x)+N(y)$, which is nondegenerate and alternating, and its
+conjugation is $(a,u,v,b)\mapsto(b,u,v,a)$, written $x\mapsto\cj x$. A vector is
+\emph{null} if $N$ vanishes at it, a subspace is \emph{totally singular} if $N$
+vanishes on it, \emph{polar-zero} if $B$ vanishes on it, and \emph{regular} if
+$B$ is nondegenerate on it. A \emph{hyperbolic pair} is a pair of null vectors
+$p,q$ with $B(p,q)=1$. A polar-zero subspace lies in its own orthogonal
+complement, so it has dimension at most four. A subspace on which $B$ is not
+identically zero contains a hyperbolic pair, as shown in the proof of the
+transport lemma in \path{lower_bound_eighteen.tex}. Write $L_x$ for left
+multiplication by $x$; the identities
+\begin{equation}
+\label{eq:identities}
+\cj x(xz)=N(x)z\,,\qquad
+\cj x(yz)+\cj y(xz)=B(x,y)z\,,\qquad
+B(xy,z)=B(y,\cj xz)
+\end{equation}
+hold for all $x,y,z$, and for nonzero null $x$ the map $L_x$ has rank four and
+$\ker L_x=\im L_{\cj x}$.
+
+Fix a decomposition $xy=\sum_{t=1}^{18}\alpha_t(x)\beta_t(y)\gamma_t$ of the
+octonion product, with labels $t$ and first, second, and third coefficients
+$\alpha_t$, $\beta_t$, and $\gamma_t$. A label $t$ is \emph{active} at a first
+input $x$ if $\alpha_t(x)\ne0$. For a set $S$ of labels, let
+\[
+K(S):=\{x\in\Oc:\alpha_s(x)=0\text{ for all }s\in S\}
+\]
+be the common kernel of its first coefficients. The first coefficients
+separate points, since $x=x\cdot1$, so the normals $n_t$ defined by
+$\alpha_t=B(n_t,\cdot)$ span $\Oc$, and $K(S)$ is the orthogonal complement of the
+span of the normals of $S$. The \emph{support} of a subspace $U$ is the set of
+labels whose first coefficient does not vanish identically on $U$, and $s(U)$
+denotes its number of elements; labels are counted individually, even when
+their coefficients are proportional. Restricting the decomposition to $U$ gives
+$\rk(T_U)\le s(U)$ for the rank of the restriction $T_U$ of the multiplication
+to first inputs in $U$, as in \path{lower_bound_eighteen.tex}. A set $L$ of labels
+is \emph{local} for a subspace if every label outside $L$ vanishes on it.
+
+As in \path{null_radical_schur_obstruction.tex}, for a set $L$ of labels let
+$B_L(y):=(\beta_t(y))_{t\in L}$ and $C_L(u):=\sum_{t\in L}u_t\gamma_t$. If $L$ is
+local for a vector $w$ of nonzero norm, then $L_w=C_LD_{\alpha(w)}B_L$ is
+invertible, so $B_L$ is injective and $C_L$ is surjective; equivalently, the
+second coefficients on $L$ have no common kernel and the third coefficients on
+$L$ span $\Oc$. A label $j\in L$ has a \emph{sparse second input} relative to
+$L$ if some $y$ satisfies $\beta_j(y)=1$ and $\beta_t(y)=0$ for
+$t\in L\setminus\{j\}$, and a \emph{sparse third input} if some linear form
+$\zeta$ satisfies $\zeta(\gamma_j)=1$ and $\zeta(\gamma_t)=0$ for
+$t\in L\setminus\{j\}$.
+
+The three families play symmetric roles. The trilinear form
+$(x,y,\zeta)\mapsto\zeta(xy)$ is invariant, up to norm-preserving linear changes
+of coordinates in each argument, under the cyclic permutation of its
+arguments, and this turns a decomposition into another one whose first family
+is the second or the third family of the original, transported by these
+coordinate changes. Statements about first coefficients of every decomposition
+of length $18$ therefore hold for each family; for instance, a subspace of
+second inputs of dimension two is nonzero on at least eight second
+coefficients. In Lean these transfers are \lean{zorn\_second\_mode\_as\_first} and
+\lean{zorn\_third\_mode\_as\_first} in \lean{LowerBound/FiveCircuitModes.lean}.
+
+\begin{lemma}
+\label{lem:supports}
+Let $U$ be a subspace of first inputs.
+\begin{enumerate}
+\item If $\dim U\ge2$, then $s(U)\ge8$.
+\item If $U$ is polar-zero, contains a vector of nonzero norm, and has
+dimension $d\ge2$, then $s(U)\ge d+10$.
+\item If $U$ contains a vector of nonzero norm and has dimension $d\ge3$, then
+$s(U)\ge d+9$.
+\item If $\dim U\ge3$, then $s(U)\ge12$; if $\dim U\ge4$, then $s(U)\ge13$; if
+$\dim U\ge5$, then $s(U)\ge14$.
+\item If $U$ is totally singular of dimension four, then $s(U)\ge14$.
+\item Any eleven coefficients of one family span at least seven dimensions.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts (1) to (3) are the restriction bounds of \path{lower_bound_eighteen.tex},
+combined with $\rk(T_U)\le s(U)$; for (2) with $d=2$, the norm on $U$ is the
+square of a nonzero linear form, since it is additive on a polar-zero space, so
+$U$ is spanned by a vector of nonzero norm and an orthogonal nonzero null
+vector. For (4), a subspace of dimension three or more either contains a vector
+of nonzero norm, and (3) applies, or contains a totally singular three-space,
+and the bound on totally singular three-spaces gives twelve. If $U$ is
+totally singular of dimension four, the bound on totally singular four-spaces
+gives $s(U)\ge14$, which is (5) and the remaining case of (4). A subspace of dimension five or more contains a
+vector of nonzero norm, since totally singular subspaces have dimension at
+most four. For (6), if eleven first coefficients spanned at most six
+dimensions, their common kernel would have dimension at least two and support
+at most seven, against (1); the other families follow by the symmetry of the
+modes.
+\end{proof}
+
+In Lean these are \lean{four\_circuit\_polar\_zero\_nonnull\_support\_lower},
+\lean{four\_circuit\_three\_space\_support\_lower},
+\lean{four\_circuit\_four\_space\_support\_lower},
+\lean{four\_circuit\_singular\_four\_support\_lower}, and
+\lean{four\_circuit\_five\_space\_support\_lower} in
+\lean{LowerBound/FourCircuitGeometry.lean}, and
+\lean{zorn\_eleven\_labels\_span\_at\_least\_seven} in
+\lean{LowerBound/SingularThreeGaleConciseness.lean}.
+
+\begin{lemma}
+\label{lem:capacity}
+Any three first coefficients are linearly independent. If four first
+coefficients span a three-dimensional space, then their normals are pairwise
+orthogonal.
+\end{lemma}
+
+\begin{proof}
+Both parts produce a regular four-space $H$ on which five first coefficients
+vanish, which is impossible, since then $\rk(T_H)\le13$, while
+$\rk(T_H)\ge14$ by the bound for regular four-spaces in
+\path{lower_bound_eighteen.tex}. The construction uses
+that the projections of the normals to the orthogonal complement $Q^\perp$ of a
+regular subspace $Q$ span $Q^\perp$, on which $B$ is nondegenerate, so some two of
+them pair nontrivially, and that a sum of two orthogonal regular planes is
+regular.
+
+Let $N_3$ be the span of the normals of three labels, and suppose that
+$\dim N_3\le2$. If $N_3$ is a regular plane, choose two labels whose normals
+project to $N_3^\perp$ with nonzero pairing; their projections span a regular
+plane $\Pi$, and $H:=(N_3\oplus\Pi)^\perp$ is killed by the five labels. If $N_3$
+is a polar-zero plane spanned by $n_1$ and $n_2$, choose a label $a$ with
+$B(n_a,n_1)\ne0$, so that $\Pi_1:=\spn(n_1,n_a)$ is regular and does not contain
+$n_2$; the projection $n_2'$ of $n_2$ to $\Pi_1^\perp$ is nonzero, and a label $b$
+whose normal projects to a vector pairing nontrivially with $n_2'$ gives a
+regular plane $\Pi_2\subseteq\Pi_1^\perp$ containing $n_2'$. Then
+$H:=(\Pi_1\oplus\Pi_2)^\perp$ is killed by the three labels and by $a$ and $b$,
+which are different from them and from each other because their normals pair
+differently with $n_1$ and $n_2'$. If $\dim N_3\le1$, choose a nonzero $n$ with
+$N_3\subseteq kn$, a label $a$ with $B(n_a,n)\ne0$, and two labels whose
+normals project to $\spn(n,n_a)^\perp$ with nonzero pairing; this gives a
+regular four-space killed by six labels.
+
+For the second part, let $N_4$ be the span of the four normals. If $B$ does not
+vanish on $N_4$, it has rank two there, so $N_4=\Pi_1\oplus kn_0$ with $\Pi_1$ a
+regular plane and $n_0\ne0$ orthogonal to $N_4$. Choose a label $a$ with
+$B(n_a,n_0)\ne0$; it lies outside the four, and the projection $n_a'$ of $n_a$ to
+$\Pi_1^\perp$ satisfies $B(n_a',n_0)\ne0$. Then $H:=(\Pi_1\oplus\spn(n_0,n_a'))^\perp$
+is killed by the four labels and by $a$.
+\end{proof}
+
+These are \lean{zorn\_first\_labels\_through\_three\_independent} and
+\lean{zorn\_four\_label\_rank\_three\_normals\_polar\_zero} in
+\lean{LowerBound/SmallCircuitCapacity.lean}.
+
+\section{Opposing ranks on a totally singular three-space}
+\label{sec:concise}
+
+\begin{lemma}
+\label{lem:concise}
+Let $W$ be a totally singular three-space with $s(W)=12$, and let $L$ be its
+support. Then the second coefficients on $L$ have a nonzero common kernel, or
+the third coefficients on $L$ span a space of dimension at most seven.
+\end{lemma}
+
+\begin{proof}
+Suppose, to the contrary, that $B:=B_L$ is injective and $C:=C_L$ is surjective,
+so that $\ker C$ has dimension four.
+
+By the transport lemma of \path{lower_bound_eighteen.tex}, a product of
+reflections maps the totally singular three-space
+$W_0:=\{(a,(u_1,u_2,0),0,0)\}$ onto $W$. An even product of reflections is the
+first component $f$ of an autotopy $(f,g,h)$, and composing the decomposition
+with $(f,g,h)$ gives a decomposition with the same first coefficients pulled
+back to $W_0$, with $B_L$ and $C_L$ composed with invertible maps. A single
+reflection is conjugation followed by such a map, and conjugation of the first
+input, combined with the identity $B(xy,z)=B(y,\cj xz)$, exchanges the second
+and third families, replacing $B_L$ by the transpose of $C_L$ and conversely.
+The hypothesis that $B_L$ is injective and $C_L$ surjective is preserved by
+both operations, so we may assume $W=W_0$.
+
+Group the labels of $L$ according to the line spanned by the restriction of
+$\alpha_t$ to $W$, which is nonzero for $t\in L$. Rescaling $\alpha_t$ and $\beta_t$
+by inverse nonzero factors, which multiplies $B$ by an invertible diagonal
+matrix, we may assume that the labels of one group $g$ have the same
+restriction $a_g$ to $W$, and the forms $a_g$ of different groups are not
+proportional. For a group $g$ write $k^g\subseteq k^L$ for the coordinate
+subspace of its labels and $\pi_g$ for the coordinate projection onto it.
+
+First, for each group $g$,
+\begin{equation}
+\label{eq:group-rank}
+\dim\pi_g(\ker C)=\dim(\im B\cap k^g)\,.
+\end{equation}
+To see this, choose a nonzero $x_g\in W$ with $a_g(x_g)=0$ and
+$a_{g'}(x_g)\ne0$ for $g'\ne g$, which exists because the other forms restrict to
+nonzero forms on the plane $\ker a_g$, and choose $y_g\in W$ with $a_g(y_g)\ne0$.
+Write $D:=D_{\alpha(x_g)}$, which vanishes exactly on $k^g$, and $E:=D_{\alpha(y_g)}$,
+which is invertible on $k^g$. If $Bv\in k^g$, then $L_{x_g}v=CDBv=0$, and since
+$B(x_g,y_g)=0$, the polarized identity \eqref{eq:identities} gives
+$\cj{x_g}(y_gv)=0$, so $y_gv\in\ker L_{\cj{x_g}}=\im L_{x_g}$, say
+$y_gv=x_gv'$. Then $EBv-DBv'\in\ker C$, and its projection to $k^g$ is $EBv$.
+This shows $E(\im B\cap k^g)\subseteq\pi_g(\ker C)$. Conversely, the kernel of
+$\pi_g$ on $\ker C$ contains $DB(\ker L_{x_g})$, which has dimension
+$4-\dim(\im B\cap k^g)$ because $B^{-1}(k^g)\subseteq\ker L_{x_g}$ is the kernel of
+$DB$ on the four-dimensional space $\ker L_{x_g}$. Hence
+$\dim\pi_g(\ker C)\le\dim(\im B\cap k^g)$, which proves \eqref{eq:group-rank}.
+Let $\Gamma\subseteq k^L$ be the space of vectors orthogonal to $\im B$ for the
+coordinate dot product, which represents the linear forms vanishing on
+$\im B$. A vector of $k^g$ is orthogonal to $\pi_g(\Gamma)$ exactly when it lies in
+$\im B$, so $\dim\pi_g(\Gamma)=|g|-\dim(\im B\cap k^g)$, and summing over the
+groups,
+\begin{equation}
+\label{eq:group-sum}
+\sum_g\bigl(\dim\pi_g(\ker C)+\dim\pi_g(\Gamma)\bigr)=12\,.
+\end{equation}
+
+Next, let $x\in W$ be a vector at which every label of $L$ is active. If
+$v\in\ker L_x$, then $D_{\alpha(x)}Bv\in\ker C$, and dividing by the weight of each
+group gives $Bv=\sum_ga_g(x)^{-1}\pi_g(D_{\alpha(x)}Bv)$, which lies in
+$\bigoplus_g\pi_g(\ker C)$. Since $B$ is injective, the kernels $\ker L_x$ for all
+such $x$ span a space of dimension at most $\sum_g\dim\pi_g(\ker C)$. In the same
+way, if a linear form $\zeta$ vanishes on $L_x(\Oc)$, then
+$\sum_t\alpha_t(x)\beta_t(v)\zeta(\gamma_t)=0$ for all $v$, so the vector
+$D_{\alpha(x)}(\zeta(\gamma_t))_{t\in L}$ lies in $\Gamma$, and dividing by the weights
+of the groups shows that $(\zeta(\gamma_t))_{t\in L}$ lies in
+$\bigoplus_g\pi_g(\Gamma)$, and since $C$ is surjective, these forms span a space
+of dimension at most $\sum_g\dim\pi_g(\Gamma)$.
+
+Finally, a direct computation on $W_0$ bounds both spans from below. For
+$x=(a,(u_1,u_2,0),0,0)$ with $a\ne0$, the product formula shows that $\ker L_x$
+consists of the $(c,X,Y,d)$ with $X=a^{-1}d\,(u_1,u_2,0)$ and
+$c=a^{-1}(u_1Y_1+u_2Y_2)$, and that $L_x(\Oc)$ consists of the vectors
+$(r,w,a^{-1}(u\times w),0)$ with $u=(u_1,u_2,0)$. As $x$ ranges over the vectors
+at which all labels are active, which span $W_0$, the kernels span the
+seven-dimensional space of vectors with $X_3=0$, and the linear forms
+vanishing on the images span a seven-dimensional space as well. Together
+with \eqref{eq:group-sum} this gives $7+7\le12$, a contradiction.
+\end{proof}
+
+This is \lean{zorn\_twelve\_label\_singular\_three\_one\_opposing\_rank\_at\_most\_seven}
+in \lean{LowerBound/SingularThreeGaleConciseness.lean}. The equality
+\eqref{eq:group-rank} is
+\lean{grouped\_gale\_projection\_equality\_of\_simple\_root\_at\_each\_group} and the
+bound on the spans of kernels is
+\lean{span\_of\_sliced\_kernels\_bounded\_by\_group\_projection\_ranks}, both in
+\lean{LowerBound/GaleGroupRankBounds.lean}, and the computation on $W_0$ is
+\lean{canonical\_singular\_three\_generic\_right\_kernel\_span} and
+\lean{canonical\_singular\_three\_generic\_output\_kernel\_span} in
+\lean{LowerBound/SingularThreeGenericKernels.lean}.
+
+In the applications, $L$ is contained in a larger set $L^+$ of labels local for
+a space containing a vector of nonzero norm, so that $B_{L^+}$ is injective and
+$C_{L^+}$ is surjective. If $L^+=L\cup\{j\}$, a nonzero $y$ killed by the second
+coefficients on $L$ then satisfies $\beta_j(y)\ne0$, and after scaling it is a
+sparse second input of $j$ relative to $L^+$; the same holds on the third side.
+
+\section{One inactive label}
+\label{sec:one-inactive}
+
+\begin{lemma}
+\label{lem:one-inactive}
+Let $W$ be a subspace on which $B$ is not identically zero, let $L$ be a set of
+thirteen labels local for $W$, and let $x\in W$ be a nonzero null vector
+orthogonal to $W$. Suppose that exactly one label $j$ of $L$ is inactive at $x$,
+and that $j$ is nonzero somewhere on $W$. Then $j$ has neither a sparse second
+input nor a sparse third input relative to $L$.
+\end{lemma}
+
+\begin{proof}
+By the thirteen-label case of the bound with cancelling residues in
+\path{null_radical_schur_obstruction.tex}, it
+suffices to find a hyperbolic pair $p,q$ in $W$ at which $j$ does not vanish
+identically. Let $p,q$ be any hyperbolic pair in $W$, and suppose that
+$\alpha_j(p)=\alpha_j(q)=0$. Since $W$ is the sum of $\spn(p,q)$ and its orthogonal
+complement in $W$, there is $w_0$ in that complement with $\alpha_j(w_0)\ne0$. Then
+$p':=p+w_0+N(w_0)q$ is null, since
+$N(p')=N(w_0)+N(w_0)B(p,q)=0$, it satisfies $B(p',q)=1$, and
+$\alpha_j(p')=\alpha_j(w_0)\ne0$. Both vectors are orthogonal to $x$.
+\end{proof}
+
+In Lean this is \lean{four\_circuit\_thirteen\_label\_one\_inactive\_impossible} in
+\lean{LowerBound/FourCircuitRadicalObstructions.lean}, applied with the
+hyperbolic pair supplied by the context. In the setting of
+Corollary~\ref{cor:five}, the label $j$ has a sparse input on one side only,
+and the formalization uses instead the bound on labels at a null radical input in
+\path{null_radical_schur_obstruction.tex}, through
+\lean{zorn\_radical\_label\_count} and \lean{zorn\_radical\_label\_count\_C}: if
+$j$ has no sparse third input, then $\gamma_j$ lies in the span of the other third
+coefficients on $L$, which therefore span $\Oc$, and that theorem gives
+$4-1\le2(13-12)$, which is false.
+
+\section{The annihilator of four dependent coefficients}
+\label{sec:annihilator}
+
+From now until Section~\ref{sec:groups}, $S$ is a set of four labels whose first
+coefficients are linearly dependent, $W:=K(S)$, and $R$ is the span of the
+normals of $S$. For a label $t\notin S$ put $K_t:=K(S\cup\{t\})$.
+
+\begin{lemma}
+\label{lem:annihilator}
+The first coefficients of $S$ span a space of dimension three. The space $W$
+has dimension five, its support consists of the fourteen labels outside $S$,
+and $B$ is not identically zero on $W$. The space $R$ has dimension three, lies
+in $W$, and is orthogonal to $W$. If $T$ is a set of at most three labels
+outside $S$, then $\dim K(S\cup T)=5-|T|$, and if $|T|\le2$, the support of
+$K(S\cup T)$ consists of the labels outside $S\cup T$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:capacity} the span has dimension three, so $\dim W=5$ and
+$\dim R=3$, and the normals of $S$ are pairwise orthogonal, so $R\subseteq R^\perp=W$.
+By Lemma~\ref{lem:supports}(4), $s(W)\ge14$, so every label outside $S$ is
+nonzero on $W$. Since $W$ has dimension five, it is not polar-zero. If
+$|T|=2$ and $\dim K(S\cup T)\ge4$, then $s(K(S\cup T))\ge13$ by
+Lemma~\ref{lem:supports}(4), while only twelve labels remain; if $|T|=3$ and
+$\dim K(S\cup T)\ge3$, then twelve labels would be needed and eleven remain.
+The statement on supports follows in the same way from
+Lemma~\ref{lem:supports}(4).
+\end{proof}
+
+These are \lean{four\_circuit\_rank\_eq\_three},
+\lean{four\_circuit\_annihilator\_support}, \lean{four\_circuit\_radical},
+\lean{four\_circuit\_extended\_annihilator\_finrank}, and
+\lean{four\_circuit\_extended\_annihilator\_support} in
+\lean{LowerBound/FourCircuitGeometry.lean}, and
+\lean{four\_circuit\_radical\_facts} in \lean{LowerBound/FourCircuitSlices.lean}.
+
+\begin{lemma}
+\label{lem:quadratic}
+Let $V\subseteq W$ be a subspace.
+\begin{enumerate}
+\item If $\dim(V+R)\le4$, then $V$ is polar-zero.
+\item If $V+R=W$, then $V$ contains a hyperbolic pair and a vector of nonzero
+norm.
+\item If $R$ is totally singular, then no three null vectors of $W$ have
+pairwise nonzero polar pairings.
+\item If $R$ is not totally singular, then the null vectors of $R$ form a plane
+$R_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), $V+R$ is $R$ plus at most one further line, $R$ is orthogonal to $W$,
+and $B$ is alternating. For (2), if $V$ were polar-zero, so would be $V+R=W$.
+For (3), let $e_1,e_2$ be a hyperbolic pair in $W$; then $W=R\oplus\spn(e_1,e_2)$,
+and $N(r+ae_1+be_2)=ab$. Each of three null vectors has $a=0$ or $b=0$, so two of
+them have the same vanishing coordinate, and their pairing $a_1b_2+a_2b_1$
+vanishes. Part (4) holds because $N$ is additive on the polar-zero space $R$, so that it
+is the square of a nonzero linear form on $R$, whose kernel $R_0$ consists of
+the null vectors of $R$.
+\end{proof}
+
+These are \lean{four\_circuit\_polar\_zero\_of\_sup\_le},
+\lean{four\_circuit\_exists\_null\_pair\_of\_sup},
+\lean{four\_circuit\_three\_nulls\_some\_orthogonal}, and
+\lean{four\_circuit\_null\_radical\_exists} in
+\lean{LowerBound/FourCircuitHyperbolic.lean}.
+
+\begin{lemma}
+\label{lem:slices}
+Let $t$ be a label outside $S$.
+\begin{enumerate}
+\item The form $\alpha_t$ does not vanish on $R$. Hence $K_t$ has dimension four,
+$K_t+R=W$, and $R\cap K_t$ is a plane.
+\item Let $L_t$ be the set of the thirteen labels outside $S\cup\{t\}$, and
+let $x\in R\cap K_t$ be nonzero and null. Then $x$ is inactive on some label of
+$L_t$. If $x$ is inactive on exactly one label $j$ of $L_t$, then $j$ has neither
+a sparse second nor a sparse third input relative to $L_t$.
+\item Let $T$ be a set of two labels outside $S$ such that $K(S\cup T)$ is
+polar-zero. Then $K(S\cup T)$ is a totally singular three-space with support
+the twelve labels outside $S\cup T$, and there is a nonzero second input killed
+by the second coefficients of these twelve labels, or a nonzero third input
+killed by their third coefficients.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), if $\alpha_t$ vanished on $R$, then $K_t\supseteq R$ and $K_t$ would be
+polar-zero by Lemma~\ref{lem:quadratic}(1), of dimension four, with support of
+thirteen labels; this contradicts Lemma~\ref{lem:supports}(2) if $K_t$ contains a
+vector of nonzero norm, and Lemma~\ref{lem:supports}(5) if it is totally
+singular. The rest follows from Lemma~\ref{lem:annihilator}.
+
+For (2), $L_t$ is the support of $K_t$ by Lemma~\ref{lem:annihilator}, $B$ is not
+identically zero on $K_t$ by (1) and Lemma~\ref{lem:quadratic}(2), and $x$ is
+orthogonal to $K_t$ because $R$ is orthogonal to $W$. The bound on labels at a
+null radical input in \path{null_radical_schur_obstruction.tex}, which requires
+fourteen labels when all are active, gives the first statement and
+Lemma~\ref{lem:one-inactive} the second.
+
+For (3), $K(S\cup T)$ has dimension three and support the twelve labels outside
+$S\cup T$ by Lemma~\ref{lem:annihilator}. If it contained a vector of nonzero
+norm, Lemma~\ref{lem:supports}(2) would require thirteen labels. So it is
+totally singular, and Lemma~\ref{lem:concise} gives the input.
+\end{proof}
+
+These are \lean{four\_circuit\_label\_nonzero\_on\_radical},
+\lean{four\_circuit\_single\_kernel\_facts},
+\lean{four\_circuit\_single\_kernel\_all\_active\_impossible},
+\lean{four\_circuit\_single\_kernel\_one\_inactive\_impossible}, and
+\lean{four\_circuit\_pair\_kernel\_sparse\_input} in
+\lean{LowerBound/FourCircuitSlices.lean}. In (3), the input is a sparse input
+relative to the thirteen labels of $L_t$ for each $t\in T$, by the remark after
+Lemma~\ref{lem:concise} applied to $K_t$.
+
+\section{Totally singular radical}
+\label{sec:singular}
+
+\begin{proposition}
+\label{prop:singular-radical}
+The space $R$ is not totally singular.
+\end{proposition}
+
+\begin{proof}
+Suppose that $R$ is totally singular. Fix a label $t\notin S$, let $P:=R\cap K_t$,
+a plane by Lemma~\ref{lem:slices}(1), and let $G$ be the set of labels outside
+$S$ that vanish on $P$, which contains $t$. Choose $x\in P$ at which every label
+outside $S\cup G$ is active. It is nonzero, because some label is nonzero on the
+plane $P$ and every such label lies outside $S\cup G$, it is null, and it lies in
+$R\cap K_t$.
+
+If $G=\{t\}$, then $x$ is active on all labels of $L_t$, against
+Lemma~\ref{lem:slices}(2). If $G=\{t,s\}$, the three-space $U_{ts}:=K(S\cup\{t,s\})$
+contains $P$, so $\dim(U_{ts}+R)\le4$ and $U_{ts}$ is polar-zero by
+Lemma~\ref{lem:quadratic}(1). By Lemma~\ref{lem:slices}(3), some nonzero input
+is killed by the coefficients on the twelve labels outside $S\cup\{t,s\}$, so $s$
+has a sparse input relative to $L_t$, and it is the only label of $L_t$
+inactive at $x$. This contradicts Lemma~\ref{lem:slices}(2).
+
+Suppose finally that $G$ contains three labels $t$, $s$, and $s'$. The
+three-spaces $U_{ts}$, $U_{ts'}$, and $U_{ss'}$, defined as above, contain $P$, so
+they are polar-zero and, by Lemma~\ref{lem:slices}(3), totally singular. The
+form $\alpha_{s'}$ does not vanish on $U_{ts}$, since three labels outside $S$ cut
+out a plane by Lemma~\ref{lem:annihilator}, so there is $e_1\in U_{ts}$ with
+$\alpha_{s'}(e_1)\ne0$; similarly there are $e_2\in U_{ts'}$ with $\alpha_s(e_2)\ne0$ and
+$e_3\in U_{ss'}$ with $\alpha_t(e_3)\ne0$. All three are null. Suppose that $e_1$ and
+$e_2$ are orthogonal. Then $P+ke_1+ke_2$ is totally singular, because $P\subseteq R$
+is orthogonal to $W$, and it has dimension four, because $\alpha_s$ vanishes on $P$
+but not at $e_2$, while $\alpha_{s'}$ vanishes on $P+ke_2$ but not at $e_1$. It lies in $K_t$, so it equals
+$K_t$, and then $K_t$ is a totally singular four-space with thirteen labels in
+its support, against Lemma~\ref{lem:supports}(5). The pairs $e_1,e_3$ and
+$e_2,e_3$ are treated in the same way inside $K_s$ and $K_{s'}$. So the three null
+vectors have pairwise nonzero pairings, which Lemma~\ref{lem:quadratic}(3)
+excludes.
+\end{proof}
+
+This is \lean{four\_circuit\_singular\_radical\_impossible}, with the last case
+\lean{four\_circuit\_singular\_radical\_orthogonal\_nulls\_impossible}, in
+\lean{LowerBound/FourCircuitSingularRadical.lean}.
+
+\section{Central labels}
+\label{sec:central}
+
+From now on $R$ is not totally singular, and $R_0$ is the plane of null vectors
+of $R$ of Lemma~\ref{lem:quadratic}(4). A label $t\notin S$ is \emph{central}
+if $\alpha_t$ vanishes on $R_0$, as in the section on central labels of
+\path{null_radical_schur_obstruction.tex}; since $R\cap K_t$ is a plane, this
+means $R\cap K_t=R_0$.
+
+\begin{theorem}
+\label{thm:central}
+If $R$ is not totally singular, then no label is central.
+\end{theorem}
+
+\begin{proof}
+For two central labels $i\ne j$, the three-space $K(S\cup\{i,j\})$ contains $R_0$,
+so $\dim(K(S\cup\{i,j\})+R)\le4$, the three-space is polar-zero by
+Lemma~\ref{lem:quadratic}(1), and Lemma~\ref{lem:slices}(3) gives a nonzero
+second or third input killed by the coefficients of the twelve labels outside
+$S\cup\{i,j\}$; call it an input of the pair $\{i,j\}$, of the second or third
+kind.
+
+Two pairs $\{i,j\}$ and $\{i,j'\}$ sharing a label cannot have inputs $y$ and
+$y'$ of the same kind. Indeed, both inputs are killed by the coefficients of the
+eleven labels outside $S\cup\{i,j,j'\}$, which span at least seven dimensions by
+Lemma~\ref{lem:supports}(6), so $y'$ is a multiple of $y$. Then $y$ is killed by
+the coefficients of all thirteen labels outside $S\cup\{i\}$, which have no
+common kernel because they are local for $K_i$, and $K_i$ contains a vector of
+nonzero norm by Lemmas~\ref{lem:slices}(1) and~\ref{lem:quadratic}(2). Hence
+$y=0$. With three central labels, two of the three pairs among them have inputs
+of the same kind and share a label, which is impossible.
+
+Suppose that there are exactly two central labels $i$ and $j$. Choose $x\in R_0$
+at which every label outside $S\cup\{i,j\}$ is active, which is possible because
+these labels are not central. Then $x$ is a nonzero null vector of $R\cap K_i$,
+and $j$ is the only label of $L_i$ inactive at $x$. The input of the pair
+$\{i,j\}$ is killed by the coefficients of the labels of $L_i\setminus\{j\}$ and
+is therefore a sparse input of $j$ relative to $L_i$, which
+Lemma~\ref{lem:slices}(2) excludes.
+
+Exactly one central label is excluded by the corollary on central labels in
+\path{null_radical_schur_obstruction.tex}, applied to $W$, the fourteen labels
+outside $S$, and $R$, since no label vanishes on $R$ by Lemma~\ref{lem:slices}(1).
+\end{proof}
+
+In Lean the three cases are \lean{four\_circuit\_three\_central\_impossible},
+\lean{four\_circuit\_two\_central\_impossible}, and
+\lean{four\_circuit\_one\_central\_impossible} in
+\lean{LowerBound/FourCircuitCentral.lean}, with
+\lean{four\_circuit\_central\_pair\_sparse\_input} and
+\lean{four\_circuit\_sparse\_inputs\_sharing\_label} for the inputs of pairs.
+
+\section{The case without central labels}
+\label{sec:groups}
+
+Suppose in this section that $R$ is not totally singular and that no label is
+central. For a nonzero $z\in R_0$, the \emph{group} of $z$ is the set of labels
+outside $S$ that vanish at $z$. Each label $t\notin S$ restricts to a nonzero
+form on the plane $R_0$, so it lies in the group of exactly one line of $R_0$,
+the kernel of that form; in particular, groups of nonproportional vectors are
+disjoint.
+
+\begin{lemma}
+\label{lem:group-frame}
+Let $z\in R_0$ be nonzero and let $A\ne A'$ be labels in the group of $z$. Then
+$V:=K(S\cup\{A,A'\})$ is spanned by $z$ and a hyperbolic pair $p,q$ orthogonal
+to $z$, and every label outside $S\cup\{A,A'\}$ that vanishes at $z$ vanishes at
+$p$ or at $q$.
+\end{lemma}
+
+\begin{proof}
+The three-space $V$ contains $z$. If $V\cap R$ had dimension two, then $V$ would
+be polar-zero by Lemma~\ref{lem:quadratic}(1), hence totally singular by
+Lemma~\ref{lem:slices}(3), and $V\cap R$ would be a totally singular plane in $R$,
+that is, $R_0$, so that $A$ would be central. Hence $V\cap R=kz$ and $V+R=W$, and
+$V$ contains a hyperbolic pair $p,q$ by Lemma~\ref{lem:quadratic}(2). It is
+orthogonal to $z$, so $z$, $p$, and $q$ are independent and span $V$. If a label
+$C\notin S\cup\{A,A'\}$ vanished at $z$ but at neither $p$ nor $q$, the vector
+$w:=\alpha_C(q)p+\alpha_C(p)q$ would satisfy $\alpha_C(w)=0$ and
+$N(w)=\alpha_C(p)\alpha_C(q)\ne0$, and the polar-zero plane $\spn(z,w)$ would have
+support of at most eleven labels, against Lemma~\ref{lem:supports}(2).
+\end{proof}
+
+This is \lean{four\_circuit\_group\_pair\_frame} in
+\lean{LowerBound/FourCircuitGroups.lean}; its last statement is
+\lean{zorn\_reducible\_radical\_exception\_is\_pure} in
+\lean{LowerBound/ReducibleCircuitRadical.lean}.
+
+\begin{lemma}
+\label{lem:group-size}
+Every group with at least two labels has at least five and at most six
+labels.
+\end{lemma}
+
+\begin{proof}
+Let $A\ne A'$ lie in the group of $z$, and let $V$, $p$, and $q$ be as in
+Lemma~\ref{lem:group-frame}. The set $L$ of the twelve labels outside
+$S\cup\{A,A'\}$ is local for $V$ and is its support by
+Lemma~\ref{lem:annihilator}, so no label of $L$ vanishes at all three of $z$,
+$p$, and $q$, and every label of $L$ vanishing at $z$ vanishes at $p$ or at $q$.
+The twelve-label threshold in \path{null_radical_schur_obstruction.tex} shows
+that at least three labels of $L$ vanish at $z$, so the group has at least five
+labels.
+
+For the upper bound, say that labels are \emph{independent modulo $S$} if the
+common kernel of their first coefficients in $W$ has the dimension $5$ minus
+their number; by Lemma~\ref{lem:annihilator} any three labels outside $S$ are.
+Two facts about labels $X$, $Y$, $Z$, $Z'$, and $E$ in the group of $z$ are
+needed. First, if $X$, $Y$, $Z$, $Z'$, and $E$ are labels of the
+group of $z$ with $X,Y,Z,Z'$ independent modulo $S$, then $E$ cannot vanish on
+both $K(S\cup\{X,Y,Z\})$ and $K(S\cup\{X,Y,Z'\})$: these are two different planes
+in the three-space $K(S\cup\{X,Y\})$, so $E$ would vanish on that three-space,
+and $X$, $Y$, $E$ would not be independent modulo $S$. Second, with the same
+labels, $E$ vanishes on $K(S\cup\{X,Y,Z\})$ or on $K(S\cup\{X,Y,Z'\})$. Indeed,
+by Lemma~\ref{lem:group-frame} applied to $X$ and $Y$, each of $Z$, $Z'$, and $E$
+vanishes at $z$ and at one of $p$ and $q$, and not at both, since it would then
+vanish on $K(S\cup\{X,Y\})$. So the kernels of $Z$, $Z'$, and $E$ in
+$K(S\cup\{X,Y\})$ are among the two planes $\spn(z,p)$ and $\spn(z,q)$, and those
+of $Z$ and $Z'$ are different because $X,Y,Z,Z'$ are independent modulo $S$.
+
+Now let the group have at least five labels, and choose three of them, $A$,
+$A'$, and $A''$. If every label of the group vanishes on the plane
+$K(S\cup\{A,A',A''\})$, then this plane is killed by $S$ and the whole group, and
+Lemma~\ref{lem:supports}(1) shows that at most six labels lie in the group.
+Otherwise some label $D$ of the group does not vanish on this plane, so that
+$A,A',A'',D$ are independent modulo $S$, and the group has a fifth label $E$. By
+the second fact applied to $A,A'$ with $A'',D$ and to $A'',D$ with $A,A'$, the
+label $E$ vanishes on one of $K(S\cup\{A,A',A''\})$ and $K(S\cup\{A,A',D\})$ and on
+one of $K(S\cup\{A'',D,A\})$ and $K(S\cup\{A'',D,A'\})$. In each of the four cases
+the two planes share two of the four labels, which the first fact excludes.
+\end{proof}
+
+The lower bound is \lean{four\_circuit\_group\_active\_le\_nine} in
+\lean{LowerBound/FourCircuitGroups.lean}, and the upper bound is
+\lean{four\_circuit\_group\_card\_le\_six} in
+\lean{LowerBound/FourCircuitGroupCount.lean}, with the two facts
+\lean{four\_circuit\_two\_triples\_impossible} and
+\lean{four\_circuit\_group\_secant}.
+
+\begin{theorem}
+\label{thm:groups}
+If $R$ is not totally singular, then some label is central.
+\end{theorem}
+
+\begin{proof}
+Suppose that no label is central. For a label $t\notin S$, let $z_t\in R_0$ span
+the kernel of $\alpha_t$ on $R_0$. If the group of $z_t$ were $\{t\}$, then $z_t$
+would be a nonzero null vector of $R\cap K_t$ active on every label of $L_t$,
+against Lemma~\ref{lem:slices}(2). So every group that contains a label has
+between five and six labels by Lemma~\ref{lem:group-size}, and these groups
+partition the fourteen labels outside $S$. But fourteen is not a sum of fives
+and sixes.
+\end{proof}
+
+This is \lean{four\_circuit\_no\_central\_impossible} in
+\lean{LowerBound/FourCircuitGroupCount.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+If four first coefficients were dependent, their radical $R$ would not be
+totally singular by Proposition~\ref{prop:singular-radical}, and
+Theorems~\ref{thm:central} and~\ref{thm:groups} would contradict each other.
+\end{proof}
+
+\section{Five dependent coefficients}
+\label{sec:five}
+
+The results of this section are the starting point of
+\path{five_circuit_compression.tex}. A \emph{half} of a four-space $W$ of polar
+rank two with totally singular radical $R$ is one of the two totally singular
+three-spaces of $W$ containing $R$; if $u,v$ is a hyperbolic pair in $W$, the
+halves are $T_u:=R+ku$ and $T_v:=R+kv$, because $N(r+au+bv)=ab$ for $r\in R$.
+
+\begin{corollary}
+\label{cor:five}
+Let $E$ be a set of five labels whose first coefficients are linearly
+dependent, and let $W:=K(E)$.
+\begin{enumerate}
+\item The first coefficients of $E$ span a four-dimensional space, $W$ has
+dimension four, and its support consists of the thirteen labels outside $E$.
+\item The space $W$ contains a hyperbolic pair $u,v$, and the space $R$ of
+vectors of $W$ orthogonal to $u$ and $v$ is a plane orthogonal to all of $W$.
+\item Suppose that $R$ is totally singular. Then exactly two labels $e_1$ and
+$e_2$ outside $E$ vanish on $R$, and they vanish on different halves of $W$.
+After exchanging their names, there are a second input $y$ with
+$\beta_{e_1}(y)=1$ and $\beta_t(y)=0$ for $t\notin E\cup\{e_1\}$, and a third input
+$\zeta$ with $\zeta(\gamma_{e_2})=1$ and $\zeta(\gamma_t)=0$ for $t\notin E\cup\{e_2\}$, and
+$\zeta(xy)=0$ for every $x\in\Oc$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For (1), if the five coefficients spanned at most three dimensions, $W$ would
+have dimension at least five and need fourteen labels by
+Lemma~\ref{lem:supports}(4), while only thirteen are nonzero on it. So $\dim W=4$,
+and $s(W)\ge13$ by the same lemma. Let $L$ be the set of the thirteen labels
+outside $E$; it is local for $W$.
+
+For (2), the polar form on $W$ has even rank. If it had rank four, $W$ would be
+regular and $\rk(T_W)\ge14$ by \path{lower_bound_eighteen.tex}. If it had rank
+zero, Lemma~\ref{lem:supports}(2) or~(5) would require fourteen labels. So it
+has rank two, $W$ contains a hyperbolic pair $u,v$, and $W$ is the orthogonal sum
+of the regular plane $\spn(u,v)$ and $R$, on which $B$ vanishes because its rank
+is two.
+
+For (3), assume that $R$ is totally singular, and note that $W$ contains vectors
+of nonzero norm, so $B_L$ is injective and $C_L$ is surjective. Some label of $L$
+vanishes on $R$, since otherwise some $x\in R$ would be active on all thirteen
+labels, against the bound on labels at a null radical input in
+\path{null_radical_schur_obstruction.tex}. A label $e\in L$ vanishing on $R$
+vanishes on a half: otherwise $\alpha_e(u)\alpha_e(v)\ne0$, and the kernel of $\alpha_e$
+in $W$ would be the polar-zero three-space spanned by $R$ and
+$w:=\alpha_e(v)u+\alpha_e(u)v$, with $N(w)\ne0$ and at most twelve labels in its
+support, against Lemma~\ref{lem:supports}(2). At most one label of $L$ vanishes
+on a given half, since otherwise the half would be a totally singular
+three-space with at most eleven labels in its support.
+
+Let $e$ vanish on the half $T$. Then the support of $T$ consists of the twelve
+labels of $L\setminus\{e\}$, and Lemma~\ref{lem:concise} with the remark after it
+gives a sparse second or third input of $e$ relative to $L$. It cannot have
+both: if $y$ and $\zeta$ were sparse inputs of $e$ on the two sides, then for $x\in R$
+the expansion of $xv$ over the labels of $L$ would give $xy=0$ and $\zeta(xv)=0$
+for all $v$, because $\alpha_e$ vanishes on $R$, so the lemma on totally singular planes in
+\path{null_radical_schur_obstruction.tex}, applied to the totally singular plane
+$R$, would give $\zeta(xy)=0$ for all $x$; but for $x\in W$ the same expansion gives
+$\zeta(xy)=\alpha_e(x)$, which is not identically zero on $W$.
+
+If only one label $e$ of $L$ vanished on $R$, a vector $x\in R$ at which all other
+labels of $L$ are active would contradict Lemma~\ref{lem:one-inactive}, since $e$
+has a sparse input. So there are exactly two such labels $e_1$ and $e_2$, one on
+each half. Their sparse inputs are of different kinds: two sparse second
+inputs would span a plane of second inputs on which only the seven labels of
+$E\cup\{e_1,e_2\}$ are nonzero, against Lemma~\ref{lem:supports}(1) for the
+second family, and similarly for the third family. Name them so that $e_1$ has
+the sparse second input $y$ and $e_2$ the sparse third input $\zeta$. For $x\in R$,
+the expansion over $L$ gives $xy=\alpha_{e_1}(x)\gamma_{e_1}=0$ and
+$\zeta(xv)=\alpha_{e_2}(x)\beta_{e_2}(v)=0$ for all $v$, so the lemma on totally singular planes in
+\path{null_radical_schur_obstruction.tex} gives $\zeta(xy)=0$ for every $x\in\Oc$.
+\end{proof}
+
+In Lean, (1) and (2) are \lean{five\_circuit\_annihilator\_basic} and
+\lean{five\_circuit\_polar\_rank\_two} in \lean{LowerBound/FiveCircuitBasic.lean},
+packaged as \lean{five\_frame\_exists} in \lean{LowerBound/FiveCircuitFrame.lean}.
+The steps of (3) are \lean{exists\_radical\_label}, \lean{radical\_label\_half},
+\lean{half\_unique}, \lean{half\_sparse}, and \lean{half\_not\_both} in
+\lean{LowerBound/FiveCircuitExceptional.lean}, and
+\lean{half\_exists\_of\_other} and \lean{two\_sparse\_same\_mode\_impossible} in
+\lean{LowerBound/FiveCircuitCorFive.lean}; the whole of (3) is
+\lean{cor\_five\_singular} there. The case in which $R$ is not totally singular
+is treated in \path{five_circuit_compression.tex}.
+
+\end{document}

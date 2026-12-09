@@ -1,0 +1,768 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{The cuspidal quartic of two common-factor sides}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+A regular ten-label flat whose two sides have common-factor type gives ten
+points of $k^4$, over an algebraically closed field $k$ of characteristic two,
+together with linear forms tied to the points by one parameter per label. This
+note shows that the ten points lie, at distinct parameters, on a rational quartic
+curve with a cusp, and that in suitable coordinates the curve is
+$\tau\mapsto(1+\kappa\tau,\tau^2,\tau^3,\tau^4)$ with no point at the cusp. It
+then deduces a normal form for the rank-one matrices of each side along this
+curve, with a quadratic polynomial common to the two sides.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $k$ be an algebraically closed field of characteristic two. In the proof that
+split octonion multiplication over $k$ has tensor rank $19$, the last
+configuration to be excluded is a regular ten-label flat of a decomposition of
+length $18$, with every six coefficients of each family independent, whose two
+sides both have common-factor type. The note
+\path{common_factor_diagonal_obstruction.tex} turns such a flat into parameter
+data: ten points $r_t\in k^4$, any four independent, and linear forms satisfying
+the identities (D1)--(D5) recalled in Section~\ref{sec:setting}. It also shows
+that these data are never coincident. This note proves that non-coincident
+parameter data lie on a cuspidal quartic in the following normal form.
+
+\begin{theorem}
+\label{thm:normal}
+Let parameter data be given that are not coincident. Then there are linearly
+independent covectors $c_1,c_2,c_3,c_4$ of $k^4$, a scalar $\kappa$, distinct
+nonzero scalars $\tau_1,\dots,\tau_{10}$, and scalars $\lambda_1,\dots,\lambda_{10}$
+such that
+\[
+\bigl(c_1(r_t),c_2(r_t),c_3(r_t),c_4(r_t)\bigr)=\lambda_t\,\bigl(1+\kappa\tau_t,\ \tau_t^2,\ \tau_t^3,\ \tau_t^4\bigr)
+\]
+for every label $t$.
+\end{theorem}
+
+Projectively, the ten points lie on the image of the quartic curve
+$\tau\mapsto(1+\kappa\tau,\tau^2,\tau^3,\tau^4)$, which has a cusp at $\tau=0$, at
+ten distinct parameters different from that of the cusp. Together with the two
+results of \path{common_factor_diagonal_obstruction.tex}, this gives the
+following theorem for the flat.
+
+\begin{theorem}
+\label{thm:quartic}
+Let a canonical regular ten-label flat of a decomposition of length $18$, with
+every six coefficients of each family linearly independent, have two sides of
+common-factor type. Then its square-root columns $r_t$ satisfy the conclusion of
+Theorem~\ref{thm:normal}.
+\end{theorem}
+
+Section~\ref{sec:sides} then reads the two sides along this curve, and shows that
+each side has the normal form of Theorem~\ref{thm:side}, with the same quadratic
+polynomial $1+\kappa X+\mu X^2$ on both sides. The note
+\path{six_label_dependence.tex} shows that two such normal forms contradict each
+other, which completes the exclusion of the regular ten-label flat.
+
+The proof of Theorem~\ref{thm:normal} is elementary. The three covectors that
+carry the parameter of a label have a cross product $\rho(\tau)$, a vector of
+polynomials of degree at most four, and a count of labels per base point shows
+that every label lies on $\rho$ and that $\rho$ is a quartic without base points
+(Section~\ref{sec:curve}). Along $\rho$, the splitting relations of the two sides
+and the Hodge quadric become polynomial identities, and an elimination shows that
+two of the pulled-back forms have a common root, possibly at infinity
+(Section~\ref{sec:identities}). At that root the derivative of $\rho$ is
+proportional to $\rho$, which is a cusp, and a dimension count identifies the
+pulled-back forms with the sections of the normal form (Section~\ref{sec:cusp}).
+The only geometric input is the independence of any four points; the
+characteristic enters through derivatives, since every square has zero
+derivative.
+
+In Lean, Theorem~\ref{thm:normal} is \lean{CuspCore.normal\_form} in
+\lean{LowerBound/CuspQuarticMain.lean}, Theorem~\ref{thm:quartic} is
+\lean{regularTenFlat\_cuspidal\_normal\_form} in
+\lean{LowerBound/CuspQuarticUnconditional.lean}, and Theorem~\ref{thm:side} is
+\lean{regularTenFlat\_cusp\_side\_forms} in \lean{LowerBound/CuspSideMain.lean};
+the verification notes with the same names in \lean{lean/semantics} explain how
+the formal statements match the statements here.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic two.
+Vectors and covectors of $k^4$ are both written as elements of $k^4$ and paired by
+$u\cdot z=\sum_iu_iz_i$, and for a covector $u$ we write $u(z):=u\cdot z$. Signs
+play no role, and square roots are unique.
+
+We use the parameter data of \path{common_factor_diagonal_obstruction.tex}. They
+consist of ten vectors $r_1,\dots,r_{10}\in k^4$, any four of them linearly
+independent; of covectors $x_A,x_B,x_3,y_3,l_A,l_B,l_3,m_A,m_B,m_3,c_0$; of scalars
+$\alpha,\beta,\alpha',\beta'$ with $(\alpha',\beta')\ne(0,0)$; and of a parameter
+$\tau_t\in k$ for each label, such that:
+\begin{enumerate}
+\item[(D1)] $x_B(r_t)=\tau_t^2x_A(r_t)$, $l_B(r_t)=\tau_tl_A(r_t)$, and
+$m_B(r_t)=\tau_tm_A(r_t)$;
+\item[(D2)] $x_A(r_t)\,l_3(r_t)^2=x_3(r_t)\,l_A(r_t)^2$ and
+$x_A(r_t)\,m_3(r_t)^2=y_3(r_t)\,m_A(r_t)^2$;
+\item[(D3)] $(\alpha x_A+\beta x_B)(r_t)\,y_3(r_t)+x_3(r_t)\,(\alpha'x_A+\beta'x_B)(r_t)+c_0(r_t)^2=0$;
+\item[(D4)] no nonzero quadratic form in three variables vanishes at all ten
+points $(x_A,x_B,x_3)(r_t)$, or at all ten points $(x_A,x_B,y_3)(r_t)$;
+\item[(D5)] $x_A,x_B,x_3,y_3$ is a basis, and $l_A,l_B,l_3$ and $m_A,m_B,m_3$ are
+each linearly independent.
+\end{enumerate}
+The data are \emph{coincident} if the covectors $c_1(\tau):=x_B+\tau^2x_A$,
+$c_2(\tau):=l_B+\tau l_A$, and $c_3(\tau):=m_B+\tau m_A$ are dependent for every
+$\tau\in k$. In Lean the data are the structure \lean{CuspCore} of
+\lean{LowerBound/CuspQuarticCore.lean}.
+
+\subsection*{Curves and pullbacks}
+
+A \emph{curve} is a vector $\sigma=(\sigma_1,\dots,\sigma_4)$ of polynomials in
+$k[X]$, its \emph{degree} is the largest degree of its coordinates, and
+$\sigma(e)\in k^4$ is its value at $e\in k$. For a covector $u$, the
+\emph{pullback} of $u$ along $\sigma$ is the polynomial
+$u^\sigma:=\sum_iu_i\sigma_i$, so that $u^\sigma(e)=u(\sigma(e))$. A set $S$ of
+labels \emph{lies on} $\sigma$ with parameters $s_t$ and scales $\lambda_t$ if
+$r_t=\lambda_t\sigma(s_t)$ for every $t\in S$; then
+$u(r_t)=\lambda_tu^\sigma(s_t)$ for every covector $u$. This is
+\lean{CuspCore.OnCurve} in \lean{LowerBound/CuspQuarticLine.lean}.
+
+The formal derivative $f'$ of a polynomial satisfies $(f^2)'=0$, since the
+characteristic is two, and hence $(f^2g)'=f^2g'$; the derivative of
+$e_0+e_1X+e_2X^2+e_3X^3+e_4X^4$ is $e_1+e_3X^2$. A polynomial $f$ with $f'=0$ is
+a polynomial in $X^2$, and over $k$ it is the square of a polynomial. Finally, a
+nonzero polynomial of degree less than $n$ has fewer than $n$ roots.
+
+The following facts about the points are used throughout. They follow from the
+independence of any four points and from (D1) and (D5).
+
+\begin{lemma}
+\label{lem:points}
+\begin{enumerate}
+\item A nonzero covector vanishes at no more than three of the points $r_t$, and
+a covector whose pullback along a curve vanishes is zero if at least four labels
+lie on the curve.
+\item No two of the points are proportional.
+\item The covector $c_1(e)$ is nonzero for every $e$, and at most three labels have
+the parameter $e$.
+\item If three labels have the parameter $e$, then $c_2(e)$ and $c_3(e)$ are
+multiples of $c_1(e)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The first part of (1) is the independence of any four points, and the second
+follows since the covector vanishes at every point of a label on the curve. For
+(2), a nonzero covector vanishing at one of two proportional points and at two
+further points would vanish at four points. For (3), $c_1(e)\ne0$ by (D5), and it
+vanishes at $r_t$ whenever $\tau_t=e$, by (D1). For (4), the three covectors
+vanish at the same three points, and if $u\ne0$ and $v$ vanish at three points
+$r_{t_1},r_{t_2},r_{t_3}$, then for any fourth label $t_4$ the covector
+$u(r_{t_4})v-v(r_{t_4})u$ vanishes at four points, so $v$ is a multiple of $u$
+because $u(r_{t_4})\ne0$.
+\end{proof}
+
+This is \lean{CuspCore.kill\_four}, \lean{CuspCore.prop\_of\_kill3},
+\lean{CuspCore.c1\_ne\_zero}, and \lean{CuspCore.not\_prop} in
+\lean{LowerBound/CuspQuarticBase.lean}, and \lean{CuspCore.form\_zero} in
+\lean{LowerBound/CuspQuarticCubic.lean}.
+
+\section{The quartic through the ten points}
+\label{sec:curve}
+
+Throughout this and the next two sections we fix parameter data that are not
+coincident. Consider the curve
+\[
+\rho:=P_1\times P_2\times P_3\,,\qquad
+P_1:=x_B+X^2x_A\,,\quad P_2:=l_B+Xl_A\,,\quad P_3:=m_B+Xm_A\,,
+\]
+where the $P_i$ are covectors with polynomial entries and $\rho$ is their cross
+product, the vector of signed $3\times3$ minors of the $3\times4$ matrix with rows
+$P_1,P_2,P_3$. Then $\rho(e)$ is the cross product of $c_1(e),c_2(e),c_3(e)$, which
+vanishes exactly when these three covectors are dependent, and when it does not
+vanish it spans their common kernel. The degree of $\rho$ is at most $2+1+1=4$.
+Since the data are not coincident, $\rho(e)\ne0$ for some $e$, so $\rho\ne0$. A
+\emph{base point} of $\rho$ is an $e\in k$ with $\rho(e)=0$.
+
+Since each $P_i$ is orthogonal to $\rho$ as a polynomial identity, the pullbacks
+along $\rho$ satisfy
+\begin{equation}
+\label{eq:pullback-relations}
+x_B^\rho=X^2x_A^\rho\,,\qquad l_B^\rho=X\,l_A^\rho\,,\qquad m_B^\rho=X\,m_A^\rho\,.
+\end{equation}
+If $\tau_t$ is not a base point, then $r_t$, which is killed by
+$c_1(\tau_t),c_2(\tau_t),c_3(\tau_t)$ by (D1) and is nonzero, is a nonzero
+multiple of $\rho(\tau_t)$. This is \lean{CuspCore.rho},
+\lean{CuspCore.pull\_rho\_xB}, and \lean{CuspCore.label\_on\_curve} in
+\lean{LowerBound/CuspQuarticCurve.lean}.
+
+The first goal is to show that every label lies on $\rho$. The argument divides
+$\rho$ by the base points that carry labels and shows that the quotient curves are
+too small to carry the remaining labels. The relations
+\eqref{eq:pullback-relations} pass to every quotient of $\rho$ by a common divisor
+of its coordinates, and the next lemmas are stated for any curve $\sigma$ with
+\begin{equation}
+\label{eq:sigma-relations}
+x_B^\sigma=X^2x_A^\sigma\,,\qquad l_B^\sigma=X\,l_A^\sigma\,.
+\end{equation}
+For such a curve we write $P:=x_A^\sigma$, $R:=x_3^\sigma$, $H:=l_A^\sigma$, and
+$L:=l_3^\sigma$, and we call $E_+^\sigma:=PL^2+RH^2$ the \emph{plus residual}. If a
+label lies on $\sigma$ with parameter $s_t$ and nonzero scale $\lambda_t$, the first
+relation of (D2) at $r_t=\lambda_t\sigma(s_t)$, divided by $\lambda_t^3$, says that
+$E_+^\sigma(s_t)=0$.
+
+\begin{lemma}
+\label{lem:line}
+Let at least four labels lie on a curve $\sigma$, with any scales. Then no
+covector $ax_A+bx_B+cx_3$ with $c\ne0$ has zero pullback along $\sigma$. If
+$H\ne0$ and $E_+^\sigma=0$, then $(PR)'=0$.
+\end{lemma}
+
+\begin{proof}
+A covector with zero pullback vanishes at the points of the labels on $\sigma$, so
+it is zero by Lemma~\ref{lem:points}, which contradicts (D5) if $c\ne0$. If
+$PL^2=RH^2$, differentiating gives $P'L^2=R'H^2$, and then
+$(PR)'H^2=P'RH^2+PR'H^2=P'PL^2+PP'L^2=0$.
+\end{proof}
+
+This is \lean{CuspCore.line\_false} and \lean{CuspCore.deriv\_of\_split} in
+\lean{LowerBound/CuspQuarticLine.lean}. The derivative condition is excluded by the
+fact that the diagonal roots of a side lie on no conic.
+
+\begin{lemma}
+\label{lem:conic}
+Let all ten labels lie on a curve $\sigma$ satisfying \eqref{eq:sigma-relations},
+with any scales, and suppose that $P\ne0$, $\deg P\le2$, and $\deg R\le4$. Then
+$(PR)'\ne0$.
+\end{lemma}
+
+\begin{proof}
+Write $P=p_0+p_1X+p_2X^2$ and $R=e_0+e_1X+e_2X^2+e_3X^3+e_4X^4$, and suppose
+$(PR)'=p_1R+P(e_1+e_3X^2)=0$. If $p_1\ne0$, then
+$R=p_1^{-1}P(e_1+e_3X^2)=p_1^{-1}(e_1x_A+e_3x_B)^\sigma$, a covector with nonzero
+$x_3$-coefficient and zero pullback, contradicting Lemma~\ref{lem:line}. If
+$p_1=0$, then $e_1=e_3=0$, so $P=p_0+p_2X^2$ and $R=e_0+e_2X^2+e_4X^4$. At a label,
+$(x_A,x_B,x_3)(r_t)=\lambda_t(P(s),s^2P(s),R(s))$ with $s=s_t$, and the quadratic
+form
+\[
+e_0z_1^2+e_4z_2^2+e_2z_1z_2+p_0z_1z_3+p_2z_2z_3
+\]
+takes the value $\lambda_t^2P(s)\bigl(P(s)R(s)+P(s)R(s)\bigr)=0$ there. By (D4) all
+its coefficients vanish, so $P=0$, a contradiction.
+\end{proof}
+
+This is \lean{CuspCore.conic\_false} in \lean{LowerBound/CuspQuarticConic.lean}.
+
+\begin{lemma}
+\label{lem:cubic}
+No curve $\sigma$ of degree at most three satisfying \eqref{eq:sigma-relations}
+carries eight labels with nonzero scales and distinct parameters.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:sigma-relations}, $\deg P\le1$ and $\deg H\le2$, while $\deg R\le3$
+and $\deg L\le3$, so $E_+^\sigma$ has degree at most seven and vanishes at eight
+distinct parameters; hence $E_+^\sigma=0$. By Lemma~\ref{lem:points}, $P\ne0$ and
+$H\ne0$, since $x_A$ and $l_A$ are nonzero, so $(PR)'=0$ by Lemma~\ref{lem:line}.
+Write $P=p_0+p_1X$. If $p_1\ne0$, the argument of Lemma~\ref{lem:conic} gives a
+covector with nonzero $x_3$-coefficient and zero pullback. If $p_1=0$, then
+$p_0\ne0$ and $R=e_0+e_2X^2$, so $p_0x_3+e_0x_A+e_2x_B$ has zero pullback. Both
+contradict Lemma~\ref{lem:line}.
+\end{proof}
+
+This is \lean{CuspCore.cubic\_false} in \lean{LowerBound/CuspQuarticCubic.lean}.
+Curves of lower degree are excluded by Lemma~\ref{lem:points} alone: a curve of
+degree at most two has three coefficient vectors, a nonzero covector orthogonal
+to them has zero pullback, so such a curve carries at most three labels; and two
+labels on a constant curve with nonzero scales would be proportional. This is
+\lean{CuspCore.low\_false} and \lean{CuspCore.const\_false} in
+\lean{LowerBound/CuspQuarticBaseFree.lean}.
+
+\begin{lemma}
+\label{lem:double}
+If three labels have the same parameter $e$, then $(X-e)^2$ divides every
+coordinate of $\rho$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:points}, $c_2(e)=\lambda_2c_1(e)$ and $c_3(e)=\lambda_3c_1(e)$.
+Row operations do not change the cross product, so
+$\rho=P_1\times(P_2+\lambda_2P_1)\times(P_3+\lambda_3P_1)$, and the last two rows
+both vanish at $X=e$; each contributes a factor $X-e$.
+\end{proof}
+
+This is \lean{CuspCore.sq\_dvd\_of\_three} in
+\lean{LowerBound/CuspQuarticBaseFree.lean}.
+
+\begin{proposition}
+\label{prop:on-curve}
+Every label lies on $\rho$, with nonzero scales and with the parameters $\tau_t$,
+which are distinct. The curve $\rho$ has no base point and degree exactly four.
+\end{proposition}
+
+\begin{proof}
+Suppose that some label parameter is a base point. Let $B$ be the set of labels
+whose parameter is a base point, and for each such parameter $e$ let $m(e)=2$ if
+three labels have the parameter $e$ and $m(e)=1$ otherwise. By
+Lemma~\ref{lem:points}, the number of labels at $e$ is at most $2m(e)$, and by
+Lemma~\ref{lem:double} the polynomial $g:=\prod_e(X-e)^{m(e)}$ divides every
+coordinate of $\rho$. Its degree $N$ satisfies $1\le N\le4$, since $\rho\ne0$ has
+degree at most four, and $|B|\le2N$. The quotient curve $\rho/g$ has degree at
+most $4-N$, it satisfies \eqref{eq:sigma-relations}, and every label outside $B$
+lies on it with a nonzero scale, since $r_t$ is a nonzero multiple of
+$\rho(\tau_t)=g(\tau_t)(\rho/g)(\tau_t)$. These labels have distinct parameters by
+Lemma~\ref{lem:points}(2). If $N=1$, the at least eight labels outside $B$ lie on a
+curve of degree at most three, which Lemma~\ref{lem:cubic} excludes; if $N=2$ or
+$N=3$, at least six or four labels lie on a curve of degree at most two or one;
+and if $N=4$, at least two labels lie on a constant curve. All these are excluded
+by the remarks after Lemma~\ref{lem:cubic}.
+
+Hence every label lies on $\rho$ with parameter $\tau_t$ and a nonzero scale, and
+the parameters are distinct by Lemma~\ref{lem:points}(2). If $\rho$ had a base
+point $e$, it would differ from all the $\tau_t$, and all ten labels would lie on
+$\rho/(X-e)$, a curve of degree at most three; if all coefficients of $X^4$ in
+$\rho$ vanished, all ten labels would lie on $\rho$ itself, again of degree at most
+three. Both contradict Lemma~\ref{lem:cubic}.
+\end{proof}
+
+This is \lean{CuspCore.labels\_off\_base}, \lean{CuspCore.all\_on\_curve},
+\lean{CuspCore.tau\_injective}, and \lean{CuspCore.rho\_basefree} in
+\lean{LowerBound/CuspQuarticOnCurve.lean}.
+
+\section{Identities along the quartic}
+\label{sec:identities}
+
+From now on, write the pullbacks along $\rho$ as
+\[
+P:=x_A^\rho\,,\ R:=x_3^\rho\,,\ S:=y_3^\rho\,,\ H:=l_A^\rho\,,\ G:=m_A^\rho\,,\
+L:=l_3^\rho\,,\ M:=m_3^\rho\,,\ W:=c_0^\rho\,,
+\]
+so that, by \eqref{eq:pullback-relations}, $\deg P\le2$, $\deg H\le3$, $\deg
+G\le3$, and the other five have degree at most four. Let $r_t=\lambda_t\rho(\tau_t)$
+be as in Proposition~\ref{prop:on-curve}. Define the plus and minus residuals
+\[
+E_+:=PL^2+RH^2\,,\qquad E_-:=PM^2+SG^2\,,
+\]
+of degree at most ten. By (D2), both vanish at the ten distinct parameters
+$\tau_t$. Let $e_\pm$ be their coefficients of $X^{10}$.
+
+\begin{lemma}
+\label{lem:identities}
+The following polynomial identities hold:
+\begin{equation}
+\label{eq:hodge-rho}
+(\alpha+\beta X^2)PS+(\alpha'+\beta'X^2)PR+W^2=0\,,\qquad e_-E_+=e_+E_-\,,
+\end{equation}
+and $e_+\ne0$.
+\end{lemma}
+
+\begin{proof}
+The pullback of $\alpha x_A+\beta x_B$ is $(\alpha+\beta X^2)P$, and similarly for
+$\alpha'x_A+\beta'x_B$, so the left side of the first identity is the pullback of
+(D3). It has degree at most eight and, after division by $\lambda_t^2$, vanishes at
+the ten distinct parameters, so it is zero. The polynomial $e_-E_+-e_+E_-$ has
+degree at most nine and vanishes at the ten parameters, so it is zero. If $e_+=0$,
+then $E_+$ has degree at most nine and ten roots, so $E_+=0$; since $H\ne0$ by
+Lemma~\ref{lem:points}, Lemma~\ref{lem:line} gives $(PR)'=0$, and
+Lemma~\ref{lem:conic}, which applies because $P\ne0$, contradicts this.
+\end{proof}
+
+This is \lean{CuspCore.hodge\_rho}, \lean{CuspCore.res\_prop}, and
+\lean{CuspCore.resP\_top\_ne} in \lean{LowerBound/CuspQuarticIdent.lean}.
+Eliminating $R$ between the three identities leads to a perfect square. Choose
+square roots $\varepsilon_\pm$ of $e_\pm$ and $a,b,a',b'$ of
+$\alpha,\beta,\alpha',\beta'$, and put $\varpi:=a+bX$ and $\varpi':=a'+b'X$, so that
+$\varpi^2=\alpha+\beta X^2$ and $\varpi'^2=\alpha'+\beta'X^2$. Then $\varepsilon_+\ne0$,
+and $\varpi'\ne0$ because $(\alpha',\beta')\ne(0,0)$.
+
+\begin{lemma}
+\label{lem:xi}
+With $\Xi:=\varepsilon_+\varpi'G+\varepsilon_-\varpi H$,
+\[
+\bigl(\varpi'P(\varepsilon_-L+\varepsilon_+M)+\varepsilon_-HW\bigr)^2=PS\,\Xi^2\,.
+\]
+\end{lemma}
+
+\begin{proof}
+Multiply $\varepsilon_-^2E_+=\varepsilon_+^2E_-$ by $\varpi'^2P$, and replace
+$\varpi'^2PR$ by $\varpi^2PS+W^2$, using \eqref{eq:hodge-rho}. This gives
+\[
+\varepsilon_-^2\varpi'^2P^2L^2+\varepsilon_-^2H^2(\varpi^2PS+W^2)
+=\varepsilon_+^2\varpi'^2P^2M^2+\varepsilon_+^2\varpi'^2PSG^2\,,
+\]
+which, since squaring is additive, is the claimed identity.
+\end{proof}
+
+This is \lean{CuspCore.xi\_identity} in \lean{LowerBound/CuspQuarticIdent.lean}.
+
+\section{The cusp and the normal form}
+\label{sec:cusp}
+
+The polynomial $\Xi$ of Lemma~\ref{lem:xi} decides where the cusp is.
+
+\begin{lemma}
+\label{lem:xi-zero}
+$\Xi=0$.
+\end{lemma}
+
+\begin{proof}
+If $\Xi\ne0$, differentiating Lemma~\ref{lem:xi} gives $(PS)'\Xi^2=0$, so
+$(PS)'=0$. Differentiating the first identity of \eqref{eq:hodge-rho}, in which
+$\varpi^2$, $\varpi'^2$, and $W^2$ are squares, then gives $\varpi'^2(PR)'=0$, so
+$(PR)'=0$, which contradicts Lemma~\ref{lem:conic} for $\sigma=\rho$.
+\end{proof}
+
+So $\varepsilon_+\varpi'G=\varepsilon_-\varpi H$ with $\varepsilon_+\ne0$ and
+$\varpi'\ne0$ linear, and $H\ne0$. The next lemma extracts a common root.
+
+\begin{lemma}
+\label{lem:common-root}
+Let $H,G,\varpi,\varpi'$ be polynomials with $\deg H,\deg G\le3$, $\deg\varpi,\deg
+\varpi'\le1$, $H\ne0$, $\varpi'\ne0$, and $\varepsilon_+\varpi'G=\varepsilon_-\varpi
+H$ for scalars $\varepsilon_+\ne0$ and $\varepsilon_-$. Then either $H$ and $G$ have a
+common root in $k$, or both have degree at most two.
+\end{lemma}
+
+\begin{proof}
+If some root $e$ of $H$ is not a root of $\varpi'$, then $G(e)=0$. Otherwise every
+root of $H$ is a root of $\varpi'$. If $H$ has no root, it is constant, and the
+identity gives $\deg G\le1$. If $H$ has a root $e$, then $\varpi'=c(X-e)$ with
+$c\ne0$; write $H=(X-e)H_1$, so that $\varepsilon_+cG=\varepsilon_-\varpi H_1$. If
+$H_1(e)=0$ then $G(e)=0$. Otherwise $H_1$ has no root at all, since every root of
+$H_1$ is a root of $H$ and hence equal to $e$, so $H_1$ is constant, $\deg H\le1$,
+and $\deg G\le1$.
+\end{proof}
+
+This is \lean{CuspCore.common\_root} in \lean{LowerBound/CuspQuarticMain.lean}. A
+common root of $H$ and $G$ is a cusp of $\rho$, in the following sense.
+
+\begin{lemma}
+\label{lem:cusp}
+If $e\in k$ is a common root of $H$ and $G$, then $\rho'(e)=\kappa\rho(e)$ for a
+scalar $\kappa$, and $e$ is not a label parameter. If $\deg H\le2$ and $\deg
+G\le2$, then the coefficient vectors $\rho_3,\rho_4$ of $X^3$ and $X^4$ in $\rho$
+satisfy $\rho_3=\kappa\rho_4$ for a scalar $\kappa$.
+\end{lemma}
+
+\begin{proof}
+Differentiating the polynomial identities $P_i\cdot\rho=0$ gives
+$P'_i\cdot\rho+P_i\cdot\rho'=0$. Here $P'_1=0$, $P'_2=l_A$, and $P'_3=m_A$, so at
+$X=e$, where $l_A\cdot\rho(e)=H(e)=0$ and $m_A\cdot\rho(e)=G(e)=0$, the vector
+$\rho'(e)$ is killed by $c_1(e),c_2(e),c_3(e)$. Since $\rho(e)\ne0$ by
+Proposition~\ref{prop:on-curve}, these three covectors are independent and their
+common kernel is spanned by $\rho(e)$, which gives $\kappa$.
+
+Suppose that $e=\tau_{t_0}$ for a label $t_0$. The pullback $P$ satisfies
+$P'(e)=x_A\cdot\rho'(e)=\kappa P(e)$, so the derivative
+$E'_+=P'L^2+R'H^2$ satisfies $E'_+(e)=\kappa P(e)L(e)^2=\kappa E_+(e)=0$, using
+$H(e)=0$. Hence $(X-e)^2$ divides $E_+$, and the quotient has degree at most eight
+and vanishes at the nine other parameters, so $E_+=0$, contradicting $e_+\ne0$.
+
+For the last statement, the coefficient vector $\rho_4$ is the cross product of
+$x_A,l_A,m_A$, by the definition of $\rho$, and it is nonzero because $\rho$ has
+degree four. The covectors $x_A,l_A,m_A$ kill $\rho_3$, since $P$, $H$, and $G$ have
+degree at most two, so $\rho_3$ lies in their common kernel, which is spanned by
+$\rho_4$.
+\end{proof}
+
+This is \lean{CuspCore.cusp\_vector}, \lean{CuspCore.cusp\_not\_label}, and
+\lean{CuspCore.rho\_coeff4} in \lean{LowerBound/CuspQuarticMain.lean}. A cusp
+determines the pulled-back forms.
+
+\begin{lemma}
+\label{lem:normal}
+Let all ten labels lie on a curve $\sigma$ of degree at most four, with nonzero
+scales $\lambda_t$ and distinct parameters $s_t$, and suppose that
+$\sigma'(e)=\kappa\sigma(e)$ for some $e,\kappa\in k$ with $s_t\ne e$ for every label.
+Then the conclusion of Theorem~\ref{thm:normal} holds, with parameters $s_t-e$ and
+scales $\lambda_t$.
+\end{lemma}
+
+\begin{proof}
+The map $u\mapsto u^\sigma$ is injective, since a covector with zero pullback
+vanishes at all ten points, so its image has dimension four. It lies in the space
+$K$ of polynomials $f$ of degree at most four with $f'(e)=\kappa f(e)$, because
+$u^\sigma{}'(e)=u(\sigma'(e))=\kappa u^\sigma(e)$. The space $K$ is a proper subspace
+of the five-dimensional space of polynomials of degree at most four, since $X-e$
+is not in it, so the image is $K$. The polynomials $1+\kappa(X-e)$, $(X-e)^2$,
+$(X-e)^3$, and $(X-e)^4$ lie in $K$, so they are the
+pullbacks of covectors $c_1,\dots,c_4$, which are independent because their
+pullbacks are. Evaluating at the labels gives
+$c_k(r_t)=\lambda_tc_k^\sigma(s_t)$, which is the claim.
+\end{proof}
+
+This is \lean{CuspCore.normal\_form\_of\_cusp} in
+\lean{LowerBound/CuspQuarticNormal.lean}. A cusp at infinity is moved to a finite
+point.
+
+\begin{lemma}
+\label{lem:infinity}
+Let all ten labels lie on a curve $\sigma$ of degree at most four, with nonzero
+scales and distinct parameters, and suppose that its coefficient vectors satisfy
+$\sigma_3=\kappa\sigma_4$. Then the conclusion of Theorem~\ref{thm:normal} holds.
+\end{lemma}
+
+\begin{proof}
+Choose $b\in k$ different from all the parameters $s_t$, which is possible since
+$k$ is infinite, and let $\tilde\sigma$ be the curve with coordinates
+$\sum_{j\le4}\sigma_{i,j}(1+bX)^jX^{4-j}$, where $\sigma_{i,j}$ is the coefficient of
+$X^j$ in $\sigma_i$. For $z\ne0$, $\tilde\sigma(z)=z^4\sigma(b+1/z)$, so the labels lie
+on $\tilde\sigma$ with the distinct nonzero parameters $1/(s_t-b)$ and nonzero scales.
+Moreover $\tilde\sigma(0)=\sigma_4$, and $\tilde\sigma'(0)=\sigma_3$, because the term
+with $j=4$ contributes $4b\sigma_4=0$. Hence $\tilde\sigma'(0)=\kappa\tilde\sigma(0)$,
+and Lemma~\ref{lem:normal} applies with $e=0$.
+\end{proof}
+
+This is \lean{CuspCore.normal\_form\_of\_cusp\_infty} in
+\lean{LowerBound/CuspQuarticInfinity.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:normal}]
+By Proposition~\ref{prop:on-curve}, all ten labels lie on $\rho$ with nonzero
+scales and distinct parameters $\tau_t$, and $\rho$ has degree four. By
+Lemma~\ref{lem:xi-zero} and Lemma~\ref{lem:common-root}, either $H$ and $G$ have a
+common root $e\in k$, or both have degree at most two. In the first case
+Lemma~\ref{lem:cusp} gives $\rho'(e)=\kappa\rho(e)$ with $e$ not a label parameter,
+and Lemma~\ref{lem:normal} applies. In the second case Lemma~\ref{lem:cusp} gives
+$\rho_3=\kappa\rho_4$, and Lemma~\ref{lem:infinity} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quartic}]
+By the theorem on the existence of parameter data in
+\path{common_factor_diagonal_obstruction.tex}, the square-root columns of the
+flat are the points of parameter data, and by the theorem there that parameter
+data are never coincident, Theorem~\ref{thm:normal} applies to them. In Lean this
+is \lean{regularTenFlat\_cuspidal\_normal\_form} in
+\lean{LowerBound/CuspQuarticUnconditional.lean}, which combines
+\lean{regularTenFlat\_cuspidal\_normal\_form\_of\_no\_coincident} in
+\lean{LowerBound/CuspQuarticFinal.lean} with \lean{CuspCore.coincident\_false}.
+\end{proof}
+
+\section{The two sides along the quartic}
+\label{sec:sides}
+
+We return to the flat of Theorem~\ref{thm:quartic}, with the notation of
+\path{common_factor_diagonal_obstruction.tex}: ten labels, linear forms $\alpha_t$
+on a six-dimensional space $V$, the plus side with factors $x_t,y_t$, map $A_+$,
+and common factor $a$, and the minus side with factors $x'_t,y'_t$, map
+$A_-=\star A_+$, and common factor $b$. A \emph{relation} is a vector $h\in k^{10}$
+with $\sum_th_t\alpha_t=0$; every relation is $t\mapsto(c\cdot r_t)^2$ for a unique
+covector $c$, and for every covector $\varphi$ the functions
+$t\mapsto(\varphi\cdot x_t)(\varphi\cdot y_t)$ and, for a fixed covector $\chi$,
+$t\mapsto(\varphi\cdot x_t)(\chi\cdot y_t)+(\chi\cdot x_t)(\varphi\cdot y_t)$ are
+relations, and similarly on the minus side.
+
+Fix the data $c_k$, $\kappa$, $\tau_t$, and $\lambda_t$ of Theorem~\ref{thm:quartic}.
+Let $\mathcal E$ be the four-dimensional space of polynomials spanned by
+$1+\kappa X$, $X^2$, $X^3$, and $X^4$; a polynomial $f$ of degree at most four lies
+in $\mathcal E$ exactly when its coefficient of $X$ is $\kappa$ times its constant
+coefficient. Let $\Pi:=\prod_t(X-\tau_t)$, a monic polynomial of degree ten with
+$\Pi(0)\ne0$, and write $\Pi_i$ for its coefficient of $X^i$.
+
+\begin{lemma}
+\label{lem:sections}
+Every $\lambda_t$ is nonzero. For every covector $u$ there is a unique $f\in\mathcal
+E$ with $u(r_t)=\lambda_tf(\tau_t)$ for every label, and every relation has the form
+$t\mapsto\lambda_t^2f(\tau_t)^2$ for a unique $f\in\mathcal E$.
+\end{lemma}
+
+\begin{proof}
+If $\lambda_t=0$, then $r_t$ would be killed by every $c_k$, but $r_t\ne0$. Write
+$u=\sum_kd_kc_k$, which is possible since the $c_k$ form a basis; then
+$f=d_1(1+\kappa X)+d_2X^2+d_3X^3+d_4X^4$ works, and it is unique because the
+$\lambda_t$ are nonzero and a nonzero polynomial of degree at most four has at most
+four roots. The last statement follows from the first, since every relation is
+$t\mapsto(c\cdot r_t)^2$ for a covector $c$.
+\end{proof}
+
+This is \lean{CuspFrame.exists\_poly}, \lean{CuspFrame.lam\_ne\_zero}, and
+\lean{CuspFrame.rel\_poly} in \lean{LowerBound/RegularTenFlatCuspPoly.lean}. We now
+fix one side, written with factors $x_t,y_t$, map $A$, and common factor $a$, and
+read it along the quartic.
+
+\begin{lemma}
+\label{lem:raw}
+Let $\xi_0,\xi_1,\xi_2$ be a basis of $a^\perp$ and $\chi$ a covector with $\chi\cdot
+a=1$. There are $g_0,g_1,g_2,\ell_0,\ell_1,\ell_2\in\mathcal E$ such that, for all
+$i,j$ and every label $t$,
+\begin{equation}
+\label{eq:raw}
+(\xi_i\cdot x_t)(\xi_j\cdot y_t)=\lambda_t^2g_i(\tau_t)g_j(\tau_t)\,,\qquad
+(\xi_i\cdot x_t)(\chi\cdot y_t)+(\chi\cdot x_t)(\xi_i\cdot y_t)=\lambda_t^2\ell_i(\tau_t)^2\,.
+\end{equation}
+The $g_i$ are linearly independent, no nonzero quadratic form $q$ in three
+variables satisfies $q(g_0,g_1,g_2)=0$, and the $\ell_i$ are linearly independent.
+If $\xi$ is replaced by the basis $\xi'_i=\sum_jM_{ij}\xi_j$ for an invertible matrix
+$M$, then $g$ is replaced by $Mg$ and $\ell$ by $N\ell$, where $N$ is the
+coordinatewise square root of $M$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma$ and $\ell$ be the diagonal and polar roots of the side, for the
+covector $\chi$, as in the proposition on the roots of one side in
+\path{common_factor_diagonal_obstruction.tex}, and let $g_i$ and $\ell_i$ be the
+elements of $\mathcal E$ given by Lemma~\ref{lem:sections} for the covectors
+$\gamma\xi_i$ and $\ell\xi_i$. Then \eqref{eq:raw} is the root factorization of that
+proposition. If $\sum_ic_ig_i=0$, then the covector $\gamma(\sum_ic_i\xi_i)$ vanishes
+at every $r_t$, so it is zero, and the injectivity of $\gamma$ gives $c=0$. If
+$q(g_0,g_1,g_2)=0$, then $q$ vanishes at the ten points
+$(\gamma\xi_i\cdot r_t)_i=\lambda_t(g_i(\tau_t))_i$, so $q=0$ by the lemma there that
+the diagonal roots lie on no conic. If $\sum_ic_i\ell_i=0$, then the covector
+$\ell(\sum_ic_i^2\xi_i)=\sum_ic_i\ell\xi_i$ vanishes at every $r_t$, so it is zero, and
+the injectivity of $\ell$ on $a^\perp$, which uses $\dim U=3$, gives $c=0$. The
+last statement holds because $\gamma$ is linear and $\ell$ is semilinear.
+\end{proof}
+
+This is \lean{exists\_cuspSideData} and \lean{CuspSideData.change} in
+\lean{LowerBound/CuspSideData.lean}, \lean{CuspSideData.g\_indep} and
+\lean{CuspSideData.no\_conic} in \lean{LowerBound/CuspSideIndep.lean}, and
+\lean{CuspSideData.l\_indep} in \lean{LowerBound/CuspSidePolar.lean}. The splitting
+relations of the side become a statement about the cross product
+$g\times\ell^{[2]}$ in $k[X]^3$, where $\ell^{[2]}=(\ell_0^2,\ell_1^2,\ell_2^2)$ and,
+in characteristic two,
+$u\times v:=(u_1v_2+u_2v_1,\ u_2v_0+u_0v_2,\ u_0v_1+u_1v_0)$.
+
+\begin{lemma}
+\label{lem:residual}
+There is $R=R_0+X^2R_2$ with $R_0,R_2\in k^3$ such that $g\times\ell^{[2]}=\Pi R$,
+and $\sum_k\ell_k^2R_k=\sum_kg_kR_k=0$. Moreover $g\times\ell^{[2]}\ne0$, and $R_0$
+and $R_2$ are linearly independent.
+\end{lemma}
+
+\begin{proof}
+The splitting relations of the side, in the form of the proposition on the roots
+of one side, give $\ell_i(\tau_t)^2g_j(\tau_t)=\ell_j(\tau_t)^2g_i(\tau_t)$ after
+division by $\lambda_t^3\ne0$. So every coordinate of $g\times\ell^{[2]}$, which has
+degree at most twelve, vanishes at the ten distinct $\tau_t$, and
+$g\times\ell^{[2]}=\Pi R$ with $\deg R\le2$. A cross product is orthogonal to both
+factors, so $\Pi\sum_k\ell_k^2R_k=\Pi\sum_kg_kR_k=0$. The polynomials $\ell_k^2$ are
+polynomials in $X^2$, so the odd part of $\sum_k\ell_k^2R_k$ is
+$X\sum_k\ell_k^2R_{1,k}=X\bigl(\sum_k\sqrt{R_{1,k}}\,\ell_k\bigr)^2$, where $R_1$ is the
+coefficient of $X$ in $R$; it vanishes, and the independence of the $\ell_k$ gives
+$R_1=0$.
+
+Suppose that $g\times\ell^{[2]}=0$. Write $g_i=\mathrm{Ev}_i(X^2)+X\,\mathrm{Od}_i(X^2)$
+and $\ell_i^2=\mathrm{Sq}_i(X^2)$, with $\deg\mathrm{Od}_i\le1$. Separating even and
+odd parts gives $\mathrm{Ev}\times\mathrm{Sq}=\mathrm{Od}\times\mathrm{Sq}=0$ in
+$k[Y]^3$, and $\mathrm{Sq}\ne0$, so $\mathrm{Ev}$ and $\mathrm{Od}$ are both
+proportional to $\mathrm{Sq}$ over $k(Y)$, and
+$\mathrm{Ev}\times\mathrm{Od}=0$. If $\mathrm{Od}\ne0$, its three coordinates lie in
+the two-dimensional space of polynomials of degree at most one, so
+$\sum_ic_i\mathrm{Od}_i=0$ for some $c\ne0$, and then also $\sum_ic_i\mathrm{Ev}_i=0$
+because $\mathrm{Ev}$ is a rational multiple of $\mathrm{Od}$; hence
+$\sum_ic_ig_i=0$, contradicting Lemma~\ref{lem:raw}. If $\mathrm{Od}=0$, the $g_i$
+are independent elements of $\spn(1,X^2,X^4)$, so $1$, $X^2$, and $X^4$ are linear
+forms in $g_0,g_1,g_2$, and $1\cdot X^4+(X^2)^2=0$ is a nonzero quadratic relation
+among the $g_i$, again contradicting Lemma~\ref{lem:raw}.
+
+Finally, if $R_0$ and $R_2$ were dependent, $R$ would be $f(X)R'$ for a constant
+vector $R'$ and a nonzero polynomial $f$. Then $\sum_k\ell_k^2R'_k=0$, that is,
+$\bigl(\sum_k\sqrt{R'_k}\,\ell_k\bigr)^2=0$, and the independence of the $\ell_k$ gives
+$R'=0$, hence $g\times\ell^{[2]}=0$, which we have excluded.
+\end{proof}
+
+This is \lean{CuspSideData.exists\_residual} and
+\lean{CuspSideData.residual\_contract\_L} in \lean{LowerBound/CuspSideWedge.lean},
+\lean{CuspSideData.residual\_coeff\_one} in \lean{LowerBound/CuspSideParity.lean},
+\lean{CuspSideData.wedge\_ne\_zero} in \lean{LowerBound/CuspSideNonzero.lean}, and
+\lean{CuspSideData.sq\_comb\_zero} in \lean{LowerBound/CuspSideNormal.lean}.
+
+\begin{lemma}
+\label{lem:normalize}
+The basis $\xi$ can be chosen so that $g_1=X^2g_0$, $\ell_1=X\ell_0$, and
+$g_2\ell_0^2+g_0\ell_2^2=\theta\Pi$ for a nonzero scalar $\theta$.
+\end{lemma}
+
+\begin{proof}
+Under the change of basis of Lemma~\ref{lem:raw}, $g\times\ell^{[2]}$ becomes
+$(Mg)\times(M\ell^{[2]})=\det(M)\,M^{-\mathsf T}(g\times\ell^{[2]})$, since
+$(N\ell)^{[2]}=M\ell^{[2]}$. Since $R_0$ and $R_2$ are independent, we may choose $M$
+so that $\det(M)M^{-\mathsf T}$ maps $R_2$ to $\theta e_0$ and $R_0$ to $\theta e_1$ for a
+nonzero scalar $\theta$. In the new basis $R=\theta(X^2,1,0)$, and the identities
+$\sum_kg_kR_k=\sum_k\ell_k^2R_k=0$ become $g_1=X^2g_0$ and $\ell_1^2=X^2\ell_0^2$. The
+second coordinate of $g\times\ell^{[2]}=\Pi R$ is the last identity.
+\end{proof}
+
+This is \lean{CuspSideData.exists\_normal} in \lean{LowerBound/CuspSideNormal.lean}.
+The constants in this normal form are now determined by the cusp.
+
+\begin{lemma}
+\label{lem:shape}
+In the basis of Lemma~\ref{lem:normalize},
+$g_0=e(1+\kappa X)+e'X^2$ and $\ell_0=X^2h$ with $\deg h\le1$, where $e\ne0$, and
+$e'/e=\mu:=\Pi_2/\Pi_0+\kappa^2$. Moreover $\ell_2(0)\ne0$.
+\end{lemma}
+
+\begin{proof}
+Since $g_1=X^2g_0$ lies in $\mathcal E$, $\deg g_0\le2$, and the elements of
+$\mathcal E$ of degree at most two are $e(1+\kappa X)+e'X^2$. Since $\ell_1=X\ell_0$
+lies in $\mathcal E$, its constant coefficient vanishes, so its coefficient of $X$,
+which is $\ell_0(0)$, vanishes too; then $\ell_0\in\mathcal E$ has zero constant and
+linear coefficients and degree at most three, so $\ell_0=X^2h$. Modulo $X^4$, the
+identity of Lemma~\ref{lem:normalize} reads $g_0\ell_2^2\equiv\theta\Pi$, and since
+$\ell_2=\ell_2(0)(1+\kappa X)+O(X^2)$, we have
+$\ell_2^2\equiv\ell_2(0)^2(1+\kappa^2X^2)$. Comparing the coefficients of $1$ and
+$X^2$ gives
+\[
+e\,\ell_2(0)^2=\theta\Pi_0\,,\qquad(\kappa^2e+e')\,\ell_2(0)^2=\theta\Pi_2\,.
+\]
+Since $\theta\ne0$ and $\Pi_0\ne0$, the first gives $e\ne0$ and $\ell_2(0)\ne0$, and
+dividing the second by the first gives $e'/e=\Pi_2/\Pi_0+\kappa^2$.
+\end{proof}
+
+This is the computation in \lean{LowerBound/CuspSideShape.lean}, with $\mu$ defined
+as \lean{cuspMu}. The scalar $\mu$ depends only on $\kappa$ and the parameters, so
+it is the same for both sides.
+
+\begin{theorem}
+\label{thm:side}
+Let the flat be as in Theorem~\ref{thm:quartic}, with the data $c_k$, $\kappa$,
+$\tau_t$, $\lambda_t$, and let $\mu:=\Pi_2/\Pi_0+\kappa^2$ and $C:=1+\kappa X+\mu X^2$.
+For each side, with factors $x_t,y_t$ and common factor $a$, there are a basis
+$\xi_0,\xi_1,\xi_2$ of $a^\perp$, a covector $\chi$ with $\chi\cdot a=1$, polynomials
+$U,L\in\mathcal E$ with $L(0)\ne0$, and a polynomial $h$ of degree at most one, such
+that \eqref{eq:raw} holds with
+\[
+(g_0,g_1,g_2)=(C,\ X^2C,\ U)\,,\qquad(\ell_0,\ell_1,\ell_2)=(X^2h,\ X^3h,\ L)\,.
+\]
+\end{theorem}
+
+\begin{proof}
+Take the basis of Lemma~\ref{lem:normalize}, and replace $\xi_0$ and $\xi_1$ by
+$\xi_0/e$ and $\xi_1/e$, with $e$ as in Lemma~\ref{lem:shape}. This divides $g_0$ and
+$g_1$ by $e$ and $\ell_0$ and $\ell_1$ by $\sqrt e$, so that $g_0=C$, $g_1=X^2C$,
+$\ell_0=X^2h$, and $\ell_1=X^3h$ for a new $h$ of degree at most one. Put $U:=g_2$ and
+$L:=\ell_2$; then $L(0)\ne0$ by Lemma~\ref{lem:shape}.
+\end{proof}
+
+This is \lean{cuspSide\_exists\_form} in \lean{LowerBound/CuspSideMain.lean}, and
+its application to the two sides is \lean{regularTenFlat\_cusp\_side\_forms}. In
+Lean the normal form is the structure \lean{CuspSideForm} of
+\lean{LowerBound/RegularTenFlatCuspSideForm.lean}.
+
+\end{document}

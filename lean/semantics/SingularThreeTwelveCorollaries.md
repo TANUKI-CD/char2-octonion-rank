@@ -1,0 +1,7 @@
+# Corollaries of the twelve-label bound
+
+[SingularThreeTwelveCorollaries.lean](../OctonionRank/LowerBound/SingularThreeTwelveCorollaries.lean). Every theorem takes `h12 : ZornSingularThreeUsesTwelve F` as a premise and assumes `IsAlgClosed F`. These are short corollaries of the twelve-label bound. [Written proof](../../proofs/singular_three_space_gale_poles.pdf)
+
+- `zorn_three_space_uses_twelve`: every three-dimensional first-input space, singular or not, has at least twelve active labels. A non-totally-singular space contains a nonnull vector, and `zorn_nonnul_subspace_support_lower` gives `3+9`.
+- `zorn_seven_labels_span_six`, `_second`, `_output`: any seven labels have coefficient span of dimension at least six in each of the three families. In the first family, a span of at most five would give a three-dimensional subspace of the label kernel supported on the other eleven labels. The other families transfer through `swapFirstSecond` and `swapSecondThird ∘ swapFirstSecond`, whose first coefficients are injective linear images of the second and output coefficients. Equivalently, no five-dimensional coefficient subspace in any mode contains seven labels. Labels are counted by position, so seven positions carrying proportional vectors are also excluded.
+- `zorn_null_seven_active_impossible`: a nonzero null first input never has exactly seven active labels. The slice has rank four, while Sylvester's inequality `firstSlice_active_rank_lower` with second and output spans at least six gives rank at least five. The statement is in the first mode.

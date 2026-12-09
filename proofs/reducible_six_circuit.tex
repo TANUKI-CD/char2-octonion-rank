@@ -1,0 +1,1326 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\Kb}{\overline{\mathbb F}_2}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title{Six-circuits whose annihilator has a null radical}
+\date{}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two, and consider a
+decomposition of length $18$ of split octonion multiplication over $k$ in which
+every five coefficients of each family are linearly independent and no
+six-element circuit of any family has a totally singular annihilator. This note
+shows that no six-element circuit of first coefficients can then have an
+annihilator on which the polar form of the norm is nonzero and has a nonzero
+null vector in its radical. The proof first shows, by a determinant and
+polarization argument on a Schur complement, that at least three labels vanish
+at the radical vector, and then that exactly two labels vanish on each of the two
+totally singular planes of the annihilator. In that configuration the ten labels
+inactive at the radical vector split into the same five pairs in all three
+coefficient families, and a cancellation argument with these pairs forces a
+contraction that is known to be nonzero to vanish.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The proof that split octonion multiplication has rank $19$ in characteristic two
+has to show that a decomposition of length $18$ over an algebraically closed
+field of characteristic two has every six coefficients of each family linearly
+independent. Five-wise independence comes from the exclusions of circuits on at
+most five labels, the last of which is in \path{five_circuit_compression.tex}, so
+the remaining task is to exclude a
+circuit on six labels. Its annihilator $W$, the common kernel of the six first
+coefficients, has dimension three, and the restriction of the norm $N$ to $W$
+falls into one of three types: $W$ is totally singular; or the polar form $B$ is
+nonzero on $W$ and the radical of $B|_W$, which is a line because $B$ is
+alternating and $\dim W$ is odd, consists of null vectors, so that $N|_W$ is the
+product of two linear forms; or $B$ is nonzero on $W$ and its radical is spanned
+by a vector of nonzero norm, so that the projective conic of $N|_W$ is smooth. The
+totally singular case is excluded in \path{singular_six_circuit_supports.tex},
+the smooth case in \path{smooth_six_circuit_two_short_roots.tex}, and this note
+treats the second, reducible, case. The note \path{smooth_six_circuit_two_short_roots.tex}
+also shows that $B$ cannot vanish on $W$ unless $W$ is totally singular,
+constructs from a null radical vector the frame $p,q,x$ used below, and
+assembles the three cases.
+
+\begin{theorem}
+\label{thm:main}
+Let $k$ be an algebraically closed field of characteristic two, and consider a
+decomposition of length $18$ of split octonion multiplication over $k$ in which,
+for each of the three coefficient families, every five coefficients are
+linearly independent and no six-element circuit has a totally singular
+annihilator. Let $E$ be a set of six labels whose first coefficients form a
+circuit, and let $W=K(E)$ be its annihilator. There are no vectors $p,q,x\in W$
+with $x\ne0$, $W=\spn(p,q,x)$, and
+\[
+N(p)=N(q)=N(x)=0\,,\qquad B(p,q)=1\,,\qquad B(p,x)=B(q,x)=0\,.
+\]
+\end{theorem}
+
+In such a frame $N(ap+bq+cx)=ab$, so the conic of $N|_W$ is the pair of lines
+$a=0$ and $b=0$, which meet at the radical point $x$; this is the reducible case.
+Theorem~\ref{thm:main} is
+\lean{OctonionRank.zorn\_\allowbreak{}reducible\_\allowbreak{}six\_\allowbreak{}circuit\_\allowbreak{}frame\_\allowbreak{}impossible} in
+\lean{LowerBound/\allowbreak{}ReducibleCircuitContradiction.lean}, which is applied in
+\lean{zorn\_\allowbreak{}six\_\allowbreak{}circuits\_\allowbreak{}in\_\allowbreak{}first\_\allowbreak{}mode\_\allowbreak{}are\_\allowbreak{}smooth} of
+\lean{LowerBound/\allowbreak{}SixCircuitComplete.lean}.
+
+The proof has four steps. Write $L$ for the twelve labels outside $E$, and call a
+label of $L$ \emph{exceptional} if it vanishes at $x$. Section~\ref{sec:frame}
+shows that every exceptional label vanishes at $p$ or at $q$, so that the
+exceptional labels form two groups $G_p$ and $G_q$, according to the totally
+singular plane $\spn(p,x)$ or $\spn(q,x)$ on which they vanish, and it studies
+the inputs of the other two modes attached to each group.
+Section~\ref{sec:threshold} proves that there are at least three exceptional
+labels (Proposition~\ref{prop:threshold}); the proof compares the orders of
+vanishing of determinants in a polynomial pencil through $x$, using a Schur
+complement whose constant term does not depend on the direction of the pencil,
+and polarizes the resulting identity in that direction. Section~\ref{sec:sizes}
+combines this with support arguments to show that $|G_p|=|G_q|=2$
+(Proposition~\ref{prop:sizes}). In this configuration, Section~\ref{sec:pairs}
+shows that the ten labels inactive at $x$ split into the same five pairs in all
+three families (Proposition~\ref{prop:pairs}), and Section~\ref{sec:paired}
+derives the contradiction from this pairing (Proposition~\ref{prop:paired}).
+Section~\ref{sec:background} collects the facts about null inputs that the
+proof uses.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two and $\Oc=k^8$ is the split octonion algebra over $k$ in Zorn's
+vector-matrix form, with product
+\[
+(a,u,v,b)(c,x,y,d)=(ac+u\cdot y,\ ax+du+v\times y,\ cv+by+u\times x,\ v\cdot x+bd)\,,
+\]
+norm $N(a,u,v,b)=ab+u\cdot v$, polar form $B(x,y)=N(x+y)+N(x)+N(y)$, and
+conjugation $(a,u,v,b)\mapsto(b,u,v,a)$, written $x\mapsto\cj x$. The polar form
+is nondegenerate and alternating. A vector $x$ is \emph{null} if $N(x)=0$, a
+subspace is \emph{totally singular} if $N$ vanishes on it, and $U^\perp$ is the
+orthogonal complement of a subspace $U$ for $B$. Left and right multiplication by
+$x$ are $L_x$ and $R_x$. The norm is multiplicative, and for all
+$x,y,z\in\Oc$,
+\begin{equation}
+\label{eq:identities}
+\begin{gathered}
+x(\cj xz)=(z\cj x)x=N(x)z\,,\qquad
+x(\cj yz)+y(\cj xz)=(z\cj x)y+(z\cj y)x=B(x,y)z\,,\\
+B(xy,z)=B(y,\cj xz)=B(x,z\cj y)\,,
+\end{gathered}
+\end{equation}
+by the identities in the setting of \path{lower_bound_eighteen.tex}, conjugation
+being an isometry; these are polynomial identities, so they also hold for vectors with
+entries in a polynomial ring $k[s]$. If $N(x)\ne0$ then $L_x$ and $R_x$ are
+invertible. If $x$ is null and nonzero, then $L_x$ has rank four,
+$\ker L_x=\im L_{\cj x}$ by the rank-four statement in the setting of
+\path{lower_bound_eighteen.tex}, and $x\Oc$ is totally singular because $N$ is
+multiplicative; applying conjugation, $R_x$ has rank four, $\ker R_x=\im R_{\cj x}$,
+and $\Oc x$ is totally singular. In particular, if $xy=0$ with $x\ne0$ then $y$
+is null, and if $xy=0$ with $y\ne0$ then $x$ is null.
+
+Fix a decomposition of length $18$,
+\[
+xy=\sum_{t=1}^{18}\alpha_t(x)\beta_t(y)\gamma_t\qquad(x,y\in\Oc)\,,
+\]
+with labels $t$ and first, second, and third coefficients $\alpha_t$, $\beta_t$,
+and $\gamma_t$. Since $B$ is nondegenerate there are unique vectors $a_t$ and
+$b_t$ with $\alpha_t=B(a_t,\cdot)$ and $\beta_t=B(b_t,\cdot)$; the vector $a_t$ is
+the normal $n_t$ of $t$. Write $c_t:=\gamma_t$. The trilinear form
+$T(x,y,z):=B(xy,z)$ then expands as
+\begin{equation}
+\label{eq:trilinear}
+T(x,y,z)=\sum_t B(a_t,x)\,B(b_t,y)\,B(c_t,z)\,.
+\end{equation}
+An input of the first, second, or third mode is a vector $x$, $y$, or $z$ in the
+corresponding argument of $T$. A label $t$ is \emph{active} at a first input $x$
+if $B(a_t,x)\ne0$, at a second input $y$ if $B(b_t,y)\ne0$, and at a third input
+$z$ if $B(c_t,z)\ne0$, a third input being a linear form on $\Oc$ that is
+written as $B(\cdot,z)$. The \emph{support} $\supp(u)$ of an
+input $u$ is the set of labels active at it, its \emph{activity} is $|\supp u|$,
+and $u$ is \emph{short} if it is nonzero with activity four. The support of a
+subspace of inputs is the union of the supports of its elements. For a set $S$
+of labels, $K_a(S)$, $K_b(S)$, and $K_c(S)$ are the sets of first, second, and
+third inputs at which no label of $S$ is active, so that $K_a(S)=K(S)$ is the
+common kernel of the first coefficients on $S$, and $r_a(S)$, $r_b(S)$, and $r_c(S)$ are the dimensions of the
+spans of $\{a_t\}_{t\in S}$, $\{b_t\}_{t\in S}$, and $\{c_t\}_{t\in S}$, so that
+$\dim K_a(S)=8-r_a(S)$ and similarly in the other modes. Each family spans $\Oc$,
+since $x=x\cdot1$ and $y=1\cdot y$, so a nonzero input has nonempty support.
+
+Throughout this note, the decomposition satisfies the following hypothesis.
+\begin{enumerate}
+\item[(H)] In each of the three families every five coefficients are linearly
+independent, and no six labels whose coefficients in that family form a
+circuit have a totally singular annihilator in that mode.
+\end{enumerate}
+This is \lean{ZornFiveIndependentNoSingularSix} for each of $d.a$, $d.b$, and
+$d.c$ in Lean. Five-wise independence implies that any set of at most five
+coefficients of a family is independent.
+
+The three modes play symmetric roles. The identities $B(xy,z)=B(y,\cj xz)=
+B(x,z\cj y)$ show that a permutation of the three arguments of $T$, combined with
+conjugation of some of them, preserves $T$. Consequently every permutation of the
+three families of a decomposition, with the corresponding coordinate changes,
+gives a decomposition of length $18$ in which supports of corresponding inputs,
+ranks of coefficient spans, nullity, and total singularity are unchanged, since
+conjugation is an isometry of $N$. Hypothesis (H) is stated in all three
+families, so it is preserved, and every statement below about one mode holds in
+each mode. In Lean these changes of modes are in \lean{LowerBound/\allowbreak{}ModeSymmetry.lean}
+and \lean{LowerBound/\allowbreak{}ThreeModeNullActivity.lean}.
+
+For a nonzero first input $x$ active on a set $I$ of labels, $L_x$ factors
+through $k^I$, and the slice Sylvester inequality of
+\path{lower_bound_eighteen.tex} gives
+\begin{equation}
+\label{eq:sylvester}
+\rk L_x\le\min\bigl(r_b(I),r_c(I)\bigr)\,,\qquad r_b(I)+r_c(I)\le\rk L_x+|I|\,,
+\end{equation}
+and the same holds in the other modes, with the two other families. A label $t$
+of a set $D$ is \emph{essential} in a family if deleting it from $D$ lowers the
+rank of the span of that family on $D$. A label essential in $D$ remains
+essential in every subset of $D$ that contains it, and if every label of a set
+$P$ disjoint from $A$ is essential in $A\cup P$, then the rank on $A\cup P$ is the
+rank on $A$ plus $|P|$, by inserting the labels of $P$ one at a time. These facts
+are \lean{finrank\_\allowbreak{}labelSpan\_\allowbreak{}add\_\allowbreak{}essential} and
+\lean{finrank\_\allowbreak{}labelSpan\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}erasures} in
+\lean{LowerBound/\allowbreak{}EssentialLabels.lean}.
+
+\section{Null inputs under the hypothesis}
+\label{sec:background}
+
+This section collects consequences of (H) for null inputs, null pencils, and
+label ranks. The cited \emph{disjoint-support lemma} in
+\path{singular_six_circuit_supports.tex} states that the support of a short
+input of one mode meets the support of every nonzero null input of another mode
+that is active on four, six, or eight labels.
+
+\begin{lemma}
+\label{lem:eight}
+Every subspace of first inputs of dimension at least three has support of at
+least eleven labels. Any eight coefficients of one family span at least six
+dimensions. A nonzero null input of one mode with activity eight has both
+opposing ranks on its support equal to six, and one with activity nine has
+opposing ranks with sum at most $13$.
+\end{lemma}
+
+\begin{proof}
+A subspace of dimension at least three contains a three-dimensional subspace
+$U$ that is either totally singular or contains a vector of nonzero norm. In the
+first case the twelve-label bound for totally singular three-spaces in
+\path{singular_three_space_gale_poles.tex} shows that at least twelve labels are
+active on $U$, and in the second case the restriction bound
+$\operatorname R(T_U)\ge d+9$ of \path{lower_bound_eighteen.tex}, with the
+restriction inequality there, shows the same. If eight
+first coefficients spanned at most five dimensions, their annihilator would have
+dimension at least three and support in the remaining ten labels, which is
+impossible; the other families follow by the symmetry of modes. For a nonzero
+null input with activity eight both opposing ranks are therefore at least six,
+and \eqref{eq:sylvester} bounds their sum by $4+8$. At activity nine
+\eqref{eq:sylvester} bounds the sum by $4+9$.
+\end{proof}
+
+This is \lean{zorn\_\allowbreak{}three\_\allowbreak{}subspace\_\allowbreak{}support\_\allowbreak{}lower},
+\lean{zorn\_\allowbreak{}first\_\allowbreak{}eight\_\allowbreak{}label\_\allowbreak{}rank},
+\lean{zorn\_\allowbreak{}null\_\allowbreak{}eight\_\allowbreak{}label\_\allowbreak{}exact\_\allowbreak{}ranks}, and
+\lean{zorn\_\allowbreak{}second\_\allowbreak{}null\_\allowbreak{}active\_\allowbreak{}rank\_\allowbreak{}le} in
+\lean{LowerBound/\allowbreak{}EightLabelSlices.lean}.
+
+\begin{lemma}
+\label{lem:kernels}
+Let $u$ be a nonzero null first input with support $I$.
+\begin{enumerate}
+\item Every $y\in K_b(I)$ satisfies $uy=0$, so $K_b(I)$ is totally singular, and
+every $z\in K_c(I)$ satisfies $\cj uz=0$, so $K_c(I)$ is totally singular.
+\item There is a bilinear form $q$ on $K_b(I)\times K_c(I)$ with
+$T(w,y,z)=q(y,z)\,B(u,w)$ for all $w\in\Oc$, $y\in K_b(I)$, and $z\in K_c(I)$.
+\end{enumerate}
+The same holds in each mode: if $u$ is a nonzero null input of one mode, and $v$
+and $v'$ are inputs of the two other modes at which no label of $\supp u$ is
+active, then $T$, as a linear form in the argument of the mode of $u$ with the
+other two arguments $v$ and $v'$, is a multiple of $B(u,\cdot)$.
+\end{lemma}
+
+\begin{proof}
+For $y\in K_b(I)$ every term of $uy=\sum_t\alpha_t(u)\beta_t(y)c_t$ vanishes, so
+$uy=0$ and $y$ is null. For $z\in K_c(I)$ the same expansion gives $B(uv,z)=0$
+for all $v$, hence $B(v,\cj uz)=0$ for all $v$ by \eqref{eq:identities}, so
+$\cj uz=0$ and $z$ is null. For (2), write $y=\cj ut$, which is possible since
+$\ker L_u=\im L_{\cj u}$. The second identity of \eqref{eq:identities} gives
+$w(\cj ut)=B(u,w)t+u(\cj wt)$, and $B(u(\cj wt),z)=0$ because $z$ annihilates
+$u\Oc$, so $T(w,y,z)=B(u,w)B(t,z)$. The scalar $B(t,z)$ does not depend on the
+choice of $t$, since it equals $T(w_0,y,z)$ for any $w_0$ with $B(u,w_0)=1$, and
+it is bilinear in $(y,z)$. The last statement follows by the symmetry of modes.
+\end{proof}
+
+In Lean, (1) is \lean{active\_\allowbreak{}second\_\allowbreak{}kernel\_\allowbreak{}totallySingular} and
+\lean{active\_\allowbreak{}output\_\allowbreak{}kernel\_\allowbreak{}totallySingular} (\lean{LowerBound/\allowbreak{}Pencils.lean}
+and \lean{LowerBound/\allowbreak{}SixLabelCircuit.lean}), and (2) is
+\lean{zorn\_\allowbreak{}null\_\allowbreak{}kernel\_\allowbreak{}contraction\_\allowbreak{}factor} in
+\lean{LowerBound/\allowbreak{}NullSliceKernelPairing.lean} together with
+\lean{zorn\_\allowbreak{}null\_\allowbreak{}first\_\allowbreak{}orthogonal\_\allowbreak{}contraction},
+\lean{zorn\_\allowbreak{}null\_\allowbreak{}second\_\allowbreak{}orthogonal\_\allowbreak{}contraction}, and
+\lean{zorn\_\allowbreak{}null\_\allowbreak{}third\_\allowbreak{}orthogonal\_\allowbreak{}contraction} in
+\lean{LowerBound/\allowbreak{}PairedSliceFactors.lean}.
+
+\begin{lemma}
+\label{lem:activity}
+A nonzero null input of any mode has activity at least four and different from
+five, six, and seven.
+\end{lemma}
+
+\begin{proof}
+Let $u$ be a nonzero null first input with support $I$. By \eqref{eq:sylvester},
+$4=\rk L_u\le|I|$. If $|I|=5$, five-wise independence gives
+$r_b(I)=r_c(I)=5$, against $r_b(I)+r_c(I)\le4+5$. If $|I|=6$, five-wise
+independence and \eqref{eq:sylvester} give $r_b(I)=r_c(I)=5$, so the second
+coefficients on $I$ form a circuit, whose annihilator $K_b(I)$ is totally
+singular by Lemma~\ref{lem:kernels}, contrary to (H). If $|I|=7$ and $r_b(I)=5$,
+then each six-element subset $J$ of $I$ has $r_b(J)=5$ by five-wise
+independence and forms a circuit, and $K_b(J)=K_b(I)$ because both have
+dimension three and $K_b(I)\subseteq K_b(J)$; this is again a totally singular
+circuit annihilator. Hence $r_b(I)\ge6$, likewise $r_c(I)\ge6$, against
+$r_b(I)+r_c(I)\le4+7$. The other modes follow by symmetry.
+\end{proof}
+
+This is \lean{zorn\_\allowbreak{}exclude\_\allowbreak{}null\_\allowbreak{}activities\_\allowbreak{}all\_\allowbreak{}modes} in
+\lean{LowerBound/\allowbreak{}ThreeModeNullActivity.lean}, built from the three theorems of
+\lean{LowerBound/\allowbreak{}NullActivity.lean}.
+
+\begin{lemma}
+\label{lem:zero-contraction}
+Let $y$ be a second input and $z$ a third input with $T(w,y,z)=0$ for all $w$.
+If the first coefficients on $\supp y$ are linearly independent, in particular
+if $y$ is short, then $\supp y$ and $\supp z$ are disjoint. The same holds for
+any two inputs of different modes, with the coefficients of the remaining
+family.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:trilinear} and the nondegeneracy of $B$,
+$\sum_{t\in\supp y}B(b_t,y)B(c_t,z)\,a_t=0$, so every coefficient vanishes, and
+$B(b_t,y)\ne0$ for $t\in\supp y$ gives $B(c_t,z)=0$ there.
+\end{proof}
+
+This is \lean{zorn\_\allowbreak{}opposing\_\allowbreak{}supports\_\allowbreak{}disjoint\_\allowbreak{}of\_\allowbreak{}zero\_\allowbreak{}contraction} in
+\lean{LowerBound/\allowbreak{}RadicalShortContractions.lean}.
+
+A \emph{null pencil} is a totally singular two-dimensional subspace. For a null
+pencil $P$ of first inputs, its \emph{common right kernel} is
+$K_P:=\{y:wy=0\text{ for all }w\in P\}$ and its \emph{image} is $P\Oc:=\sum_{w\in
+P}w\Oc$.
+
+\begin{lemma}
+\label{lem:pencil}
+For a null pencil $P$, the common right kernel $K_P$ has dimension two, $P\Oc$
+has dimension six, and the products $wy$ with $w\in\Oc$ and $y\in K_P$ span
+$P\Oc$. Consequently, if $Y$ is a set of second inputs with $wy=0$ for all
+$w\in P$ and $y\in Y$, and $Z$ a set of third inputs orthogonal to $P\Oc$, then
+$T(w,y,z)=0$ for all $w\in\Oc$, $y\in Y$, and $z\in Z$.
+\end{lemma}
+
+\begin{proof}
+Let $P_0$ be the standard pencil spanned by $e_0=(1,0,0,0)$ and
+$e_1=(0,(1,0,0),0,0)$. By the transport lemma of \path{lower_bound_eighteen.tex}
+there is a product of reflections mapping $P_0$ onto $P$, and composing it with
+the reflection in a vector of nonzero norm orthogonal to $P$, which fixes $P$,
+we may take the number of reflections even. By \path{lower_bound_eighteen.tex},
+such a product is the first component $f$ of an autotopy $(f,g,h)$, and since
+$f(w)g(y)=h(wy)$, the maps $g$ and $h$ carry the common right kernel, the image,
+and the span of products of $P_0$ to those of $P$. For the
+standard pencil, $e_0y=0$ means that the first four coordinates of $y$ vanish,
+and $e_1y=(y_4,(y_7,0,0),(0,y_3,y_2),0)$ in the coordinates $y_0,\dots,y_7$, so
+the common right kernel consists of the vectors with only $y_5,y_6$ nonzero. The
+image $e_0\Oc+e_1\Oc$ consists of the vectors with $y_4=y_7=0$, and a direct
+computation of $w(0,(0,0,0),(0,y_5,y_6),0)$ shows that these products have the
+same two coordinates equal to zero and span the six-dimensional space they
+define.
+\end{proof}
+
+This is \lean{zorn\_\allowbreak{}null\_\allowbreak{}pencil\_\allowbreak{}geometry} in
+\lean{LowerBound/\allowbreak{}NullPencilGeometry.lean}.
+
+\begin{lemma}
+\label{lem:opposite}
+Let $x$ be a nonzero null first input and $y$ a nonzero second input such that
+$x\Oc$ and $\Oc y$ both lie in a subspace of dimension at most six. Then $xy=0$.
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:pencil}, there is an autotopy $(f,g,h)$ with
+$f(e_0)=x$, where $e_0=(1,0,0,0)$, and then $x\Oc=h(e_0\Oc)$ and
+$\Oc y=h(\Oc y')$ with $y'=g^{-1}y$. Since $\Oc y'$ has dimension at most six,
+$y'$ is null. The images $e_0\Oc$ and $\Oc y'$ have dimension four and lie in a
+space of dimension six, so their intersection $V$ has dimension at least two, and
+every $v\in\Oc y'$ satisfies $v\cj{y'}=0$, since $(wy')\cj{y'}=N(y')w=0$. An
+element of $e_0\Oc$ has the form $v=(a,u,0,0)$, and in the coordinates
+$y'=(c,x',y'',d)$ the vector part of $v\cj{y'}$ is $a x'+cu$ in the first
+block and $u\times x'$ in the second. If $c\ne0$, then $u=c^{-1}ax'$ is
+determined by $a$ on $V$, and if $c=0$ and $x'\ne0$, then $a=0$ and $u$ is a
+multiple of $x'$. In both cases $\dim V\le1$, a contradiction, so $c=0$ and
+$x'=0$, which means $e_0y'=0$, and applying $h$ gives $xy=0$.
+\end{proof}
+
+This is \lean{zorn\_\allowbreak{}opposite\_\allowbreak{}images\_\allowbreak{}in\_\allowbreak{}six\_\allowbreak{}space\_\allowbreak{}force\_\allowbreak{}zero\_\allowbreak{}product} in
+\lean{LowerBound/\allowbreak{}OppositeImageRanks.lean}.
+
+\begin{proposition}
+\label{prop:nine}
+Every null pencil of inputs of any mode has support of at least nine labels.
+\end{proposition}
+
+\begin{proof}
+By symmetry it suffices to treat a null pencil $P$ of first inputs. Its support
+$R$ has at least eight labels, since the restriction to any two-dimensional
+subspace has rank at least eight by the restriction bounds of
+\path{lower_bound_eighteen.tex}. Suppose that $|R|=8$, and let $D$ be the ten
+labels outside $R$. A nonzero $w\in P$ at which one label of $R$ vanishes is
+null with activity at most seven, so it is short by Lemma~\ref{lem:activity}.
+Since $k$ is infinite, some point of $P$ is active on all of $R$, and it has
+$r_b(R)=r_c(R)=6$ by Lemma~\ref{lem:eight}. Thus $Y:=K_b(R)$ has dimension two
+and lies in $K_P$, so $Y=K_P$ by Lemma~\ref{lem:pencil}, and the image $P\Oc$, of
+dimension six, lies in the span of $\{c_t\}_{t\in R}$, which also has dimension
+six, so the two are equal. If a third input $z$ annihilated $\{c_t\}_{t\in D}$,
+then $T(w,y,z)=0$ for $y\in Y$ by \eqref{eq:trilinear}, so $z$ would be orthogonal
+to $P\Oc$ by Lemma~\ref{lem:pencil}, hence to every $c_t$, and $z=0$. Therefore
+$r_c(D)=8$.
+
+Every nonzero $y\in Y$ is null by Lemma~\ref{lem:kernels}, with support in $D$,
+disjoint from the support of the short input $w$. By the disjoint-support
+lemma its activity is not four, six, or eight, and by Lemma~\ref{lem:activity}
+it is not five or seven, so it is at least nine. For each $t\in D$ there is a
+nonzero $y\in Y$ with $B(b_t,y)=0$, since $Y$ has dimension two, and its support
+is then exactly $D\setminus\{t\}$. Lemma~\ref{lem:eight} gives
+$r_a(D\setminus\{t\})\ge6$ and $r_a+r_c\le13$ on $D\setminus\{t\}$, so
+$r_c(D\setminus\{t\})\le7<r_c(D)$. Every one of the ten labels of $D$ is thus
+essential for the third family, so $r_c(D)=10$, which is impossible in $\Oc$.
+\end{proof}
+
+This is \lean{zorn\_\allowbreak{}null\_\allowbreak{}pencil\_\allowbreak{}support\_\allowbreak{}ge\_\allowbreak{}nine} and
+\lean{zorn\_\allowbreak{}output\_\allowbreak{}null\_\allowbreak{}pencil\_\allowbreak{}support\_\allowbreak{}ge\_\allowbreak{}nine} in
+\lean{LowerBound/\allowbreak{}EightLabelPencils.lean}, and
+\lean{zorn\_\allowbreak{}second\_\allowbreak{}null\_\allowbreak{}pencil\_\allowbreak{}support\_\allowbreak{}ge\_\allowbreak{}nine} in
+\lean{LowerBound/\allowbreak{}ReducibleOpposingKernels.lean}.
+
+\begin{lemma}
+\label{lem:eight-active}
+Let $u$ be a nonzero null first input with support $S$ of eight labels, and let
+$D$ be the other ten labels.
+\begin{enumerate}
+\item Every nonzero $y\in K_b(S)$ has activity at least eight, and likewise every
+nonzero $z\in K_c(S)$.
+\item $r_b(D)\ge7$ and $r_c(D)\ge7$.
+\item Every nonzero second input $y$ with $\supp y\subseteq S$ is null, satisfies
+$uy=0$, and has $\supp y=S$. Every nonzero third input $z$ with $\supp
+z\subseteq S$ is null, satisfies $\cj uz=0$, and has $\supp z=S$. If $y$ and $z$
+are two such inputs, then $T(w,y,z)=0$ for all $w$.
+\item If $r_b(D)=r_c(D)=7$, then there are inputs $y_0$ and $z_0$ as in (3), the
+subspace $P:=K_a(S)$ is a null pencil, and $B(u,w)=0$ for all $w\in P$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), a nonzero $y\in K_b(S)$ is null by Lemma~\ref{lem:kernels} and its
+support is disjoint from $S$, so by the disjoint-support lemma it is not short,
+and Lemma~\ref{lem:activity} leaves activity at least eight. For (2), suppose
+$r_c(D)\le6$, take a nonzero $y\in K_b(S)$, which exists because $r_b(S)=6$ by
+Lemma~\ref{lem:eight}, and let $z\in K_c(D)$. By \eqref{eq:trilinear},
+$T(w,y,z)=0$ for all $w$, so $B(w,z\cj y)=0$ by \eqref{eq:identities} and
+$z\cj y=0$, which makes $z$ null. Then $K_c(D)$ would be a totally singular
+subspace of dimension at least two with support in $S$, against
+Proposition~\ref{prop:nine}. The bound on $r_b(D)$ follows by exchanging the
+second and third modes.
+
+For (3), the products $wy$ lie in the span of $\{c_t\}_{t\in S}$, which has
+dimension six by Lemma~\ref{lem:eight}, so $R_y$ is not invertible and $y$ is
+null, and $u\Oc$ lies in the same span, so $uy=0$ by Lemma~\ref{lem:opposite}. If
+$y$ were short, then $uy=\sum_{t\in\supp y}\alpha_t(u)\beta_t(y)c_t$ would be a
+combination of four independent vectors with nonzero coefficients, which is not
+zero. Lemma~\ref{lem:activity} leaves activity eight, so $\supp y=S$. The
+statement for $z$ follows by exchanging the second and third modes. Given $y$, it
+is a nonzero null second input with support $S$ of eight labels, and $z$ is a
+third input supported in $S$, so the statement just proved, read in the mode of
+$y$, gives $T(w,y,z)=0$ for all $w$.
+
+For (4), the spaces $K_b(D)$ and $K_c(D)$ have dimension one, and their nonzero
+elements $y_0$ and $z_0$ are supported in $S$. Since $y_0$ is a nonzero null
+second input with activity eight, Lemma~\ref{lem:eight} gives $r_a(S)=6$, so $P$
+has dimension two. For $w\in P$, every term of $wy_0$ vanishes, so $wy_0=0$ and
+$w$ is null; also $(u+w)y_0=uy_0+wy_0=0$, so $u+w$ is null and
+$B(u,w)=N(u+w)+N(u)+N(w)=0$.
+\end{proof}
+
+In Lean, (1) is \lean{zorn\_\allowbreak{}second\_\allowbreak{}kernel\_\allowbreak{}min\_\allowbreak{}activity} in
+\lean{LowerBound/\allowbreak{}DisjointShorts.lean} and
+\lean{zorn\_\allowbreak{}output\_\allowbreak{}kernel\_\allowbreak{}min\_\allowbreak{}activity\_\allowbreak{}of\_\allowbreak{}eight} in
+\lean{LowerBound/\allowbreak{}RadicalSingletonObstruction.lean}, (2) is
+\lean{zorn\_\allowbreak{}eight\_\allowbreak{}null\_\allowbreak{}complement\_\allowbreak{}output\_\allowbreak{}rank\_\allowbreak{}ge\_\allowbreak{}seven} in
+\lean{LowerBound/\allowbreak{}ReducibleCircuitTwoPairs.lean}, and (3) and (4) are
+\lean{zorn\_\allowbreak{}nonzero\_\allowbreak{}second\_\allowbreak{}input\_\allowbreak{}on\_\allowbreak{}eight\_\allowbreak{}support},
+\lean{zorn\_\allowbreak{}nonzero\_\allowbreak{}output\_\allowbreak{}input\_\allowbreak{}on\_\allowbreak{}eight\_\allowbreak{}support},
+\lean{zorn\_\allowbreak{}same\_\allowbreak{}support\_\allowbreak{}second\_\allowbreak{}output\_\allowbreak{}contraction\_\allowbreak{}zero}, and
+\lean{zorn\_\allowbreak{}eight\_\allowbreak{}label\_\allowbreak{}common\_\allowbreak{}support\_\allowbreak{}inputs} in
+\lean{LowerBound/\allowbreak{}EightLabelCommonSupport.lean}.
+
+The last lemma of this section concerns the rank of one family on ten labels
+under deletions of pairs. For a set $D$ of labels, rank is the dimension of the
+span of the coefficients of a fixed family.
+
+\begin{lemma}
+\label{lem:erasure}
+Let $D$ be a set of ten labels whose coefficients in one family span seven
+dimensions, with any five of them independent.
+\begin{enumerate}
+\item For subsets $P,Q\subseteq D$,
+$\rk(D\setminus(P\cup Q))+\rk(D\setminus(P\cap Q))\le\rk(D\setminus
+P)+\rk(D\setminus Q)$.
+\item If $D$ contains three pairwise disjoint pairs whose deletion leaves rank
+six, then deleting any single label of $D$ leaves rank seven.
+\item Suppose that deleting any single label of $D$ leaves rank seven, and let
+$P$ and $Q$ be disjoint pairs in $D$ whose deletion leaves rank six. Then no pair
+$\{s,s'\}$ with $s\in P$ and $s'\in Q$ has $\rk(D\setminus\{s,s'\})=6$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (1) is the dimension formula for the sum and intersection of the spans of
+$D\setminus P$ and $D\setminus Q$, the first of which contains the span of
+$D\setminus(P\cup Q)$. For (2), let $t\in D$ and let $Q$ and $Q'$ be two of the
+three pairs that do not contain $t$. If $\rk(D\setminus\{t\})=6$, then (1)
+applied to $\{t\}$ and $Q$ gives $\rk(D\setminus(Q\cup\{t\}))\le6+6-7=5$, and
+applied to $Q\cup\{t\}$ and $Q'$ gives $\rk(D\setminus(Q\cup Q'\cup\{t\}))\le
+5+6-7=4$; but this set has five labels and rank five. For (3), (1) applied to
+$\{s,s'\}$ and $P$ gives $\rk(D\setminus(P\cup\{s'\}))\le6+6-7=5$, and applied
+to $P\cup\{s'\}$ and $Q$ gives $\rk(D\setminus(P\cup Q))\le5+6-7=4$, while this
+set has six labels and rank at least five.
+\end{proof}
+
+This is \lean{label\_\allowbreak{}erasure\_\allowbreak{}rank\_\allowbreak{}submodular},
+\lean{rank\_\allowbreak{}seven\_\allowbreak{}no\_\allowbreak{}essential\_\allowbreak{}labels\_\allowbreak{}from\_\allowbreak{}three\_\allowbreak{}pairs}, and
+\lean{rank\_\allowbreak{}six\_\allowbreak{}cut\_\allowbreak{}pair\_\allowbreak{}cannot\_\allowbreak{}cross\_\allowbreak{}disjoint\_\allowbreak{}pairs} in
+\lean{LowerBound/\allowbreak{}LabelRootPartition.lean}.
+
+\section{The reducible frame and its exceptional groups}
+\label{sec:frame}
+
+From now on $E$, $W$, and $p,q,x$ are as in Theorem~\ref{thm:main}, and $L$ is
+the set of the twelve labels outside $E$. The first coefficients on $E$ span five
+dimensions, so $W$ has dimension three and every label of $E$ vanishes on $W$.
+Since $N(ap+bq+cx)=ab$, the vector $p+q$ has norm one, and a vector $ap+bq$ with
+$ab\ne0$ is called a \emph{regular direction}. Define the evaluation and
+synthesis maps
+\[
+\beta_L\colon\Oc\to k^L,\quad y\mapsto(B(b_t,y))_{t\in L}\,,\qquad
+\Gamma_L\colon k^L\to\Oc,\quad u\mapsto\sum_{t\in L}u_tc_t\,,
+\]
+and for $w\in W$ the diagonal map $D_w:=\operatorname{diag}(\alpha_t(w))_{t\in
+L}$. Since the labels of $E$ vanish on $W$, the decomposition gives
+\begin{equation}
+\label{eq:local}
+L_w=\Gamma_LD_w\beta_L\qquad(w\in W)\,.
+\end{equation}
+
+\begin{lemma}
+\label{lem:frame}
+The support of $W$ is exactly $L$, no label of $L$ vanishes at all three of
+$p$, $q$, and $x$, the map $\beta_L$ is injective, and $\Gamma_L$ is surjective.
+\end{lemma}
+
+\begin{proof}
+Since $W$ has dimension three and contains $p+q$, which has norm one,
+the restriction bound $\operatorname R(T_U)\ge d+9$ of
+\path{lower_bound_eighteen.tex} gives $\operatorname R(T_W)\ge12$, so by the restriction inequality at least twelve
+labels are active on $W$; they lie in $L$, so they are all of $L$, and each of
+them is nonzero at one of $p,q,x$. The map $L_{p+q}$ is invertible, and
+\eqref{eq:local} factors it through $\beta_L$ and $\Gamma_L$.
+\end{proof}
+
+This is \lean{zorn\_\allowbreak{}six\_\allowbreak{}circuit\_\allowbreak{}regular\_\allowbreak{}annihilator\_\allowbreak{}support} and
+\lean{zorn\_\allowbreak{}six\_\allowbreak{}circuit\_\allowbreak{}reducible\_\allowbreak{}frame\_\allowbreak{}evaluations} in
+\lean{LowerBound/\allowbreak{}ReducibleRadicalThreshold.lean}, and
+\lean{zorn\_\allowbreak{}local\_\allowbreak{}slice\_\allowbreak{}frames} in \lean{LowerBound/\allowbreak{}ActualRadicalPencil.lean}.
+
+A label of $L$ is \emph{exceptional} if it vanishes at $x$. Let $G_p$ be the set
+of labels of $L$ that vanish at $p$ and at $x$, and $G_q$ the set of those that
+vanish at $q$ and at $x$; these are the labels of $L$ that vanish on the null
+pencils $\spn(p,x)$ and $\spn(q,x)$. By Lemma~\ref{lem:frame} the two groups are
+disjoint, every label of $G_p$ is nonzero at $q$, and every label of $G_q$ is
+nonzero at $p$. Write $S:=\supp x$ and $k_x:=|L\setminus S|$ for the number of
+exceptional labels.
+
+\begin{lemma}
+\label{lem:groups}
+Every exceptional label lies in $G_p$ or $G_q$, so $L\setminus S=G_p\cup G_q$ and
+$|S|=12-k_x$. Each group has at most three labels, and $k_x\le4$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $t\in L$ vanishes at $x$ but not at $p$ or $q$. The kernel of
+$\alpha_t$ on $W$ is then spanned by $x$ and
+$v:=\alpha_t(q)p+\alpha_t(p)q$, with $N(v)=\alpha_t(p)\alpha_t(q)\ne0$ and
+$B(v,x)=0$. By the tangent restriction bound of \path{lower_bound_eighteen.tex}
+the restriction of $T$ to $\spn(v,x)$ has rank at least twelve, but only the
+eleven labels of $L\setminus\{t\}$ can be active on it. The null pencil
+$\spn(p,x)$ has support in $L\setminus G_p$, so Proposition~\ref{prop:nine}
+gives $|G_p|\le3$, and likewise $|G_q|\le3$. Finally $x$ is a nonzero null input
+with activity $12-k_x\ge6$, so Lemma~\ref{lem:activity} gives $12-k_x\ge8$.
+\end{proof}
+
+This is \lean{zorn\_\allowbreak{}reducible\_\allowbreak{}radical\_\allowbreak{}exception\_\allowbreak{}is\_\allowbreak{}pure},
+\lean{zorn\_\allowbreak{}reducible\_\allowbreak{}radical\_\allowbreak{}group\_\allowbreak{}card\_\allowbreak{}le\_\allowbreak{}three}, and
+\lean{zorn\_\allowbreak{}reducible\_\allowbreak{}radical\_\allowbreak{}groups\_\allowbreak{}partition} in
+\lean{LowerBound/\allowbreak{}ReducibleCircuitRadical.lean}.
+
+For a group $G\in\{G_p,G_q\}$ write $Y_G:=K_b(L\setminus G)$ and
+$Z_G:=K_c(L\setminus G)$, the second and third inputs supported in $E\cup G$.
+Write $r_G$ for the frame vector at which the labels of $G$ vanish and $r'_G$ for
+the other one, so that $r_{G_p}=p$ and $r'_{G_p}=q$.
+
+\begin{lemma}
+\label{lem:group}
+Let $G$ be one of the two groups.
+\begin{enumerate}
+\item $T(w,y,z)=0$ for all $w\in\Oc$, $y\in Y_G$, and $z\in Z_G$, and both $Y_G$
+and $Z_G$ are totally singular and contained in $K_b(S)$ and $K_c(S)$.
+\item $\dim Y_G+\dim Z_G=|G|$, and if $|G|=2$ then $\dim Y_G=\dim Z_G=1$.
+\item For every $f\in\ker\Gamma_L$ and every $g\in k^L$ with
+$\sum_{t\in L}g_tb_t=0$,
+\[
+\sum_{t\in G}\frac{g_tf_t}{\alpha_t(r'_G)}=0\,.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The supports of $r_G$ and $x$ lie in $L\setminus G$, so $Y_G$ annihilates both
+slices and $Z_G$ is orthogonal to both images. Lemma~\ref{lem:pencil}, for the
+null pencil $\spn(r_G,x)$, gives the first claim of (1), and
+Lemma~\ref{lem:kernels}, for $r_G$, gives total singularity. Since $S\subseteq
+L\setminus G$, the inclusions follow.
+
+For (2), $\beta_L$ is injective and every $y\in Y_G$ has $\beta_L(y)$ supported
+on $G$, so restriction to the coordinates of $G$ is injective on $Y_G$; since the
+$c_t$ with $t\in L$ span $\Oc$, the map $z\mapsto(B(c_t,z))_{t\in G}$ is
+injective on $Z_G$. By (1) at $w=r'_G$, at which the labels of $E$ vanish and the
+labels of $G$ do not,
+\[
+\sum_{t\in G}\bigl(\alpha_t(r'_G)B(b_t,y)\bigr)B(c_t,z)=0\,,
+\]
+so the images of $Y_G$ and $Z_G$ in $k^G$, after rescaling one of them by the
+nonzero weights $\alpha_t(r'_G)$, are orthogonal for the standard pairing, and
+$\dim Y_G+\dim Z_G\le|G|$. Conversely, every label of $L\setminus G$ is nonzero
+at $r_G$ or at $x$, so a general point $v$ of $\spn(r_G,x)$ is a nonzero null
+input with support $L\setminus G$, and \eqref{eq:sylvester} gives
+$(8-\dim Y_G)+(8-\dim Z_G)\le4+12-|G|$. If $|G|=2$ and one of the dimensions were
+two, that space would be a null pencil with support in the eight labels of
+$E\cup G$, against Proposition~\ref{prop:nine}.
+
+For (3), let $\pi\colon k^L\to k^G$ be the restriction. We claim that
+$\pi(\ker\Gamma_L)$ equals
+$V:=\{(\alpha_t(r'_G)B(b_t,y))_{t\in G}:y\in Y_G\}$. For $y\in Y_G$, the vector
+$D_{r'_G}\beta_L(y)$ is supported on $G$, restricts to the corresponding element
+of $V$, and maps under $\Gamma_L$ to $r'_Gy$ by \eqref{eq:local}. By (1), $r'_Gy$
+is orthogonal to $Z_G$, which is the orthogonal complement of the span of
+$\{c_t\}_{t\in L\setminus G}$, so $r'_Gy=\Gamma_L(h)$ for some $h$ supported on
+$L\setminus G$, and $D_{r'_G}\beta_L(y)-h\in\ker\Gamma_L$ restricts to the given
+element of $V$. Thus $V\subseteq\pi(\ker\Gamma_L)$. The annihilator of
+$\pi(\ker\Gamma_L)$ in $k^G$ consists of the vectors whose extension by zero
+lies in $(\ker\Gamma_L)^\perp=\{(B(c_t,z))_{t\in L}:z\in\Oc\}$, that is, of the
+restrictions of $(B(c_t,z))_t$ with $z\in Z_G$, so $\dim\pi(\ker\Gamma_L)=|G|-\dim
+Z_G=\dim Y_G=\dim V$. Given $f\in\ker\Gamma_L$, write $\pi(f)$ as the element of
+$V$ given by $y\in Y_G$; then the vector
+$(f_t/\alpha_t(r'_G))_{t\in G}$, extended by zero, equals $\beta_L(y)$, and
+$\sum_tg_tB(b_t,y)=B(\sum_tg_tb_t,y)=0$ is the claimed identity.
+\end{proof}
+
+In Lean, (1) is \lean{zorn\_\allowbreak{}pencil\_\allowbreak{}opposing\_\allowbreak{}kernels\_\allowbreak{}contract\_\allowbreak{}zero} in
+\lean{LowerBound/\allowbreak{}ReducibleGroupGale.lean} and
+\lean{zorn\_\allowbreak{}reducible\_\allowbreak{}group\_\allowbreak{}opposing\_\allowbreak{}kernels} in
+\lean{LowerBound/\allowbreak{}ReducibleOpposingKernels.lean}, (2) is
+\lean{zorn\_\allowbreak{}null\_\allowbreak{}pencil\_\allowbreak{}erasure\_\allowbreak{}rank\_\allowbreak{}loss\_\allowbreak{}sum} and
+\lean{zorn\_\allowbreak{}two\_\allowbreak{}term\_\allowbreak{}group\_\allowbreak{}opposing\_\allowbreak{}dimensions}, and (3) is
+\lean{zorn\_\allowbreak{}reducible\_\allowbreak{}group\_\allowbreak{}gale\_\allowbreak{}residue\_\allowbreak{}zero} in
+\lean{LowerBound/\allowbreak{}GaleOrthogonalCut.lean} and
+\lean{zorn\_\allowbreak{}radical\_\allowbreak{}pure\_\allowbreak{}group\_\allowbreak{}residue} in
+\lean{LowerBound/\allowbreak{}RadicalExceptionalResidues.lean}.
+
+\begin{lemma}
+\label{lem:group-inputs}
+Let $G$ be one of the two groups.
+\begin{enumerate}
+\item If $|G|=2$, the nonzero elements $y_G$ of $Y_G$ and $z_G$ of $Z_G$ are null,
+lie in $K_b(S)$ and $K_c(S)$, and have $\supp y_G=\supp z_G=E\cup G$.
+\item If $|G|=1$, then $Y_G$ or $Z_G$ contains a short input whose support
+consists of the label of $G$ and three labels of $E$, and which lies in $K_b(S)$
+or $K_c(S)$, respectively.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:group}, the inputs in question are null and lie in $K_b(S)$ or
+$K_c(S)$, and each nonzero one is active on some label of $L$, by injectivity of
+$\beta_L$ or by the spanning of $\{c_t\}_{t\in L}$, hence on a label of $G$. For
+(1), evaluate the identity of Lemma~\ref{lem:group}(1) at $r'_G$, as in the
+proof of Lemma~\ref{lem:group}(2): the vectors $(B(b_t,y_G))_{t\in G}$ and
+$(B(c_t,z_G))_{t\in G}$ of $k^2$ are nonzero and orthogonal after rescaling by
+nonzero weights, so either both have two nonzero entries, or each has exactly one
+and the two positions differ. In the second case each of $y_G$ and $z_G$ has
+activity at most seven, so both are short by Lemma~\ref{lem:activity}; their
+contraction vanishes by Lemma~\ref{lem:group}(1), so their supports are disjoint
+by Lemma~\ref{lem:zero-contraction}, against the disjoint-support lemma, read in
+the second and third modes. In the first case both supports contain $G$, so
+neither input is short by the same contraction argument, and since their
+activities are at most eight, Lemma~\ref{lem:activity} gives activity eight. For
+(2), Lemma~\ref{lem:group}(2) gives a nonzero element of $Y_G$ or $Z_G$; its
+support consists of the label of $G$ and at most six labels of $E$, so it is
+short by Lemma~\ref{lem:activity}.
+\end{proof}
+
+This is \lean{zorn\_\allowbreak{}two\_\allowbreak{}label\_\allowbreak{}group\_\allowbreak{}opposing\_\allowbreak{}full\_\allowbreak{}supports} and
+\lean{zorn\_\allowbreak{}reducible\_\allowbreak{}pair\_\allowbreak{}supplies\_\allowbreak{}full\_\allowbreak{}opposing\_\allowbreak{}supports} in
+\lean{LowerBound/\allowbreak{}ReduciblePairSupports.lean}, and
+\lean{zorn\_\allowbreak{}singleton\_\allowbreak{}group\_\allowbreak{}has\_\allowbreak{}opposing\_\allowbreak{}short\_\allowbreak{}support} in
+\lean{LowerBound/\allowbreak{}RadicalSingletonObstruction.lean}.
+
+\section{At least three exceptional labels}
+\label{sec:threshold}
+
+This section proves the following bound.
+
+\begin{proposition}
+\label{prop:threshold}
+There are at least three exceptional labels. If moreover the support of $p$ or
+the support of $q$ is contained in $S$, there are at least four.
+\end{proposition}
+
+The proof runs along a pencil $x+sw$ through the radical vector, where $s$ is a
+variable and $w$ a regular direction, and it needs the following order count for
+matrices over $k[s]$. For a polynomial $f$, $\ord f$ is its order of vanishing at
+$s=0$, and for a matrix $X(s)$ over $k[s]$, $X_j$ is the matrix of the
+coefficients of $s^j$.
+
+\begin{lemma}
+\label{lem:order}
+Let $X(s)$ and $Y(s)$ be $m\times m$ matrices over $k[s]$ with
+$XY=YX=s^2c(s)I$, where $c(0)\ne0$. Then
+\[
+\ord\det X=m-\rk X_0+\rk Y_0\,.
+\]
+\end{lemma}
+
+\begin{proof}
+The constant terms satisfy $X_0Y_0=0$, so $\im Y_0\subseteq\ker X_0$. Choose a
+basis $r_1,\dots,r_\ell$ of $\im Y_0$, extend it to a basis of $\ker X_0$ and
+then of $k^m$, and replace each $r_j$ by $Y(s)v_j$, where $Y_0v_j=r_j$. The
+resulting matrix of columns $C(s)$ has constant term an invertible matrix. The
+columns of $XC$ are $s^2c(s)v_j$ for the first $\ell$ of them, are divisible by
+$s$ for the other columns from $\ker X_0$, and are arbitrary for the rest, so
+$\ord\det X=\ord\det(XC)\ge2\ell+(m-\rk X_0-\ell)$. The same argument with $X$ and
+$Y$ exchanged gives $\ord\det Y\ge m-\rk Y_0+\rk X_0$. The two bounds add up to
+$2m=\ord\det(XY)$, so both are equalities.
+\end{proof}
+
+This is \lean{polynomial\_\allowbreak{}det\_\allowbreak{}orders\_\allowbreak{}of\_\allowbreak{}complementary\_\allowbreak{}product} in
+\lean{LowerBound/\allowbreak{}PolynomialMatrixOrder.lean}. Applied to $L_{x+sw}$ and
+$L_{\cj x+s\cj w}$, whose products are $N(x+sw)I=s^2N(w)I$ because $N(x)=0$
+and $B(x,w)=0$, and whose constant terms $L_x$ and $L_{\cj x}$ have rank four, it
+gives
+\begin{equation}
+\label{eq:order-eight}
+\ord\det L_{x+sw}=8\,,
+\end{equation}
+which is \lean{zorn\_\allowbreak{}null\_\allowbreak{}radical\_\allowbreak{}polynomial\_\allowbreak{}determinant\_\allowbreak{}order} in
+\lean{LowerBound/\allowbreak{}ZornTangentPolynomial.lean}.
+
+\subsection*{The completed pencil}
+Complete $\beta_L$ and $\Gamma_L$ to isomorphisms: choose
+$\beta'\colon k^4\to k^L$ such that $\Phi:=(\beta_L,\beta')\colon\Oc\oplus k^4\to
+k^L$ is an isomorphism, and $\Gamma'\colon k^L\to k^4$ such that
+$\Psi:=(\Gamma_L,\Gamma')\colon k^L\to\Oc\oplus k^4$ is an isomorphism; this is
+possible by Lemma~\ref{lem:frame}, and the frames are fixed once for all
+directions. For $t\in L$, let $g_t\in k^4$ be the $k^4$-component of
+$\Phi^{-1}(e_t)$, and let $f_t$ be the linear form on $k^4$ that reads the
+$t$-coordinate of $\Psi^{-1}(0,\cdot)$. The functionals on $k^L$ given by the
+coordinates of $u\mapsto\sum_tu_tg_t$ vanish on $\im\beta_L$, and the vectors
+$\Psi^{-1}(0,v)$ lie in $\ker\Gamma_L$, so Lemma~\ref{lem:group}(3) gives
+\begin{equation}
+\label{eq:residue}
+\sum_{t\in G}\frac{1}{\alpha_t(r'_G)}\,g_t\otimes f_t=0\qquad(G=G_p,G_q)\,,
+\end{equation}
+where $g\otimes f$ denotes the endomorphism $v\mapsto f(v)g$ of $k^4$.
+
+Fix a regular direction $w=ap+bq$. Over $k[s]$ let
+$D(s):=\operatorname{diag}(\alpha_t(x)+s\alpha_t(w))_{t\in L}$ and
+\[
+\mathcal M(s):=\Psi D(s)\Phi=\begin{pmatrix}L(s)&P(s)\\Q(s)&J(s)\end{pmatrix}\,,
+\qquad L(s)=\Gamma_LD(s)\beta_L=L_{x+sw}\,,
+\]
+by \eqref{eq:local}, and put $H(s):=L_{\cj x+s\cj w}$, so that
+$LH=HL=s^2N(w)I$. The weights $\alpha_t(x)$ are nonzero exactly for $t\in S$, and
+for an exceptional label $t$ the slope $\alpha_t(w)$ equals $b\alpha_t(q)$ on
+$G_p$ and $a\alpha_t(p)$ on $G_q$, which is nonzero. Let
+$d(s):=\prod_{t\in S}(\alpha_t(x)+s\alpha_t(w))$, so $d(0)\ne0$, and let $\Delta(s)$
+be the diagonal matrix with entries $s\prod_{u\in S,u\ne t}(\alpha_u(x)+s\alpha_u(w))$
+for $t\in S$ and $d(s)/\alpha_t(w)$ for $t\notin S$. Then $D(s)\Delta(s)=s\,d(s)I$, so
+$\mathcal N(s):=\Phi^{-1}\Delta(s)\Psi^{-1}$ satisfies $\mathcal M\mathcal N=\mathcal
+N\mathcal M=s\,d(s)I$. The lower-right block of $\mathcal N$ is $\sum_t
+\Delta_t(s)\,g_t\otimes f_t$, and by \eqref{eq:residue}, with
+$\alpha_t(w)=b\alpha_t(q)$ on $G_p$ and $a\alpha_t(p)$ on $G_q$, the exceptional
+labels contribute nothing. Hence the lower-right block is $sG(s)$ with
+\[
+G(s)=d(s)K(s)\,,\qquad
+K(s)=\sum_{t\in S}\frac{1}{\alpha_t(x)+s\alpha_t(w)}\,g_t\otimes f_t
+=K_0+sK_1(w)+s^2K_2(w)+\cdots
+\]
+as power series, where
+$K_0=\sum_{t\in S}\alpha_t(x)^{-1}g_t\otimes f_t$ does not depend on $w$ and
+$K_2(w)=\sum_{t\in S}\alpha_t(w)^2\alpha_t(x)^{-3}g_t\otimes f_t$ is additive in
+$w$, because the characteristic is two.
+
+Define the Schur numerator
+\[
+M(s):=s^2N(w)J(s)-Q(s)H(s)P(s)\,,
+\]
+a $4\times4$ matrix over $k[s]$. Its constant term $R:=Q_0L_{\cj x}P_0$ does not
+depend on $w$, and its linear coefficient is
+$M_1(w)=Q_1L_{\cj x}P_0+Q_0L_{\cj w}P_0+Q_0L_{\cj x}P_1$, where $P_1$ and $Q_1$
+are linear in $w$, so $M_1$ is linear in $w$.
+
+\begin{lemma}
+\label{lem:schur}
+For every regular direction $w$,
+\begin{enumerate}
+\item $MG=GM=s^2N(w)d(s)I$;
+\item $\rk K_0+4=\rk R+k_x$;
+\item $RK_2(w)R+M_1(w)K_0M_1(w)=N(w)R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The upper-right and lower-right blocks of $\mathcal M\mathcal N=s\,d\,I$ read
+$L\mathcal N_{12}+sPG=0$ and $Q\mathcal N_{12}+sJG=s\,d\,I$. Multiplying the
+first by $H$ gives $s^2N(w)\mathcal N_{12}=-sHPG$, and substituting into
+$s^2N(w)$ times the second gives $s(s^2N(w)J-QHP)G=s^3N(w)d\,I$. Cancelling $s$
+gives $MG=s^2N(w)dI$, and the product $\mathcal N\mathcal M$ gives $GM$ in the
+same way. For (2), right multiplication of $\mathcal M$ by the block matrix with
+rows $(I,-HP)$ and $(0,s^2N(w)I)$ gives the block lower triangular matrix with
+diagonal blocks $L$ and $M$, so
+$\det\mathcal M\cdot(s^2N(w))^4=\det L\cdot\det M$. Since $\Psi$ and $\Phi$ are
+constant and invertible, $\ord\det\mathcal M=\ord\det D=k_x$, the number of
+weights with zero constant term, and \eqref{eq:order-eight} gives $\ord\det
+M=k_x$. By (1), $\ord\det G=8-k_x$, and Lemma~\ref{lem:order} applied to $G$ and
+$M$ gives $8-k_x=4-\rk G_0+\rk M_0$, with $\rk G_0=\rk K_0$ and $M_0=R$.
+
+For (3), write $d=d_0+d_1s+d_2s^2+\cdots$ and compare coefficients in (1),
+remembering that signs do not matter. In degree zero $RG_0=G_0R=0$, so
+$RK_0=K_0R=0$. In degree one, $RG_1+M_1G_0=0$ with $G_1=d_0K_1+d_1K_0$, so
+$RK_1=M_1K_0$, and likewise $K_1R=K_0M_1$. In degree two,
+$RG_2+M_1G_1+M_2G_0=N(w)d_0I$; multiplying on the right by $R$ and using
+$G_0R=0$, $G_1R=d_0K_1R=d_0K_0M_1$, and
+$RG_2R=d_0RK_2R+d_1RK_1R=d_0RK_2R+d_1M_1K_0R=d_0RK_2R$ gives
+$d_0(RK_2R+M_1K_0M_1)=d_0N(w)R$, and $d_0\ne0$.
+\end{proof}
+
+In Lean, the completed pencil and its inverse numerator are
+\lean{completed\_\allowbreak{}gale\_\allowbreak{}pencil\_\allowbreak{}radical} in
+\lean{LowerBound/\allowbreak{}CompletedGalePencil.lean} and
+\lean{zorn\_\allowbreak{}completed\_\allowbreak{}radical\_\allowbreak{}pencil} in
+\lean{LowerBound/\allowbreak{}ActualRadicalPencil.lean}, (1) and (2) are
+\lean{cleared\_\allowbreak{}radical\_\allowbreak{}schur\_\allowbreak{}orders} in
+\lean{LowerBound/\allowbreak{}ClearedRadicalSchur.lean}, with
+\lean{LowerBound/\allowbreak{}ScaledSchurComplement.lean}, and (3) is
+\lean{cleared\_\allowbreak{}gale\_\allowbreak{}inverse\_\allowbreak{}sandwich} in
+\lean{LowerBound/\allowbreak{}ClearedGaleJets.lean}; the coefficients of $M$ are
+\lean{zorn\_\allowbreak{}completed\_\allowbreak{}radical\_\allowbreak{}schur\_\allowbreak{}coefficients} in
+\lean{LowerBound/\allowbreak{}ActualSchurCoefficients.lean}.
+
+\begin{lemma}
+\label{lem:rank-bounds}
+Let $\ell:=\rk R$, $\kappa:=\rk K_0$, $d_b:=\dim K_b(S)$, and $d_c:=\dim K_c(S)$.
+Then
+\[
+\ell\le2\kappa\,,\qquad \ell+d_b\le4\,,\qquad \ell+d_c\le4\,,\qquad k_x\le d_b+d_c\,.
+\]
+If moreover $T(w,y,z)=0$ for all $w$, all $y\in K_b(S)$, and all $z\in K_c(S)$,
+then $\ell+d_b+d_c\le4$.
+\end{lemma}
+
+\begin{proof}
+Take $\lambda\in k\setminus\{0,1\}$ and the regular directions $w=p+q$,
+$w'=\lambda p+\lambda^2q$, and $w+w'$, with $N(w)=1$, $N(w')=\lambda^3$,
+$N(w+w')=(1+\lambda)^3$, and $B(w,w')=\lambda+\lambda^2\ne0$. Adding Lemma~\ref{lem:schur}(3) for $w$ and $w'$ to the
+identity for $w+w'$, the terms with $K_2$ cancel by additivity, and linearity of
+$M_1$ leaves
+\[
+M_1(w)K_0M_1(w')+M_1(w')K_0M_1(w)=B(w,w')R\,,
+\]
+so $\ell\le2\kappa$.
+
+For the second bound, $Q_0=\Gamma'D_x\beta_L$ vanishes on $K_b(S)$, which lies in
+$\ker L_x=\im L_{\cj x}$, a space of dimension four, so $R=Q_0L_{\cj x}P_0$ has
+rank at most $4-d_b$. For the third, $P_0=\Gamma_LD_x\beta'$ has image in the span
+$V_S$ of $\{c_t\}_{t\in S}$, of dimension $8-d_c$, and $V_S$ contains $x\Oc$, of
+dimension four, on which $L_{\cj x}$ vanishes, so $L_{\cj x}(V_S)$ has dimension
+at most $4-d_c$. The fourth bound is \eqref{eq:sylvester} for $x$, which has
+activity $12-k_x$: $(8-d_b)+(8-d_c)\le4+12-k_x$.
+
+For the last statement, the top row $(L_x,P_0)=\Gamma_LD_x(\beta_L,\beta')$ has
+image $V_S$, since $(\beta_L,\beta')$ is invertible, and $L_{\cj x}L_x=0$, so
+$L_{\cj x}(V_S)=\im(L_{\cj x}P_0)$. Let $y\in K_b(S)$, write $y=\cj xt'$, and
+choose $w_0$ with $B(x,w_0)=1$. By the proof of Lemma~\ref{lem:kernels}(2),
+$T(w_0,y,z)=B(t',z)$ for $z\in K_c(S)$, so $t'\in K_c(S)^\perp=V_S$, and
+$y\in L_{\cj x}(V_S)=\im(L_{\cj x}P_0)$. Thus $K_b(S)$ is a subspace of
+$\im(L_{\cj x}P_0)$, of dimension at most $4-d_c$, on which $Q_0$ vanishes, and
+$\ell\le4-d_c-d_b$.
+\end{proof}
+
+In Lean the polarization is \lean{polarized\_\allowbreak{}sandwich\_\allowbreak{}rank\_\allowbreak{}bound} and
+\lean{zorn\_\allowbreak{}reducible\_\allowbreak{}frame\_\allowbreak{}regular\_\allowbreak{}direction\_\allowbreak{}triple} in
+\lean{LowerBound/\allowbreak{}RadicalSchurApplication.lean}, applied in
+\lean{zorn\_\allowbreak{}reducible\_\allowbreak{}radical\_\allowbreak{}schur\_\allowbreak{}polarization} of
+\lean{LowerBound/\allowbreak{}ReducibleRadicalPolarization.lean}; the rank bounds are
+\lean{zorn\_\allowbreak{}radical\_\allowbreak{}opposing\_\allowbreak{}rank\_\allowbreak{}bounds} in
+\lean{LowerBound/\allowbreak{}RadicalOpposingRankBounds.lean} and
+\lean{zorn\_\allowbreak{}radical\_\allowbreak{}rank\_\allowbreak{}bound\_\allowbreak{}of\_\allowbreak{}zero\_\allowbreak{}opposing\_\allowbreak{}pairing} in
+\lean{LowerBound/\allowbreak{}RadicalZeroPairing.lean}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:threshold}]
+By Lemma~\ref{lem:schur}(2), $\kappa=\ell+k_x-4$, so $\ell\le2\kappa$ gives
+$\ell\ge8-2k_x$. Adding the second and third bounds of
+Lemma~\ref{lem:rank-bounds} and using the fourth gives $2\ell+k_x\le8$, hence
+$16-3k_x\le8$ and $k_x\ge3$. If the support of $q$ lies in $S$, then $K_b(S)$
+annihilates the slices at $q$ and $x$ and $K_c(S)$ is orthogonal to their images,
+so Lemma~\ref{lem:pencil} for the null pencil $\spn(q,x)$ gives the vanishing
+contraction of Lemma~\ref{lem:rank-bounds}; then $\ell+k_x\le4$ and $\ell\ge8-2k_x$
+give $k_x\ge4$. The same holds for $p$.
+\end{proof}
+
+This is \lean{zorn\_\allowbreak{}reducible\_\allowbreak{}six\_\allowbreak{}circuit\_\allowbreak{}exception\_\allowbreak{}threshold} and
+\lean{zorn\_\allowbreak{}reducible\_\allowbreak{}six\_\allowbreak{}circuit\_\allowbreak{}exception\_\allowbreak{}bounds} in
+\lean{LowerBound/\allowbreak{}ReducibleRadicalThreshold.lean}, with the arithmetic in
+\lean{reducible\_\allowbreak{}radical\_\allowbreak{}rank\_\allowbreak{}count} of
+\lean{LowerBound/\allowbreak{}RadicalSchurApplication.lean}.
+
+\section{The sizes of the exceptional groups}
+\label{sec:sizes}
+
+\begin{proposition}
+\label{prop:sizes}
+Both exceptional groups have exactly two labels, and $x$ has activity eight.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:groups} and Proposition~\ref{prop:threshold}, $k_x$ is three
+or four, and each group has at most three labels. Suppose first that $k_x=4$, so
+that $x$ has activity eight. If one group, say $G$, were a singleton,
+Lemma~\ref{lem:group-inputs}(2) would give a short input in $K_b(S)$ or
+$K_c(S)$, against Lemma~\ref{lem:eight-active}(1). The group sizes are then two
+and two.
+
+Suppose that $k_x=3$, so that $x$ has activity nine. If $G_p$ were empty, then
+every label of $L$ active at $q$ would lie outside $G_q$ and therefore in $S$, and
+Proposition~\ref{prop:threshold} would give $k_x\ge4$; the same holds for $G_q$.
+After exchanging $p$ and $q$ if necessary, $G_p=\{g\}$ and $|G_q|=2$. By
+Lemma~\ref{lem:group-inputs}(2) there is a short input $u$ of one of the two
+opposing modes, say the second, with $\supp u=E_0\cup\{g\}$ for a set $E_0$ of
+three labels of $E$, and by Lemma~\ref{lem:group-inputs}(1) there is an input $v$
+of the same mode with $\supp v=E\cup G_q$; both lie in the totally singular
+space $K_b(S)$. Choose $e\in E_0$ and put $\tau:=B(b_e,u)/B(b_e,v)\ne0$. The
+input $u-\tau v$ is active on $g$, on $G_q$, on $E\setminus E_0$, and on the
+labels $e'\in E_0$ whose ratio $B(b_{e'},u)/B(b_{e'},v)$ differs from $\tau$, so
+its support is $(E\cup\{g\}\cup G_q)\setminus J$ for a set $J\ni e$ of at most
+three labels, and its activity $9-|J|$ is six, seven, or eight. It is nonzero and
+null, so Lemma~\ref{lem:activity} gives $|J|=1$ and activity eight, and
+Lemma~\ref{lem:eight} gives first rank six on its support. But the support
+contains the five labels of $E\setminus J$, whose first coefficients are
+independent and vanish at $p$ and $q$, the label $g$, which vanishes at $p$ and
+not at $q$, and a label $h\in G_q$, which vanishes at $q$ and not at $p$.
+Evaluating a linear relation among these seven coefficients at $p$ and at $q$
+shows that the coefficients of $h$ and $g$ vanish, so the seven are independent,
+a contradiction. If $u$ lies in the third mode, the same argument applies with
+the third family in place of the second.
+\end{proof}
+
+This is \lean{zorn\_\allowbreak{}reducible\_\allowbreak{}six\_\allowbreak{}circuit\_\allowbreak{}radical\_\allowbreak{}group\_\allowbreak{}sizes} and
+\lean{zorn\_\allowbreak{}reducible\_\allowbreak{}six\_\allowbreak{}circuit\_\allowbreak{}remaining\_\allowbreak{}two\_\allowbreak{}pairs} in
+\lean{LowerBound/\allowbreak{}ReducibleCircuitRemaining.lean}, with
+\lean{zorn\_\allowbreak{}singleton\_\allowbreak{}group\_\allowbreak{}excludes\_\allowbreak{}eight\_\allowbreak{}active\_\allowbreak{}radical} in
+\lean{LowerBound/\allowbreak{}RadicalSingletonObstruction.lean},
+\lean{zorn\_\allowbreak{}reducible\_\allowbreak{}three\_\allowbreak{}exceptional\_\allowbreak{}split\_\allowbreak{}impossible} in
+\lean{LowerBound/\allowbreak{}ReducibleCircuitThreeExceptional.lean}, and
+\lean{singleton\_\allowbreak{}and\_\allowbreak{}pair\_\allowbreak{}generators\_\allowbreak{}impossible} and
+\lean{two\_\allowbreak{}separated\_\allowbreak{}labels\_\allowbreak{}raise\_\allowbreak{}rank\_\allowbreak{}by\_\allowbreak{}two} in
+\lean{LowerBound/\allowbreak{}RadicalRootSlice.lean}.
+
+\section{Five pairs of labels}
+\label{sec:pairs}
+
+From now on $|G_p|=|G_q|=2$, the support $S$ of $x$ has eight labels, and
+$D:=E\cup G_p\cup G_q$ is the set of the ten labels inactive at $x$. Let
+$y_p,y_q,z_p,z_q$ be the inputs $y_G,z_G$ of
+Lemma~\ref{lem:group-inputs}(1) for $G=G_p,G_q$, and put
+\[
+P:=K_a(S)\,,\qquad Y:=K_b(S)\,,\qquad Z:=K_c(S)\,.
+\]
+By Lemma~\ref{lem:eight}, $Y$ and $Z$ have dimension two, and they are totally
+singular by Lemma~\ref{lem:kernels}; since $y_p$ and $y_q$ have different
+supports, $Y=\spn(y_p,y_q)$, and likewise $Z=\spn(z_p,z_q)$.
+
+\begin{proposition}
+\label{prop:pairs}
+There is a partition of $D$ into five pairs, consisting of $G_p$, $G_q$, and
+three pairs of labels of $E$, with the following properties.
+\begin{enumerate}
+\item In each of the three families the coefficients on $D$ span seven
+dimensions, deleting any single label of $D$ leaves rank seven, and deleting any
+pair leaves rank six.
+\item For every pair $\pi$ there are nonzero $w_\pi\in P$, $y_\pi\in Y$, and
+$z_\pi\in Z$, each with support exactly $D\setminus\pi$.
+\item $P$ is a null pencil with $B(x,w)=0$ for $w\in P$, and there are nonzero
+null inputs $y_0$ and $z_0$ of the second and third modes with support $S$,
+$xy_0=0$, $\cj xz_0=0$, and $T(w,y_0,z_0)=0$ for all $w$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Roots in $Y$.} For $e\in E$ let $\rho(e):=B(b_e,y_p)/B(b_e,y_q)$, which is
+nonzero. For $\tau\ne0$ the input $y_p-\tau y_q$ is active on $G_p$, on $G_q$,
+and on the labels of $E$ with $\rho\ne\tau$, so its support is $D\setminus
+J_\tau$ with $J_\tau:=\rho^{-1}(\tau)$. Every nonzero element of $Y$ has activity
+at least eight by Lemma~\ref{lem:eight-active}(1), so each fibre $J$ of $\rho$
+has at most two labels. If $|J|=2$, then $y_p-\tau y_q$ has activity eight and
+$r_a(D\setminus J)=r_c(D\setminus J)=6$ by Lemma~\ref{lem:eight}. If $|J|=1$, the
+argument at the end of the proof of Proposition~\ref{prop:sizes} gives
+$r_a(D\setminus J)\ge7$, and Lemma~\ref{lem:eight} at activity nine gives
+$r_c(D\setminus J)\le6$. For $e\in E$ with fibre $J$, the set $D\setminus\{e\}$
+is $D\setminus J$ with at most one label restored, so $r_c(D\setminus\{e\})\le7$.
+If $r_c(D)\ge8$, the six labels of $E$ would all be essential, and $r_c(D)\ge
+r_c(G_p\cup G_q)+6=10$; so $r_c(D)=7$ by Lemma~\ref{lem:eight-active}(2). A
+singleton fibre $\{e\}$ then has $r_c(D\setminus\{e\})\le6$, so $e$ is essential,
+and two singleton fibres would leave eight labels of rank five, against
+Lemma~\ref{lem:eight}. Since the fibres partition the six labels of $E$, the
+number of singleton fibres is even, so it is zero and $E$ splits into three
+fibres of two labels. Together with $G_p$ and $G_q$, whose deletion leaves the
+supports of $y_q$ and $y_p$, this gives a partition of $D$ into five pairs, the
+\emph{$Y$-pairs}, with $r_a(D\setminus\pi)=r_c(D\setminus\pi)=6$ and a nonzero
+$y_\pi\in Y$ with support $D\setminus\pi$ for each $Y$-pair $\pi$.
+
+\emph{Roots in $Z$.} Exchanging the second and third modes, the same argument
+with $z_p$ and $z_q$ gives $r_b(D)=7$ and a partition of $D$ into five
+\emph{$Z$-pairs}, consisting of $G_p$, $G_q$, and three pairs of $E$, with
+$r_a(D\setminus\pi)=r_b(D\setminus\pi)=6$ and a nonzero $z_\pi\in Z$ with support
+$D\setminus\pi$ for each $Z$-pair $\pi$.
+
+\emph{Ranks.} The radical $x$ lies in $K_a(D)$, so $r_a(D)\le7$, and the five
+independent coefficients of five labels of $E$, together with one label of
+$G_p$ and one of $G_q$, give $r_a(D)\ge7$ as in the proof of
+Proposition~\ref{prop:sizes}. In each family, three disjoint pairs with rank six
+after deletion exist, so Lemma~\ref{lem:erasure}(2) shows that every single
+deletion leaves rank seven.
+
+\emph{The pencil $P$.} Since $r_b(D)=r_c(D)=7$, Lemma~\ref{lem:eight-active}(4)
+gives the inputs $y_0,z_0$ and the null pencil $P$ of (3). Every nonzero $w\in P$
+is null with support in $D$, disjoint from the support $S$ of $y_0$, so by the
+disjoint-support lemma it is not short and by Lemma~\ref{lem:activity} it has
+activity at least eight. The support of $P$ lies in $D$ and has at least nine
+labels by Proposition~\ref{prop:nine}. If it were $D\setminus\{t_0\}$, then for
+each of its nine labels $s$ a nonzero $w\in P$ with $\alpha_s(w)=0$ would have
+activity exactly eight and $r_b(\supp w)=6$ by Lemma~\ref{lem:eight}. Since
+$r_b(D\setminus\{t_0\})=7$ by the previous step, every one of these nine labels
+would be essential in $D\setminus\{t_0\}$, and the rank there would be nine,
+which is impossible. So $P$ has support $D$. For $s\in D$, a nonzero $w\in P$ with
+$\alpha_s(w)=0$ has activity eight or nine; activity nine would mean support
+$D\setminus\{s\}$ with $r_b=r_c=7$ there, against \eqref{eq:sylvester}. Hence
+$\supp w=D\setminus\{s,s'\}$ for a second label $s'$, with
+$r_b(D\setminus\{s,s'\})=r_c(D\setminus\{s,s'\})=6$.
+
+\emph{The partitions agree.} The pair $\{s,s'\}$ just found is a two-label cut
+of rank six for the third family, which has rank seven on $D$ and after any single
+deletion. By Lemma~\ref{lem:erasure}(3), applied to the $Y$-pairs, $s$ and $s'$
+cannot lie in two different $Y$-pairs, so $\{s,s'\}$ is the $Y$-pair of $s$.
+Applied to the second family and the $Z$-pairs, the same argument shows that
+$\{s,s'\}$ is the $Z$-pair of $s$. Thus the $Y$-pairs and the $Z$-pairs coincide,
+and for every pair $\pi$ there is a nonzero $w_\pi\in P$ with support
+$D\setminus\pi$, which proves (2) and completes (1).
+\end{proof}
+
+In Lean the roots in $Y$ and $Z$ are \lean{two\_\allowbreak{}pair\_\allowbreak{}root\_\allowbreak{}fibers} in
+\lean{LowerBound/\allowbreak{}RadicalRootSlice.lean}, with
+\lean{two\_\allowbreak{}label\_\allowbreak{}fibers\_\allowbreak{}of\_\allowbreak{}rank\_\allowbreak{}six\_\allowbreak{}erasures} and
+\lean{singleton\_\allowbreak{}root\_\allowbreak{}fibers\_\allowbreak{}number\_\allowbreak{}even} in
+\lean{LowerBound/\allowbreak{}LabelRootPartition.lean}, applied in
+\lean{zorn\_\allowbreak{}two\_\allowbreak{}pair\_\allowbreak{}second\_\allowbreak{}roots\_\allowbreak{}are\_\allowbreak{}double},
+\lean{zorn\_\allowbreak{}two\_\allowbreak{}pair\_\allowbreak{}output\_\allowbreak{}roots\_\allowbreak{}are\_\allowbreak{}double}, and
+\lean{zorn\_\allowbreak{}reducible\_\allowbreak{}two\_\allowbreak{}pair\_\allowbreak{}root\_\allowbreak{}data} of
+\lean{LowerBound/\allowbreak{}ReducibleCircuitTwoPairs.lean}; the pencil $P$ is
+\lean{zorn\_\allowbreak{}first\_\allowbreak{}pencil\_\allowbreak{}on\_\allowbreak{}ten\_\allowbreak{}labels\_\allowbreak{}has\_\allowbreak{}double\_\allowbreak{}roots} and
+\lean{zorn\_\allowbreak{}reducible\_\allowbreak{}two\_\allowbreak{}pair\_\allowbreak{}first\_\allowbreak{}roots\_\allowbreak{}are\_\allowbreak{}double} in
+\lean{LowerBound/\allowbreak{}ReducibleCommonRootSupport.lean}; and the agreement of the
+partitions is \lean{zorn\_\allowbreak{}two\_\allowbreak{}pair\_\allowbreak{}root\_\allowbreak{}partitions\_\allowbreak{}agree} and
+\lean{two\_\allowbreak{}group\_\allowbreak{}double\_\allowbreak{}root\_\allowbreak{}erasures} in
+\lean{LowerBound/\allowbreak{}ReducibleCommonPairs.lean}, with
+\lean{rank\_\allowbreak{}six\_\allowbreak{}pair\_\allowbreak{}cut\_\allowbreak{}matches\_\allowbreak{}root\_\allowbreak{}pair} in
+\lean{LowerBound/\allowbreak{}PairRootClasses.lean}.
+
+\section{The paired contradiction}
+\label{sec:paired}
+
+Number the five pairs of Proposition~\ref{prop:pairs} by $i=1,\dots,5$ and their
+labels by $(i,0)$ and $(i,1)$. For a family of vectors $v_{(i,j)}$ and a pencil
+$U\in\{P,Y,Z\}$, write $v|_U$ for the linear form $B(v,\cdot)$ restricted to $U$.
+
+For each pair $i$ and each $U$, the two restrictions $a_{(i,0)}|_P$ and
+$a_{(i,1)}|_P$, and likewise $b_{(i,j)}|_Y$ and $c_{(i,j)}|_Z$, are nonzero,
+since they do not vanish at $w_{\pi'}$, $y_{\pi'}$, or $z_{\pi'}$ for a pair
+$\pi'\ne i$, and proportional, since both vanish at the nonzero vector $w_i$,
+$y_i$, or $z_i$ of a two-dimensional space; restrictions from different pairs
+are not proportional, since $w_i$ kills one and not the other. Multiply
+$a_{(i,1)}$, $b_{(i,1)}$, and $c_{(i,1)}$ by nonzero scalars $\sigma^a_i$,
+$\sigma^b_i$, $\sigma^c_i$ so that the two restrictions in each pair become
+equal, and write $a_{(i,j)}$, $b_{(i,j)}$, $c_{(i,j)}$ for the rescaled vectors.
+Rescaling preserves the spans of all subsets, so each of the three families of
+ten vectors satisfies the following conditions, by Proposition~\ref{prop:pairs}(1)
+and (H):
+\begin{enumerate}
+\item[(F1)] the ten vectors span seven dimensions, any nine of them span seven,
+the eight outside any pair span six, and any four of them are independent;
+\item[(F2)] the two restrictions of each pair to the corresponding pencil are
+equal and nonzero, and restrictions from different pairs are not proportional.
+\end{enumerate}
+Write $\phi_i:=a_{(i,0)}|_P$, $\psi_i:=b_{(i,0)}|_Y$, and $\chi_i:=c_{(i,0)}|_Z$. Every
+label of $S$ vanishes on $P$, on $Y$, and on $Z$, so whenever $w\in P$, $y\in Y$,
+or $z\in Z$, the expansion \eqref{eq:trilinear} reduces to
+\begin{equation}
+\label{eq:paired}
+T(w,y,z)=\sum_{i=1}^5\Bigl(B(a_{(i,0)},w)B(b_{(i,0)},y)B(c_{(i,0)},z)
++s_iB(a_{(i,1)},w)B(b_{(i,1)},y)B(c_{(i,1)},z)\Bigr)\,,
+\end{equation}
+with $s_i:=(\sigma^a_i\sigma^b_i\sigma^c_i)^{-1}\ne0$.
+
+\begin{lemma}
+\label{lem:gale}
+Let $v_{(i,j)}$ be ten vectors satisfying (F1), with span $V$. There are nonzero
+scalars $r_i$ such that $U_0:=\spn\{r_iv_{(i,0)}+v_{(i,1)}\}$ has dimension two,
+the images of $v_{(1,0)},\dots,v_{(5,0)}$ in $V/U_0$ are independent, and
+$v_{(i,0)}+\lambda v_{(i,1)}\in U_0$ if and only if $\lambda r_i=1$. Moreover,
+for any scalars $\lambda_i$, if the five vectors
+$v_i:=v_{(i,0)}+\lambda_iv_{(i,1)}$ span at most three dimensions, then at most
+one of them lies outside $U_0$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal R\subseteq k^{10}$ be the space of linear relations among the ten
+vectors, of dimension three, and for a label $j$ let $g_j$ be the functional
+$f\mapsto f_j$ on $\mathcal R$. For a set $J$ of labels, the relations vanishing
+on $J$ form a space of dimension $3-\rk\{g_j\}_{j\in J}$, so the rank after
+deleting $J$ is $7-|J|+\rk\{g_j\}_{j\in J}$. By (F1) each $g_j$ is nonzero and
+the two of each pair are proportional, so $g_{(i,0)}=r_ig_{(i,1)}$ with $r_i\ne0$.
+Every relation is therefore a combination of the five vectors
+$r_ie_{(i,0)}+e_{(i,1)}$ of $k^{10}$, so the map $k^5\to V$ sending the $i$th basis
+vector to $r_iv_{(i,0)}+v_{(i,1)}$ has a kernel of dimension three and image $U_0$
+of dimension two. Modulo $U_0$, $v_{(i,1)}\equiv r_iv_{(i,0)}$, so the five images
+of the $v_{(i,0)}$ span $V/U_0$, which has dimension five, and are independent.
+Since $v_{(i,0)}+\lambda v_{(i,1)}\equiv(1+\lambda r_i)v_{(i,0)}$, the criterion
+follows. For the last statement, let $J$ be the set of $i$ with $v_i\notin U_0$.
+The images of $v_i$ for $i\in J$ are independent modulo $U_0$, and the $v_i$ with
+$i\notin J$ lie in $U_0$, are nonzero, and are pairwise independent, because any
+four of the ten vectors are independent. Hence the $v_i$ span at least
+$|J|+\min(2,5-|J|)$ dimensions, which exceeds three when $|J|\ge2$.
+\end{proof}
+
+This is \lean{paired\_\allowbreak{}gale\_\allowbreak{}canonical\_\allowbreak{}combination\_\allowbreak{}rank},
+\lean{paired\_\allowbreak{}quotient\_\allowbreak{}directions\_\allowbreak{}independent}, and
+\lean{five\_\allowbreak{}weighted\_\allowbreak{}pair\_\allowbreak{}combinations\_\allowbreak{}at\_\allowbreak{}most\_\allowbreak{}one\_\allowbreak{}mismatch} in
+\lean{LowerBound/\allowbreak{}PairGaleNormalization.lean}, with
+\lean{LowerBound/\allowbreak{}PairedColumnFrames.lean} and
+\lean{LowerBound/\allowbreak{}PairCombinationRank.lean}.
+
+\begin{lemma}
+\label{lem:products}
+Let $\phi_i$, $\psi_i$, and $\chi_i$ ($i=1,\dots,5$) be nonzero linear forms on
+two-dimensional spaces $U_1$, $U_2$, $U_3$, with no two forms of the same family
+proportional.
+\begin{enumerate}
+\item In a linear relation
+$\sum_i\lambda_i\phi_i(u_1)\psi_i(u_2)\chi_i(u_3)=0$, valid for all $u_j\in U_j$,
+the coefficients are either all zero or all nonzero.
+\item If vectors $v_1,\dots,v_5$ and $\ell$ satisfy
+$\sum_i\psi_i(u_2)\chi_i(u_3)v_i\in k\ell$ for all $u_2\in U_2$ and $u_3\in U_3$,
+then $v_1,\dots,v_5$ span at most three dimensions.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), if some $\lambda_{i_0}=0$, then for each $j$ with $\lambda_j\ne0$ the
+other indices with nonzero coefficient are at most three, say among
+$j_1,j_2,j_3$. Choose nonzero $u_1$, $u_2$, and $u_3$ with $\phi_{j_1}(u_1)=0$,
+$\psi_{j_2}(u_2)=0$, and $\chi_{j_3}(u_3)=0$; the forms of index $j$ do not vanish
+there, so the relation gives $\lambda_j=0$. For (2), the vectors
+$\pi(u_2,u_3):=(\psi_i(u_2)\chi_i(u_3))_i\in k^5$ span at least three dimensions:
+for three indices $i,i',i''$, a choice of $u_2$ with $\psi_{i'}(u_2)=0$ and $u_3$
+with $\chi_{i''}(u_3)=0$ gives a vector whose projection to these three
+coordinates is a nonzero multiple of the $i$th basis vector. The synthesis map
+$k^5\to\Oc/k\ell$, $\lambda\mapsto\sum_i\lambda_iv_i$, kills these vectors, so it
+has rank at most two, and the $v_i$ span at most three dimensions.
+\end{proof}
+
+This is \lean{coefficients\_\allowbreak{}of\_\allowbreak{}product\_\allowbreak{}relation\_\allowbreak{}all\_\allowbreak{}zero\_\allowbreak{}or\_\allowbreak{}all\_\allowbreak{}nonzero} in
+\lean{LowerBound/\allowbreak{}SeparatedProductEvaluations.lean} and
+\lean{paired\_\allowbreak{}combinations\_\allowbreak{}rank\_\allowbreak{}le\_\allowbreak{}three\_\allowbreak{}of\_\allowbreak{}contraction} in
+\lean{LowerBound/\allowbreak{}PairContractionRank.lean}.
+
+\begin{proposition}
+\label{prop:paired}
+The configuration of Proposition~\ref{prop:pairs} does not exist.
+\end{proposition}
+
+\begin{proof}
+\emph{Contraction identities.} By Lemma~\ref{lem:kernels}, applied in the three
+modes to $x$, $y_0$, and $z_0$, whose supports are $S$, there are bilinear forms
+$q_1$, $q_2$, $q_3$ with
+\[
+T(w',y,z)=q_1(y,z)B(x,w')\,,\quad
+T(w,y',z)=q_2(w,z)B(y_0,y')\,,\quad
+T(w,y,z')=q_3(w,y)B(z_0,z')
+\]
+for $w\in P$, $y\in Y$, $z\in Z$, and arbitrary $w',y',z'$. Comparing the first
+with \eqref{eq:paired} for $y\in Y$ and $z\in Z$, and using (F2) and the
+nondegeneracy of $B$, gives
+\begin{equation}
+\label{eq:vector-a}
+\sum_{i=1}^5\psi_i(y)\chi_i(z)\bigl(a_{(i,0)}+s_ia_{(i,1)}\bigr)=q_1(y,z)\,x\,.
+\end{equation}
+
+\emph{The form $q_1$ is not zero.} Let $A$ be the space of second inputs $y'$
+with $T(w,y',z)=0$ for all $w$ and all $z\in Z$. Since $T(w,y',z)=B(w,z\cj{y'})$,
+this means $z\cj{y'}=0$ for $z\in Z$, so $\cj{y'}$ lies in the common right kernel
+of the null pencil $Z$, and $\dim A=2$ by Lemma~\ref{lem:pencil}. The input $y_0$
+lies in $A$ by \eqref{eq:trilinear}, since it is supported on $S$ and every
+$z\in Z$ vanishes there, and $y_0\notin Y$ because $y_0\ne0$ is active on $S$. So
+$Y\not\subseteq A$, and some $y\in Y$, $z\in Z$ have $q_1(y,z)\ne0$.
+
+\emph{Diagonal tests.} For each $i$ there are $y\in Y$ and $z\in Z$ with
+$\psi_i(y)\chi_i(z)\ne0$ and $q_1(y,z)=0$: if pair $i$ lies in $E\cup G_p$, take
+$y=y_p$ and $z=z_p$, which are active on all of $E\cup G_p$ and have zero
+contraction by Lemma~\ref{lem:group}(1); otherwise pair $i$ lies in $E\cup G_q$
+and $y_q,z_q$ serve.
+
+\emph{All weights are one.} By Lemma~\ref{lem:products}(2) and
+\eqref{eq:vector-a}, the vectors $v_i:=a_{(i,0)}+s_ia_{(i,1)}$ span at most three
+dimensions, so by Lemma~\ref{lem:gale} at most one of them lies outside the space
+$U_0$ of the first family. Restricting \eqref{eq:vector-a} to $P$, where $x|_P=0$,
+gives $\sum_i(1+s_i)\phi_i(w)\psi_i(y)\chi_i(z)=0$, so by Lemma~\ref{lem:products}(1) the
+coefficients $1+s_i$ are all zero or all nonzero. Suppose they are all nonzero.
+For two indices $i,j$ with $v_i,v_j\in U_0$, the restrictions $v_i|_P=(1+s_i)\phi_i$
+and $v_j|_P=(1+s_j)\phi_j$ are independent, so $v_i$ and $v_j$ span $U_0$ and
+restriction to $P$ is injective on $U_0$; since $x\ne0$ and $x|_P=0$, $x\notin
+U_0$. For the index $i_0$ of a possible $v_{i_0}\notin U_0$, a diagonal test gives
+$y,z$ with $q_1(y,z)=0$ and $\psi_{i_0}(y)\chi_{i_0}(z)\ne0$, and \eqref{eq:vector-a}
+then puts $v_{i_0}$ in $U_0$. So all $v_i$ lie in $U_0$, and \eqref{eq:vector-a}
+with $q_1(y,z)\ne0$ puts $x$ in $U_0$, a contradiction. Hence $s_i=1$ for all $i$.
+
+\emph{The pair sums.} With $s_i=1$, \eqref{eq:paired} and the other two
+contraction identities give, in the same way,
+\[
+\sum_i\phi_i(w)\chi_i(z)\bigl(b_{(i,0)}+b_{(i,1)}\bigr)=q_2(w,z)\,y_0\,,\qquad
+\sum_i\phi_i(w)\psi_i(y)\bigl(c_{(i,0)}+c_{(i,1)}\bigr)=q_3(w,y)\,z_0\,.
+\]
+In each family, Lemma~\ref{lem:products}(2) shows that the five pair sums span at
+most three dimensions, so by Lemma~\ref{lem:gale} with $\lambda_i=1$ at least four
+of them lie in $U_0$, that is, $r_i=1$ for at least four $i$. These pair sums
+restrict to zero on the pencil by (F2), and two of them span $U_0$, so $U_0$
+restricts to zero; for the remaining index, the combination $r_ia_{(i,0)}+a_{(i,1)}\in U_0$
+restricts to $(r_i+1)\phi_i$ in the first family, and likewise with $\psi_i$ and
+$\chi_i$ in the others, so $r_i=1$ as well. Thus, in each family, the pair sums
+span the two-dimensional space $U_0$, and its orthogonal complement, a space of
+dimension six that we denote $W_a$, $W_b$, $W_c$ in the three families, consists
+of vectors at which the two coefficients of each pair take equal values.
+
+\emph{Vanishing.} If $w\in P$ or $w\in W_a$, $y\in Y$ or $y\in W_b$, and $z\in Z$
+or $z\in W_c$, with at least one of $w\in P$, $y\in Y$, $z\in Z$, then
+\eqref{eq:paired} applies and each pair contributes twice the same product, so
+$T(w,y,z)=0$.
+
+\emph{Conclusion.} Let $w\in P$ be nonzero. Then $L_w$ maps $W_b$ into
+$W_c^\perp$, of dimension two, and its kernel has dimension four, so
+$wW_b=W_c^\perp$, which therefore lies in the totally singular space $w\Oc$ and
+is orthogonal to $w\Oc$. Hence $W_c^\perp$ is orthogonal to $P\Oc$. Similarly
+$L_{\cj w}$ maps $W_c$ onto $W_b^\perp$, so $W_b^\perp\subseteq\cj w\Oc=\ker L_w$
+for every $w\in P$, and $W_b^\perp=K_P$ by Lemma~\ref{lem:pencil}. By the same
+lemma, $T(w',y',z')=0$ for all $w'$, all $y'\in W_b^\perp$, and all $z'\in
+W_c^\perp$. Next, for nonzero $y\in Y$, the map $R_y$ sends $W_a$ into
+$W_c^\perp$ and has a kernel of dimension four, so $W_ay=W_c^\perp$ lies in the
+totally singular space $\Oc y$ and is orthogonal to it; thus $T(w',y,z')=0$ for
+all $w'$, $y\in Y$, and $z'\in W_c^\perp$. As in the proof that $q_1\ne0$, the
+second inputs $y'$ with $T(w',y',z')=0$ for all $w'$ and all $z'$ in the null
+pencil $W_c^\perp$ form a space of dimension two, and it contains both $Y$ and
+$W_b^\perp$, so $Y=W_b^\perp$. Finally, for nonzero $z\in Z$, the map
+$w'\mapsto\cj{w'}z$ sends $W_a$ into $W_b^\perp$, since
+$T(w',y',z)=B(y',\cj{w'}z)$, and has a kernel of dimension four, so its image
+on $W_a$ is $W_b^\perp=Y$, which lies in the totally singular space $\cj\Oc z=\Oc
+z$ and is orthogonal to it. Hence $T(w',y,z)=B(y,\cj{w'}z)=0$ for all $w'$, all
+$y\in Y$, and all $z\in Z$, so $q_1=0$, a contradiction.
+\end{proof}
+
+This is \lean{zorn\_\allowbreak{}normalized\_\allowbreak{}pair\_\allowbreak{}contraction\_\allowbreak{}impossible} in
+\lean{LowerBound/\allowbreak{}NormalizedPairContraction.lean}. Its parts are
+\lean{normalize\_\allowbreak{}pair\_\allowbreak{}frame\_\allowbreak{}from\_\allowbreak{}roots} and
+\lean{zorn\_\allowbreak{}normalized\_\allowbreak{}pair\_\allowbreak{}expansion} in
+\lean{LowerBound/\allowbreak{}PairedFrameNormalization.lean}, with
+\lean{normalized\_\allowbreak{}frame\_\allowbreak{}from\_\allowbreak{}label\_\allowbreak{}chart} in
+\lean{LowerBound/\allowbreak{}PairedLabelCharts.lean};
+\lean{zorn\_\allowbreak{}null\_\allowbreak{}third\_\allowbreak{}pencil\_\allowbreak{}detects\_\allowbreak{}second\_\allowbreak{}input\_\allowbreak{}outside} in
+\lean{LowerBound/\allowbreak{}PairedSliceFactors.lean};
+\lean{pair\_\allowbreak{}weights\_\allowbreak{}have\_\allowbreak{}a\_\allowbreak{}zero\_\allowbreak{}sum\_\allowbreak{}of\_\allowbreak{}unit\_\allowbreak{}and\_\allowbreak{}weight} and
+\lean{canonical\_\allowbreak{}pair\_\allowbreak{}ratios\_\allowbreak{}equal\_\allowbreak{}one\_\allowbreak{}after\_\allowbreak{}cancellation} in
+\lean{LowerBound/\allowbreak{}PairedWeightCancellation.lean};
+\lean{paired\_\allowbreak{}mode\_\allowbreak{}weights\_\allowbreak{}equal\_\allowbreak{}one} and
+\lean{paired\_\allowbreak{}mode\_\allowbreak{}pair\_\allowbreak{}sums\_\allowbreak{}have\_\allowbreak{}rank\_\allowbreak{}two} in
+\lean{LowerBound/\allowbreak{}PairedModeCancellation.lean}; and
+\lean{zorn\_\allowbreak{}paired\_\allowbreak{}pencil\_\allowbreak{}vanishing\_\allowbreak{}forces\_\allowbreak{}zero\_\allowbreak{}contraction} in
+\lean{LowerBound/\allowbreak{}PairedPencilContraction.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Given the frame $p,q,x$, Proposition~\ref{prop:sizes} shows that both exceptional
+groups have two labels, Proposition~\ref{prop:pairs} then produces the five pairs
+and the three pencils, and Proposition~\ref{prop:paired} shows that this
+configuration is impossible. In Lean this is the proof of
+\lean{zorn\_\allowbreak{}reducible\_\allowbreak{}six\_\allowbreak{}circuit\_\allowbreak{}frame\_\allowbreak{}impossible}, which obtains the
+two-pair configuration from \lean{zorn\_\allowbreak{}reducible\_\allowbreak{}two\_\allowbreak{}pair\_\allowbreak{}root\_\allowbreak{}data},
+\lean{zorn\_\allowbreak{}reducible\_\allowbreak{}two\_\allowbreak{}pair\_\allowbreak{}first\_\allowbreak{}roots\_\allowbreak{}are\_\allowbreak{}double}, and
+\lean{zorn\_\allowbreak{}two\_\allowbreak{}pair\_\allowbreak{}root\_\allowbreak{}partitions\_\allowbreak{}agree}, and concludes with
+\lean{zorn\_\allowbreak{}normalized\_\allowbreak{}pair\_\allowbreak{}contraction\_\allowbreak{}impossible}.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,11 @@
+# The reducible six-circuit in the actual decomposition
+
+`zorn_reducible_six_circuit_frame_impossible` takes an actual labelled length-eighteen decomposition and a six-label circuit in its first coefficient family. The vectors `p`, `q`, and `x` are the two hyperbolic vectors and the nonzero null radical of its annihilator. All three coefficient families are assumed five-wise independent and free of totally singular six-circuits.
+
+The exceptional groups are the labels killed by `x` and by the respective hyperbolic vector. Their two opposing generators have the activity sets consisting of the circuit and their own group. The theorem uses these supports and the eight-label radical to identify the ten labels complementary to the radical activity, with the same five pairs on each opposing pencil. Rank seven of the first family on these ten labels uses the circuit's rank five and one independent label from each group. Rank seven in the opposing families comes from the earlier support restrictions. Deleting a pair gives rank six in each mode, and the first-mode singleton rank follows from the rank-six pair cuts.
+
+The coordinate third-input pencil `Zc` is mapped by the polar-dual coordinate isomorphism to `Z`. Under that change the coordinate evaluation of a third coefficient on `Zc` is the polar evaluation of the same vector on `Z`. The first two mode vectors are polar-dualized in the trilinear decomposition, leaving their input vectors as given. Each exact root witness therefore gives the intended pair of zero evaluations in the corresponding pencil.
+
+The paired expansion reindexes only these ten labels. The eight other labels vanish if any input lies in its pencil. Each second term carries the inverse product of the scalings used to normalize its three evaluations. The three one-dimensional contraction factors come from the three nonzero null inputs supported on the radical's eight labels. The first factor is nonzero because a second input supported there annihilates the third pencil and lies outside the second pencil. The two same-group contractions vanish and provide the diagonal test for every pair. Those are precisely the hypotheses of the normalized paired contradiction.
+
+[Written proof](../../proofs/reducible_six_circuit.pdf)

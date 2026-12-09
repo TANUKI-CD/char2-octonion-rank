@@ -1,0 +1,791 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\Kb}{\overline{\mathbb F}_2}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{Decompositions in which every ten labels span seven dimensions}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two, and suppose
+that the multiplication of the split octonions over $k$ has a decomposition
+with $18$ terms in which every six coefficients of each family are linearly
+independent and every ten coefficients of each family span at least seven
+dimensions. This note shows that no such decomposition exists. The proof first
+shows that no input in any mode is active on exactly four labels, then derives
+linear relations between the coefficients through a family of linear forms
+built from the octonion product, and finally shows that these relations force
+a map that is, up to changes of coordinates, multiplication by a nonzero
+octonion to have rank at most two.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+A decomposition of length $18$ of split octonion multiplication over an
+algebraically closed field of characteristic two has every six coefficients of
+each family linearly independent, by the exclusions of short circuits in the
+other notes of this directory. Under this independence, any ten coefficients of
+a family span at least six dimensions, and the proof that no decomposition of
+length $18$ exists splits into two cases. In the first case some ten
+coefficients of some family span exactly six dimensions, and this case is
+excluded by the analysis of the regular ten-label flat. This note treats the
+second case, in which every ten coefficients of every family span at least
+seven dimensions, and its main result is the following theorem.
+
+\begin{theorem}
+\label{thm:main}
+Let $k$ be an algebraically closed field of characteristic two. There is no
+decomposition of length $18$ of split octonion multiplication over $k$ in which,
+for each of the three coefficient families, every six coefficients are
+linearly independent and every ten coefficients span at least seven
+dimensions.
+\end{theorem}
+
+The proof has three steps. Section~\ref{sec:short} shows that no nonzero input
+in any mode is active on exactly four labels
+(Theorem~\ref{thm:no-short}); the argument restricts the decomposition to a
+three-dimensional space of tangent directions at a null input and counts
+dimensions. Section~\ref{sec:relations} uses this to show that every nonzero
+null input is active on at least twelve labels, and then proves that the
+linear forms $x\mapsto\beta_i(\cj x\gamma_j)$, built from the second
+coefficient of one label and the third coefficient of another, lie in the span
+of the first coefficients of the same two labels
+(Theorem~\ref{thm:relations}). Section~\ref{sec:final} shows that these
+relations are incompatible with the rank of octonion left multiplication
+(Theorem~\ref{thm:final}), which proves Theorem~\ref{thm:main}.
+
+The argument is formalized in Lean. Theorem~\ref{thm:no-short} is
+\lean{OctonionRank.SixWiseFlat.zorn\_no\_second\_short} in
+\lean{LowerBound/FourActiveExclusion.lean}, Theorem~\ref{thm:relations} is
+\lean{mixed\_coefficients\_of\_no\_short} in
+\lean{LowerBound/DeletedPlaneMixedPair.lean}, and Theorem~\ref{thm:final} is
+\lean{OctonionRank.SixWiseFlat.mixed\_coefficients\_impossible} in
+\lean{LowerBound/MixedCoefficientRelations.lean}; the verification notes with
+the same names in \lean{lean/semantics} explain how the formal statements match
+the statements here.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two and $\Oc=k^8$ is the split octonion algebra over $k$ in Zorn's
+vector-matrix form, with product
+\[
+(a,u,v,b)(c,x,y,d)=(ac+u\cdot y,\ ax+du+v\times y,\ cv+by+u\times x,\ v\cdot x+bd)\,.
+\]
+Its norm is $N(a,u,v,b)=ab+u\cdot v$, its polar form is
+$B(x,y)=N(x+y)+N(x)+N(y)$, and its conjugation is
+$(a,u,v,b)\mapsto(b,u,v,a)$, written $x\mapsto\cj x$. The polar form is
+nondegenerate and, since the characteristic is two, alternating, so that
+$B(x,x)=0$ for every $x$. A vector $x$ is \emph{null} if $N(x)=0$, and a
+subspace is \emph{totally singular} if $N$ vanishes on it. For $x\in\Oc$, let
+$L_x$ denote left multiplication by $x$. The following identities hold for all
+$x,y,z\in\Oc$, and since they are polynomial identities with integer
+coefficients, they hold over every commutative ring of characteristic two as
+well:
+\begin{equation}
+\label{eq:identities}
+x(\cj xz)=N(x)z\,,\qquad
+\cj x(yz)+\cj y(xz)=B(x,y)z\,,\qquad
+B(xy,z)=B(y,\cj xz)\,.
+\end{equation}
+The second identity is the polarized composition identity. The first shows
+that $L_xL_{\cj x}=0$ for a null $x$, and if $x$ is null and nonzero then $L_x$
+has rank four and
+\begin{equation}
+\label{eq:null-kernel}
+\ker L_x=\im L_{\cj x}\,,
+\end{equation}
+which is \lean{zornLeft\_ker\_eq\_range\_conjugate} in Lean. If $N(x)\ne0$, then
+$L_x$ is invertible.
+
+Fix a decomposition of length $18$ of the octonion product,
+\[
+xy=\sum_{t=1}^{18}\alpha_t(x)\,\beta_t(y)\,\gamma_t\qquad(x,y\in\Oc)\,,
+\]
+with linear forms $\alpha_t$ and $\beta_t$ on $\Oc$ and vectors
+$\gamma_t\in\Oc$. The indices $t$ are called \emph{labels}, and $\alpha_t$,
+$\beta_t$, and $\gamma_t$ are the first, second, and third coefficients of the
+label $t$. A label $t$ is \emph{active} at a first input $x$ if
+$\alpha_t(x)\ne0$, at a second input $y$ if $\beta_t(y)\ne0$, and at a third
+input, which is a linear form $\zeta$ on $\Oc$, if $\zeta(\gamma_t)\ne0$. An
+input is \emph{short} if it is nonzero and active on exactly four labels. For a
+set $S$ of labels, write
+\[
+K(S):=\{x\in\Oc:\alpha_s(x)=0\text{ for all }s\in S\}
+\]
+for the annihilator of its first coefficients. Since $B$ is nondegenerate,
+each first coefficient has the form $\alpha_t=B(n_t,\cdot)$ for a unique vector
+$n_t$, the \emph{normal} of $t$, and $K(S)$ is the orthogonal complement of the
+span of the normals of $S$. The first coefficients separate points: if
+$\alpha_t(x)=0$ for every $t$, then $x=x\cdot1=0$.
+
+The three families play symmetric roles. The trilinear form
+$(x,y,\zeta)\mapsto\zeta(xy)$ is invariant, up to norm-preserving linear changes
+of coordinates in each argument, under the cyclic permutation of its three
+arguments, and this turns a decomposition of length $18$ into another one whose
+first, second, and third families are the second, third, and first families of
+the original, transported by these coordinate changes. The changes preserve
+ranks of coefficient spans, supports of inputs, and nullity, so every statement
+below about one mode holds in each of the three. In Lean this is the cycle
+\lean{zornCycle} of \lean{LowerBound/SixWiseFlatBasics.lean}.
+
+Throughout this note, the decomposition satisfies the following two hypotheses
+in each of its three families:
+\begin{enumerate}
+\item[(H1)] every six coefficients are linearly independent;
+\item[(H2)] every ten coefficients span at least seven dimensions.
+\end{enumerate}
+They are \lean{ZornSixWise} and \lean{ZornNoTenFlat} in Lean. The proof uses
+the following consequences of these hypotheses, which are proved in
+\path{six_label_independence_and_maximal_flats.tex}, in the results named in each
+item, and formalized in the modules \lean{SixWiseFlat*} of
+\lean{lean/OctonionRank/LowerBound}; the last item is from
+\path{lower_bound_eighteen.tex}.
+
+\begin{proposition}
+\label{prop:background}
+Under (H1) and (H2), the following hold in each mode.
+\begin{enumerate}
+\item A nonzero input active on fewer than eight labels is null and short
+(Lemma \lean{lem:few}, under (H1) alone).
+\item A nonzero null input active on at most ten labels is active on exactly
+four or exactly ten labels (Theorem \lean{thm:main}(2)).
+\item If a nonzero null first input $x$ is active on exactly ten labels, then
+the second and third coefficients on these labels each span seven dimensions,
+and the second inputs and the third inputs that annihilate them form two lines,
+spanned by a short second input and a short third input, both inactive on the
+ten labels (Theorem \lean{thm:main}(3)).
+\item Any two short inputs of the same mode are proportional (Lemma
+\lean{lem:unique}).
+\item The supports of short inputs of two different modes meet in exactly one
+label, and the coefficients of the remaining mode on the union of the two
+supports span at least seven dimensions (Lemma \lean{lem:intersection}, under
+(H1) alone).
+\item Any eight coefficients span at least seven dimensions (Theorem
+\lean{thm:main}(6)).
+\item If $x$ is a nonzero null first input active on a set $I$ of labels, then
+the second and third coefficients on $I$ span spaces whose dimensions add up to
+at most $4+|I|$ (Sylvester's inequality of
+\path{lower_bound_eighteen.tex}).
+\end{enumerate}
+\end{proposition}
+
+In Lean these are \lean{zorn\_sixWise\_null\_first\_card},
+\lean{zorn\_null\_first\_card\_four\_or\_ten},
+\lean{zorn\_ten\_active\_first\_opposing\_shorts},
+\lean{zorn\_four\_active\_unique\_of\_family},
+\lean{zorn\_short\_first\_second\_meet} and its two companions,
+\lean{zorn\_eight\_first\_rank\_ge\_seven}, and
+\lean{zorn\_null\_opposing\_rank\_sum}, each with its versions for the other
+modes. The last item is Sylvester's inequality for the factorization of $L_x$,
+which has rank four, through the labels active at $x$.
+
+\section{Lifts at a null input}
+\label{sec:lifts}
+
+This section develops the linear algebra that drives both of the main steps.
+At a null input $p$, the decomposition restricted to the labels active at $p$
+factors left multiplication by $p$ through these labels, and left multiplication
+by a nearby input factors in the same way up to the contribution of the
+inactive labels. The polarized composition identity then recovers the kernel of
+$L_p$ from these factorizations. Because the second step needs the same
+argument at a point defined over the dual numbers, the section works over an
+arbitrary commutative ring $A$ of characteristic two containing $k$; in the
+applications $A$ is $k$ or $k[\varepsilon]$ with $\varepsilon^2=0$. Linear forms
+and the decomposition are extended to $A^8$ by linearity, and the identities
+\eqref{eq:identities} hold over $A$.
+
+Fix $p\in A^8$ and a set $I$ of labels such that $\alpha_i(p)$ is a unit of $A$
+for every $i\in I$ and $\alpha_t(p)=0$ for every $t\notin I$. Define the
+evaluation map $\Lambda\colon A^8\to A^I$, the synthesis map
+$\Sigma\colon A^I\to A^8$, and, for each $x\in A^8$, the diagonal map
+$D_x\colon A^I\to A^I$ by
+\[
+\Lambda(v)_i:=\alpha_i(p)\beta_i(v)\,,\qquad
+\Sigma(u):=\sum_{i\in I}u_i\gamma_i\,,\qquad
+D_x(u)_i:=\frac{\alpha_i(x)}{\alpha_i(p)}\,u_i\,.
+\]
+Any two of the maps $D_x$ commute. Since the labels outside $I$ vanish at $p$,
+the decomposition gives
+\begin{equation}
+\label{eq:factor}
+\Sigma\Lambda=L_p\,,\qquad
+xv-\Sigma D_x\Lambda v=\sum_{t\notin I}\alpha_t(x)\beta_t(v)\gamma_t
+\qquad(x,v\in A^8)\,.
+\end{equation}
+The sum on the right of the second identity is the \emph{error} of the lift
+$D_x$ at $v$, and it lies in the span of the third coefficients of the labels
+outside $I$ that are active at $x$.
+
+\begin{lemma}
+\label{lem:commuting}
+Let $u,v,w\in A^8$ satisfy $\Sigma D_y\Lambda v=\Sigma\Lambda u$ and
+$\Sigma D_z\Lambda v=\Sigma\Lambda w$ for some $y,z\in A^8$. Then
+\[
+\Sigma D_z\Lambda u-\Sigma D_y\Lambda w\in\Sigma D_y(\ker\Sigma)+\Sigma D_z(\ker\Sigma)\,.
+\]
+\end{lemma}
+
+\begin{proof}
+The vectors $e:=D_y\Lambda v-\Lambda u$ and $f:=D_z\Lambda v-\Lambda w$ lie in
+$\ker\Sigma$ by hypothesis. Since $D_y$ and $D_z$ commute,
+\[
+D_z e - D_y f = D_y\Lambda w - D_z\Lambda u\,,
+\]
+and applying $\Sigma$ gives the claim, since the characteristic is two.
+\end{proof}
+
+The next lemma is the recovery step. Call $y,z\in A^8$ \emph{tangent directions}
+at $p$ if $B(p,y)=B(p,z)=0$ and $B(y,z)=1$.
+
+\begin{lemma}
+\label{lem:recover}
+Suppose that $\ker L_{\cj p}\subseteq\im L_p$, let $y,z$ be tangent directions
+at $p$, and let $G\subseteq A^8$ be a submodule that contains the errors of
+$D_y$ and $D_z$ at every vector. If $v\in\ker L_p$ and both errors vanish at
+$v$, then
+\[
+v\in L_{\cj p}\bigl(\Sigma D_y(\ker\Sigma)+\Sigma D_z(\ker\Sigma)+G\bigr)\,.
+\]
+If moreover $\ker\Sigma\subseteq\Lambda(\ker L_p)$, then $v\in L_{\cj p}(G)$.
+\end{lemma}
+
+\begin{proof}
+For every $v'\in\ker L_p$, the polarized composition identity with $B(p,y)=0$
+gives $\cj p(yv')=\cj p(yv')+\cj y(pv')=B(p,y)v'=0$, and in the same way
+$\cj p(zv')=0$. For the given $v$, the vectors $yv$ and $zv$ therefore lie in
+$\ker L_{\cj p}\subseteq\im L_p$, so $yv=pu$ and $zv=pw$ for some $u,w$. Since
+the errors vanish at $v$, the identities \eqref{eq:factor} turn these equations
+into the hypotheses of Lemma~\ref{lem:commuting}, which shows that
+$\Sigma D_z\Lambda u-\Sigma D_y\Lambda w$ lies in
+$\Sigma D_y(\ker\Sigma)+\Sigma D_z(\ker\Sigma)$. By \eqref{eq:factor} again, $zu-yw$
+differs from this vector by an element of $G$. Applying $L_{\cj p}$ and using
+the polarized composition identity twice, together with $B(p,z)=B(p,y)=0$,
+\[
+\cj p(zu)+\cj p(yw)=\cj z(pu)+\cj y(pw)=\cj z(yv)+\cj y(zv)=B(z,y)v=v\,,
+\]
+which proves the first statement. For the second, let $\Lambda v'$ with
+$pv'=0$ be an element of $\ker\Sigma$. Then
+$\cj p(\Sigma D_y\Lambda v')=\cj p(yv')+\cj p(g)=\cj p(g)$ for the error $g\in G$
+of $D_y$ at $v'$, by the first paragraph, and similarly for $D_z$. Hence
+$L_{\cj p}$ maps $\Sigma D_y(\ker\Sigma)+\Sigma D_z(\ker\Sigma)$ into
+$L_{\cj p}(G)$.
+\end{proof}
+
+In Lean, Lemma~\ref{lem:commuting} is \lean{commuting\_lift\_difference\_mem} and
+Lemma~\ref{lem:recover} is \lean{zorn\_tangent\_lift\_recover} together with
+\lean{zorn\_tangent\_kernel\_le\_corrections}.
+
+Over the field $k$, the first statement of Lemma~\ref{lem:recover} also gives a
+dimension count, since $L_{\cj p}\Sigma D_y$ and $L_{\cj p}\Sigma D_z$ both
+vanish modulo $L_{\cj p}(G)$ on the subspace $\Lambda(\ker L_p)$ of $\ker\Sigma$,
+by the last part of the proof.
+
+\begin{corollary}
+\label{cor:count}
+Let $A=k$ and $p\ne0$ null, let $y,z$ be tangent directions at $p$, and let $G$
+contain the errors of $D_y$ and $D_z$. If $W\subseteq\ker L_p$ is a subspace at
+which both errors vanish, and $E:=L_{\cj p}(G)$, then
+\[
+\dim W-\dim(W\cap E)\le2\bigl(\dim\ker\Sigma-\dim\Lambda(\ker L_p)\bigr)\,.
+\]
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:null-kernel}, $\ker L_{\cj p}=\im L_p$. Lemma~\ref{lem:recover}
+maps $W$ into the sum of $E$ and the images of $\ker\Sigma$ under
+$L_{\cj p}\Sigma D_y$ and $L_{\cj p}\Sigma D_z$. Modulo $E$, each of these two maps
+kills $\Lambda(\ker L_p)$, which is contained in $\ker\Sigma$ because
+$\Sigma\Lambda=L_p$, so each image has dimension at most
+$\dim\ker\Sigma-\dim\Lambda(\ker L_p)$ modulo $E$. The image of $W$ in $k^8/E$
+has dimension $\dim W-\dim(W\cap E)$.
+\end{proof}
+
+\section{No input is active on four labels}
+\label{sec:short}
+
+This section proves that, under (H1) and (H2), no mode has a short input. The
+proof constructs a null input $x$, two tangent directions at $x$, and a set of
+five labels that vanish on all three, and Corollary~\ref{cor:count} then shows
+that the remaining thirteen labels are too few to carry the restriction of the
+decomposition to these three inputs. The next lemma isolates this count.
+
+\begin{lemma}
+\label{lem:thirteen}
+There are no set $R$ of five labels, nonzero null $x$, and $y,z\in\Oc$ with the
+following properties: $x$, $y$, and $z$ lie in $K(R)$; $y$ and $z$ are tangent
+directions at $x$; the second coefficients of the set $I$ of labels active at
+$x$ span seven dimensions, and their third coefficients span $\Oc$; and some
+label $t\notin R\cup I$ satisfies $\cj x\gamma_t=0$.
+\end{lemma}
+
+\begin{proof}
+Suppose such data exist, and let $J$ be the set of labels outside $R\cup I$,
+so that $|I|+|J|=13$ and $t\in J$. Use the maps of Section~\ref{sec:lifts} with
+$A=k$ and $p=x$. The labels of $R$ vanish at $y$ and $z$, so the errors of $D_y$
+and $D_z$ lie in $G:=\spn\{\gamma_j:j\in J\}$. Since $\cj x\gamma_t=0$, the space
+$E:=L_{\cj x}(G)$ has dimension at most $|J|-1$. The errors vanish on
+$W:=\ker L_x\cap\bigcap_{j\in J}\ker\beta_j$, which has dimension at least
+$4-|J|$. The synthesis map $\Sigma$ is surjective, so
+$\dim\ker\Sigma=|I|-8$. The kernel of the evaluation map $\Lambda$ is the common
+kernel of the second coefficients on $I$, which is a line because these
+coefficients span seven dimensions, so $\Lambda$ maps the four-dimensional space
+$\ker L_x$ onto a space of dimension at least three. Corollary~\ref{cor:count} now gives
+\[
+(4-|J|)-(|J|-1)\le2\bigl(|I|-8-3\bigr)\,,
+\]
+that is, $2(|I|+|J|)\ge27$, which contradicts $|I|+|J|=13$.
+\end{proof}
+
+This is \lean{tangent\_support\_bound\_with\_one\_kernel} in
+\lean{LowerBound/TangentSupportBound.lean}. The tangent directions are produced
+by the following lemma, which applies to any family of linear forms that
+separates points.
+
+\begin{lemma}
+\label{lem:selection}
+Let $D\subseteq\Oc$ be a totally singular subspace of dimension three. There
+are distinct labels $i$ and $j$, each active at some vector of $D$, a nonzero
+$x\in D$, and $y,z\in\Oc$, such that $x$, $y$, and $z$ are killed by $\alpha_i$
+and $\alpha_j$, the vectors $y$ and
+$z$ are orthogonal to $D$, and $B(y,z)=1$.
+\end{lemma}
+
+\begin{proof}
+Since the first coefficients separate points, there are $u\in D$ and a label
+$i$ with $\alpha_i(u)\ne0$, and then $v\in D\cap\ker\alpha_i$ and a label $j$
+with $\alpha_j(v)\ne0$; in particular $i\ne j$. Let $x$ span the line
+$D\cap\ker\alpha_i\cap\ker\alpha_j$. After scaling, $B(u,n_i)=1$, so $u$ and
+$n_i$ span a plane on which $B$ is nondegenerate. Let $n_j'$ be the projection
+of $n_j$ orthogonal to this plane; then $B(v,n_j')=B(v,n_j)\ne0$ because $v$ is
+orthogonal to $u$ and to $n_i$, and $v$ and $n_j'$ span a second such plane,
+orthogonal to the first. The orthogonal complement $H$ of the two planes is a
+four-dimensional subspace on which $B$ is nondegenerate, and it contains $x$,
+since $D$ is totally singular and $x$ is killed by $\alpha_i$ and $\alpha_j$.
+Choose $m\in H$ with $B(x,m)=1$; the orthogonal complement of $\spn(x,m)$ in $H$
+is a plane on which $B$ is nondegenerate, and it contains $y,z$ with
+$B(y,z)=1$. These vectors are orthogonal to $u$, $v$, and $x$, hence to $D$,
+and to $n_i$ and $n_j$, hence killed by $\alpha_i$ and $\alpha_j$.
+\end{proof}
+
+This is \lean{tangent\_selection\_from\_singular\_three} in
+\lean{LowerBound/SingularThreeTangentSelection.lean}.
+
+\begin{theorem}
+\label{thm:no-short}
+Under (H1) and (H2), no mode has a short input.
+\end{theorem}
+
+\begin{proof}
+By the symmetry of the three modes, it suffices to treat a short second input
+$y_0$, with support $S$. Every $x\in K(S)$ satisfies
+$xy_0=\sum_t\alpha_t(x)\beta_t(y_0)\gamma_t=0$, because each term has a factor
+$\alpha_t(x)$ with $t\in S$ or a factor $\beta_t(y_0)$ with $t\notin S$, and
+since $y_0\ne0$ this forces $N(x)=0$. By (H1), $K(S)$ has dimension four, so it
+is a maximal totally singular subspace and equals its own orthogonal
+complement, which is the span of the normals $n_s$ for $s\in S$.
+
+Choose a label $t\in S$ as follows. If the third mode has a short input
+$\zeta_0$, let $t$ be the unique label in which the supports of $y_0$ and
+$\zeta_0$ meet, which by Proposition~\ref{prop:background}(4) and~(5) does not
+depend on the choice of $\zeta_0$; otherwise let $t\in S$ be arbitrary. Let $D$
+be the span of the normals of the three labels of $S\setminus\{t\}$, a totally
+singular three-space which, by (H1), does not contain $n_t$.
+Lemma~\ref{lem:selection} gives labels $i\ne j$, a nonzero $x\in D$, and $y,z$.
+Both $i$ and $j$ are active somewhere on $D\subseteq K(S)$, so they lie outside
+$S$, and $R:=\{i,j\}\cup(S\setminus\{t\})$ has five labels. The vector $x$ lies in
+$D\subseteq K(S)$ and is killed by $\alpha_i$ and $\alpha_j$; the vectors $y$
+and $z$ are orthogonal to the normals spanning $D$ and are killed by $\alpha_i$
+and $\alpha_j$. Hence $x,y,z\in K(R)$. Since $D$ is totally singular, $x$ is
+null and $B(x,y)=B(x,z)=0$, so $y,z$ are tangent directions at $x$.
+
+Let $I$ be the set of labels active at $x$. These exclude the six labels of
+$S\cup\{i,j\}$, so $|I|\le12$. Suppose $|I|\le10$; then
+Proposition~\ref{prop:background}(2) gives $|I|=4$ or $|I|=10$. If $|I|=4$, then
+$x$ is a short first input whose support misses the support $S$ of $y_0$,
+contradicting Proposition~\ref{prop:background}(5). If $|I|=10$, then
+Proposition~\ref{prop:background}(3) gives a short third input $\zeta_0$
+inactive on $I$, so that $x\in K(S')$ for its support $S'$. Every $x'\in K(S')$ satisfies
+$\zeta_0(x'y)=\sum_t\alpha_t(x')\beta_t(y)\zeta_0(\gamma_t)=0$ for all $y$, which
+forces $N(x')=0$, since otherwise $L_{x'}$ would be surjective and $\zeta_0$
+would vanish. As for $S$, the space $K(S')$ is therefore totally singular of
+dimension four and spanned by the normals of $S'$, and by the choice of $t$ both $K(S)$ and $K(S')$ contain $n_t$ and $x$.
+By Proposition~\ref{prop:background}(5), the first coefficients on $S\cup S'$
+span at least seven dimensions, so $K(S)\cap K(S')$, which is the intersection of
+the spans of the normals of $S$ and of $S'$, has dimension at most $4+4-7=1$.
+Then $x$ is a multiple of $n_t$, which is impossible since $x\in D$ is nonzero
+and $n_t\notin D$. Therefore $|I|\in\{11,12\}$.
+
+The third coefficients on $I$ span $\Oc$: otherwise a nonzero third input
+$\zeta$ vanishing on them is inactive on at least eleven labels, hence short by
+Proposition~\ref{prop:background}(1), and the argument of the previous
+paragraph, applied to its support, again makes $x$ a multiple of $n_t$. The
+second coefficients on $I$ span at least seven dimensions by (H2), and at most
+seven because $y_0$ annihilates them, since $I$ is disjoint from $S$.
+
+Finally, $t\notin R\cup I$ and $\cj x\gamma_t=0$. By (H1) there is $w\in K(R)$
+with $\alpha_t(w)\ne0$. Then $wy_0=\alpha_t(w)\beta_t(y_0)\gamma_t$, because
+every other label of $S$ lies in $R$, so $\gamma_t$ is a nonzero multiple of
+$wy_0$. Since $x$ lies in the span of the normals of $R$ and $w\in K(R)$, we have
+$B(x,w)=0$, and the polarized composition identity gives
+$\cj x(wy_0)=\cj x(wy_0)+\cj w(xy_0)=B(x,w)y_0=0$. The data
+$(R,x,y,z,I,t)$ therefore satisfy the hypotheses of
+Lemma~\ref{lem:thirteen}, which is a contradiction.
+\end{proof}
+
+\section{The mixed relations}
+\label{sec:relations}
+
+This section derives linear relations among the coefficients from the absence
+of short inputs. For a linear form $b$ on $\Oc$ and a vector $c\in\Oc$, define
+the linear form
+\[
+M_b(c)(x):=b(\cj xc)\qquad(x\in\Oc)\,,
+\]
+which is linear in $b$ and in $c$. The goal is the following theorem.
+
+\begin{theorem}
+\label{thm:relations}
+Under (H1) and (H2), for all labels $i$ and $j$, the linear form
+$M_{\beta_i}(\gamma_j)$ lies in $\spn(\alpha_i,\alpha_j)$.
+\end{theorem}
+
+The relations are proved one plane at a time. For four labels whose
+annihilator is a nondegenerate four-space and two further labels $i$ and $j$,
+the forms $M_{\beta_i}(\gamma_i)$ and $M_{\beta_i}(\gamma_j)$ vanish on the
+annihilator of all six labels (Proposition~\ref{prop:deleted-plane}), and a
+choice of the four labels avoiding any given form then turns this vanishing
+into membership in $\spn(\alpha_i,\alpha_j)$. The first step is to determine the
+activity of null inputs.
+
+\begin{proposition}
+\label{prop:twelve}
+Under (H1) and (H2), any eleven coefficients of any family span the whole
+space, and every nonzero null first input is active on at least twelve labels.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:no-short} and Proposition~\ref{prop:background}(1), every
+nonzero input in every mode is active on at least eight labels. A nonzero
+vector annihilating eleven coefficients of a family would be an input active on
+at most seven labels, so any eleven coefficients span. Now let $x$ be a nonzero
+null first input with set $I$ of active labels. If $|I|\le10$, then $|I|=4$ or
+$|I|=10$ by Proposition~\ref{prop:background}(2); the first is excluded by
+Theorem~\ref{thm:no-short}, and the second gives a short second input by
+Proposition~\ref{prop:background}(3). If $|I|=11$, then the second and third
+coefficients on $I$ both span $\Oc$, and Proposition~\ref{prop:background}(7)
+gives $8+8\le4+11$, which is false. Hence $|I|\ge12$.
+\end{proof}
+
+This is \lean{eleven\_spans\_of\_no\_short} and
+\lean{twelve\_active\_of\_no\_short} in \lean{LowerBound/NoShortSupport.lean}.
+The relations come from the following test at a null input.
+
+\begin{lemma}
+\label{lem:two-column}
+Let $p$ be a nonzero null first input active on at most twelve labels, let $i$
+and $j$ be distinct labels, and let $y,z$ be tangent directions at $p$ that are killed
+by every label inactive at $p$ other than $i$ and $j$. Then the vectors
+$\cj p\gamma_i$ and $\cj p\gamma_j$ are linearly independent, the map
+$v\mapsto(\beta_i(\cj pv),\beta_j(\cj pv))$ from $\Oc$ to $k^2$ is surjective,
+and $\beta_h(\cj p\gamma_l)=0$ for all $h,l\in\{i,j\}$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:twelve}, $p$ is active on a set $I$ of exactly twelve
+labels, and the second and third coefficients on $I$ both span $\Oc$. In the
+notation of Section~\ref{sec:lifts} with $A=k$, the evaluation map $\Lambda$ is
+injective and the synthesis map $\Sigma$ is surjective, so $\ker\Sigma$ has
+dimension four, and it contains $\Lambda(\ker L_p)$, which also has dimension
+four. Hence $\ker\Sigma=\Lambda(\ker L_p)$. The errors of $D_y$ and $D_z$ lie in
+$G:=\spn(\gamma_i,\gamma_j)$ and vanish at every $v$ with
+$\beta_i(v)=\beta_j(v)=0$, so Lemma~\ref{lem:recover} and \eqref{eq:null-kernel}
+show that every $v\in\im L_{\cj p}$ with $\beta_i(v)=\beta_j(v)=0$ lies in
+$\spn(\cj p\gamma_i,\cj p\gamma_j)$. The space of such $v$ has dimension at least
+$4-2=2$, and the span has dimension at most two, so both have dimension
+exactly two and coincide. This gives the independence of the two columns, the
+surjectivity of the two rows on $\im L_{\cj p}$, and the vanishing of the rows on
+the columns.
+\end{proof}
+
+This is \lean{field\_tangent\_mixed\_test} in
+\lean{LowerBound/TangentMixedPair.lean}, with the dimension argument
+\lean{two\_corrections\_eq\_kernel}. The vanishing
+$\beta_i(\cj p\gamma_l)=0$ says that $M_{\beta_i}(\gamma_l)$ vanishes at $p$, but
+only at null points. To reach the other points of a plane that contains only
+one null line, the same test is run at a point of first order, over the dual
+numbers $k[\varepsilon]$, and the following lemma lifts the exactness used in
+the proof from $k$ to $k[\varepsilon]$.
+
+\begin{lemma}
+\label{lem:exact-lift}
+Let $f\colon F_1\to F_2$ and $g\colon F_2\to F_3$ be $k[\varepsilon]$-linear maps
+of free $k[\varepsilon]$-modules of finite rank with $gf=0$, and suppose that their
+reductions modulo $\varepsilon$ satisfy $\ker\bar g=\im\bar f$. Then
+$\ker g=\im f$.
+\end{lemma}
+
+\begin{proof}
+Let $v=v_0+\varepsilon v_1$ with $g(v)=0$, where $v_0$ and $v_1$ are constant.
+Reducing gives $\bar g(v_0)=0$, so $v_0=\bar f(u_0)$ for some constant $u_0$,
+and $v-f(u_0)=\varepsilon v_1'$ for a constant $v_1'$. Since $\varepsilon$ kills
+every multiple of $\varepsilon$, $\varepsilon\bar g(v_1')=g(\varepsilon v_1')=0$, so $\bar g(v_1')=0$ and
+$v_1'=\bar f(u_1)$ for a constant $u_1$. Hence
+$v=f(u_0)+\varepsilon f(u_1)=f(u_0+\varepsilon u_1)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:first-order}
+Let $p$, $i$, and $j$ be as in Lemma~\ref{lem:two-column}, and let $q\in\Oc$
+satisfy $B(p,q)=0$ and be killed by every label inactive at $p$. Suppose that
+$m,y,z\in\Oc$ satisfy $B(p,m)=1$, $B(p,y)=B(p,z)=0$, and $B(y,z)=1$, and are
+killed by every label inactive at $p$ other than $i$ and $j$. Then
+$\beta_i(\cj q\gamma_i)=\beta_i(\cj q\gamma_j)=0$.
+\end{lemma}
+
+\begin{proof}
+Work over $A=k[\varepsilon]$ at the point $x:=p+\varepsilon q$. It is null,
+since $N(x)=N(p)+\varepsilon B(p,q)+\varepsilon^2N(q)=0$, every label inactive at
+$p$ vanishes at $x$, and every label $i'$ active at $p$ has $\alpha_{i'}(x)$ a
+unit. The vectors $y':=y+\varepsilon B(q,y)m$ and $z':=z+\varepsilon B(q,z)m$
+satisfy $B(x,y')=\varepsilon(B(q,y)+B(q,y)B(p,m))=0$ and similarly
+$B(x,z')=0$, and $B(y',z')$ is a unit congruent to $1$, so after rescaling $z'$
+they are tangent directions at $x$, still killed by every label inactive at $p$
+other than $i$ and $j$.
+
+Let $I$ be the set of labels active at $p$, and use the maps of
+Section~\ref{sec:lifts} at $x$. Lemma~\ref{lem:exact-lift}, applied to the pairs $(L_{\cj x},L_x)$,
+$(L_x,L_{\cj x})$, and $(\Lambda L_{\cj x},\Sigma)$, whose compositions vanish
+by \eqref{eq:identities} and \eqref{eq:factor} and whose reductions are exact by
+\eqref{eq:null-kernel} and the proof of Lemma~\ref{lem:two-column}, shows that
+$\ker L_x=\im L_{\cj x}$, $\ker L_{\cj x}=\im L_x$, and
+$\ker\Sigma=\Lambda(\ker L_x)$. As in the proof of
+Lemma~\ref{lem:two-column}, Lemma~\ref{lem:recover} then shows that every
+$v\in\im L_{\cj x}$ with $\beta_i(v)=\beta_j(v)=0$ lies in the submodule spanned
+by $a_1:=\cj x\gamma_i$ and $a_2:=\cj x\gamma_j$.
+
+Write $\rho(v):=(\beta_i(v),\beta_j(v))$ and let $\Phi$ be the $2\times2$ matrix
+with columns $\rho(a_1)$ and $\rho(a_2)$. By Lemma~\ref{lem:two-column} there are
+constant vectors $u_1,u_2$ such that $w_l:=\cj xu_l$ has $\rho(w_l)$ congruent to
+the $l$-th unit vector, so the matrix $S$ with columns $\rho(w_1),\rho(w_2)$ is
+invertible. For $l=1,2$, the vector
+$a_l-\sum_mw_m(S^{-1}\Phi)_{ml}$ lies in $\im L_{\cj x}$ and is killed by
+$\rho$, so it equals $\sum_ma_m\Theta_{ml}$ for some $2\times2$ matrix $\Theta$.
+Reducing modulo $\varepsilon$, where $\bar\Phi=0$ and the columns $\bar a_1,\bar
+a_2$ are independent by Lemma~\ref{lem:two-column}, gives $\bar\Theta=1$, so
+$\Theta$ is invertible. Applying $\rho$ to the relation gives
+$\Phi-SS^{-1}\Phi=\Phi\Theta$, that is, $\Phi\Theta=0$, and hence $\Phi=0$.
+The coefficient of $\varepsilon$ in
+$\beta_i(\cj x\gamma_l)=\beta_i(\cj p\gamma_l)+\varepsilon\beta_i(\cj q\gamma_l)$
+is therefore zero for $l\in\{i,j\}$.
+\end{proof}
+
+This is \lean{mixed\_pair\_at\_tangent\_direction} in
+\lean{LowerBound/DualTangentMixedPair.lean}. The two lemmas together give the
+vanishing on a plane.
+
+\begin{proposition}
+\label{prop:deleted-plane}
+Under (H1) and (H2), let $R$ be a set of four labels such that $H:=K(R)$ is a
+four-dimensional subspace on which $B$ is nondegenerate, and let $i\ne j$ be
+labels outside $R$. Then $M_{\beta_i}(\gamma_i)$ and $M_{\beta_i}(\gamma_j)$
+vanish on the plane $P:=K(R\cup\{i,j\})$.
+\end{proposition}
+
+\begin{proof}
+Let $p\in P$ be nonzero and null. It is inactive on the six labels of
+$R\cup\{i,j\}$ and, by Proposition~\ref{prop:twelve}, active on at least twelve
+labels, so these six are exactly its inactive labels. Since $B$ is
+nondegenerate on $H$ and $p\in H$, there is $m\in H$ with $B(p,m)=1$, and the
+orthogonal complement of $\spn(p,m)$ in $H$ contains $y,z$ with $B(y,z)=1$. All
+of $m$, $y$, and $z$ lie in $H$, so they are killed by the labels of $R$, which
+are all the labels inactive at $p$ other than $i$ and $j$.
+Lemma~\ref{lem:two-column} therefore shows that both forms vanish at $p$.
+
+The plane $P$ contains a nonzero null vector $p$, because $k$ is algebraically
+closed. Let $w\in P$. If $B(p,w)\ne0$, then $B$ is nondegenerate on $P$, the
+restriction of $N$ to $P$ is a product of two independent linear forms, and $w$
+is a sum of two null vectors of $P$, at each of which both forms vanish by the
+first paragraph. If $B(p,w)=0$, then $q:=w$ satisfies the hypotheses of
+Lemma~\ref{lem:first-order}, since every label inactive at $p$ vanishes on $P$,
+and with $m$, $y$, and $z$ as in the first paragraph that lemma shows that both
+forms vanish at $w$.
+\end{proof}
+
+This is \lean{mixed\_pair\_on\_deleted\_plane} in
+\lean{LowerBound/DeletedPlaneMixedPair.lean}. To convert vanishing on such planes
+into membership in a span, the four labels are chosen to avoid a given linear
+form.
+
+\begin{lemma}
+\label{lem:avoid}
+Under (H1) and (H2), let $U$ be a space of linear forms of dimension at most six
+and $x\ne0$. Then some label $r$ has $\alpha_r\notin U$ and $\alpha_r(x)\ne0$.
+Consequently, for labels $i\ne j$ and a linear form
+$\mu\notin\spn(\alpha_i,\alpha_j)$, there is a set $R$ of four labels outside
+$\{i,j\}$ such that $K(R)$ is a four-dimensional subspace on which $B$ is
+nondegenerate and $\mu\notin\spn\{\alpha_s:s\in R\cup\{i,j\}\}$.
+\end{lemma}
+
+\begin{proof}
+At most seven first coefficients lie in $U$, since any eight span at least seven
+dimensions by Proposition~\ref{prop:background}(6). The remaining eleven or more
+span all linear forms by Proposition~\ref{prop:twelve}, so one of them is
+nonzero at $x$.
+
+For the second statement, let $M:=\spn(\alpha_i,\alpha_j,\mu)$, which has
+dimension three. Choose labels $r_1,\dots,r_4$ in turn, each with $\alpha_{r_l}$
+outside $M+\spn(\alpha_{r_1},\dots,\alpha_{r_{l-1}})$, a space of dimension at
+most six, using the first statement with the following inputs. For $r_1$ and
+$r_3$ any nonzero $x$ will do. For $r_2$ take $x:=n_{r_1}$, so that
+$B(n_{r_1},n_{r_2})\ne0$ and $n_{r_1},n_{r_2}$ span a plane $\Pi_1$ on which $B$
+is nondegenerate. For $r_4$ take $x$ to be the projection of $n_{r_3}$
+orthogonal to $\Pi_1$, which is nonzero because $\alpha_{r_3}$ lies outside the
+span of $\alpha_{r_1}$ and $\alpha_{r_2}$; then the projections of $n_{r_3}$ and
+$n_{r_4}$ span a second such plane $\Pi_2$, orthogonal to $\Pi_1$. The normals
+of $R:=\{r_1,\dots,r_4\}$ span $\Pi_1\oplus\Pi_2$, so $K(R)=(\Pi_1\oplus\Pi_2)^\perp$
+is four-dimensional and $B$ is nondegenerate on it. The forms $\alpha_r$ for
+$r\in R$ are independent modulo $M$, so $M+\spn\{\alpha_r:r\in R\}$ has
+dimension seven, while $\spn\{\alpha_s:s\in R\cup\{i,j\}\}$ has dimension six
+and is contained in it; if $\mu$ lay in the latter, the two would coincide.
+\end{proof}
+
+This is \lean{labels\_outside\_separate} and \lean{regular\_deletion\_avoiding}
+in \lean{LowerBound/RegularDeletionAvoidance.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:relations}]
+First let $i\ne j$ and $l\in\{i,j\}$, and suppose that
+$\mu:=M_{\beta_i}(\gamma_l)$ does not lie in $\spn(\alpha_i,\alpha_j)$.
+Lemma~\ref{lem:avoid} gives four labels $R$ with $\mu$ outside the span of the
+first coefficients of $R\cup\{i,j\}$, and
+Proposition~\ref{prop:deleted-plane} shows that $\mu$ vanishes on the common
+kernel $K(R\cup\{i,j\})$ of these six independent forms, so $\mu$ lies in their
+span, a contradiction. For $i=j$, the first statement of Lemma~\ref{lem:avoid}
+gives a label $j$ with $\alpha_j\notin\spn(\alpha_i,M_{\beta_i}(\gamma_i))$.
+By the case already treated, $M_{\beta_i}(\gamma_i)=s\alpha_i+s'\alpha_j$ for
+scalars $s,s'$, and $s'\ne0$ would put $\alpha_j$ in
+$\spn(\alpha_i,M_{\beta_i}(\gamma_i))$. Hence
+$M_{\beta_i}(\gamma_i)\in\spn(\alpha_i)$.
+\end{proof}
+
+\section{The rank contradiction}
+\label{sec:final}
+
+The relations of Theorem~\ref{thm:relations} say that each map
+$c\mapsto M_{\beta_i}(c)$ sends the third coefficients almost into the first
+coefficients, label by label. This section shows that the maps
+$M_{\beta_i}$ are invertible and that two of them then agree up to a scalar
+modulo two-dimensional spaces, so that a nonzero combination of them has rank
+at most two. The contradiction comes from the rank of these maps.
+
+\begin{lemma}
+\label{lem:rank}
+For every nonzero linear form $b$, the linear map $c\mapsto M_b(c)$ from $\Oc$ to
+its dual has rank four or eight.
+\end{lemma}
+
+\begin{proof}
+Write $b=B(b',\cdot)$. By the last identity of \eqref{eq:identities},
+$M_b(c)(x)=B(\cj xc,b')=B(c,xb')$, so the map has the rank of the bilinear form
+$(c,x)\mapsto B(c,xb')$, which, since $B$ is nondegenerate, equals the rank of
+right multiplication $x\mapsto xb'$ by $b'\ne0$. Since $\cj{xb'}=\cj{b'}\,\cj x$,
+right multiplication by $b'$ is left multiplication by $\cj{b'}$ conjugated by
+the conjugation map, so its rank is eight if $N(b')\ne0$ and four if $b'$ is
+null.
+\end{proof}
+
+This is \lean{finrank\_mixedCoefficient\_range} in
+\lean{LowerBound/MixedCoefficientRelations.lean}.
+
+\begin{theorem}
+\label{thm:final}
+Under (H1) and (H2), the relations of Theorem~\ref{thm:relations} cannot hold.
+\end{theorem}
+
+\begin{proof}
+Write $M_i:=M_{\beta_i}$, and assume the relations
+$M_i(\gamma_j)\in\spn(\alpha_i,\alpha_j)$ for all labels $i$ and $j$.
+
+First, every $M_i$ is invertible. By Lemma~\ref{lem:rank} it suffices to rule
+out rank four. If $M_i$ had rank four, every label $j$ with
+$M_i(\gamma_j)\notin\spn(\alpha_i)$ would have $\alpha_j$ in the space
+$M_i(\Oc)+\spn(\alpha_i)$, whose dimension is at most five, so by (H1) there
+would be at most five such labels. The third coefficients of the at least
+thirteen other labels would be mapped into $\spn(\alpha_i)$, and since any
+eleven of them span $\Oc$ by Proposition~\ref{prop:twelve}, $M_i$ would have
+rank at most one.
+
+Fix two distinct labels, numbered $1$ and $2$. The relations show that $M_1$ and
+$M_2$ map $\spn(\gamma_1,\gamma_2)$ into $\spn(\alpha_1,\alpha_2)$, both
+two-dimensional by (H1), so, being invertible, they induce isomorphisms
+$f_1,f_2$ from $\Oc/\spn(\gamma_1,\gamma_2)$ to the quotient $Q$ of the dual space
+by $\spn(\alpha_1,\alpha_2)$, a space of dimension six. Let $f:=f_1f_2^{-1}$, an
+endomorphism of $Q$, and write $\bar\alpha_j$ for the image of $\alpha_j$ in $Q$,
+which is nonzero for each of the sixteen other labels $j$ by (H1). For such $j$,
+the relations give $M_1(\gamma_j)\equiv s_j\alpha_j$ and
+$M_2(\gamma_j)\equiv\kappa_j\alpha_j$ modulo $\spn(\alpha_1,\alpha_2)$ for scalars
+$s_j$ and $\kappa_j$, where $\kappa_j\ne0$ because $f_2$ is injective and
+$\gamma_j\notin\spn(\gamma_1,\gamma_2)$. Hence $f(\bar\alpha_j)=(s_j/\kappa_j)\bar\alpha_j$,
+and every $\bar\alpha_j$ is an eigenvector of $f$.
+
+Next, $f$ is a scalar. Any nine of the vectors $\bar\alpha_j$ span $Q$, since
+together with $\alpha_1$ and $\alpha_2$ they form eleven first coefficients,
+which span by Proposition~\ref{prop:twelve}; and any eight of them span at least
+five dimensions, since together with $\alpha_1$ and $\alpha_2$ they form ten
+first coefficients, which span at least seven by (H2). Suppose that the
+eigenvalues of the sixteen eigenvectors are not all equal, and divide the
+labels into a nonempty group sharing one eigenvalue and the nonempty group of
+the rest. Eigenvectors for disjoint sets of eigenvalues span subspaces that meet
+only in zero, so neither group can contain nine labels, since its span would be
+all of $Q$. Both groups therefore contain exactly eight labels and span at least
+five dimensions each, which is impossible in the six-dimensional space $Q$.
+
+So $f=s\cdot1$ for a scalar $s$, which means that
+$M_1-sM_2=M_{\beta_1-s\beta_2}$ induces the zero map from
+$\Oc/\spn(\gamma_1,\gamma_2)$ to $Q$. Its image therefore lies in
+$\spn(\alpha_1,\alpha_2)$, and its rank is at most two. But $\beta_1-s\beta_2$ is
+nonzero by (H1), so its rank is four or eight by Lemma~\ref{lem:rank}, which is
+a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+A decomposition satisfying (H1) and (H2) in each family has no short input in
+any mode by Theorem~\ref{thm:no-short}, so the relations of
+Theorem~\ref{thm:relations} hold, and Theorem~\ref{thm:final} shows that they
+cannot. In Lean this is
+\lean{OctonionRank.SixWiseFlat.zorn\_noTenFlat\_impossible\_of\_no\_short},
+applied in \lean{OctonionRank.zorn\_no\_eighteen} after
+\lean{zorn\_no\_second\_short} has been applied in each of the three modes.
+\end{proof}
+
+\end{document}

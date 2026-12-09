@@ -1,0 +1,664 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\Kb}{\overline{\mathbb F}_2}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\let\oldus\_
+\renewcommand{\_}{\oldus\allowbreak}
+\setlength{\emergencystretch}{2em}
+
+\title{Nine-term decompositions of the four-dimensional exterior product}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+The exterior product $(x,y)\mapsto x\wedge y$ on a four-dimensional vector space
+has tensor rank at least nine over every field. This note describes the
+decompositions of length exactly nine over an algebraically closed field of
+characteristic two. In such a decomposition every factor is nonzero, the nine
+summands are linearly independent, their quadrics span three dimensions, no
+summand has proportional factors, the factor planes of the summands all contain
+one common linear form, which is proportional to no factor, and two summands
+with the same factor plane have their factors in exchanged order. These facts
+are the input for the exclusion of a totally singular four-space with exactly
+thirteen active labels in the proof that split octonion multiplication has rank
+$19$ in characteristic two.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $k$ be a field and $V=k^4$. The exterior product $V\times V\to\Lambda^2V$ is the
+bilinear map
+whose six coordinates are the elementary alternating forms
+$x_iy_j-x_jy_i$ for $i<j$. A decomposition of it of length $r$ consists of $r$
+summands, each made of two linear forms on $V$ and an output vector in $k^6$.
+
+Such decompositions arise in the proof that split octonion multiplication has
+rank $19$ in characteristic two. If a decomposition of length $18$ had exactly
+thirteen labels active on a totally singular four-dimensional space of first
+inputs, then, after moving that space to a standard position, removing four
+pivot labels that carry the scalar part of the restricted product, and
+correcting the second factors of the other nine labels by multiples of the pivot
+coefficients, these nine labels would give a decomposition of length nine of the
+exterior product on $k^4$. The exclusion of this configuration in
+\path{totally_singular_four_space_exclusion.tex} rests on a classification of
+the rank-one combinations of such a decomposition. That note cites the length
+bound of Proposition~\ref{prop:nine} from here and proves the structure facts
+it needs in the form in which it uses them; this note gives them in the form
+of the Lean modules that formalize both.
+
+The first result holds over every field.
+
+\begin{proposition}
+\label{prop:nine}
+Every decomposition of the exterior product on $k^4$ in which all factors are
+nonzero has at least nine summands. In a decomposition of length nine every
+factor is nonzero, the nine summands are linearly independent bilinear forms,
+their quadrics span a space of dimension three, and at most six first factors,
+and at most six second factors, vanish at any nonzero vector.
+\end{proposition}
+
+The second result describes the factor planes in characteristic two.
+
+\begin{lemma}
+\label{lem:wedge}
+Let $k$ be algebraically closed of characteristic two, and consider a
+decomposition of length nine of the exterior product on $k^4$, with factors
+$a_l,b_l$ and quadrics $q_l=a_lb_l$. Then:
+\begin{enumerate}
+\item some three of the polar forms of the $q_l$ are linearly independent, and
+no summand has proportional factors;
+\item the four factors of any two summands are linearly dependent, so that any
+two factor planes $\spn(a_l,b_l)$ meet;
+\item there is a nonzero linear form $a$ that lies in every factor plane, and no
+factor is proportional to $a$;
+\item if $i\ne i_0$ and both factors of $i$ vanish on the common kernel of
+$a_{i_0}$ and $b_{i_0}$, then $a_i$ is a multiple of $b_{i_0}$ and $b_i$ is a
+multiple of $a_{i_0}$; in particular at most two summands have the same factor
+plane;
+\item for distinct summands $i_0,i_1$ and any scalars $t_0,t_1$ there is a linear
+relation $\sum_lh_lq_l=0$ with $h_{i_0}=t_0$ and $h_{i_1}=t_1$.
+\end{enumerate}
+\end{lemma}
+
+Section~\ref{sec:setting} fixes notation, Section~\ref{sec:nine} proves
+Proposition~\ref{prop:nine}, Section~\ref{sec:polar} collects facts about the
+polar forms of products of two linear forms in characteristic two, and
+Section~\ref{sec:structure} proves Lemma~\ref{lem:wedge}.
+Section~\ref{sec:exchange} adds two lemmas on alternating combinations of the
+summands and on the exchange of one summand, the facts on which the
+classification of rank-one combinations rests. The lower bound of
+Proposition~\ref{prop:nine} is \lean{exterior\_four\_length} in
+\lean{LowerBound/\allowbreak ExteriorObstruction.lean}; the decompositions are the structure
+\lean{WedgeDecomposition} of \lean{LowerBound/\allowbreak ThirteenSingularFourWedge.lean}, and
+the parts of Lemma~\ref{lem:wedge} are formalized in
+\lean{LowerBound/\allowbreak ThirteenSingularFourCases.lean} and
+\lean{LowerBound/\allowbreak ThirteenSingularFourCenter.lean}, with the polar-form facts in
+\lean{LowerBound/\allowbreak ThirteenSingularFourPolar.lean} and the exclusion of
+complementary planes in \lean{LowerBound/\allowbreak ThirteenSingularFourPlanes.lean}. The
+same arguments, applied directly to the ten off-diagonal dyads of a regular
+ten-label flat, appear in \path{six_label_independence_and_maximal_flats.tex}.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is a field and $V=k^4$, with coordinate vectors
+$e_0,\dots,e_3$. For linear forms $f,g$ on $V$, write $f\otimes g$ for the
+bilinear form $(x,y)\mapsto f(x)g(y)$, and for $0\le i<j\le3$ let
+$E_{ij}(x,y)=x_iy_j-x_jy_i$ be the elementary alternating forms. A bilinear form
+$Q$ is \emph{alternating} if $Q(x,x)=0$ for all $x$. Every alternating form
+satisfies $Q(y,x)=-Q(x,y)$ and
+\begin{equation}
+\label{eq:alt-sum}
+Q=\sum_{i<j}Q(e_i,e_j)\,E_{ij}\,,
+\end{equation}
+since both sides are alternating and agree on the pairs $(e_i,e_j)$ with $i<j$;
+in particular the alternating forms on $V$ form a space of dimension six, with
+basis the $E_{ij}$.
+
+A \emph{decomposition} of length $r$ of the exterior product on $V$ consists of
+linear forms $a_l$ and $b_l$ on $V$ and vectors $z_l=(z_l(ij))_{i<j}\in k^6$,
+for labels $l$ in a set of size $r$, such that
+\begin{equation}
+\label{eq:decomposition}
+E_{ij}=\sum_l z_l(ij)\,a_l\otimes b_l\qquad(0\le i<j\le3)\,.
+\end{equation}
+The forms $a_l$ and $b_l$ are the first and second \emph{factors} of the
+summand $l$, the bilinear form $a_l\otimes b_l$ is its \emph{dyad}, and the
+function $q_l(x):=a_l(x)b_l(x)$ is its \emph{quadric}. Write $W$ for the span of
+the quadrics. When $a_l$ and $b_l$ are independent, their span
+$\Pi_l:=\spn(a_l,b_l)\subseteq V^*$ is the \emph{factor plane} of $l$. By
+\eqref{eq:alt-sum} and \eqref{eq:decomposition}, the span of the dyads contains
+every alternating form. Exchanging the two factors and negating the outputs
+gives again a decomposition, the \emph{transpose}, because
+$E_{ij}(y,x)=-E_{ij}(x,y)$; every statement about first factors therefore has a
+counterpart for second factors.
+
+The following principle is used throughout. Since every alternating form is a
+combination of the dyads, a linear functional on bilinear forms that vanishes on
+every dyad vanishes on every alternating form. Applied to the evaluation at a
+pair of vectors, it gives:
+
+\begin{lemma}
+\label{lem:pair}
+There are no linearly independent vectors $x,y\in V$ such that
+$a_l(x)b_l(y)=0$ for every summand $l$.
+\end{lemma}
+
+\begin{proof}
+Choose linear forms $f,g$ with $f(x)=g(y)=1$ and $f(y)=g(x)=0$. The alternating
+form $Q=f\otimes g-g\otimes f$ satisfies $Q(x,y)=1$, but every dyad vanishes at
+$(x,y)$, and so does their span, which contains $Q$.
+\end{proof}
+
+These are \lean{functional\_alternating\_eq\_zero} and
+\lean{not\_all\_dyads\_vanish} in \lean{LowerBound/\allowbreak ThirteenSingularFourWedge.lean}.
+
+\section{The lower bound nine}
+\label{sec:nine}
+
+This section works over an arbitrary field. The lower bound comes from the
+diagonal map $Q\mapsto(x\mapsto Q(x,x))$, which kills the six-dimensional space
+of alternating forms and sends the span of the dyads onto $W$. The argument
+rests on the following observation about a single product.
+
+\begin{lemma}
+\label{lem:vanish}
+Let $a,b$ be nonzero linear forms and $x\in V$. If $a(x)b(x)=0$ and
+$a(x)b(y)+a(y)b(x)=0$ for every $y\in V$, then $a(x)=b(x)=0$. In particular the
+quadric $ab$ is not the zero function.
+\end{lemma}
+
+\begin{proof}
+If $a(x)=0$ and $b(x)\ne0$, the second condition gives $a(y)b(x)=0$ for all $y$,
+so $a=0$; the case $b(x)=0\ne a(x)$ is symmetric. For the last statement apply
+this at every $x$, using that the polarization
+$a(x+y)b(x+y)-a(x)b(x)-a(y)b(y)=a(x)b(y)+a(y)b(x)$ of the zero function is zero.
+\end{proof}
+
+This is \lean{product\_factors\_vanish} and \lean{product\_diagonal\_ne\_zero}
+in \lean{LowerBound/\allowbreak ExteriorObstruction.lean}.
+
+\begin{lemma}
+\label{lem:diag}
+In a decomposition of the exterior product on $k^4$ whose factors are all
+nonzero, the quadrics span a space of dimension at least three.
+\end{lemma}
+
+\begin{proof}
+Suppose first that every quadric is a multiple of one quadric $q_i=a_ib_i$. Let
+$x\ne0$ lie in the common kernel of $a_i$ and $b_i$. Every $q_l=s_lq_i$ vanishes
+at $x$, and so does its polarization at $x$, which is $s_l$ times
+$a_i(x)b_i(y)+a_i(y)b_i(x)=0$. Lemma~\ref{lem:vanish} gives $a_l(x)=0$ for every
+$l$, and any $y$ independent of $x$ contradicts Lemma~\ref{lem:pair}. So the
+quadrics span at least two dimensions.
+
+Suppose now that they span exactly two, so that $W$ is spanned by $q_i=cd$ and
+$q_j=ef$ with $c=a_i$, $d=b_i$, $e=a_j$, and $f=b_j$, and every quadric has the
+form $q_l=s_lcd+t_lef$. If $c,d,e,f$ have a common nonzero kernel vector $x$, then
+every $q_l$ and its polarization vanish at $x$, and the first paragraph gives a
+contradiction. Otherwise $c,d,e,f$ form a basis of $V^*$; let $u,v,w,z$ be the
+dual basis, with $c(u)=d(v)=e(w)=f(z)=1$. The alternating form
+$Q=c\otimes e-e\otimes c$ has $Q(u,w)=1$. We show that every dyad vanishes at
+$(u,w)$, which contradicts the fact that $Q$ lies in their span. If $s_l=0$, then
+$q_l=t_lef$ and its polarization vanish at $u$, so $a_l(u)=0$ by
+Lemma~\ref{lem:vanish}. If $t_l=0$, then in the same way $b_l(w)=0$. If $s_l$ and
+$t_l$ are both nonzero, let $x\ne0$ be a common zero of $a_l$ and $b_l$; the
+polarization of $q_l$ vanishes at $x$, so
+\[
+s_l\bigl(c(x)d(y)+c(y)d(x)\bigr)+t_l\bigl(e(x)f(y)+e(y)f(x)\bigr)=0
+\qquad(y\in V)\,,
+\]
+and taking $y=v,u,z,w$ in turn gives $c(x)=d(x)=e(x)=f(x)=0$, so $x=0$, which is
+impossible.
+\end{proof}
+
+This is \lean{diagonalProductSpan\_finrank\_ge\_three} in
+\lean{LowerBound/\allowbreak ExteriorObstruction.lean}, with the two steps
+\lean{productSpan\_line\_impossible} and \lean{productSpan\_pencil\_impossible}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:nine}]
+Let $D$ be the span of the dyads of a decomposition of length $r$ with nonzero
+factors. The diagonal map sends $D$ onto $W$, and its kernel on $D$ contains the
+six-dimensional space of alternating forms, so
+\begin{equation}
+\label{eq:count}
+r\ge\dim D\ge\dim W+6\ge9
+\end{equation}
+by Lemma~\ref{lem:diag}. In a decomposition of length nine, the summands with a
+zero factor have zero dyad, so the others form a decomposition with nonzero
+factors, which has at least nine summands; hence every factor is nonzero. Then
+\eqref{eq:count} holds with $r=9$, so $\dim D=9$, the nine dyads are
+independent, and $\dim W=3$.
+
+Finally let $x\ne0$, and suppose that seven first factors vanish at $x$. The
+second factors of the at most two remaining summands have a common kernel of
+dimension at least two, which contains a vector $y$ independent of $x$. Then
+$a_l(x)b_l(y)=0$ for every $l$, against Lemma~\ref{lem:pair}. The statement for
+second factors follows by transposition.
+\end{proof}
+
+The lower bound is \lean{exterior\_four\_length} and the statements in length
+nine are \lean{exterior\_four\_length\_nine\_dimensions} in
+\lean{LowerBound/\allowbreak ExteriorObstruction.lean}, together with
+\lean{factors\_ne\_zero}, \lean{dyads\_independent}, \lean{diagonal\_finrank},
+\lean{first\_vanishing\_card\_le}, and \lean{second\_vanishing\_card\_le} in
+\lean{LowerBound/\allowbreak ThirteenSingularFourWedge.lean}.
+
+\section{Polar forms in characteristic two}
+\label{sec:polar}
+
+From now on $k$ is algebraically closed of characteristic two. For linear forms
+$a,b$ on $V$, the \emph{polar form} of the quadric $ab$ is the alternating form
+\[
+a\wedge b:=a\otimes b+b\otimes a\,,\qquad
+(a\wedge b)(x,y)=a(x)b(y)+a(y)b(x)\,,
+\]
+which is the polarization $(x,y)\mapsto ab(x+y)+ab(x)+ab(y)$ of $ab$. For a
+summand $l$ write $P_l:=a_l\wedge b_l$, and call $l$ \emph{square} if $b_l$ is a
+multiple of $a_l$. In a decomposition of length nine the factors are nonzero, so
+$l$ is nonsquare exactly when $a_l$ and $b_l$ are independent.
+
+\begin{lemma}
+\label{lem:polar}
+Let $a,b$ be linear forms on $V$.
+\begin{enumerate}
+\item If $b$ is a multiple of $a$, then $a\wedge b=0$.
+\item If $a$ and $b$ are independent, then $a\wedge b\ne0$, and a vector $v$
+satisfies $(a\wedge b)(w,v)=0$ for all $w$ if and only if $a(v)=b(v)=0$.
+\item For all $v_1,v_2,v_3,v_4\in V$, the form $P=a\wedge b$ satisfies
+\[
+P(v_1,v_2)P(v_3,v_4)+P(v_1,v_3)P(v_2,v_4)+P(v_1,v_4)P(v_2,v_3)=0\,.
+\]
+\item If $s_1,\dots,s_m$ are independent linear forms and
+$\sum_kc_ks_k(x)^2=0$ for all $x$, then every $c_k$ is zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), $a\wedge(\gamma a)=2\gamma\,a\otimes a=0$. For (2), the condition says
+$b(v)a+a(v)b=0$, which for independent $a,b$ means $a(v)=b(v)=0$; and if
+$a\wedge b=0$, every $v$ would be a common zero, so $a=b=0$. Part (3) is the
+Pl\"ucker relation: expanding the left side gives each of the six products
+$a(v_\sigma)a(v_\tau)b(v_\rho)b(v_\pi)$, with $\{\sigma,\tau,\rho,\pi\}=\{1,2,3,4\}$,
+exactly twice. For (4), choose $d_k$ with $d_k^2=c_k$, which is possible because
+$k$ is algebraically closed; then $(\sum_kd_ks_k(x))^2=\sum_kc_ks_k(x)^2=0$ for
+all $x$, so $\sum_kd_ks_k=0$, every $d_k$ is zero, and so is every $c_k$.
+\end{proof}
+
+These are \lean{isSquare\_P}, \lean{P\_ne\_zero\_of\_not\_square},
+\lean{productPolar\_radical}, \lean{productPolar\_plucker}, and
+\lean{squares\_linearIndependent} in
+\lean{LowerBound/\allowbreak ThirteenSingularFourPolar.lean} and
+\lean{LowerBound/\allowbreak ThirteenSingularFourCases.lean}. In a decomposition of length
+nine, the quadric space $W$ has dimension three by
+Proposition~\ref{prop:nine}, and polarization separates the square and nonsquare
+summands inside it.
+
+\begin{lemma}
+\label{lem:count}
+In a decomposition of length nine, let $s_1,\dots,s_m$ be square summands whose
+first factors are independent, and let $n_1,\dots,n_r$ be summands whose polar
+forms are independent. Then $m+r\le3$.
+\end{lemma}
+
+\begin{proof}
+The $m+r$ quadrics are independent elements of $W$. Indeed, polarize a relation
+$\sum_kc_kq_{s_k}+\sum_kc'_kq_{n_k}=0$: the square summands have zero polar form,
+so $\sum_kc'_kP_{n_k}=0$ and every $c'_k$ vanishes. Writing $b_{s_k}=\gamma_ka_{s_k}$
+with $\gamma_k\ne0$, the relation becomes $\sum_kc_k\gamma_ka_{s_k}(x)^2=0$, and
+Lemma~\ref{lem:polar}(4) gives $c_k=0$. Since $\dim W=3$, there are at most
+three of them.
+\end{proof}
+
+This is \lean{square\_polar\_card\_le} in
+\lean{LowerBound/\allowbreak ThirteenSingularFourPolar.lean}.
+
+\begin{lemma}
+\label{lem:injective}
+In a decomposition of length nine with three independent polar forms, every
+scalar family $(c_l)$ with $\sum_lc_lP_l=0$ satisfies $\sum_lc_lq_l=0$.
+\end{lemma}
+
+\begin{proof}
+Let $P_{n_1},P_{n_2},P_{n_3}$ be independent. Their quadrics are independent,
+since polarization maps a relation among them to a relation among the polar
+forms, so they span the three-dimensional space $W$. The quadric
+$q=\sum_lc_lq_l$ lies in $W$ and has zero polarization, and writing
+$q=\sum_kd_kq_{n_k}$ and polarizing gives $\sum_kd_kP_{n_k}=0$, hence $d=0$ and
+$q=0$.
+\end{proof}
+
+This is \lean{quadric\_eq\_zero\_of\_polar} in
+\lean{LowerBound/\allowbreak ThirteenSingularFourPolar.lean}.
+
+\section{The structure of a nine-term decomposition}
+\label{sec:structure}
+
+Throughout this section, $k$ is algebraically closed of characteristic two and
+the decomposition has length nine. The proof of Lemma~\ref{lem:wedge} uses two
+exclusions of complementary factor planes. Suppose that $i$ and $j$ are summands
+whose four factors $a_i,b_i,a_j,b_j$ are independent, and let $v_0,v_1,v_2,v_3$ be
+the dual basis of $V$, so that $a_i(v_0)=b_i(v_1)=a_j(v_2)=b_j(v_3)=1$ and all
+other values of these factors at the $v_m$ vanish. The \emph{mixed block} of an
+alternating form $P$ is the quadruple of values $P(v_m,v_n)$ with $m\in\{0,1\}$
+and $n\in\{2,3\}$. The polar forms $P_i$ and $P_j$ have zero mixed blocks.
+
+\begin{lemma}
+\label{lem:mixed-zero}
+In this situation, suppose that every polar form $P_l$ has zero mixed block and
+that there is a nonzero $x_0\in\spn(v_0,v_1)$ at which the first factor of every
+square summand vanishes. Then the decomposition does not exist.
+\end{lemma}
+
+\begin{proof}
+We show that $a_l(x_0)b_l(v_2)=0$ for every summand $l$; since $x_0$ and $v_2$
+are independent, this contradicts Lemma~\ref{lem:pair}. For a square summand
+$a_l(x_0)=0$ by hypothesis. For a nonsquare summand, the Pl\"ucker relation of
+Lemma~\ref{lem:polar}(3) at $v_0,v_1,v_2,v_3$ reduces, because the mixed block
+vanishes, to $P_l(v_0,v_1)P_l(v_2,v_3)=0$. If $P_l(v_0,v_1)=0$, then
+$P_l(x_0,v_m)=0$ for $m=0,1$, since $P_l$ is alternating, and for $m=2,3$, since the
+mixed block vanishes, so $x_0$ is in the radical of $P_l$ and
+Lemma~\ref{lem:polar}(2) gives $a_l(x_0)=0$. If $P_l(v_2,v_3)=0$, the same
+argument puts $v_2$ in the radical of $P_l$, and $b_l(v_2)=0$.
+\end{proof}
+
+This is \lean{complementary\_mixed\_zero} in
+\lean{LowerBound/\allowbreak ThirteenSingularFourPlanes.lean}.
+
+\begin{lemma}
+\label{lem:mixed-nonzero}
+In the same situation, suppose that no summand is square and that there is a
+nonzero quadruple $(B_{02},B_{03},B_{12},B_{13})$ such that the mixed block of
+every $P_l$ is $u_l(B_{02},B_{03},B_{12},B_{13})$ for a scalar $u_l$, where
+$B_{mn}$ is the entry at $(v_m,v_n)$. Then the decomposition does not exist.
+\end{lemma}
+
+\begin{proof}
+Consider the linear functional on bilinear forms
+\[
+\Lambda(M)=B_{13}M(v_0,v_2)+B_{12}M(v_0,v_3)+B_{03}M(v_2,v_1)+B_{02}M(v_3,v_1)\,.
+\]
+For a summand $l$, write $\alpha_m=a_l(v_m)$ and $\beta_m=b_l(v_m)$. The
+hypothesis says that $\alpha_m\beta_n+\alpha_n\beta_m=u_lB_{mn}$ for
+$m\in\{0,1\}$ and $n\in\{2,3\}$, and
+$\Lambda(a_l\otimes b_l)=B_{13}\alpha_0\beta_2+B_{12}\alpha_0\beta_3
++B_{03}\alpha_2\beta_1+B_{02}\alpha_3\beta_1$. If $u_l\ne0$, substituting the
+hypothesis gives
+\[
+u_l\,\Lambda(a_l\otimes b_l)=\alpha_0\beta_2(\alpha_1\beta_3+\alpha_3\beta_1)
++\alpha_0\beta_3(\alpha_1\beta_2+\alpha_2\beta_1)
++\alpha_2\beta_1(\alpha_0\beta_3+\alpha_3\beta_0)
++\alpha_3\beta_1(\alpha_0\beta_2+\alpha_2\beta_0)\,,
+\]
+in which every monomial appears twice, so $\Lambda(a_l\otimes b_l)=0$. If
+$u_l=0$, then $P_l$ has zero mixed block, and the argument in the proof of
+Lemma~\ref{lem:mixed-zero} shows that $a_l$ and $b_l$ both vanish at $v_0$ and
+$v_1$, or both vanish at $v_2$ and $v_3$; each term of $\Lambda(a_l\otimes b_l)$
+contains one of these values, so again $\Lambda(a_l\otimes b_l)=0$. This is the
+argument of the second part of the lemma on complementary factor planes in
+\path{totally_singular_four_space_exclusion.tex}, Lemma
+\lean{lem:complementary} there. Hence $\Lambda$ vanishes on every dyad
+$a_l\otimes b_l$, and therefore on every alternating form, since the
+alternating forms are combinations of the summands. Evaluating $\Lambda$ on the alternating forms
+$f\otimes g+g\otimes f$ for $(f,g)=(a_i,a_j)$, $(a_i,b_j)$, $(b_i,a_j)$, and
+$(b_i,b_j)$ gives $B_{13}$, $B_{12}$, $B_{03}$, and $B_{02}$ respectively, so all
+four vanish, a contradiction.
+\end{proof}
+
+This is \lean{complementary\_mixed\_ne\_zero} in
+\lean{LowerBound/\allowbreak ThirteenSingularFourPlanes.lean}. The Lean proof
+obtains the vanishing of $\Lambda$ on each dyad differently, from the
+polynomial identity \lean{mixed\_certificate}, which multiplies
+$\Lambda(a_l\otimes b_l)$ by a minor of the pair $(a_l,b_l)$, and the choice of
+a nonzero minor \lean{exists\_minor\_ne\_zero}.
+
+The common line comes from an elementary fact about planes.
+
+\begin{lemma}
+\label{lem:planes}
+Let $\Pi_l$ be two-dimensional subspaces of a four-dimensional space, any two of
+which meet in a nonzero vector. Then either some nonzero vector lies in every
+$\Pi_l$, or all $\Pi_l$ lie in a common three-dimensional subspace.
+\end{lemma}
+
+\begin{proof}
+If all the planes are equal there is nothing to prove. Otherwise two distinct
+planes $\Pi_1,\Pi_2$ meet in a line $ka$ and span a three-dimensional space $H$.
+A plane $\Pi$ that does not contain $a$ meets $\Pi_1$ and $\Pi_2$ in nonzero vectors
+$p_1,p_2$, which are independent because a common multiple would lie in
+$\Pi_1\cap\Pi_2=ka$; so $\Pi=\spn(p_1,p_2)\subseteq H$. If some plane $\Pi_i$ did not
+contain $a$ while some plane $\Pi_j$ was not contained in $H$, then $a\in\Pi_j$ and
+$\Pi_j\cap H=ka$, so the nonzero intersection $\Pi_i\cap\Pi_j\subseteq\Pi_j\cap H$
+would put $a$ in $\Pi_i$. Hence either every plane contains $a$ or every plane
+lies in $H$.
+\end{proof}
+
+This is \lean{planes\_common\_line\_or\_hyperplane} in
+\lean{LowerBound/\allowbreak ThirteenSingularFourCenter.lean}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:wedge}(1)]
+We first show that three polar forms are independent, by excluding the cases
+in which the polar forms span at most two dimensions.
+
+If every summand is square, the first factors span at most three dimensions,
+since four independent ones would contradict Lemma~\ref{lem:count}. A nonzero
+common zero $x$ of all first factors and any $y$ independent of $x$ then
+contradict Lemma~\ref{lem:pair}.
+
+Suppose that some summand $l_0$ is nonsquare and that every polar form is a
+multiple of $P_{l_0}$. The first factors of the square summands span at most two
+dimensions, by Lemma~\ref{lem:count} with $r=1$, so they have a common zero
+$y\ne0$. The common kernel of $a_{l_0}$ and $b_{l_0}$ is a plane; choose $x$ in it,
+independent of $y$. For a nonsquare summand $l$, the form $P_l$ is a multiple of
+$P_{l_0}$, whose radical contains $x$, so $a_l(x)=0$ by Lemma~\ref{lem:polar}(2).
+For a square summand $l$, $b_l$ is a multiple of $a_l$, and $a_l(y)=0$. Hence
+$a_l(x)b_l(y)=0$ for every $l$, against Lemma~\ref{lem:pair}.
+
+Suppose finally that $P_i$ and $P_j$ are independent and every polar form lies in
+their span. By Lemma~\ref{lem:count} with $r=2$, any two square summands have
+proportional first factors. If $a_i,b_i,a_j,b_j$ are independent, every $P_l$ has
+zero mixed block with respect to the dual basis $v_0,\dots,v_3$, because $P_i$ and
+$P_j$ do, and the first factors of the square summands, being proportional, have
+a common zero $x_0\ne0$ in $\spn(v_0,v_1)$; Lemma~\ref{lem:mixed-zero} gives a
+contradiction. If $a_i,b_i,a_j,b_j$ are dependent, they have a common zero $x\ne0$,
+which lies in the radical of $P_i$ and $P_j$ and hence of every $P_l$, so that
+$a_l(x)=0$ for every nonsquare $l$. If some square summand $l_0$ has
+$a_{l_0}(x)\ne0$, choose $y$ in the kernel of $a_{l_0}$ independent of $x$; every
+square summand $l$ has $b_l$ proportional to $a_l$, hence to $a_{l_0}$, so
+$b_l(y)=0$. Otherwise every first factor vanishes at $x$, and any $y$ independent
+of $x$ will do. In both cases $a_l(x)b_l(y)=0$ for every $l$, against
+Lemma~\ref{lem:pair}.
+
+So some three polar forms are independent. A square summand together with these
+three would contradict Lemma~\ref{lem:count}, so no summand is square.
+\end{proof}
+
+These are \lean{false\_of\_all\_square}, \lean{false\_of\_polar\_rank\_one},
+\lean{false\_of\_polar\_rank\_two}, \lean{exists\_three\_polars}, and
+\lean{not\_isSquare} in \lean{LowerBound/\allowbreak ThirteenSingularFourCases.lean}. By
+Lemma~\ref{lem:count} no four polar forms are independent, so the polar forms
+span exactly three dimensions.
+
+\begin{proof}[Proof of Lemma~\ref{lem:wedge}(2)]
+Suppose that $a_i,b_i,a_j,b_j$ are independent, with dual basis $v_0,\dots,v_3$. The
+forms $P_i$ and $P_j$ are independent, since $P_i(v_0,v_1)=P_j(v_2,v_3)=1$ and
+$P_i(v_2,v_3)=P_j(v_0,v_1)=0$. As the polar forms span three dimensions, some
+$P_m$ lies outside $\spn(P_i,P_j)$, and every $P_l$ is a combination of $P_m$,
+$P_i$, and $P_j$. Since $P_i$ and $P_j$ have zero mixed blocks, the mixed block of
+each $P_l$ is a multiple $u_l$ of the mixed block of $P_m$. If the mixed block of
+$P_m$ is zero, Lemma~\ref{lem:mixed-zero} applies with $x_0=v_0$, since no summand
+is square; otherwise Lemma~\ref{lem:mixed-nonzero} applies. Both give a
+contradiction.
+\end{proof}
+
+This is \lean{planes\_meet} in \lean{LowerBound/\allowbreak ThirteenSingularFourCases.lean}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:wedge}(3)]
+The factor planes $\Pi_l$ are two-dimensional, since no summand is square, and
+any two of them meet by part~(2). If they all lay in a three-dimensional subspace
+of $V^*$, a nonzero common zero $x$ of that subspace would satisfy $a_l(x)=0$ for
+every $l$, against Lemma~\ref{lem:pair}. Lemma~\ref{lem:planes} therefore gives a
+nonzero form $a$ in every factor plane; write $a=\sigma_la_l+\tau_lb_l$.
+
+Suppose that $a_{l_0}=ca$ for some summand $l_0$ and scalar $c$. On the
+three-dimensional kernel $K$ of $a$, every summand satisfies
+$\sigma_la_l+\tau_lb_l=0$, and the quadric $q_{l_0}=c\,a\,b_{l_0}$ vanishes. Let
+$G$ be the set of summands with $\sigma_l\ne0$ and $\tau_l\ne0$; for $l\in G$ the
+restriction of $q_l$ to $K$ is $\tau_l^{-1}\sigma_l\,a_l^2$. We claim that the
+restrictions to $K$ of the first factors $a_l$ with $l\in G$ span at most two
+dimensions. Otherwise three of them, $a_{s_0},a_{s_1},a_{s_2}$, are independent on
+$K$. The four quadrics $q_{l_0},q_{s_0},q_{s_1},q_{s_2}$ lie in the
+three-dimensional space $W$ and satisfy a nontrivial relation. Restricted to $K$
+it becomes $\sum_md_m\tau_{s_m}^{-1}\sigma_{s_m}a_{s_m}^2=0$, so every $d_m$ vanishes
+by Lemma~\ref{lem:polar}(4) applied on $K$, and then the coefficient of
+$q_{l_0}$ vanishes too, because $q_{l_0}\ne0$ by Lemma~\ref{lem:vanish}. This
+proves the claim, so there is a nonzero $x\in K$ with $a_l(x)=0$ for every $l\in G$.
+Choose $y\in K$ independent of $x$. If $\sigma_l=0$, then $\tau_l\ne0$, since
+$a\ne0$, and $b_l$ vanishes on $K$, so $b_l(y)=0$; if $\tau_l=0$, then $a_l$
+vanishes on $K$ and $a_l(x)=0$; and if $l\in G$, then $a_l(x)=0$. Hence
+$a_l(x)b_l(y)=0$ for every $l$, against Lemma~\ref{lem:pair}. The statement for
+second factors follows by transposition.
+\end{proof}
+
+These are \lean{exists\_center}, \lean{first\_ne\_smul\_center}, and
+\lean{second\_ne\_smul\_center} in
+\lean{LowerBound/\allowbreak ThirteenSingularFourCenter.lean}. Restricted to the hyperplane
+$\ker a$, every quadric is a multiple of a square, and the proof shows that this
+is incompatible with a factor along $a$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:wedge}(4)]
+Since $a_i$ and $b_i$ vanish on the common kernel of $a_{i_0}$ and $b_{i_0}$, there
+are scalars with $a_i=\alpha a_{i_0}+\beta b_{i_0}$ and
+$b_i=\gamma a_{i_0}+\delta b_{i_0}$. Then
+$P_i=(\alpha\delta+\beta\gamma)P_{i_0}$, and Lemma~\ref{lem:injective}, which
+applies by part~(1), gives $q_i=(\alpha\delta+\beta\gamma)q_{i_0}$. Expanding
+$q_i=\alpha\gamma a_{i_0}^2+(\alpha\delta+\beta\gamma)a_{i_0}b_{i_0}+\beta\delta
+b_{i_0}^2$, this says $\alpha\gamma a_{i_0}^2+\beta\delta b_{i_0}^2=0$, and since
+$a_{i_0},b_{i_0}$ are independent, Lemma~\ref{lem:polar}(4) gives
+$\alpha\gamma=\beta\delta=0$. If $\gamma=0$, then $\delta\ne0$ because $b_i\ne0$,
+so $\beta=0$, and the dyad of $i$ is $\alpha\delta$ times the dyad of $i_0$, which
+contradicts the independence of the nine dyads. Hence $\alpha=0$, then
+$\beta\ne0$ and $\delta=0$, so $a_i=\beta b_{i_0}$ and $b_i=\gamma a_{i_0}$. If three
+summands $i_0,i,i'$ had the same factor plane, the dyads of $i$ and $i'$ would
+both be multiples of $b_{i_0}\otimes a_{i_0}$, which again contradicts the
+independence of the dyads.
+\end{proof}
+
+This is \lean{same\_plane\_swapped} and \lean{dyad\_ne\_smul} in
+\lean{LowerBound/\allowbreak ThirteenSingularFourCenter.lean}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:wedge}(5)]
+Let $S$ be the set of the seven summands other than $i_0$ and $i_1$. We first show
+that three of the polar forms $P_l$ with $l\in S$ are independent. If two of them,
+$P_{n_0}$ and $P_{n_1}$, are independent and span all the others, then by
+part~(2) the forms $a_{n_0},b_{n_0},a_{n_1},b_{n_1}$ have a common zero $x\ne0$,
+which lies in the radical of every $P_l$ with $l\in S$, so that $a_l(x)=0$ for the
+seven summands of $S$ by Lemma~\ref{lem:polar}(2); this contradicts
+Proposition~\ref{prop:nine}. If all of them are multiples of one $P_{n_0}$, which
+is nonzero by part~(1), the same argument with a nonzero common zero of $a_{n_0}$
+and $b_{n_0}$ applies. So three independent polar forms $P_{n_1},P_{n_2},P_{n_3}$
+with $n_k\in S$ exist, and they span all polar forms by Lemma~\ref{lem:count}.
+Write $t_0P_{i_0}+t_1P_{i_1}=\sum_ke_kP_{n_k}$ and set $h_{i_0}=t_0$,
+$h_{i_1}=t_1$, $h_{n_k}=-e_k$, and $h_l=0$ otherwise. Then $\sum_lh_lP_l=0$, and
+Lemma~\ref{lem:injective} gives $\sum_lh_lq_l=0$.
+\end{proof}
+
+This is \lean{exists\_quadric\_relation}, with \lean{seven\_vanishing\_impossible},
+in \lean{LowerBound/\allowbreak ThirteenSingularFourCenter.lean}. In other words, the
+quadrics of any seven summands span $W$.
+
+\section{Alternating combinations and exchange}
+\label{sec:exchange}
+
+The classification of rank-one combinations in
+\path{totally_singular_four_space_exclusion.tex} rests on two further facts
+about a decomposition of length nine, which that note proves along the way. The first recovers the coefficients of an
+alternating combination of the dyads from the outputs, and it holds over every
+field. Note that a combination $Q=\sum_lh_l\,a_l\otimes b_l$ is alternating
+exactly when $\sum_lh_lq_l=0$.
+
+\begin{lemma}
+\label{lem:coefficients}
+In a decomposition of length nine over any field, let
+$Q=\sum_lh_l\,a_l\otimes b_l$ be alternating. Then
+\[
+h_l=\sum_{i<j}Q(e_i,e_j)\,z_l(ij)\qquad\text{for every summand }l\,.
+\]
+Consequently, if scalars $d_l$, a linear form $\beta$, and a vector $\zeta\in k^6$
+satisfy $\sum_ld_l\,a_l(x)\,z_l(ij)=\beta(x)\zeta(ij)$ for all $x\in V$ and all
+$i<j$, then for every relation $\sum_lh_lq_l=0$ the form $\sum_ld_lh_la_l$ is a
+multiple of $\beta$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:alt-sum} and \eqref{eq:decomposition},
+$Q=\sum_l\bigl(\sum_{i<j}Q(e_i,e_j)z_l(ij)\bigr)a_l\otimes b_l$, and the dyads are
+independent by Proposition~\ref{prop:nine}, which gives the formula. For the
+second statement let $Q=\sum_lh_l\,a_l\otimes b_l$, which is alternating, and
+write $Q_{ij}=Q(e_i,e_j)$. Then
+\[
+\sum_ld_lh_la_l(x)=\sum_{i<j}Q_{ij}\sum_ld_la_l(x)z_l(ij)
+=\Bigl(\sum_{i<j}Q_{ij}\zeta(ij)\Bigr)\beta(x)\,.
+\qedhere
+\]
+\end{proof}
+
+This is \lean{coefficient\_eq\_of\_alternating} and
+\lean{rankOne\_relation\_weight} in
+\lean{LowerBound/\allowbreak ThirteenSingularFourWedge.lean}. The second fact replaces one
+summand of a decomposition by a rank-one combination.
+
+\begin{lemma}
+\label{lem:exchange}
+Over any field, let a decomposition of the exterior product on $k^4$, scalars
+$d_l$, a linear form $\beta$, and $\zeta\in k^6$ satisfy
+$\sum_ld_l\,a_l(x)\,z_l(ij)=\beta(x)\zeta(ij)$ for all $x$ and $i<j$, and let
+$d_{i_0}\ne0$. Replacing the summand $i_0$ by $(\beta,\,d_{i_0}^{-1}b_{i_0},\,\zeta)$
+and the second factor of every other summand $l$ by
+$b_l-d_{i_0}^{-1}d_l\,b_{i_0}$ gives again a decomposition of the same length.
+\end{lemma}
+
+\begin{proof}
+For $i<j$ and $x,y\in V$, the new decomposition evaluates to
+\[
+\sum_{l\ne i_0}z_l(ij)a_l(x)b_l(y)
+-\frac{b_{i_0}(y)}{d_{i_0}}\sum_{l\ne i_0}d_la_l(x)z_l(ij)
++\frac{b_{i_0}(y)}{d_{i_0}}\beta(x)\zeta(ij)\,.
+\]
+By hypothesis, $\beta(x)\zeta(ij)-\sum_{l\ne i_0}d_la_l(x)z_l(ij)
+=d_{i_0}a_{i_0}(x)z_{i_0}(ij)$, so the last two terms add up to
+$z_{i_0}(ij)a_{i_0}(x)b_{i_0}(y)$, and the total is $E_{ij}(x,y)$ by
+\eqref{eq:decomposition}.
+\end{proof}
+
+This is \lean{exchange} in \lean{LowerBound/\allowbreak ThirteenSingularFourWedge.lean}.
+
+\end{document}

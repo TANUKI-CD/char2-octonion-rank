@@ -1,0 +1,1024 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\Kb}{\overline{\mathbb F}_2}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\newcommand{\Kbe}{K_\beta}
+\newcommand{\Kga}{K_\gamma}
+
+\title{Totally singular annihilators of six-element circuits}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two, and consider
+a decomposition of length $18$ of the multiplication of the split octonions
+over $k$. This note shows that no six first coefficients of such a
+decomposition form a circuit whose annihilator is totally singular. The
+annihilator is then a totally singular three-space on which exactly twelve
+labels are active. We show that the second and third coefficients on these
+twelve labels both span seven dimensions, using a bound on the zeros of a
+rank-one matrix of ternary forms built from the decomposition, and then derive a
+contradiction from the multiplication table in coordinates adapted to the
+three-space.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The proof that split octonion multiplication has rank $19$ in characteristic
+two shows, as one of its steps, that every six coefficients of each family
+of a decomposition of length $18$ are linearly independent, given that every
+five are. If six coefficients of the first family are dependent while every
+five of them are independent, they form a circuit, and their common kernel
+is a three-dimensional subspace of the first input space. Either the norm
+vanishes on this subspace, or some nonzero null vector of it is orthogonal to
+the whole subspace, or neither; these are the totally singular, the
+reducible, and the smooth cases. This note excludes the totally singular case. The reducible case with
+$B$ not identically zero on the subspace is excluded in
+\path{reducible_six_circuit.tex}, and the remaining reducible case, the smooth
+case, and the assembly of the three cases are in
+\path{smooth_six_circuit_two_short_roots.tex}. The main result is the
+following theorem.
+
+\begin{theorem}
+\label{thm:main}
+Let $k$ be an algebraically closed field of characteristic two. In a
+decomposition of length $18$ of split octonion multiplication over $k$,
+there is no set $S$ of six labels whose first coefficients span a
+five-dimensional space, every five of them being linearly independent, such
+that the common kernel of these coefficients is totally singular.
+\end{theorem}
+
+By the symmetry between the three modes, recalled in
+Section~\ref{sec:setting}, the same holds for the second and the third
+coefficients. Theorem~\ref{thm:main} is
+\lean{zorn\_no\_singular\_six\_circuit\_unconditional} in
+\lean{LowerBound/SingularSixCircuitUnconditional.lean}. It is assembled
+from \lean{zorn\_no\_singular\_six\_circuit} in
+\lean{LowerBound/SingularSixCircuitExclusion.lean} and
+\lean{zorn\_no\_singular\_six\_circuit\_of\_no\_mixed} in
+\lean{LowerBound/SingularSixCircuitReduction.lean}, which take as inputs the
+exclusion of five-element circuits in \path{five_circuit_compression.tex},
+the bound on totally singular three-spaces in
+\path{singular_three_space_gale_poles.tex}, and the exclusion of mixed opposing ranks
+proved here as Theorem~\ref{thm:mixed}.
+
+The proof runs as follows. Let $W$ be the common kernel, which we move by an
+autotopy to the span of the first three coordinate vectors. Exactly the
+twelve labels outside $S$ are active on $W$, and the decomposition restricted
+to $W$ factors left multiplication by points of $W$ through these labels. The
+second and third coefficients on the twelve labels span seven or eight
+dimensions each, and not both eight. When a span has dimension seven, its
+annihilator is a single null input, the \emph{missing input}, supported on
+the circuit. Section~\ref{sec:supports} proves that supports of null inputs in
+different modes cannot be disjoint in certain sizes, and
+Section~\ref{sec:pole} recalls, from
+\path{singular_three_space_gale_poles.tex}, a bound on the configuration of the
+lines in the projective plane of $W$ on which the local first coefficients
+vanish.
+Together they show that the missing inputs use all six labels of $S$
+(Theorem~\ref{thm:no-short}) and that both opposing spans have dimension
+seven (Theorem~\ref{thm:mixed}). Section~\ref{sec:final} then applies the
+same results in the other two modes, which produces a nonzero first input
+that a direct computation in coordinates shows to be zero.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two and $\Oc=k^8$ is the split octonion algebra over $k$ in Zorn's
+vector-matrix form, with product
+\[
+(a,u,v,b)(c,y,z,d)=(ac+u\cdot z,\ ay+du+v\times z,\ cv+bz+u\times y,\ v\cdot y+bd)\,,
+\]
+where $a,b,c,d\in k$ and $u,v,y,z\in k^3$. Its norm is
+$N(a,u,v,b)=ab+u\cdot v$, its polar form is
+\[
+B\bigl((a,u,v,b),(c,y,z,d)\bigr)=ad+bc+u\cdot z+v\cdot y\,,
+\]
+and its conjugation is $(a,u,v,b)\mapsto(b,u,v,a)$, written $x\mapsto\cj x$. A
+vector $x$ is \emph{null} if $N(x)=0$, and a subspace is \emph{totally
+singular} if $N$ vanishes on it. We write $L_x$ and $R_x$ for left and right
+multiplication by $x$. The norm is multiplicative, the identities
+\begin{equation}
+\label{eq:identities}
+\cj x(yz)+\cj y(xz)=B(x,y)z\,,\qquad B(xy,z)=B(y,\cj xz)
+\end{equation}
+hold for all $x,y,z$, and $L_x$ has rank four whenever $x$ is nonzero and null,
+by \path{lower_bound_eighteen.tex}; by conjugation the same holds for $R_x$. If
+$x\ne0$ and $xy=0$, then $y$ is null: either $N(x)\ne0$, so that $L_x$ is
+invertible and $y=0$, or $N(x)=0$, and then a vector $w$ with $B(x,w)=1$ gives
+$y=\cj x(wy)$ by \eqref{eq:identities}, so that $N(y)=N(x)N(wy)=0$. In the same
+way $xy=0$ with $y\ne0$ forces $N(x)=0$.
+
+Linear forms on $\Oc$ are called \emph{third inputs}. Every third input has the
+form $\zeta=B(\zeta^\sharp,\cdot)$ for a unique vector $\zeta^\sharp$, and
+$\zeta$ is \emph{null} if $\zeta^\sharp$ is. In coordinates we write
+\[
+\zeta(a,u,v,b)=\zeta_0a+\zeta_U\cdot u+\zeta_V\cdot v+\zeta_7b\,,\qquad
+\zeta_U=(\zeta_1,\zeta_2,\zeta_3)\,,\quad\zeta_V=(\zeta_4,\zeta_5,\zeta_6)\,.
+\]
+A set of third inputs is totally singular if all its nonzero members are null.
+
+Fix a decomposition of length $18$ of the octonion product,
+\[
+xy=\sum_{t=1}^{18}\alpha_t(x)\,\beta_t(y)\,\gamma_t\qquad(x,y\in\Oc)\,,
+\]
+with linear forms $\alpha_t$ and $\beta_t$ on $\Oc$ and vectors
+$\gamma_t\in\Oc$. The indices $t$ are called \emph{labels}, and $\alpha_t$,
+$\beta_t$, and $\gamma_t$ are the first, second, and third coefficients of
+$t$. A label $t$ is \emph{active} at a first input $x$ if $\alpha_t(x)\ne0$,
+at a second input $y$ if $\beta_t(y)\ne0$, and at a third input $\zeta$ if
+$\zeta(\gamma_t)\ne0$; the set of active labels is the \emph{support} of the
+input, and its size is the \emph{activity} of the input. An input is
+\emph{short} if it is nonzero and active on exactly four labels. A label is
+active on a subspace if it is active at some point of it. For a set $S$ of
+labels we write
+\[
+K(S)\,,\qquad \Kbe(S)\,,\qquad \Kga(S)
+\]
+for the first inputs, second inputs, and third inputs at which no label of $S$
+is active; these are the annihilators of the first, second, and third
+coefficients on $S$, and for example $\dim\Kga(S)=8-\dim\spn\{\gamma_s\}_{s\in S}$.
+A set of coefficients is a \emph{circuit} if it is linearly dependent and
+each proper subset is linearly independent; thus six coefficients form a
+circuit when they span five dimensions and every five of them are
+independent. Two facts are used throughout: the decomposition factors left
+multiplication as
+\begin{equation}
+\label{eq:slice}
+xy=\sum_{t\in I}\alpha_t(x)\beta_t(y)\gamma_t\qquad(y\in\Oc)\,,
+\end{equation}
+where $I$ is the support of $x$, so that $\im L_x$ lies in the span of the
+$\gamma_t$ with $t\in I$, and Sylvester's inequality for this factorization,
+\begin{equation}
+\label{eq:sylvester}
+\dim\spn\{\beta_t\}_{t\in I}+\dim\spn\{\gamma_t\}_{t\in I}\le\rk L_x+|I|\,,
+\end{equation}
+from \path{lower_bound_eighteen.tex}. In particular a nonzero null input is
+active on at least four labels, and a nonzero input active on fewer than eight
+labels is null.
+
+The three families play symmetric roles. The trilinear form
+$(x,y,\zeta)\mapsto\zeta(xy)$ is invariant, up to norm-preserving linear
+changes of coordinates in each argument, under every permutation of its three
+arguments; for instance $B(xy,z)=B(y,\cj xz)$ exchanges the second and third
+arguments. This turns a decomposition of length $18$ into another one whose
+three families are those of the original, permuted and transported by these
+coordinate changes. The changes preserve ranks of coefficient spans, supports
+of inputs, and nullity, so every statement below that is proved for one
+ordering of the modes holds for each ordering. In Lean these are the mode
+changes of \lean{LowerBound/ModeSymmetry.lean}, and the transport of supports
+and ranks is in \lean{LowerBound/SingularSixCircuitSetup.lean} and
+\lean{LowerBound/SingularSixCircuitMixedModes.lean}.
+
+An \emph{autotopy} is a triple $(f,g,h)$ of invertible linear maps of $\Oc$
+with $f(x)g(y)=h(xy)$ for all $x,y$. Composing a decomposition with an
+autotopy gives the decomposition
+\[
+xy=\sum_t\alpha_t(f(x))\,\beta_t(g(y))\,h^{-1}(\gamma_t)
+\]
+of the same length, with the same ranks of coefficient spans on every set of
+labels, and with $K(S)$ replaced by $f^{-1}(K(S))$. This is
+\lean{Decomposition.autotopyTransport} in
+\lean{LowerBound/SingularSixCircuitTransport.lean}.
+
+The following consequences of the results of other notes are used
+throughout.
+
+\begin{proposition}
+\label{prop:background}
+In each mode of a decomposition of length $18$ over $k$, the following hold.
+\begin{enumerate}
+\item Every five coefficients are linearly independent.
+\item Every two-dimensional subspace of inputs has at least eight active
+labels, and every subspace of dimension at least three has at least twelve.
+\item Every seven coefficients span at least six dimensions.
+\item A nonzero null input is active on at least four labels, and not on
+exactly five or exactly seven.
+\item If a nonzero null input is active on exactly eight labels, the
+coefficients of each of the other two families on these labels span six
+dimensions.
+\item If a nonzero null input is active on exactly a six-label set $S$, then
+the coefficients of each of the other two families on $S$ form a circuit, and
+the annihilators of these two circuits are three-dimensional and totally
+singular.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) for the first family is the exclusion of five-element circuits in
+\path{five_circuit_compression.tex}, and it transfers to the other families by
+mode symmetry. For~(2), the restriction inequality of
+\path{lower_bound_eighteen.tex} bounds the rank of the restricted product by
+the number of active labels; that rank is at least eight on every plane, at
+least $12$ on every three-space containing a non-null vector, by the bound
+$d+9$ of \path{lower_bound_eighteen.tex}, and at least $12$ on every totally
+singular three-space by the bound on totally singular three-spaces in
+\path{singular_three_space_gale_poles.tex}; a larger subspace contains a
+three-space. For~(3), seven coefficients of rank
+at most five have an annihilator of dimension at least three, active only on
+the eleven other labels, which contradicts~(2).
+
+Let $x$ be a nonzero null first input with support $I$. Since $\rk L_x=4$, the
+factorization \eqref{eq:slice} gives $|I|\ge4$. If $|I|=5$, the opposing ranks
+on $I$ are both five by~(1), and their sum $10$ exceeds $4+5$, contrary to
+\eqref{eq:sylvester}. If $|I|=7$ or $|I|=8$, the opposing ranks on $I$ are at
+least six by~(3), so \eqref{eq:sylvester} excludes $|I|=7$ and forces both
+ranks to be six when $|I|=8$. If $I=S$ has six labels, the opposing ranks are
+at least five by~(1) and add up to at most ten, so both are five, which is the
+circuit statement. Every $y\in\Kbe(S)$ satisfies $xy=0$ by \eqref{eq:slice}, so
+$y$ is null; and every $\zeta\in\Kga(S)$ satisfies $\zeta(xy)=0$ for all $y$,
+so $B(y,\cj x\zeta^\sharp)=0$ for all $y$ by \eqref{eq:identities}, hence
+$\cj x\zeta^\sharp=0$ and $\zeta^\sharp$ is null. The statements for the other
+modes follow by mode symmetry.
+\end{proof}
+
+In Lean, part~(1) is \lean{zorn\_five\_wise\_all\_modes} in
+\lean{LowerBound/SingularSixCircuitSetup.lean}, part~(2) is
+\lean{zorn\_two\_subspace\_support\_lower} and
+\lean{zorn\_singular\_three\_uses\_twelve}, part~(3) is
+\lean{zorn\_opposing\_eight\_label\_ranks} in
+\lean{LowerBound/EightLabelSlices.lean} in the form needed here, part~(4) is
+\lean{zorn\_null\_activity\_bounds} in
+\lean{LowerBound/SingularSixCircuitMixedModes.lean}, part~(5) is
+\lean{zorn\_null\_eight\_label\_exact\_ranks}, and part~(6) is
+\lean{zorn\_six\_active\_null\_gives\_opposing\_singular\_circuits} in
+\lean{LowerBound/SixLabelCircuit.lean}.
+
+\section{The canonical totally singular three-space}
+\label{sec:canonical}
+
+Write $e_0=(1,0,0,0)$, $e_1=(0,(1,0,0),0,0)$, and $e_2=(0,(0,1,0),0,0)$, and let
+\[
+W_0:=\spn(e_0,e_1,e_2)=\{(a,(u_1,u_2,0),0,0)\}\,,
+\]
+which is totally singular. Points of $W_0$ are written
+$w(x)=x_0e_0+x_1e_1+x_2e_2$ for $x\in k^3$, so that linear forms on $W_0$ are
+linear forms on $k^3$. We also write
+\[
+e_6:=(0,0,(0,0,1),0)\,,\qquad \varepsilon_7(a,u,v,b):=b\,,
+\]
+and introduce the four-dimensional spaces
+\[
+\Sigma:=\{(c,0,z,0)\}\subseteq\Oc\,,\qquad
+Z:=\{\zeta:\zeta_0=\zeta_1=\zeta_2=\zeta_6=0\}\,.
+\]
+The space $\Sigma$ is totally singular, and so is $Z$, since for $\zeta\in Z$
+the polar representative is
+$\zeta^\sharp=(\zeta_7,(\zeta_4,\zeta_5,0),(0,0,\zeta_3),0)$. Clearly
+$e_6\in\Sigma$ and $\varepsilon_7\in Z$.
+
+\begin{lemma}
+\label{lem:transport-canonical}
+For every three-dimensional totally singular subspace $W\subseteq\Oc$ there is
+an autotopy $(f,g,h)$ with $f(W_0)=W$. Consequently, for a decomposition of
+length $18$ and a set $S$ of labels with $K(S)$ three-dimensional and totally
+singular, there is a decomposition of length $18$ with the same ranks of
+coefficient spans on every set of labels, in all three families, in which
+$K(S)=W_0$.
+\end{lemma}
+
+\begin{proof}
+By the transport lemma of \path{lower_bound_eighteen.tex}, some product of
+reflections maps $W_0$ onto $W$. If the number of reflections is odd, we
+compose with the reflection in $m=(0,(0,0,1),(0,0,1),0)$, which has norm one
+and is orthogonal to $W_0$, hence fixes $W_0$ pointwise. An even product of
+reflections is the first component of an autotopy, as shown in
+\path{lower_bound_eighteen.tex}. The second statement follows by composing the
+decomposition with this autotopy.
+\end{proof}
+
+This is \lean{zorn\_singular\_three\_canonical\_autotopy} and
+\lean{zorn\_transport\_singular\_three\_to\_canonical} in
+\lean{LowerBound/SingularSixCircuitTransport.lean}.
+
+The next lemma collects the coordinate computations used below. For a
+two-dimensional subspace $P\subseteq W_0$ we call
+$\{y:Py=0\}$ its \emph{right kernel} and the set of third inputs $\zeta$ with
+$\zeta(py)=0$ for all $p\in P$ and $y\in\Oc$ its \emph{output annihilator}.
+
+\begin{lemma}
+\label{lem:coords}
+\begin{enumerate}
+\item The second inputs $y$ with $W_0y=0$ are the multiples of $e_6$, and the
+third inputs that annihilate $W_0\Oc$ are the multiples of $\varepsilon_7$.
+Moreover $\varepsilon_7(xe_6)=0$ for every $x\in\Oc$.
+\item For every two-dimensional $P\subseteq W_0$, the right kernel of $P$ is
+a two-dimensional subspace of $\Sigma$, and the output annihilator of $P$ is a
+two-dimensional subspace of $Z$.
+\item The second inputs $y$ with $\varepsilon_7(xy)=0$ for all $x$ form
+$\Sigma$, and the third inputs $\zeta$ with $\zeta(xe_6)=0$ for all $x$ form
+$Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $w=(a,u,0,0)\in W_0$, so that $u_3=0$, and $y=(c,y_U,z,d)$, the product
+formula gives
+\begin{equation}
+\label{eq:Wproduct}
+wy=(ac+u\cdot z,\ ay_U+du,\ u\times y_U,\ 0)\,,
+\end{equation}
+and therefore, for a third input $\zeta$,
+\begin{equation}
+\label{eq:Wcontraction}
+\zeta(wy)=\zeta_0(ac+u\cdot z)+y_U\cdot(a\zeta_U+\zeta_V\times u)+d\,(\zeta_U\cdot u)\,,
+\end{equation}
+where we used $\zeta_V\cdot(u\times y_U)=y_U\cdot(\zeta_V\times u)$.
+
+For~(2), let $P$ be spanned by $(a_i,u_i,0,0)$, $i=1,2$, so that the vectors
+$(a_i,u_{i1},u_{i2})$ are independent. Some nonzero $(0,u',0,0)$ lies in $P$.
+If $Py=0$, then \eqref{eq:Wproduct} at this vector gives $du'=0$ and
+$u'\times y_U=0$, so $d=0$ and $y_U$ is a multiple of $u'$. If $P$ contains a
+vector $(a'',u'',0,0)$ with $a''\ne0$, then $a''y_U=0$, and otherwise $P$ is
+spanned by $e_1$ and $e_2$, whose cross products with $y_U$ vanish only for
+$y_U=0$; in both cases $y_U=0$, so $y\in\Sigma$. On $\Sigma$ the remaining
+conditions are $a_ic+u_{i1}z_1+u_{i2}z_2=0$ for $i=1,2$, two independent
+equations in $(c,z_1,z_2)$ that leave $z_3$ free, so the right kernel is
+two-dimensional. If $\zeta$ annihilates $P\Oc$, then \eqref{eq:Wcontraction}
+gives $\zeta_0=0$, $a\zeta_U=u\times\zeta_V$, and $\zeta_U\cdot u=0$ for all
+$(a,u,0,0)\in P$. At $(0,u',0,0)$ this says that $\zeta_V$ is a multiple of
+$u'$, so $\zeta_6=0$. If some $(a'',u'',0,0)\in P$ has $a''\ne0$, then
+$\zeta_U=(u''\times\zeta_V)/a''$ is a multiple of $(0,0,1)$, since $u''$ and
+$\zeta_V$ have vanishing third coordinates; otherwise $P=\spn(e_1,e_2)$, so
+$\zeta_V=0$ and $\zeta_U\cdot e_1=\zeta_U\cdot e_2=0$. In both cases
+$\zeta_1=\zeta_2=0$, so $\zeta\in Z$. On $Z$ the remaining conditions are
+$a_i\zeta_3=u_{i1}\zeta_5+u_{i2}\zeta_4$ for $i=1,2$, two independent
+equations in $(\zeta_3,\zeta_4,\zeta_5)$ that leave $\zeta_7$ free.
+
+Part~(1) follows from~(2) applied to two planes of $W_0$ meeting in a line:
+the right kernel of $W_0$ is contained in the right kernels of both, and
+imposing $ac+u\cdot z=0$ for all of $W_0$ leaves only $z_3$; similarly for
+the output annihilator, where imposing $a\zeta_3=u_1\zeta_5+u_2\zeta_4$ for all
+$(a,u_1,u_2)$ leaves only $\zeta_7$. The product formula gives
+$xe_6=(u_3,\ v\times(0,0,1),\ b(0,0,1),\ 0)$ for $x=(a,u,v,b)$, whose last
+coordinate vanishes. For~(3), $\varepsilon_7(xy)=v\cdot y_U+bd$ vanishes for
+all $v$ and $b$ exactly when $y_U=0$ and $d=0$; and
+$\zeta(xe_6)=\zeta_0u_3+\zeta_1v_2+\zeta_2v_1+\zeta_6b$ vanishes for all $x$
+exactly when $\zeta\in Z$.
+\end{proof}
+
+In Lean, part~(1) is \lean{zorn\_canonical\_right\_annihilator},
+\lean{zorn\_canonical\_output\_annihilator}, and
+\lean{zorn\_missing\_lines\_contraction}, part~(3) is
+\lean{zorn\_second\_kernel\_against\_last\_coordinate} and
+\lean{zorn\_output\_kernel\_against\_sixth\_coordinate}, all in
+\lean{LowerBound/SingularSixCircuitCanonical.lean}, and part~(2) is
+\lean{zorn\_pencil\_right\_kernel\_coordinates} and
+\lean{zorn\_pencil\_output\_kernel\_coordinates} in
+\lean{LowerBound/SingularSixCircuitPencilCoordinates.lean}, with the dimension
+bounds \lean{zorn\_local\_pencil\_kernels} in
+\lean{LowerBound/SingularSixCircuitMixedPencil.lean}, which uses the
+description of null pencils in \lean{LowerBound/NullPencilGeometry.lean}.
+
+The last statement of this section is a contraction identity for an arbitrary
+totally singular plane.
+
+\begin{lemma}
+\label{lem:pencil-contraction}
+Let $P\subseteq\Oc$ be a two-dimensional totally singular subspace, let $y$ be
+a second input with $Py=0$, and let $\zeta$ be a third input with
+$\zeta(py')=0$ for all $p\in P$ and $y'\in\Oc$. Then $\zeta(xy)=0$ for every
+$x\in\Oc$. In particular, for a decomposition and a set $K$ of labels
+containing all labels active on $P$, every $y\in\Kbe(K)$ and every
+$\zeta\in\Kga(K)$ satisfy $\zeta(xy)=0$ for all $x\in\Oc$.
+\end{lemma}
+
+\begin{proof}
+By the transport lemma of \path{lower_bound_eighteen.tex}, applied as in the
+proof of Lemma~\ref{lem:transport-canonical}, there is an autotopy $(f,g,h)$
+with $f(P_0)=P$ for $P_0=\spn(e_0,e_1)$. Then $y=g(\tilde y)$ with
+$P_0\tilde y=0$, the third input $\tilde\zeta:=\zeta\circ h$ annihilates
+$P_0\Oc$, and $\zeta(f(x)y)=\tilde\zeta(x\tilde y)$, so it suffices to treat
+$P=P_0$. By
+Lemma~\ref{lem:coords}(2), with $(a_1,u_1)=(1,0)$ and $(a_2,u_2)=(0,(1,0,0))$,
+the right kernel of $P_0$ consists of the vectors $(0,0,(0,z_2,z_3),0)$, and
+its output annihilator consists of the third inputs supported on the
+coordinates $\zeta_4$ and $\zeta_7$. For $x=(a,u,v,b)$ and
+$y=(0,0,(0,z_2,z_3),0)$ the product formula gives $xy=(u\cdot z,\ v\times z,\
+bz,\ 0)$, whose coordinates read by $\zeta_4$ and $\zeta_7$ are $bz_1=0$ and
+$0$. For the last statement, $py=\sum_t\alpha_t(p)\beta_t(y)\gamma_t$ and
+$\zeta(py')=\sum_t\alpha_t(p)\beta_t(y')\zeta(\gamma_t)$ vanish termwise for
+$p\in P$, because $\alpha_t(p)=0$ for $t\notin K$, while $\beta_t(y)=0$ and
+$\zeta(\gamma_t)=0$ for $t\in K$.
+\end{proof}
+
+This is \lean{zorn\_pencil\_opposing\_kernels\_contract\_zero} in
+\lean{LowerBound/ReducibleGroupGale.lean}, which derives it from the statement
+of \lean{LowerBound/NullPencilGeometry.lean} that the products of the right
+kernel of a totally singular plane span the sum of the images of left
+multiplication by the plane.
+
+\section{Supports of null inputs in different modes}
+\label{sec:supports}
+
+This section shows that the support of a short input meets the support of
+every null input of another mode that is active on four, six, or eight labels.
+We first record two consequences of the decomposition.
+
+\begin{lemma}
+\label{lem:zero-contraction}
+Let $y$ be a second input and $\zeta$ a third input with $\zeta(xy)=0$ for all
+$x\in\Oc$. If $y$ or $\zeta$ is active on at most four labels, then the
+supports of $y$ and $\zeta$ are disjoint.
+\end{lemma}
+
+\begin{proof}
+By the decomposition, the linear form
+$\sum_t\beta_t(y)\zeta(\gamma_t)\,\alpha_t$ is $x\mapsto\zeta(xy)=0$. Its
+coefficients vanish outside the intersection of the two supports, which lies
+in a set of at most four labels, and the first coefficients on such a set are
+independent by Proposition~\ref{prop:background}(1). Hence
+$\beta_t(y)\zeta(\gamma_t)=0$ for every $t$.
+\end{proof}
+
+This is \lean{zorn\_zero\_contraction\_short\_supports\_disjoint} in
+\lean{LowerBound/SingularSixCircuitSetup.lean}.
+
+\begin{lemma}
+\label{lem:images}
+Let $x$ and $y$ be nonzero null vectors with $xy=0$. Then $\im L_x+\im R_y$ has
+dimension at most five.
+\end{lemma}
+
+\begin{proof}
+By the transport lemma of \path{lower_bound_eighteen.tex}, applied as in the
+proof of Lemma~\ref{lem:transport-canonical}, there is an autotopy $(f,g,h)$
+with $f(e_0)=x$. Write $y=g(y')$. Then $h(e_0y')=xy=0$, so $e_0y'=0$, and since
+$e_0(c,y_U,z,d)=(c,y_U,0,0)$ this means $y'=(0,0,z,d)$. The image of
+$L_{e_0}$ is $\{(c,y_U,0,0)\}$, and for every $x'=(a,u,v,b)$,
+\[
+x'y'=(u\cdot z,\ du+v\times z,\ bz,\ bd)\in\{(c,y_U,0,0)\}+k\,(0,0,z,d)\,.
+\]
+Thus $\im L_{e_0}+\im R_{y'}$ has dimension at most five. Since
+$f(x')\,y=h(x'y')$ and $x\,g(y'')=h(e_0y'')$ for all $x'$ and $y''$, the map $h$
+carries this sum onto $\im L_x+\im R_y$.
+\end{proof}
+
+This is \lean{zorn\_disjoint\_product\_output\_space} in
+\lean{LowerBound/DisjointShorts.lean}. If $x$ is a first input and $y$ a
+second input with disjoint supports, then $xy=0$ by the decomposition, and by
+\eqref{eq:slice} and its analogue for $R_y$ the images $\im L_x$ and $\im R_y$
+lie in the spans of the third coefficients on the respective supports. When
+$x$ and $y$ are nonzero and null, both images have dimension four, so they meet
+in dimension at least three by Lemma~\ref{lem:images}, and therefore
+\begin{equation}
+\label{eq:union-rank}
+\dim\spn\{\gamma_t\}_{t\in I\cup J}+3\le\dim\spn\{\gamma_t\}_{t\in I}+\dim\spn\{\gamma_t\}_{t\in J}
+\end{equation}
+for the supports $I$ of $x$ and $J$ of $y$. This is
+\lean{zorn\_disjoint\_null\_support\_output\_span\_bound} in
+\lean{LowerBound/SingularSixDisjointSupports.lean}.
+
+\begin{lemma}
+\label{lem:disjoint}
+In a decomposition of length $18$ over $k$, let $x$ be a short input of one
+mode, and let $y$ be a nonzero null input of a different mode, active on four,
+six, or eight labels. Then the supports of $x$ and $y$ meet.
+\end{lemma}
+
+\begin{proof}
+By mode symmetry we may assume that $x$ is a first input and $y$ a second
+input; let $I$ and $J$ be their supports, and suppose that they are disjoint.
+Since $|I|=4$ and $\rk L_x=4$, the four third coefficients on $I$ are
+independent and span $\im L_x$.
+
+Suppose first that $|J|=4$. Then the third coefficients on $J$ span $\im R_y$,
+and \eqref{eq:union-rank} shows that the eight third coefficients on
+$I\cup J$ span at most five dimensions, contrary to
+Proposition~\ref{prop:background}(3).
+
+Suppose next that $|J|=6$. The third coefficients on $J$ span five dimensions
+by Proposition~\ref{prop:background}(6), so \eqref{eq:union-rank} bounds the
+rank of the third coefficients on the ten labels $I\cup J$ by six, and
+Proposition~\ref{prop:background}(3) shows that it is exactly six. Hence
+$P:=\Kga(I\cup J)$ is two-dimensional. Every $\zeta\in P$ satisfies
+$\zeta(xy')=0$ for all $y'$, because the labels active at $x$ lie in $I$, so
+$P$ is totally singular as in the proof of
+Proposition~\ref{prop:background}. The members of $P$ are active only on the
+eight labels of $K:=\{1,\dots,18\}\setminus(I\cup J)$, so by
+Proposition~\ref{prop:background}(2) the support of $P$ is all of $K$, and
+since $k$ is infinite some $\zeta\in P$ is active on all of $K$. By
+Proposition~\ref{prop:background}(5) in the third mode, the first and the
+second coefficients on $K$ each span six dimensions, so $Y:=\Kbe(K)$ is
+two-dimensional. We claim that $xy'=0$ for every $y'\in Y$. Indeed, apply the
+last statement of Lemma~\ref{lem:pencil-contraction} in the ordering of modes
+in which the third inputs come first: there $P$ is a totally singular plane
+whose active labels lie in $K$, and $x$ and $y'$ are inputs of the two other
+modes at which no label of $K$ is active, since $I$ and $K$ are disjoint. The
+conclusion is that $\sum_t\alpha_t(x)\beta_t(y')\zeta'(\gamma_t)=\zeta'(xy')$
+vanishes for every third input $\zeta'$. Since the third coefficients on $I$ are independent,
+$0=xy'=\sum_{t\in I}\alpha_t(x)\beta_t(y')\gamma_t$ forces $\beta_t(y')=0$ for
+$t\in I$. So the members of the two-dimensional space $Y$ are active only on
+labels of $J$, which are six, contrary to
+Proposition~\ref{prop:background}(2).
+
+Suppose finally that $|J|=8$. The third coefficients on $J$ span six
+dimensions by Proposition~\ref{prop:background}(5), so by
+\eqref{eq:union-rank} those on the twelve labels $I\cup J$ span at most seven.
+A nonzero $\zeta\in\Kga(I\cup J)$ is then null, as above, and is active only on
+the six labels outside $I\cup J$. By Proposition~\ref{prop:background}(4) it
+is active on four or six labels, and its support is disjoint from $I$. This
+contradicts the two cases already proved, applied to the short first input
+$x$ and the third input $\zeta$.
+\end{proof}
+
+In Lean the three cases are \lean{zorn\_opposite\_short\_supports\_intersect}
+in \lean{LowerBound/DisjointShorts.lean} and
+\lean{zorn\_short\_six\_opposite\_supports\_intersect} and
+\lean{zorn\_short\_eight\_opposite\_supports\_intersect\_of\_five\_wise} in
+\lean{LowerBound/SingularSixDisjointSupports.lean}. In the six-label case, the
+Lean proof moves $P$ to the first mode by the cyclic change of modes and
+applies \lean{zorn\_pencil\_opposing\_kernels\_contract\_zero} there.
+
+\section{The local restriction}
+\label{sec:local}
+
+From now on, $S$ is a set of six labels whose first coefficients form a circuit
+with totally singular annihilator $W:=K(S)$, and $L$ is the set of the other
+twelve labels. Since the circuit spans five dimensions, $W$ is
+three-dimensional. Every label of $S$ vanishes on $W$, and at least twelve
+labels are active on $W$ by Proposition~\ref{prop:background}(2), so the labels
+active on $W$ are exactly those of $L$. For $w\in W$, \eqref{eq:slice} becomes
+\begin{equation}
+\label{eq:local}
+L_w=C\,D_w\,B\,,\qquad B(y):=(\beta_t(y))_{t\in L}\,,\quad
+D_w:=\operatorname{diag}(\alpha_t(w))_{t\in L}\,,\quad
+C(u):=\sum_{t\in L}u_t\gamma_t\,,
+\end{equation}
+which is \lean{local\_factorization}. We write $b$ and $c$ for the ranks of
+$B$ and $C$, that is, for the dimensions of the spans of the second and of the
+third coefficients on $L$, and we write $C^{\mathsf T}$ for the map
+$\zeta\mapsto(\zeta(\gamma_t))_{t\in L}$, so that $\ker B=\Kbe(L)$ and
+$\ker C^{\mathsf T}=\Kga(L)$.
+
+\begin{proposition}
+\label{prop:local}
+In this setting, the following hold.
+\begin{enumerate}
+\item The pair $(b,c)$ is $(7,7)$, $(7,8)$, or $(8,7)$.
+\item If $b=7$, then $\Kbe(L)$ is spanned by a nonzero null second input $y_\ast$,
+the \emph{missing second input}, whose support lies in $S$ and has four or six
+labels; if $W=W_0$, then $y_\ast$ is a multiple of $e_6$. Likewise, if $c=7$, then
+$\Kga(L)$ is spanned by a nonzero null third input $\zeta_\ast$, the \emph{missing
+third input}, with support in $S$ of four or six labels, which is a multiple of
+$\varepsilon_7$ when $W=W_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $b\le6$, then $\Kbe(L)$ has dimension at least two and its members are
+active only on the six labels of $S$, contrary to
+Proposition~\ref{prop:background}(2); the same argument gives $c\ge7$. Both
+ranks are at most eight, and they are not both eight by the conciseness lemma
+for totally singular three-spaces with twelve active labels in
+\path{twelve_singular_and_four_circuits.tex}. This proves~(1).
+
+If $b=7$, let $y_\ast$ span $\Kbe(L)$. For $w\in W$, every term of
+$wy_\ast=\sum_t\alpha_t(w)\beta_t(y_\ast)\gamma_t$ vanishes, so $Wy_\ast=0$; hence $y_\ast$ is
+null, and its support lies in $S$, so it has four or six labels by
+Proposition~\ref{prop:background}(4). If $W=W_0$, then $y_\ast$ is a multiple of
+$e_6$ by Lemma~\ref{lem:coords}(1). The statement about $\zeta_\ast$ is proved in
+the same way, using that $\zeta_\ast$ annihilates $W\Oc$, so that $\zeta_\ast^\sharp$ is
+null by the argument in the proof of Proposition~\ref{prop:background}.
+\end{proof}
+
+In Lean, part~(1) is \lean{zorn\_singular\_six\_circuit\_opposing\_ranks}, which
+uses \lean{zorn\_twelve\_label\_singular\_three\_opposing\_ranks} of
+\lean{LowerBound/SingularThreeGaleConciseness.lean}, and part~(2) is
+\lean{zorn\_singular\_six\_circuit\_second\_missing\_input} and
+\lean{zorn\_singular\_six\_circuit\_output\_missing\_input}, all in
+\lean{LowerBound/SingularSixCircuitSetup.lean}; the support statement is
+\lean{zorn\_singular\_six\_circuit\_support} there.
+
+For each $w\in W$ with $w\ne0$, the labels of $L$ that are inactive at $w$ are
+those whose first coefficients restricted to $W$ vanish at $w$. We group the
+labels of $L$ into classes of labels whose first coefficients have
+proportional restrictions to $W$, and call these classes the \emph{groups}.
+The restrictions in one group vanish on a common two-dimensional subspace of
+$W$, the \emph{line} of the group in the projective plane of $W$, and distinct
+groups have distinct lines. For a group $J$ we define its \emph{defects}
+\[
+a_B(J):=\dim(\im B\cap k^J)\,,\qquad a_C(J):=\dim(\im C^{\mathsf T}\cap k^J)\,,
+\]
+where $k^J\subseteq k^L$ consists of the vectors supported on $J$. A vector of
+$\im B$ supported on $J$ is the image of a second input annihilated by the
+second coefficients on $L\setminus J$, so
+\begin{equation}
+\label{eq:defects}
+a_B(J)=\dim\Kbe(L\setminus J)-\dim\Kbe(L)\,,\qquad
+a_C(J)=\dim\Kga(L\setminus J)-\dim\Kga(L)\,.
+\end{equation}
+This is \lean{galeLossB\_localSecond} and \lean{galeLossC\_localOutput} in
+\lean{LowerBound/SingularSixCircuitMixedTranslate.lean}. A group $J$ is a
+\emph{pole} if $a_B(J)+a_C(J)+1=|J|$.
+
+\section{The graded pole bound}
+\label{sec:pole}
+
+The local factorization \eqref{eq:local} is an instance of the factorizations
+of left multiplication on $W_0$ studied in the section on the graded pole bound
+of \path{singular_three_space_gale_poles.tex}. We use the bound proved there,
+Theorem \lean{thm:pole} of that note, in its case of twelve labels and third
+coefficients of rank eight. In the notation of this note it reads as follows.
+
+\begin{theorem}
+\label{thm:pole}
+Let $I$ be a set of twelve labels, let $\ell_i$ $(i\in I)$ be nonzero linear
+forms on $k^3$, and let $B\colon\Oc\to k^I$ and $C\colon k^I\to\Oc$ be linear
+maps of ranks seven and eight with
+\[
+L_{w(x)}=C\,\operatorname{diag}(\ell_i(x))_{i\in I}\,B\qquad(x\in k^3)\,.
+\]
+Define groups, defects, and poles as in Section~\ref{sec:local}, with
+$\ell_i$ in place of the restricted first coefficients and with $C^{\mathsf T}$
+the map $\zeta\mapsto(\zeta(Ce_i))_{i\in I}$, and put
+$a_B:=\sum_Ja_B(J)$, $a_C:=\sum_Ja_C(J)$, $d_B:=5-a_B$, and $d_C:=6-a_C$. Then the
+following hold.
+\begin{enumerate}
+\item Every group $J$ satisfies $a_B(J)+a_C(J)\le|J|\le a_B(J)+a_C(J)+1$.
+\item $a_B\le5$ and $a_C\le6$.
+\item For every finite set $X$ of pairwise non-proportional nonzero points of
+$k^3$ there are integers $s_B(x),s_C(x)\ge0$ $(x\in X)$ such that, for each
+$x\in X$, the number of pole groups whose forms vanish at $x$ is at most
+$s_B(x)+s_C(x)+1$, and
+\[
+2\sum_{x\in X}\binom{s_B(x)+1}2\le d_B^2+d_B+2\,,\qquad
+2\sum_{x\in X}\binom{s_C(x)+1}2\le d_C^2+d_C+2\,.
+\]
+\end{enumerate}
+\end{theorem}
+
+To match the two statements, take $\iota=I$, $\alpha_i=\ell_i$, $\Lambda=B$, and
+$\Sigma=C$ in Theorem \lean{thm:pole} of
+\path{singular_three_space_gale_poles.tex}, whose hypotheses ask that
+$\Lambda$ have rank seven and that the rank $c$ of $\Sigma$ satisfy
+$7+c=|\iota|+3$; here $c=8$ and $|\iota|=12$. Its groups are the classes of
+labels with proportional forms, as here, and its losses $\lambda_2(J)$ and
+$\lambda_3(J)$ are the defects $a_B(J)$ and $a_C(J)$, so that its numbers
+$d_2=5-a_2$ and $d_3=c-2-a_3$ are $d_B$ and $d_C$, and its poles are the pole
+groups of this note. Its parts~(1), (2), and~(3) are parts~(2), (1),
+and~(3) of Theorem~\ref{thm:pole}, the point $x$ lying on the line of a group
+exactly when the forms of the group vanish at $x$. In Lean,
+Theorem~\ref{thm:pole} is \lean{zorn\_graded\_pole\_bound\_eight\_detailed} in
+\lean{LowerBound/SingularSixCircuitGalePoleProof.lean}, which refines
+\lean{zorn\_graded\_pole\_bound\_eight}, the case $c=8$ of the proposition
+\lean{ZornGradedPoleBound} of \lean{LowerBound/SingularSixCircuitPoleBound.lean}.
+
+\section{Counting pole lines}
+\label{sec:count}
+
+The bound of Theorem~\ref{thm:pole} is applied to the set $X$ of all points
+of the projective plane of $W$ at which two lines of groups meet, one point for
+each such intersection. Two distinct points of $X$ lie together on at most one
+line, and any two lines meet at a point of $X$. For $x\in X$ let $T(x)$ be the
+set of pole groups through $x$ and define its \emph{charge} as
+$\lfloor|T(x)|^2/4\rfloor$.
+
+\begin{lemma}
+\label{lem:charges}
+Let $\mathcal P$ be a set of $p$ lines and $X$ a finite set of points with
+subsets $T(x)\subseteq\mathcal P$, such that two distinct points share at most
+one line and every two distinct lines share a point of $X$, and let
+$\mathrm{ch}:=\sum_{x\in X}\lfloor|T(x)|^2/4\rfloor$.
+\begin{enumerate}
+\item If $s,s'\ge0$ and $s+s'\ge m-1$, then
+$\lfloor m^2/4\rfloor\le\binom{s+1}2+\binom{s'+1}2$.
+\item If $|T(q)|=6$ for some $q\in X$, then $\mathrm{ch}\ge9+6(p-6)$.
+\item If $|T(x)|\le5$ for all $x$, then
+$2\binom p2\le3\,\mathrm{ch}+2\,\#\{x:|T(x)|=5\}$.
+\item If $\mathcal R\subseteq\mathcal P$ is such that at each point either at
+most one line of $\mathcal R$ passes, or exactly two pass and no other line,
+then $\mathrm{ch}\ge|\mathcal R|(p-|\mathcal R|)+\binom{|\mathcal R|}2$.
+\item For each line $J$, the number of points $x$ with $|T(x)|=5$ and
+$J\in T(x)$ is at most $(p-1)/4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), the sum is smallest when $s$ and $s'$ are as equal as possible with
+$s+s'=m-1$, and then equals $\lfloor m^2/4\rfloor$. The other parts count
+pairs of lines at their unique common point. For~(2), the $6(p-6)$ pairs of a
+line through $q$ and a line not through $q$ meet at points $x\ne q$, and at
+such a point the number of these pairs is $jk\le\lfloor(j+k)^2/4\rfloor$ with
+$j=|T(x)\cap T(q)|$ and $k=|T(x)\setminus T(q)|$; the point $q$ contributes
+$9$. For~(3), $\sum_x\binom{|T(x)|}2=\binom p2$, and
+$2\binom m2\le3\lfloor m^2/4\rfloor$ for $m\le4$, while
+$2\binom52=3\cdot6+2$. For~(4), the pairs with one line in $\mathcal R$ and one
+outside, together with the pairs inside $\mathcal R$, number
+$|\mathcal R|(p-|\mathcal R|)+\binom{|\mathcal R|}2$, and at a point with $j$
+lines of $\mathcal R$ and $k$ others they number $jk+\binom j2$, which is at
+most $\lfloor(j+k)^2/4\rfloor$ when $j\le1$ or $(j,k)=(2,0)$. For~(5), each such
+point carries four lines other than $J$, and these are distinct for distinct
+points.
+\end{proof}
+
+These are \lean{pole\_charge\_le\_orders},
+\lean{pole\_charge\_lower\_with\_sixfold}, \lean{pole\_charge\_two\_thirds},
+\lean{pole\_charge\_lower\_along\_lines}, and \lean{five\_through\_line} in
+\lean{LowerBound/SingularSixCircuitPoleBound.lean} and
+\lean{LowerBound/SingularSixCircuitMixedEndgame.lean}.
+
+Combining Lemma~\ref{lem:charges}(1) with Theorem~\ref{thm:pole}(3), we get
+\begin{equation}
+\label{eq:charge-upper}
+\mathrm{ch}\le\Phi(a_B,a_C):=\frac{d_B^2+d_B+2}2+\frac{d_C^2+d_C+2}2\,.
+\end{equation}
+For later use we record $\Phi(0,0)=38$, $\Phi(1,0)=33$, $\Phi(0,1)=32$,
+$\Phi(1,1)=27$, $\Phi(2,2)=18$, and $\Phi(3,3)=11$. This is
+\lean{charge\_upper} and \lean{mixedChargeBound}.
+
+We now collect the facts about groups that hold in the mixed case. For
+$x\in W$ nonzero, write $\mu(x)$ for the number of labels of $L$ vanishing at
+$x$, so that $\mu(x)=\sum_{J\ni x}|J|$ and $\mu(x)$ plus the activity of $x$
+is twelve (\lean{local\_mult\_add\_activity}).
+
+\begin{lemma}
+\label{lem:groups}
+Suppose that $W=W_0$ and $(b,c)=(7,8)$, and let $y_\ast$ be the missing second
+input. Then the following hold for every group $J$.
+\begin{enumerate}
+\item $a_B(J)\le1$ and $a_C(J)\le2$, so $|J|\le4$; and $a_B(J)=0$ if $|J|=1$.
+\item For two distinct groups $J_1,J_2$ with $a_B(J_1)=a_B(J_2)=1$,
+$|J_1|+|J_2|\ge6$; and at most three groups have $a_B(J)=1$.
+\item If $y_\ast$ is short, then $a_C(J)=0$ whenever $|J|\le2$, and $\mu(x)\le3$
+for every nonzero $x\in W$.
+\item If $y_\ast$ is active on six labels, then $a_C(J)\le1$, with $a_C(J)=0$ if
+$|J|=1$; for two distinct groups $J_1,J_2$ with $a_C(J_1)=a_C(J_2)=1$,
+$|J_1|+|J_2|\ge6$; and $\mu(x)\le6$ and $\mu(x)\ne5$ for every nonzero
+$x\in W$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Here $\dim\Kbe(L)=1$ and $\Kga(L)=0$, so $a_B(J)=\dim\Kbe(L\setminus J)-1$ and
+$a_C(J)=\dim\Kga(L\setminus J)$ by \eqref{eq:defects}. Let $P_J\subseteq W$ be the
+two-dimensional subspace on which the forms of $J$ vanish. For
+$y\in\Kbe(L\setminus J)$ and $p\in P_J$, every term of
+$py=\sum_t\alpha_t(p)\beta_t(y)\gamma_t$ vanishes, so $y$ lies in the right
+kernel of $P_J$; similarly every $\zeta\in\Kga(L\setminus J)$ lies in the
+output annihilator of $P_J$. By Lemma~\ref{lem:coords}(2), both spaces have
+dimension at most two, and $\Kbe(L\setminus J)\subseteq\Sigma$ and
+$\Kga(L\setminus J)\subseteq Z$. Part~(1) follows, the bound $|J|\le4$ by
+Theorem~\ref{thm:pole}(1). If $|J|=1$ and $a_B(J)=1$, the two-dimensional
+space $\Kbe(L\setminus J)$ is active only on the seven labels of $S\cup J$,
+contrary to Proposition~\ref{prop:background}(2).
+
+For~(2), let $J_1,\dots,J_r$ be distinct groups with $a_B(J_i)=1$, and pick
+$v_i\in\Kbe(L\setminus J_i)$ outside $k\,y_\ast$. If
+$\sum_i\lambda_iv_i+\lambda y_\ast=0$, evaluating the second coefficients on $J_i$
+gives $\lambda_i\beta_t(v_i)=0$ for $t\in J_i$, because $v_j$ for $j\ne i$ and
+$y_\ast$ are annihilated there; and $v_i$ is active on some label of $J_i$, since
+otherwise $v_i\in\Kbe(L)=k\,y_\ast$. Hence $v_1,\dots,v_r,y_\ast$ are independent
+vectors of the four-dimensional space $\Sigma$, which gives $r\le3$. For
+$r=2$, the three-space $\spn(v_1,v_2,y_\ast)\subseteq\Sigma$ is totally singular
+and active only on the labels of $S\cup J_1\cup J_2$, so
+$6+|J_1|+|J_2|\ge12$ by Proposition~\ref{prop:background}(2).
+
+Every $\zeta\in\Kga(L\setminus J)$ lies in $Z$, so $\zeta(xy_\ast)=0$ for all $x$ by
+Lemma~\ref{lem:coords}(3). The decomposition gives
+$\sum_{t\in S}\beta_t(y_\ast)\zeta(\gamma_t)\alpha_t=0$, since $\beta_t(y_\ast)=0$ for
+$t\in L$. The first coefficients on $S$ satisfy a single linear relation, up
+to scalars, and all its coefficients are nonzero because every five of them
+are independent.
+
+For~(3), let $y_\ast$ be short, with support $Y\subseteq S$, and let $|J|\le2$
+and $\zeta\in\Kga(L\setminus J)$ be nonzero. By
+Lemma~\ref{lem:zero-contraction}, $\zeta$ is inactive on $Y$, so it is active
+only on the at most four labels of $(S\setminus Y)\cup J$; it is null since it
+lies in $Z$, so it is a short third input disjoint from the short second
+input $y_\ast$, contrary to Lemma~\ref{lem:disjoint}. A nonzero $x\in W$ is a
+null first input whose support lies in $L$, hence is disjoint from $Y$; by
+Lemma~\ref{lem:disjoint} its activity is not four, six, or eight, and by
+Proposition~\ref{prop:background}(4) it is not five or seven, so it is at
+least nine and $\mu(x)\le3$.
+
+For~(4), let $y_\ast$ be active on all of $S$. Then the relation above shows that
+the values $\zeta(\gamma_t)$, $t\in S$, are proportional to the coefficients of
+the circuit relation divided by $\beta_t(y_\ast)$, so they are either all zero or
+all nonzero. A nonzero third input $\zeta\in Z$ that is inactive on all of $S$
+and active on at most four labels would be short and disjoint from $y_\ast$,
+contrary to Lemma~\ref{lem:disjoint}. If $\zeta,\zeta'\in\Kga(L\setminus J)$
+were independent, a combination inactive on one label of $S$ would be inactive
+on all of $S$ and nonzero, and active only on $J$, which has at most four
+labels. If $|J|=1$, a nonzero $\zeta\in\Kga(L\setminus J)$ is active on all of
+$S$ and on the label of $J$, since $\Kga(L)=0$, so its activity is seven,
+contrary to Proposition~\ref{prop:background}(4). For two groups $J_1,J_2$
+with nonzero $\zeta_i\in\Kga(L\setminus J_i)$, both $\zeta_i$ are active on all
+of $S$, since $|J_i|\le4$, so after scaling they agree on $S$; their difference
+is nonzero, since otherwise $\zeta_1$ would lie in $\Kga(L)=0$, and it is active
+only on $J_1\cup J_2$. If $|J_1|+|J_2|\le5$, its activity would be four, by
+Proposition~\ref{prop:background}(4), and it would be a short input disjoint
+from $y_\ast$. Finally, a nonzero $x\in W$ has activity at least four, not five
+or seven, and not four by Lemma~\ref{lem:disjoint} applied to $x$ and $y_\ast$,
+so its activity is six or at least eight, and $\mu(x)$ is six or at most
+four.
+\end{proof}
+
+In Lean these are \lean{zorn\_local\_pencil\_kernels} in
+\lean{LowerBound/SingularSixCircuitMixedPencil.lean};
+\lean{zorn\_local\_second\_loss\_card}, \lean{zorn\_circuit\_contraction\_all\_or\_none},
+\lean{mixed\_six\_output\_loss}, \lean{mixed\_point\_activity},
+\lean{mixed\_six\_point\_not\_four}, and \lean{mixed\_four\_point\_activity} in
+\lean{LowerBound/SingularSixCircuitMixedFacts.lean}; and
+\lean{mixed\_gloss\_at\_most\_three}, \lean{mixed\_gloss\_pair},
+\lean{mixed\_six\_floss\_pair}, and \lean{mixed\_four\_no\_floss} in
+\lean{LowerBound/SingularSixCircuitMixedLossPairs.lean}. The groups are
+\lean{formGroups} and their lines are \lean{IsPencilGroup}, by
+\lean{LowerBound/SingularSixCircuitMixedGroups.lean}.
+
+\section{The missing inputs and the mixed ranks}
+\label{sec:mixed}
+
+\begin{theorem}
+\label{thm:no-short}
+Let $S$ be a six-element circuit of first coefficients of a decomposition of
+length $18$ over $k$ with totally singular annihilator, and let $L$ be the
+other twelve labels. If the second coefficients on $L$ span seven dimensions,
+then the missing second input is active on all six labels of $S$; and if the
+third coefficients on $L$ span seven dimensions, then the missing third input
+is active on all six labels of $S$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:transport-canonical} we may assume $W=W_0$. Suppose
+$b=7$; we show that $y_\ast$ is not short. If $c=7$ as well, then $y_\ast$ and
+$\zeta_\ast$ are multiples of $e_6$ and $\varepsilon_7$, so $\zeta_\ast(xy_\ast)=0$ for all
+$x$ by Lemma~\ref{lem:coords}(1). If one of them were short, its support would
+be disjoint from the other's by Lemma~\ref{lem:zero-contraction}; but both
+supports lie in the six labels of $S$, and one has four labels and the other at
+least four. So both are active on six labels.
+
+If $c=8$ and $y_\ast$ is short, we apply Theorem~\ref{thm:pole} to the
+factorization \eqref{eq:local}, with the restricted first coefficients as the
+forms $\ell_t$, and Lemma~\ref{lem:charges} to the set $X$ of intersection
+points of the lines of the groups. By Lemma~\ref{lem:groups}(3), any two
+distinct groups through a common point have $|J|+|K|\le\mu(x)\le3$, so all
+groups have at most two labels and at most one group has two; there are at
+least two groups, since a single group would have twelve labels, against
+Lemma~\ref{lem:groups}(1). Every singleton has $a_B=a_C=0$ and is a pole, by
+Lemma~\ref{lem:groups}(1) and~(3); a group of two labels has $a_C=0$, so it has
+$a_B=1$ and is a pole by Theorem~\ref{thm:pole}(1). Thus $a_C=0$, $a_B\in\{0,1\}$,
+all groups are poles, and $p=12-a_B$. Every point has $|T(x)|\le3$, so
+Lemma~\ref{lem:charges}(3) gives $\mathrm{ch}\ge\frac23\binom p2$, which is $44$
+for $p=12$ and at least $37$ for $p=11$, against
+$\Phi(0,0)=38$ and $\Phi(1,0)=33$ in \eqref{eq:charge-upper}. Hence $y_\ast$ is
+not short.
+
+If $b=8$ and $c=7$, the same argument applies after exchanging the second and
+third modes, and the statement about $\zeta_\ast$ in the case $b=c=7$ was proved
+above.
+\end{proof}
+
+In Lean, the case $c=8$ is the branch of
+\lean{zorn\_canonical\_mixed\_six\_circuit\_false} in
+\lean{LowerBound/SingularSixCircuitMixedCanonical.lean} that applies
+\lean{MixedLines.mixed\_four\_lines\_false} of
+\lean{LowerBound/SingularSixCircuitMixedEndgame.lean}, and the case $c=7$ is the
+second step of the proof of \lean{zorn\_canonical\_singular\_six\_circuit\_false}
+in \lean{LowerBound/SingularSixCircuitSevenSeven.lean}.
+
+\begin{theorem}
+\label{thm:mixed}
+Let $S$ be a six-element circuit of first coefficients of a decomposition of
+length $18$ over $k$ with totally singular annihilator, and let $L$ be the
+other twelve labels. Then the second and the third coefficients on $L$ both
+span seven dimensions.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:local}(1), and by exchanging the second and third
+modes if necessary, it suffices to exclude $(b,c)=(7,8)$, and by
+Lemma~\ref{lem:transport-canonical} we may assume $W=W_0$. By
+Theorem~\ref{thm:no-short}, the missing second input $y_\ast$ is active on all of
+$S$, so Lemma~\ref{lem:groups}(1), (2), and~(4) apply. We use
+Theorem~\ref{thm:pole} and Lemma~\ref{lem:charges} as in the proof of
+Theorem~\ref{thm:no-short}; every point has $|T(x)|\le\mu(x)\le6$.
+
+Suppose first that some group has three labels. It has $a_B=a_C=1$ by
+Theorem~\ref{thm:pole}(1) and Lemma~\ref{lem:groups}(1) and~(4). A group of two
+labels would have $a_B=1$ or $a_C=1$, and together with the group of three it
+would violate Lemma~\ref{lem:groups}(2) or~(4); and no group has four labels,
+since $|J|\le a_B(J)+a_C(J)+1\le3$. So the groups are $t$ triples with
+$a_B=a_C=1$ and $12-3t$ singletons with $a_B=a_C=0$, all of them poles, with
+$1\le t\le3$ by Lemma~\ref{lem:groups}(2), $a_B=a_C=t$, and $p=12-2t$. At a point
+with $j$ triples and $i$ singletons, $\mu=3j+i$, so $|T(x)|=j+i$. If $t=3$,
+then $p=6$, and two triples through a point already give $\mu=6$, so the set
+$\mathcal R$ of triples satisfies the hypothesis of
+Lemma~\ref{lem:charges}(4), which gives $\mathrm{ch}\ge3\cdot3+3=12>11=\Phi(3,3)$.
+If $t\le2$, a point with $|T(x)|=5$ would have $\mu=5+2j$, which is $5$ or more
+than $6$; so either some point has $|T(x)|=6$, and
+Lemma~\ref{lem:charges}(2) gives $\mathrm{ch}\ge9+6(p-6)$, which is $21>18=\Phi(2,2)$
+for $t=2$ and $33>27=\Phi(1,1)$ for $t=1$; or all points have $|T(x)|\le4$, and
+Lemma~\ref{lem:charges}(3) gives $3\,\mathrm{ch}\ge2\binom p2$, so
+$\mathrm{ch}\ge19>18$ for $p=8$ and $\mathrm{ch}\ge30>27$ for $p=10$.
+
+Suppose next that every group has at most two labels. By
+Lemma~\ref{lem:groups}(2) and~(4), at most one group has $a_B=1$ and at most one
+has $a_C=1$, so $a_B,a_C\le1$ and $p=12-a_B-a_C$. A group that is not a pole has
+$|J|=a_B(J)+a_C(J)$, so it has two labels, since singletons have no defects;
+a pole with two labels carries one unit of $a_B+a_C$, so there are at most
+$a_B+a_C$ of them. A point with $|T(x)|=5$ lies on a pole with two labels:
+otherwise its five poles are singletons, and $\mu(x)=5+2r$, where $r$ is the
+number of non-poles through it; this is $5$ if $r=0$ and more than $6$
+otherwise, and both are excluded. By Lemma~\ref{lem:charges}(5) each line lies on at most
+two such points, since $p\le12$, so there are at most $2(a_B+a_C)$ of them. If
+some point has $|T(x)|=6$, Lemma~\ref{lem:charges}(2) gives
+$\mathrm{ch}\ge9+6(p-6)$; otherwise Lemma~\ref{lem:charges}(3) gives
+$3\,\mathrm{ch}\ge2\binom p2-4(a_B+a_C)$. For $(a_B,a_C)=(0,0)$, $(1,0)$, $(0,1)$,
+and $(1,1)$, the first bound is $45$, $39$, $39$, and $33$, the second gives
+$\mathrm{ch}\ge44$, $36$, $36$, and $28$, and the corresponding values of
+$\Phi$ are $38$, $33$, $32$, and $27$. In all cases \eqref{eq:charge-upper}
+fails.
+\end{proof}
+
+This is \lean{zorn\_canonical\_mixed\_six\_circuit\_false} and
+\lean{zorn\_no\_mixed\_singular\_six\_circuit} in
+\lean{LowerBound/SingularSixCircuitMixedCanonical.lean}, with the counting in
+\lean{MixedLines.mixed\_six\_lines\_false} of
+\lean{LowerBound/SingularSixCircuitMixedEndgame.lean}; the case $(8,7)$ is
+\lean{zorn\_no\_mixed\_singular\_six\_circuit\_swap} in
+\lean{LowerBound/SingularSixCircuitSetup.lean}.
+
+\section{Proof of Theorem~\ref{thm:main}}
+\label{sec:final}
+
+Suppose that $S$ is a six-element circuit of first coefficients whose
+annihilator is totally singular. By Lemma~\ref{lem:transport-canonical} we may
+assume that $K(S)=W_0$. By Theorem~\ref{thm:mixed}, the second and third
+coefficients on $L$ both span seven dimensions, and by
+Proposition~\ref{prop:local}(2) and Theorem~\ref{thm:no-short} the missing
+inputs $y_\ast$ and $\zeta_\ast$ are multiples of $e_6$ and $\varepsilon_7$ and are
+active on all six labels of $S$.
+
+By Proposition~\ref{prop:background}(6), applied to the six-label null third
+input $\zeta_\ast$, the second coefficients on $S$ form a circuit whose
+annihilator $P_0:=\Kbe(S)$ is three-dimensional and totally singular; applied to
+$y_\ast$, it shows that $Z_0:=\Kga(S)$ is three-dimensional and totally singular.
+Theorem~\ref{thm:mixed}, applied in the ordering of modes in which the second
+family comes first, shows that the first coefficients on $L$ span seven
+dimensions, so there is a nonzero first input $x$ with $\alpha_t(x)=0$ for all
+$t\in L$. For $p\in P_0$, every term of $xp=\sum_t\alpha_t(x)\beta_t(p)\gamma_t$
+vanishes, so $xP_0=0$, and in the same way $\zeta(xy)=0$ for all $\zeta\in Z_0$
+and all $y$.
+
+For $p\in P_0$ and every $x'$, each term of
+$\zeta_\ast(x'p)=\sum_t\alpha_t(x')\beta_t(p)\zeta_\ast(\gamma_t)$ vanishes, because
+$\beta_t(p)=0$ for $t\in S$ and $\zeta_\ast(\gamma_t)=0$ for $t\in L$. Since $\zeta_\ast$
+is a multiple of $\varepsilon_7$, Lemma~\ref{lem:coords}(3) gives
+$P_0\subseteq\Sigma$; and $e_6\notin P_0$, because $y_\ast$ is active on $S$. Hence $\Sigma=P_0\oplus k\,e_6$, which means that for all
+$c,z_1,z_2\in k$ there is $z_3$ with $(c,0,(z_1,z_2,z_3),0)\in P_0$. In the same
+way $Z_0\subseteq Z$ and $\varepsilon_7\notin Z_0$, so $Z=Z_0\oplus k\,\varepsilon_7$,
+where $Z_0\subseteq Z$ follows in the same way from $\zeta(x'y_\ast)=0$ for
+$\zeta\in Z_0$; so $Z_0$ contains a third input $\zeta$ with $\zeta_3=1$; since $\zeta\in Z$,
+also $\zeta_1=\zeta_2=0$.
+
+Write $x=(a,U,V,b)$. For $p=(c,0,z,0)$ the product formula gives
+\[
+xp=(ac+U\cdot z,\ V\times z,\ cV+bz,\ 0)\,.
+\]
+Taking $p\in P_0$ with $(c,z_1,z_2)=(1,0,0)$, the third component
+$V+bz_3(0,0,1)=0$ gives $V_1=V_2=0$. Taking $(c,z_1,z_2)=(0,1,0)$, the second
+component $(0,0,V_3)\times(1,0,z_3)=(0,V_3,0)$ gives $V_3=0$, and the third
+component $b\,(1,0,z_3)$ gives $b=0$. With $V=0$ and $b=0$, the product of $x$
+with $(0,0,0,1)$ is $(0,U,0,0)$, and $\zeta(xy)=0$ for this $y$ gives
+$\zeta_3U_3=U_3=0$. Finally the first components $ac+U\cdot z=ac+U_1z_1+U_2z_2$
+of the three products with $(c,z_1,z_2)$ equal to $(1,0,0)$, $(0,1,0)$, and
+$(0,0,1)$ give $a=U_1=U_2=0$. Hence $x=0$, a contradiction, which proves
+Theorem~\ref{thm:main}.
+
+This is \lean{zorn\_canonical\_singular\_six\_circuit\_false} in
+\lean{LowerBound/SingularSixCircuitSevenSeven.lean}, with the final computation
+\lean{zorn\_singular\_three\_complementary\_kernels\_force\_zero} in
+\lean{LowerBound/SingularSixCanonicalEnd.lean}.
+
+\end{document}

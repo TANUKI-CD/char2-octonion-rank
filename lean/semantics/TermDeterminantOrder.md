@@ -1,0 +1,5 @@
+# Order of the completed term determinant
+
+`polynomial_diagonal_weights_determinant_order` separates the affine weights by their constant coefficients. A regular weight has nonzero constant coefficient and order zero. An exceptional weight has zero constant coefficient and nonzero slope, so its order is one. All weights are nonzero. Their product is the determinant of the weight diagonal, and its order counts the full complement of `S` in the label type.
+
+`completed_polynomial_determinant_order` multiplies the weight diagonal by two square matrices whose determinants are nonzero constants. The determinant is still nonzero and has the same order. `completed_term_polynomial_order` treats the source and target frames as rectangular matrices indexed by two equivalent types. It changes the shared term indices using the displayed equivalence to obtain square matrices. The fixed inverse relations prove nonvanishing of their constant determinants. Simultaneous reindexing leaves the diagonal determinant unchanged.

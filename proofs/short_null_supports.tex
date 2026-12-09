@@ -1,0 +1,243 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\Kb}{\overline{\mathbb F}_2}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+
+\title{Common annihilators of a null input and a third input}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $x$ be a nonzero null split octonion over an algebraically closed field of
+characteristic two, and let $\zeta$ be a linear form such that
+$y\mapsto\zeta(xy)$ is not identically zero. This note shows that the second
+inputs $y$ with $xy=0$ and $\zeta(x'y)=0$ for every $x'$ form a space of
+dimension at most one. For a decomposition of the octonion product, this bounds
+the rank of the second coefficients on the union of the supports of a first
+input with four active labels and a third input whose support meets it.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The proof that split octonion multiplication has rank $19$ in characteristic
+two repeatedly compares the supports of null inputs in different modes of a
+hypothetical decomposition of length $18$. When two such supports are disjoint,
+the corresponding inputs have zero full contraction, and when they meet, the
+contraction is nonzero and the annihilators of the two inputs are almost
+transverse. This note proves the second statement in the form in which the
+proof uses it.
+
+\begin{theorem}
+\label{thm:main}
+Let $k$ be an algebraically closed field of characteristic two, let
+$x\in\Oc$ be nonzero and null, and let $\zeta$ be a linear form on $\Oc$
+such that $\zeta(xw)\ne0$ for some $w\in\Oc$. Then the subspace
+\[
+\{w\in\Oc: xw=0\ \text{and}\ \zeta(x'w)=0\ \text{for all}\ x'\in\Oc\}
+\]
+has dimension at most one.
+\end{theorem}
+
+The space in Theorem~\ref{thm:main} is the intersection of the
+four-dimensional kernel of $L_x$ with the space of second inputs whose
+products are all annihilated by $\zeta$. Theorem~\ref{thm:main} is
+\lean{zorn\_null\_kernel\_meet\_line} in
+\lean{LowerBound/SixWiseFlatShortPairs.lean}, and the computation in standard
+coordinates on which it rests is \lean{zorn\_frame\_kernel\_line} in the same
+file. Its application to decompositions is Corollary~\ref{cor:union} below,
+which is the fact that a first input and a third input, each active on four
+labels, have supports that meet in at most one label once they meet at all.
+This fact is the rank statement of the support intersection lemma in
+\path{six_label_independence_and_maximal_flats.tex}, which is used in the
+analysis of the ten-label flat there and in the notes that follow it.
+
+\section{Setting}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two and $\Oc=k^8$ is the split octonion algebra over $k$ in Zorn's
+vector-matrix form, with product
+\[
+(a,u,v,b)(c,y,z,d)=(ac+u\cdot z,\ ay+du+v\times z,\ cv+bz+u\times y,\ v\cdot y+bd)\,,
+\]
+where $a,b,c,d\in k$ and $u,v,y,z\in k^3$. Its norm is
+$N(a,u,v,b)=ab+u\cdot v$, and a vector $x$ is \emph{null} if $N(x)=0$. For
+$x\in\Oc$, let $L_x$ denote left multiplication by $x$. Write $e_0=(1,0,0,0)$
+for the first split idempotent; it is null. Linear forms on $\Oc$ are called
+\emph{third inputs}, and a third input $\zeta$ is written in coordinates as
+$\zeta(a,u,v,b)=\zeta_0a+\zeta_U\cdot u+\zeta_V\cdot v+\zeta_7b$ with
+$\zeta_U,\zeta_V\in k^3$.
+
+A decomposition of length $r$ of the octonion product is an identity
+\[
+xy=\sum_{t=1}^{r}\alpha_t(x)\,\beta_t(y)\,\gamma_t\qquad(x,y\in\Oc)\,,
+\]
+with linear forms $\alpha_t$ and $\beta_t$ and vectors $\gamma_t$. The indices
+$t$ are its \emph{labels}, and $\alpha_t$, $\beta_t$, and $\gamma_t$ are the
+first, second, and third coefficients of $t$. A label $t$ is \emph{active} at a
+first input $x$ if $\alpha_t(x)\ne0$, and at a third input $\zeta$ if
+$\zeta(\gamma_t)\ne0$; the set of active labels is the \emph{support} of the
+input. An input is \emph{short} if it is nonzero and active on exactly four
+labels. A nonzero first input $x$ with fewer than eight active labels is null,
+because $L_x=\sum_t\alpha_t(x)\beta_t(\cdot)\gamma_t$ then has rank less than
+eight, whereas $L_x$ is invertible when $N(x)\ne0$.
+
+An \emph{autotopy} is a triple $(f,g,h)$ of invertible linear maps of $\Oc$
+with $f(x)g(y)=h(xy)$ for all $x,y\in\Oc$. The section on autotopies and
+reflections in \path{lower_bound_eighteen.tex} constructs autotopies from reflections and
+shows that products of reflections act transitively on totally singular
+subspaces of a given dimension.
+
+\section{The common annihilator}
+\label{sec:line}
+
+The proof of Theorem~\ref{thm:main} first treats the case $x=e_0$ by a direct
+computation and then moves an arbitrary nonzero null vector to $e_0$ by an
+autotopy.
+
+\begin{lemma}
+\label{lem:frame}
+Let $\zeta$ be a third input with $(\zeta_0,\zeta_U)\ne0$. Every $w\in\Oc$
+with $e_0w=0$ and $\zeta(x'w)=0$ for all $x'\in\Oc$ is a multiple of
+$(0,0,\zeta_U,\zeta_0)$.
+\end{lemma}
+
+\begin{proof}
+For $w=(c,y,z,d)$ the product formula gives $e_0w=(c,y,0,0)$, so $e_0w=0$
+means that $w=(0,0,z,d)$. For such $w$ and any $x'=(a,u,v,b)$, the product
+formula gives
+\[
+x'w=(u\cdot z,\ du+v\times z,\ bz,\ bd)\,,
+\]
+and therefore
+\[
+\zeta(x'w)=u\cdot(\zeta_0z+d\zeta_U)+v\cdot(z\times\zeta_U)
++b\,(\zeta_V\cdot z+\zeta_7d)\,,
+\]
+where we used $\zeta_U\cdot(v\times z)=v\cdot(z\times\zeta_U)$. This vanishes
+for all $u$ and $v$ only if
+\[
+\zeta_0z=d\,\zeta_U\qquad\text{and}\qquad z\times\zeta_U=0\,,
+\]
+since the characteristic is two. If $\zeta_0\ne0$, the first equation gives
+$z=(d/\zeta_0)\zeta_U$, so $w=(d/\zeta_0)(0,0,\zeta_U,\zeta_0)$. If
+$\zeta_0=0$, then $\zeta_U\ne0$ by hypothesis, so the first equation gives
+$d=0$, and the second says that $z$ is a multiple of $\zeta_U$, which again
+makes $w$ a multiple of $(0,0,\zeta_U,0)=(0,0,\zeta_U,\zeta_0)$.
+\end{proof}
+
+This is \lean{zorn\_frame\_kernel\_line} in
+\lean{LowerBound/SixWiseFlatShortPairs.lean}. The hypothesis
+$(\zeta_0,\zeta_U)\ne0$ says precisely that $w\mapsto\zeta(e_0w)$ is not
+identically zero, since $\zeta(e_0w)=\zeta_0c+\zeta_U\cdot y$ for
+$w=(c,y,z,d)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The lines spanned by $e_0$ and by $x$ are totally singular, so by the
+transport lemma in \path{lower_bound_eighteen.tex} some product of reflections
+maps $e_0$ to a nonzero multiple of $x$. If the number of reflections is odd,
+we compose it on the right with the reflection in the vector
+$m=(0,(0,0,1),(0,0,1),0)$, which has norm one and is orthogonal to $e_0$, so
+that the reflection fixes $e_0$. An even
+product of reflections is the first component of an autotopy, as shown in
+\path{lower_bound_eighteen.tex}, and after rescaling we obtain an autotopy
+$(f,g,h)$ with $f(e_0)=x$. This is \lean{zorn\_autotopy\_maps\_null} in
+\lean{LowerBound/HyperbolicFrames.lean}.
+
+Define the third input $\zeta':=\zeta\circ h$. For $w'\in\Oc$ we have
+$\zeta(x\,g(w'))=\zeta(h(e_0w'))=\zeta'(e_0w')$, and since $g$ is surjective
+the hypothesis gives some $w'$ with $\zeta'(e_0w')\ne0$. By the remark after
+Lemma~\ref{lem:frame}, $\zeta'$ satisfies the hypothesis of that lemma; let
+$v_0$ be the vector it provides. Now let $w$ lie in the subspace of the
+theorem and put $w'=g^{-1}(w)$. Then $h(e_0w')=xw=0$, so $e_0w'=0$, and for
+every $x''\in\Oc$,
+\[
+\zeta'(x''w')=\zeta\bigl(h(x''w')\bigr)=\zeta\bigl(f(x'')\,w\bigr)=0\,.
+\]
+Lemma~\ref{lem:frame} shows that $w'$ is a multiple of $v_0$, and therefore
+$w$ is a multiple of $g(v_0)$.
+\end{proof}
+
+\section{Supports of short inputs}
+\label{sec:supports}
+
+The following consequence for decompositions is the form in which
+Theorem~\ref{thm:main} enters the proof of rank $19$.
+
+\begin{corollary}
+\label{cor:union}
+Let $xy=\sum_t\alpha_t(x)\beta_t(y)\gamma_t$ be a decomposition of the
+octonion product over $k$ in which every six second coefficients are linearly
+independent. Let $x$ be a short first input with support $A$, and let $\zeta$
+be a third input with support $D$ such that $A\cap D\ne\emptyset$. Then the
+second coefficients on $A\cup D$ span a space of dimension at least seven. If
+moreover $\zeta$ is short, then $A$ and $D$ meet in exactly one label.
+\end{corollary}
+
+\begin{proof}
+The input $x$ is null, since it is active on fewer than eight labels. By the
+decomposition, the linear form $w\mapsto\zeta(xw)$ is
+\[
+\zeta(xw)=\sum_{t\in A\cap D}\alpha_t(x)\,\zeta(\gamma_t)\,\beta_t(w)\,,
+\]
+because every other label is inactive at $x$ or at $\zeta$. The set $A\cap D$
+is nonempty and has at most four labels, so its second coefficients are
+linearly independent, and all the scalars $\alpha_t(x)\zeta(\gamma_t)$ with
+$t\in A\cap D$ are nonzero. Hence this form is not identically zero, and
+Theorem~\ref{thm:main} applies to $x$ and $\zeta$.
+
+Let $w$ be a second input on which every second coefficient $\beta_t$ with
+$t\in A\cup D$ vanishes. Then
+$xw=\sum_{t\in A}\alpha_t(x)\beta_t(w)\gamma_t=0$, and for every
+$x'\in\Oc$,
+\[
+\zeta(x'w)=\sum_{t\in D}\alpha_t(x')\,\beta_t(w)\,\zeta(\gamma_t)=0\,.
+\]
+By Theorem~\ref{thm:main}, the common kernel of the second coefficients on
+$A\cup D$ has dimension at most one, so these coefficients span a space of
+dimension at least seven. If $\zeta$ is short, then $|A\cup D|=8-|A\cap D|$ is
+at least the dimension of this span, so $|A\cap D|\le1$, and hence
+$|A\cap D|=1$.
+\end{proof}
+
+This is \lean{zorn\_short\_first\_third\_union\_rank} and
+\lean{zorn\_short\_first\_third\_meet\_card} in
+\lean{LowerBound/SixWiseFlatShortPairs.lean}. Applied to the decompositions
+obtained by the cyclic change of the trilinear form, which permutes the three
+coefficient families, Corollary~\ref{cor:union} gives the same statements for
+short inputs in any two different modes; in Lean these are
+\lean{zorn\_short\_first\_second\_meet}, \lean{zorn\_short\_first\_third\_meet},
+and \lean{zorn\_short\_second\_third\_meet}, which also include the fact that
+the two supports meet at all; together these are the support intersection
+lemma in \path{six_label_independence_and_maximal_flats.tex}.
+
+\end{document}

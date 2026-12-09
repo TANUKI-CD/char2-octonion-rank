@@ -1,0 +1,884 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{R}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{Totally singular four-spaces with thirteen active labels}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two. This note
+shows that in a decomposition of length $18$ of split octonion multiplication
+over $k$, no totally singular four-dimensional subspace of first inputs is
+active on exactly thirteen labels. Since restricting the first input to such a
+subspace leaves rank at least thirteen, every totally singular four-space is
+active on at least fourteen labels, in each of the three modes, and no nonzero
+null input is active on exactly five labels. The proof reduces the thirteen
+active labels to a decomposition of length nine of the exterior product on
+$k^4$, classifies the rank-one combinations of its first and third
+coefficients, and uses this classification to find a totally singular
+three-space of second inputs on which the decomposition is forced to be
+minimal.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The proof that split octonion multiplication has rank $19$ over an
+algebraically closed field of characteristic two excludes a decomposition of
+length $18$ by showing that its first coefficients cannot satisfy any short
+linear relation. The exclusions of circuits of four, five, and six
+coefficients, in \path{twelve_singular_and_four_circuits.tex},
+\path{five_circuit_compression.tex}, and the three notes
+\path{singular_six_circuit_supports.tex}, \path{reducible_six_circuit.tex}, and
+\path{smooth_six_circuit_two_short_roots.tex}, all restrict the decomposition to
+subspaces cut out by a few first coefficients, and they need lower bounds for
+the number of labels that remain active on such a subspace. For totally
+singular subspaces two such bounds are used: the bound on totally singular
+four-spaces proved here, and the bound on totally singular three-spaces proved
+in \path{singular_three_space_gale_poles.tex}, whose proof uses the present
+one.
+
+\begin{theorem}
+\label{thm:main}
+Let $k$ be an algebraically closed field of characteristic two. In a
+decomposition of length $18$ of split octonion multiplication over $k$, no
+totally singular four-dimensional subspace of first inputs is active on exactly
+thirteen labels.
+\end{theorem}
+
+Restricting the first input to a totally singular four-space leaves rank at
+least thirteen (Proposition~\ref{prop:restriction}), so
+Theorem~\ref{thm:main} raises this count by one. Together with the symmetry
+between the three modes, this gives the following two statements, which are
+the forms in which the result is used.
+
+\begin{corollary}[The bound on totally singular four-spaces]
+\label{cor:fourteen}
+In a decomposition of length $18$ over $k$, every totally singular
+four-dimensional subspace of first, second, or third inputs is active on at
+least fourteen labels.
+\end{corollary}
+
+\begin{corollary}
+\label{cor:five}
+In a decomposition of length $18$ over $k$, no nonzero null input of any mode
+is active on exactly five labels.
+\end{corollary}
+
+Theorem~\ref{thm:main} is \lean{zorn\_no\_thirteen\_label\_singular\_four} in
+\lean{LowerBound/ThirteenSingularFourExclusion.lean}, where it is the
+proposition \lean{ZornNoThirteenLabelSingularFour}. The same file proves the
+versions for second and third inputs,
+\lean{zorn\_no\_thirteen\_label\_singular\_four\_second} and
+\lean{zorn\_no\_thirteen\_label\_singular\_four\_output}, and the first-mode
+case of Corollary~\ref{cor:five}, \lean{zorn\_no\_null\_input\_five\_active\_labels}.
+The first-mode case of Corollary~\ref{cor:fourteen} is
+\lean{stt\_singular\_four\_fourteen} in
+\lean{LowerBound/SingularThreeTwelveWideKernels.lean}, and the cases of
+Corollary~\ref{cor:five} for second and third inputs are
+\lean{stt\_second\_null\_activity} and \lean{stt\_output\_null\_activity} in
+\lean{LowerBound/SingularThreeTwelveNullSpans.lean}.
+
+The proof runs as follows. After moving the four-space to a standard position,
+its restriction is the sum of a nondegenerate pairing into one coordinate and
+the exterior product on $k^4$ into six others, and the last coordinate of
+every product vanishes. If thirteen labels are active, the restriction is
+minimal, which puts their third coefficients in the hyperplane where the last
+coordinate vanishes. Four of the thirteen labels carry the pairing, and the
+other nine form a decomposition of the exterior product, which has rank nine.
+Section~\ref{sec:wedge} analyzes such decompositions and shows that the
+rank-one combinations of their first and third coefficients come in one
+family. Section~\ref{sec:standard} uses this to find a totally singular
+three-space of second inputs on which at most six of the thirteen labels are
+active, and Section~\ref{sec:proofs} shows that the decomposition restricted
+to that three-space is again minimal, which puts the remaining five third
+coefficients in the same hyperplane. Then no product has a nonzero last
+coordinate, which is false.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two and $\Oc=k^8$ is the split octonion algebra over $k$ in Zorn's
+vector-matrix form, with product
+\[
+(a,u,v,b)(c,x,y,d)=(ac+u\cdot y,\ ax+du+v\times y,\ cv+by+u\times x,\ v\cdot x+bd)\,,
+\]
+where $u,v,x,y\in k^3$. The coordinates are ordered as
+$(a,u_0,u_1,u_2,v_0,v_1,v_2,b)$, and $e_0,\dots,e_7$ is the corresponding
+standard basis. The norm is $N(a,u,v,b)=ab+u\cdot v$, its polar form is
+$B(x,y)=N(x+y)+N(x)+N(y)$, which is nondegenerate and alternating, and
+conjugation is $(a,u,v,b)\mapsto(b,u,v,a)$, written $x\mapsto\cj x$; it
+preserves $N$. A vector $x$ is \emph{null} if $N(x)=0$, and a subspace is
+\emph{totally singular} if $N$ vanishes on it. Write $L_x$ for left
+multiplication by $x$. For all $x,y,z\in\Oc$,
+\begin{equation}
+\label{eq:identities}
+N(xy)=N(x)N(y)\,,\qquad
+x(\cj xz)=N(x)z\,,\qquad
+\cj x(yz)+\cj y(xz)=B(x,y)z\,,\qquad
+B(xy,z)=B(y,\cj xz)\,,
+\end{equation}
+and $\cj{xy}=\cj y\,\cj x$. If $x$ is null and nonzero, then $L_x$ has rank
+four and $\ker L_x=\im L_{\cj x}$, as shown in the setting of
+\path{lower_bound_eighteen.tex}; in particular $\ker L_x$ is a totally singular
+four-space, because $N(\cj xz)=N(\cj x)N(z)=0$.
+
+A \emph{decomposition} of length $r$ is an identity
+\[
+xy=\sum_{t=1}^{r}\alpha_t(x)\,\beta_t(y)\,\gamma_t\qquad(x,y\in\Oc)
+\]
+with linear forms $\alpha_t$ and $\beta_t$ on $\Oc$ and vectors
+$\gamma_t\in\Oc$. The indices $t$ are \emph{labels}, and $\alpha_t$, $\beta_t$,
+and $\gamma_t$ are the first, second, and third coefficients of $t$. A label
+$t$ is \emph{active} at a first input $x$ if $\alpha_t(x)\ne0$, at a second
+input $y$ if $\beta_t(y)\ne0$, and at a third input, which is a linear form
+$\zeta$ on $\Oc$, if $\zeta(\gamma_t)\ne0$. Since $B$ is nondegenerate, every
+third input is $\zeta=B(w,\cdot)$ for a unique $w\in\Oc$, and a third input, or a
+space of third inputs, is called null, or totally singular, if the
+corresponding vectors are. A label is active on a subspace of inputs of some
+mode if it is active at some element of the subspace, and labels are counted by
+position, so that two labels with proportional coefficients count twice. For
+a set $S$ of labels, $K(S)$ is the common kernel of the first coefficients
+$\alpha_s$, $s\in S$. The \emph{rank} of a family of vectors or forms is the
+dimension of its span.
+
+Several facts about restrictions are taken from
+\path{lower_bound_eighteen.tex}. For a subspace $U\subseteq\Oc$, the
+restriction $T_U\colon U\times\Oc\to\Oc$, $(x,y)\mapsto xy$, has rank
+$\rk(T_U)$ at most the number of labels active on $U$, since the other labels
+vanish on $U$; this is the restriction inequality. At a first input $x$, the
+slice Sylvester inequality for the factorization of $L_x$ through the set $I$
+of labels active at $x$ gives
+\begin{equation}
+\label{eq:sylvester}
+\rank\{\beta_t\}_{t\in I}+\rank\{\gamma_t\}_{t\in I}\le\rank L_x+|I|
+\end{equation}
+A restriction to a subspace of dimension at least two has rank at least
+eight, by the plane bound. By the transport lemma, any two totally singular
+subspaces of the same dimension are related by a product of reflections in
+vectors of nonzero norm, a reflection is conjugation followed by the first
+component of an autotopy, and restriction ranks are invariant under products
+of reflections.
+
+The three coefficient families play symmetric roles. The following lemma
+moves each of them into the first position, label by label.
+
+\begin{lemma}
+\label{lem:modes}
+Let $xy=\sum_t\alpha_t(x)\beta_t(y)\gamma_t$ be a decomposition of length $r$.
+There are decompositions of length $r$, with the same labels, whose first and
+second coefficients are, respectively,
+\[
+\bigl(\alpha_t(\cj x),\,B(\gamma_t,y)\bigr)\,,\qquad
+\bigl(\beta_t(\cj x),\,\alpha_t(\cj y)\bigr)\,,\qquad
+\bigl(B(\gamma_t,\cj x),\,\alpha_t(y)\bigr)\,.
+\]
+For every product $g$ of reflections there is also a decomposition of length
+$r$ with first coefficients $\alpha_t\circ g^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Write $\beta_t=B(m_t,\cdot)$. By the last identity of \eqref{eq:identities},
+$B(y,\cj xz)=B(xy,z)=\sum_t\alpha_t(x)B(m_t,y)B(\gamma_t,z)$ for all $y$, so
+$\cj xz=\sum_t\alpha_t(x)B(\gamma_t,z)m_t$, and replacing $x$ by $\cj x$
+gives the first decomposition. Conjugating the decomposition and using
+$\cj{xy}=\cj y\,\cj x$ gives
+$pq=\cj{\cj q\,\cj p}=\sum_t\beta_t(\cj p)\alpha_t(\cj q)\cj{\gamma_t}$, which is
+the second. Applying the second construction to the first gives the third,
+since $\alpha_t(\cj{\cj y})=\alpha_t(y)$.
+If $(f,g',h)$ is an autotopy, so that $f(x)g'(y)=h(xy)$, then
+$xy=h\bigl(f^{-1}(x)g'^{-1}(y)\bigr)=\sum_t\alpha_t(f^{-1}x)\beta_t(g'^{-1}y)h(\gamma_t)$.
+Since a reflection is conjugation followed by the first component of an
+autotopy, and the inverse of a product of reflections is again one, the last
+statement follows.
+\end{proof}
+
+These are \lean{exists\_conjugate\_decomposition},
+\lean{exists\_swapped\_decomposition}, and
+\lean{exists\_reflectionProduct\_decomposition} in
+\lean{LowerBound/ThirteenSingularFourTransport.lean}, and
+\lean{exists\_output\_decomposition} in
+\lean{LowerBound/ThirteenSingularFourExclusion.lean}. Since conjugation
+preserves $N$, a subspace $U$ is totally singular if and only if $\cj U$ is,
+and the labels active on $U$ in the second mode, or on the third inputs
+$B(w,\cdot)$ with $w\in U$, are the labels active on $\cj U$ in the first mode of
+the second or third decomposition. Every
+statement below about totally singular subspaces or null vectors of first
+inputs therefore holds for the other two modes as well. Likewise, by
+the transport lemma, a totally singular subspace $U$ of dimension $d$ may be
+replaced by any fixed totally singular subspace of dimension $d$ without
+changing the set of labels active on it.
+
+The last tool is the minimality principle. A decomposition of a bilinear map
+is \emph{minimal} if no decomposition of that map has fewer terms.
+
+\begin{lemma}
+\label{lem:minimal}
+Let $\phi\colon X\times Y\to Z$ be a bilinear map with a minimal
+decomposition $\phi(x,y)=\sum_{t\in S}a_t(x)b_t(y)c_t$, and let $Z'\subseteq Z$
+be a subspace containing $\phi(X,Y)$. Then $c_t\in Z'$ for every $t\in S$.
+\end{lemma}
+
+\begin{proof}
+If $c_t\notin Z'$, choose a linear form $\lambda$ on $Z$ that vanishes on $Z'$
+and takes the value $1$ at $c_t$, and put $\pi(z)=z-\lambda(z)c_t$. Then $\pi$
+fixes $Z'$, so $\phi=\pi\circ\phi=\sum_{s\in S}a_sb_s\,\pi(c_s)$, and the term
+of $t$ vanishes because $\pi(c_t)=0$. This is a shorter decomposition.
+\end{proof}
+
+This is \lean{output\_factor\_mem\_of\_minimal} in
+\lean{Reductions/MinimalConciseness.lean}. It is applied to restrictions
+through \lean{restricted\_outputs\_mem} in
+\lean{LowerBound/ThirteenSingularFourExclusion.lean}: if a subspace $U$ of first
+inputs carries exactly $\rk(T_U)$ active labels, these labels give a minimal
+decomposition of $T_U$, and the same holds for restrictions of the second
+input.
+
+\section{Restrictions to totally singular subspaces}
+\label{sec:restrictions}
+
+For $n\ge2$, the \emph{exterior product} on $k^n$ is the bilinear map
+$E_n\colon k^n\times k^n\to k^{\binom n2}$ whose coordinates are the
+\emph{elementary alternators} $x_iy_j+x_jy_i$, $i<j$. A decomposition of $E_n$
+is an identity $E_n(x,y)=\sum_la_l(x)b_l(y)z_l$ with linear forms $a_l,b_l$ on
+$k^n$ and vectors $z_l\in k^{\binom n2}$. The bilinear form
+$(x,y)\mapsto a(x)b(y)$ is the \emph{dyad} $a\otimes b$. A bilinear form $M$ is
+\emph{alternating} if $M(x,x)=0$ for every $x$; the alternating forms on $k^n$
+are spanned by the elementary alternators, and since $k$ is infinite, the
+kernel of the \emph{diagonal map} $\delta(M)=(x\mapsto M(x,x))$ on bilinear
+forms is exactly the space $\Alt$ of alternating forms.
+
+\begin{lemma}
+\label{lem:exterior}
+Every decomposition of $E_3$ has at least five terms, and every decomposition
+of $E_4$ has at least nine terms.
+\end{lemma}
+
+\begin{proof}
+The bound for $E_4$ is the length bound for the exterior product on $k^4$,
+Proposition \lean{prop:nine} of \path{one_seven_independent.tex}, which applies
+after the terms with a zero factor are discarded. For $E_3$, discard the terms with a zero
+factor and let $D$ be the span of the remaining dyads. Every elementary
+alternator is a combination of these dyads, so $D$ contains the
+three-dimensional space $\Alt$, and $\dim D=3+\dim\delta(D)$. The space
+$\delta(D)$ is spanned by the nonzero quadrics $a_lb_l$. If it had dimension at
+most one, then all these quadrics would be multiples of one quadric $ab$, and
+by unique factorization each pair $(a_l,b_l)$ would be proportional to $(a,b)$
+or to $(b,a)$. Then $D\subseteq\spn(a\otimes b,b\otimes a)$, which cannot
+contain $\Alt$. Hence $\dim\delta(D)\ge2$, and the number of terms is at least
+$\dim D\ge5$.
+\end{proof}
+
+These are \lean{exterior\_three\_length} and \lean{exterior\_four\_length} in
+\lean{LowerBound/ExteriorObstruction.lean}.
+
+Let $W_3=\spn(e_0,e_1,e_2)$ and $W_4=\spn(e_0,e_1,e_2,e_3)$. Both are totally
+singular, since $N$ vanishes whenever $v=0$ and $b=0$.
+
+\begin{proposition}
+\label{prop:restriction}
+If $U\subseteq\Oc$ is totally singular of dimension three, then
+$\rk(T_U)\ge11$; if it is totally singular of dimension four, then
+$\rk(T_U)\ge13$. Consequently, in a decomposition of any length, at least
+eleven, respectively thirteen, labels are active on $U$, and the same holds for
+totally singular subspaces of second or third inputs.
+\end{proposition}
+
+\begin{proof}
+By the transport lemma and the invariance of restriction ranks under
+products of reflections, it suffices to treat $W_4$ and
+$W_3$. Consider first $W_4$, and identify it with $k^4$ through
+$w=(a,u,0,0)\mapsto(a,u_0,u_1,u_2)$. Let $P=\spn(e_0,e_4,e_5,e_6)$ and
+$Q=\spn(e_1,e_2,e_3,e_7)$, identified with $k^4$ through
+$ce_0+y_0e_4+y_1e_5+y_2e_6\mapsto(c,y_0,y_1,y_2)$ and
+$de_7+x_0e_1+x_1e_2+x_2e_3\mapsto(d,x_0,x_1,x_2)$. The product formula gives,
+for $w\in W_4$, $p\in P$, and $q\in Q$,
+\begin{equation}
+\label{eq:four-blocks}
+wp=(w\cdot p)\,e_0\,,\qquad wq=\sum_{i<j}(w_iq_j+w_jq_i)\,e_{\sigma(i,j)}\,,
+\end{equation}
+where $w\cdot p=\sum_iw_ip_i$ and $\sigma$ maps the pairs $(0,1)$, $(0,2)$,
+$(0,3)$, $(2,3)$, $(1,3)$, $(1,2)$ to $1,\dots,6$ in this order. Take a
+decomposition of $T_{W_4}$ of length $r$. If some nonzero $p\in P$ were killed
+by all second coefficients, then $wp=0$ for every $w$, which contradicts the
+nondegeneracy of the pairing, so the second coefficients restricted to $P$
+span $P^*$, and four of them, on a set $S$ of labels, form a basis of $P^*$.
+For $q\in Q$, let $\phi(q)\in P$ be the unique vector with
+$\beta_s(q+\phi(q))=0$ for $s\in S$. Since $w\phi(q)$ is a multiple of $e_0$ and
+$wq$ has zero coordinate $0$, projecting
+$w(q+\phi(q))=\sum_t\alpha_t(w)\beta_t(q+\phi(q))\gamma_t$ to the coordinates
+$1,\dots,6$ gives a decomposition of $E_4$ by the $r-4$ labels outside $S$. Lemma~\ref{lem:exterior} gives
+$r-4\ge9$.
+
+For $W_3$, write $w=ae_0+u_0e_1+u_1e_2$, and use the blocks
+$P_3=\spn(e_0,e_4,e_5)$, $Q_3=\spn(e_7,e_1,e_2)$, and $R_3=\spn(e_3)$ of second
+inputs. The product formula gives
+\begin{equation}
+\label{eq:three-blocks}
+\begin{aligned}
+w(ce_0+y_0e_4+y_1e_5)&=(ac+u_0y_0+u_1y_1)\,e_0\,,\qquad we_6=0\,,\\
+w(de_7+x_0e_1+x_1e_2)&=(ax_0+du_0)\,e_1+(ax_1+du_1)\,e_2+(u_0x_1+u_1x_0)\,e_6\,,\\
+w(se_3)&=s\,(a\,e_3+u_1e_4+u_0e_5)\,,
+\end{aligned}
+\end{equation}
+so the restriction is a nondegenerate pairing into $ke_0$, the exterior product
+$E_3$ into $\spn(e_1,e_2,e_6)$, and the map $(w,s)\mapsto sw$ into
+$\spn(e_3,e_4,e_5)$, up to coordinate changes. Take a decomposition of
+$T_{W_3}$ of length $r$. As before, three labels $S_1$ have second coefficients
+forming a basis of $P_3^*$, a linear map $\phi\colon Q_3\oplus R_3\to P_3$
+makes them vanish on $y+\phi(y)$, and projecting away the coordinate $0$ leaves
+a decomposition by the labels outside $S_1$ of the map
+$(w,y)\mapsto wy$ on $W_3\times(Q_3\oplus R_3)$. Taking $y=e_3$, the third
+coefficients of these labels, projected to $\spn(e_3,e_4,e_5)$, span that
+space, so three of them, on a set $S_2$ disjoint from $S_1$, project to a basis.
+For each coordinate form $\zeta$ of $\spn(e_1,e_2,e_6)$ there is a unique form
+$\zeta'$ that agrees with $\zeta$ on $\spn(e_1,e_2,e_6)$, vanishes on $e_0$ and
+$e_7$, and kills the third coefficients of $S_2$. For $y\in Q_3$ the product
+$wy$ lies in $\spn(e_1,e_2,e_6)$, so applying $\zeta'$ to the decomposition
+gives a decomposition of $E_3$ by the $r-6$ labels outside $S_1\cup S_2$.
+Lemma~\ref{lem:exterior} gives $r-6\ge5$.
+
+The count of active labels follows from $\rk(T_U)\le\#\{t:\alpha_t|_U\ne0\}$,
+and the statement for other modes from Lemma~\ref{lem:modes}.
+\end{proof}
+
+For the standard spaces these are \lean{canonicalSingularThree\_lower} and
+\lean{canonicalSingularFour\_lower} in \lean{LowerBound/SingularThree.lean} and
+\lean{LowerBound/SingularFour.lean}, with the substitution step
+\lean{block\_substitution\_graph} in
+\lean{LowerBound/SelectedEvaluations.lean}. The transport to all totally
+singular subspaces is \lean{zorn\_singular\_restriction\_rank\_le} in
+\lean{LowerBound/SingularTransport.lean}, and the counts of active labels are
+\lean{zorn\_singular\_three\_subspace\_support\_lower} and
+\lean{zorn\_singular\_four\_subspace\_support\_lower} in
+\lean{LowerBound/SubspaceSupport.lean}.
+
+\section{Decompositions of length nine of the exterior product}
+\label{sec:wedge}
+
+Throughout this section, $V=k^4$ and $(a_l,b_l,z_l)_{l\in\Lambda}$ is a
+decomposition of $E_4$ with $|\Lambda|=9$, so that
+$E_4(x,y)=\sum_la_l(x)b_l(y)z_l$. The \emph{quadric} of $l$ is the function
+$f_l(x)=a_l(x)b_l(x)$, and its \emph{polar form} is the alternating form
+\[
+P_l(x,y)=a_l(x)b_l(y)+a_l(y)b_l(x)\,.
+\]
+The summand $l$ is \emph{square} if $b_l$ is a multiple of $a_l$, and its
+\emph{factor plane} is $\Pi_l=\spn(a_l,b_l)\subseteq V^*$. A \emph{relation} is a
+vector $h\in k^\Lambda$ with $\sum_lh_lf_l=0$, and $\mathcal Q$ denotes the span
+of the quadrics.
+
+\begin{lemma}
+\label{lem:basic}
+\begin{enumerate}
+\item Every factor $a_l$, $b_l$ is nonzero, the nine dyads $a_l\otimes b_l$ are
+linearly independent, their span contains $\Alt$, and $\dim\mathcal Q=3$. A
+vector $h$ is a relation if and only if $\sum_lh_l\,a_l\otimes b_l$ is
+alternating.
+\item There are no linearly independent $x,y\in V$ with $a_l(x)b_l(y)=0$ for
+every $l$.
+\item At a nonzero vector of $V$, at most six first factors and at most six
+second factors vanish.
+\item If $d\in k^\Lambda$, $\beta\in V^*$, and $\zeta\in k^6$ satisfy
+$\sum_ld_la_l(x)z_l=\beta(x)\zeta$ for all $x$, then $\sum_ld_lh_la_l$ is a
+multiple of $\beta$ for every relation $h$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If a factor vanished, the other summands would decompose $E_4$ with eight
+terms, and if the dyads were dependent, one of them could be expressed through
+the others and absorbed into their third coefficients, again leaving eight
+terms; both contradict Lemma~\ref{lem:exterior}. The elementary alternators
+are combinations of the dyads, so the span $D$ of the dyads, of dimension nine,
+contains the six-dimensional space $\Alt$, which is the kernel of $\delta$ on
+$D$. Hence $\mathcal Q=\delta(D)$ has dimension three, and $\sum h_lf_l=0$ means
+that $\sum h_l\,a_l\otimes b_l$ lies in $\ker\delta=\Alt$. For~(2), if $x$ and
+$y$ are independent, some alternating form $A$ has $A(x,y)\ne0$, and $A$ is a
+combination of the dyads, all of which vanish at $(x,y)$. For~(3), if seven
+first factors vanished at $x\ne0$, then the second factors of the at most two
+remaining summands would have a common kernel of dimension at least two,
+containing a vector $y$ independent of $x$, and $(x,y)$ would contradict~(2).
+Since $E_4(y,x)=E_4(x,y)$ in characteristic two,
+$(b_l,a_l,z_l)_l$ is again a decomposition, which gives the statement for
+second factors. For~(4), the form $A=\sum_lh_l\,a_l\otimes b_l$ is
+alternating, so $A=\sum_{i<j}A(e_i,e_j)(x_iy_j+x_jy_i)$, and expanding each
+elementary alternator through the decomposition gives
+$A=\sum_l\lambda(z_l)\,a_l\otimes b_l$ with
+$\lambda(z)=\sum_{i<j}A(e_i,e_j)z_{ij}$. By independence of the dyads,
+$h_l=\lambda(z_l)$ for every $l$, and applying $\lambda$ to the hypothesis gives
+$\sum_ld_lh_la_l(x)=\beta(x)\lambda(\zeta)$.
+\end{proof}
+
+These are \lean{factors\_ne\_zero}, \lean{dyads\_independent},
+\lean{diagonal\_finrank}, \lean{not\_all\_dyads\_vanish},
+\lean{first\_vanishing\_card\_le}, \lean{second\_vanishing\_card\_le}, and
+\lean{rankOne\_relation\_weight} in
+\lean{LowerBound/ThirteenSingularFourWedge.lean}.
+
+\begin{lemma}
+\label{lem:polar}
+\begin{enumerate}
+\item The squares of linearly independent linear forms on a vector space over
+$k$ are linearly independent functions.
+\item A square summand has $P_l=0$. A summand that is not square has $P_l\ne0$,
+and the radical $\{y:P_l(\cdot,y)=0\}$ of $P_l$ is the common kernel of $a_l$
+and $b_l$.
+\item If $s_1,\dots,s_m$ are square summands with independent first factors
+and $n_1,\dots,n_p$ are summands with independent polar forms, then
+$m+p\le3$.
+\item If three of the polar forms are independent, then polarization
+$f_l\mapsto P_l$ extends to an injective linear map on $\mathcal Q$, so every
+linear relation $\sum c_lP_l=0$ gives $\sum c_lf_l=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $k$ is perfect of characteristic two, $\sum c_is_i^2=(\sum\sqrt{c_i}\,s_i)^2$,
+which vanishes only if all $c_i$ vanish; this is~(1). Polarization
+$q\mapsto q(x+y)+q(x)+q(y)$ is linear on functions, sends $f_l$ to $P_l$, and
+kills squares of linear forms. If $a_l$ and $b_l$ are independent and
+$P_l(x,y)=0$ for all $x$, then $b_l(y)a_l+a_l(y)b_l=0$, so $a_l(y)=b_l(y)=0$;
+this gives~(2). For~(3), suppose
+$\sum_kc_kf_{s_k}+\sum_je_jf_{n_j}=0$. Polarizing gives $\sum_je_jP_{n_j}=0$, so
+all $e_j$ vanish, and then $\sum_kc_k\gamma_ka_{s_k}^2=0$ with $b_{s_k}=\gamma_ka_{s_k}$
+and $\gamma_k\ne0$, so all $c_k$ vanish by~(1). Hence the $m+p$ quadrics are
+independent in the three-dimensional space $\mathcal Q$. For~(4), the image of
+$\mathcal Q$ under polarization contains three independent forms and $\mathcal Q$
+has dimension three.
+\end{proof}
+
+These are \lean{squares\_linearIndependent}, \lean{productPolar\_radical},
+\lean{square\_polar\_card\_le}, and \lean{quadric\_eq\_zero\_of\_polar} in
+\lean{LowerBound/ThirteenSingularFourPolar.lean}.
+
+The next lemma treats two summands whose factor planes are complementary. Let
+$i,j$ be summands whose four factors $a_i,b_i,a_j,b_j$ are independent, and let
+$v_0,v_1,v_2,v_3$ be the dual basis of $V$. The \emph{mixed block} of a
+bilinear form $M$ is the matrix of its values $M(v_m,v_n)$ with $m\in\{0,1\}$
+and $n\in\{2,3\}$. The polar forms $P_i$ and $P_j$ have zero mixed blocks.
+
+\begin{lemma}
+\label{lem:complementary}
+In this situation:
+\begin{enumerate}
+\item it is impossible that every polar form $P_l$ has zero mixed block and the
+first factors of all square summands vanish at a common nonzero vector of
+$\spn(v_0,v_1)$;
+\item it is impossible that no summand is square and the mixed blocks of all
+polar forms are multiples of one nonzero matrix $M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $P_{mn}=P_l(v_m,v_n)$. For any two forms $a,b$, the identity
+$P_{01}P_{23}+P_{02}P_{13}+P_{03}P_{12}=0$ holds in characteristic two, since
+each monomial $a(v_\cdot)a(v_\cdot)b(v_\cdot)b(v_\cdot)$ appears twice. For~(1),
+let $x\ne0$ in $\spn(v_0,v_1)$ be the common zero of the square first factors.
+If $l$ is not square and $P_l$ has zero mixed block, this identity gives
+$P_{01}P_{23}=0$. If $P_{23}=0$, then $P_l(\cdot,v_2)=P_l(\cdot,v_3)=0$, so $v_2$
+lies in the radical of $P_l$ and $b_l(v_2)=0$ by Lemma~\ref{lem:polar}(2). If
+$P_{01}=0$, then in the same way $a_l$ vanishes on $v_0$ and $v_1$, hence at
+$x$. Thus $a_l(x)b_l(v_2)=0$ for every summand, square or not, and $x$ and $v_2$
+are independent, which contradicts Lemma~\ref{lem:basic}(2).
+
+For~(2), write $M=(M_{mn})$ and define a linear form on bilinear forms by
+\[
+\Lambda(N)=M_{13}N(v_0,v_2)+M_{12}N(v_0,v_3)+M_{03}N(v_2,v_1)+M_{02}N(v_3,v_1)\,.
+\]
+Let $l$ be a summand, write $a=a_l$, $b=b_l$, $a_m=a(v_m)$, $b_m=b(v_m)$, and let
+$u$ be the scalar with $P_{mn}=uM_{mn}$ on the mixed block. If $u\ne0$, then
+\[
+u\,\Lambda(a\otimes b)=a_0b_2(a_1b_3+a_3b_1)+a_0b_3(a_1b_2+a_2b_1)
++a_2b_1(a_0b_3+a_3b_0)+a_3b_1(a_0b_2+a_2b_0)\,,
+\]
+and every monomial on the right appears twice, so $\Lambda(a\otimes b)=0$. If
+$u=0$, the argument of~(1) shows that $a$ and $b$ both vanish on $v_2,v_3$ or
+both vanish on $v_0,v_1$, and each term of $\Lambda(a\otimes b)$ contains one
+of these values. Hence $\Lambda$ vanishes on every dyad, and therefore on
+$\Alt$ by Lemma~\ref{lem:basic}(1). Evaluating $\Lambda$ on the alternating
+forms that pair $v_0$ with $v_2$, $v_0$ with $v_3$, $v_1$ with $v_2$, and $v_1$
+with $v_3$, and vanish on all other pairs of basis vectors, gives
+$M_{13}=M_{12}=M_{03}=M_{02}=0$, a contradiction.
+\end{proof}
+
+These are \lean{complementary\_mixed\_zero} and
+\lean{complementary\_mixed\_ne\_zero} in
+\lean{LowerBound/ThirteenSingularFourPlanes.lean}. In Lean the vanishing of
+$\Lambda$ on a dyad with $u\ne0$ is the polynomial identity
+\lean{mixed\_certificate}.
+
+\begin{proposition}
+\label{prop:normal}
+\begin{enumerate}
+\item Three of the polar forms $P_l$ are linearly independent, and
+polarization maps $\mathcal Q$ isomorphically onto the span of the polar forms.
+\item No summand is square.
+\item Any two factor planes $\Pi_i$ and $\Pi_j$ have a nonzero intersection.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suppose the polar forms span a space of dimension $p\le2$. If $p=0$, every
+summand is square, and by Lemma~\ref{lem:polar}(3) the first factors span at
+most three dimensions, so they vanish at a common $x\ne0$; any $y$ independent
+of $x$ contradicts Lemma~\ref{lem:basic}(2). If $p=1$, all polar forms are
+multiples of $P_n$ for a summand $n$ that is not square, and the first factors
+of the square summands span at most two dimensions. Choose $y\ne0$ in their
+common kernel and $x$ in the two-dimensional common kernel of $a_n$ and $b_n$,
+independent of $y$. Every summand $l$ that is not square has $P_l$ a nonzero
+multiple of $P_n$, so $x$ lies in its radical and $a_l(x)=0$, while every square
+summand has $b_l(y)=0$; this contradicts Lemma~\ref{lem:basic}(2). If $p=2$,
+all polar forms lie in $\spn(P_i,P_j)$ for two summands $i,j$, and the first
+factors of the square summands span at most one dimension. If
+$a_i,b_i,a_j,b_j$ are dependent, they have a common zero $x\ne0$, which lies in
+the radical of every polar form, so $a_l(x)=0$ for every summand that is not
+square. The common kernel of the square first factors has dimension at least
+three, so it contains a vector $y$ independent of $x$, and every square summand
+has $b_l(y)=0$; Lemma~\ref{lem:basic}(2) is contradicted. If
+$a_i,b_i,a_j,b_j$ are independent, all polar forms have zero mixed block, and the
+square first factors have a common zero in the plane $\spn(v_0,v_1)$, which
+contradicts Lemma~\ref{lem:complementary}(1). Hence $p\ge3$, and
+Lemma~\ref{lem:polar}(4) gives the rest of~(1).
+
+By~(1) and Lemma~\ref{lem:polar}(3), a square summand together with three
+independent polar forms would give four independent quadrics, which proves~(2).
+For~(3), suppose that $a_i,b_i,a_j,b_j$ are independent. By~(1) the polar forms
+span exactly three dimensions; $P_i$ and $P_j$ are independent, and some $P_m$
+lies outside their span, so every polar form is
+$\sigma_lP_i+\tau_lP_j+u_lP_m$ and its mixed block is $u_l$ times the mixed
+block $M$ of $P_m$. No summand is square by~(2). If $M=0$,
+Lemma~\ref{lem:complementary}(1) applies with $x=v_0$, and if $M\ne0$,
+Lemma~\ref{lem:complementary}(2) applies.
+\end{proof}
+
+These are \lean{exists\_three\_polars}, \lean{not\_isSquare}, and
+\lean{planes\_meet} in \lean{LowerBound/ThirteenSingularFourCases.lean}.
+
+\begin{lemma}
+\label{lem:center}
+\begin{enumerate}
+\item There is a nonzero $a\in V^*$ that lies in every factor plane.
+\item No factor $a_l$ or $b_l$ is a multiple of $a$. Consequently
+$b_l=s_la_l+\tau_la$ with $\tau_l\ne0$, for every $l$.
+\item If $i\ne i_0$ and $a_i\in\Pi_{i_0}$, then $\Pi_i=\Pi_{i_0}$,
+$a_i\in kb_{i_0}$, and $b_i\in ka_{i_0}$. In particular, at most two summands
+have the same factor plane.
+\item For distinct summands $i_0,i_1$ and scalars $\tau_0,\tau_1$ there is a
+relation $h$ with $h_{i_0}=\tau_0$ and $h_{i_1}=\tau_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), the factor planes are two-dimensional by
+Proposition~\ref{prop:normal}(2) and meet pairwise by
+Proposition~\ref{prop:normal}(3). Pairwise meeting planes in a
+four-dimensional space either share a line or lie in a common
+three-dimensional subspace. Indeed, if two of them, $\Pi$ and $\Pi'$, are
+distinct, they span a three-space $H$ and meet in a line $\ell$. A plane
+$\Pi''\not\subseteq H$ meets $H$ in a line, which contains $\Pi''\cap\Pi$ and
+$\Pi''\cap\Pi'$ and therefore equals $\ell$; so every plane lies in $H$ or
+contains $\ell$. If some plane $\Pi''$ is not contained in $H$, a plane
+$\Pi'''\subseteq H$ meets it inside $H\cap\Pi''=\ell$, so $\Pi'''$ contains $\ell$
+as well. Hence all planes lie in $H$ or all contain $\ell$. If all factor planes lay in a three-space, all factors would
+vanish at a common $x\ne0$, contradicting Lemma~\ref{lem:basic}(2). Hence they
+share a line $ka$.
+
+For~(2), suppose $a_{l_0}=ca$, and let $K=\ker a$, a three-dimensional
+subspace of $V$. Write $a=\rho_la_l+\kappa_lb_l$, so that
+$\rho_la_l+\kappa_lb_l$ vanishes on $K$, and let $G$ be the set of $l$ with
+$\rho_l\kappa_l\ne0$. If the restrictions to $K$ of the forms $a_l$, $l\in G$,
+spanned $K^*$, three of them, $a_{l_1},a_{l_2},a_{l_3}$, would be independent on
+$K$. On $K$, $f_l=(\rho_l/\kappa_l)a_l^2$ for $l\in G$, and $f_{l_0}=0$. The four
+quadrics $f_{l_0},f_{l_1},f_{l_2},f_{l_3}$ satisfy a nontrivial linear relation
+because $\dim\mathcal Q=3$; restricted to $K$ it involves only the three squares,
+so their coefficients vanish by Lemma~\ref{lem:polar}(1), and then the
+coefficient of $f_{l_0}\ne0$ vanishes too. Hence some $x\ne0$ in $K$ is killed
+by all $a_l$ with $l\in G$. Choose $y\in K$ independent of $x$. If
+$\rho_l=0$, then $\kappa_l\ne0$ and $b_l$ vanishes on $K$; if $\kappa_l=0$, then
+$a_l$ vanishes on $K$; otherwise $l\in G$. In each case $a_l(x)b_l(y)=0$, which
+contradicts Lemma~\ref{lem:basic}(2). The statement for second factors follows
+by applying this to the decomposition $(b_l,a_l,z_l)_l$. Since $a\in\Pi_l$ and
+$a\notin ka_l$, we have $a=\rho_la_l+\kappa_lb_l$ with $\kappa_l\ne0$, which
+gives the formula for $b_l$ with $\tau_l=\kappa_l^{-1}$.
+
+For~(3), if $a_i\in\Pi_{i_0}$, then $b_i=s_ia_i+\tau_ia\in\Pi_{i_0}$, so
+$\Pi_i=\Pi_{i_0}$. Write $a_i=\alpha a_{i_0}+\beta b_{i_0}$ and
+$b_i=\gamma a_{i_0}+\delta b_{i_0}$. Then $P_i=(\alpha\delta+\beta\gamma)P_{i_0}$,
+so by Proposition~\ref{prop:normal}(1),
+$f_i=(\alpha\delta+\beta\gamma)f_{i_0}$, that is,
+$\alpha\gamma\,a_{i_0}^2+\beta\delta\,b_{i_0}^2=0$, and Lemma~\ref{lem:polar}(1)
+gives $\alpha\gamma=\beta\delta=0$. If $\gamma=0$, then $\delta\ne0$ and
+$\beta=0$, so the dyad of $i$ is a multiple of the dyad of $i_0$, contradicting
+Lemma~\ref{lem:basic}(1). Hence $\gamma\ne0$, so $\alpha=0$, $\beta\ne0$, and
+$\delta=0$. Two summands
+$i,i'\ne i_0$ with the plane $\Pi_{i_0}$ would both have dyads in
+$k\,b_{i_0}\otimes a_{i_0}$, which is again impossible.
+
+For~(4), let $S$ be the set of the other seven summands. If the polar forms
+$P_l$, $l\in S$, spanned at most two dimensions, choose $l_1,l_2\in S$ whose
+polar forms span them ($l_1=l_2$ if the span is a line). By
+Proposition~\ref{prop:normal}(3) the four factors of $l_1$ and $l_2$ are
+dependent and have a common zero $x\ne0$, which lies in the radical of
+$P_{l_1}$ and $P_{l_2}$ and hence of every $P_l$, $l\in S$. By
+Lemma~\ref{lem:polar}(2), the seven first factors $a_l$, $l\in S$, vanish at
+$x$, contradicting Lemma~\ref{lem:basic}(3). So the polar forms of $S$ span
+three dimensions, and by Proposition~\ref{prop:normal}(1) the quadrics $f_l$,
+$l\in S$, span $\mathcal Q$. Writing $\tau_0f_{i_0}+\tau_1f_{i_1}$ as a combination
+of them gives the relation.
+\end{proof}
+
+These are \lean{exists\_center}, \lean{first\_ne\_smul\_center},
+\lean{second\_ne\_smul\_center}, \lean{same\_plane\_swapped}, and
+\lean{exists\_quadric\_relation} in
+\lean{LowerBound/ThirteenSingularFourCenter.lean}, with
+\lean{center\_coefficients} and \lean{vanishing\_card\_le\_two} in
+\lean{LowerBound/ThirteenSingularFourRankOne.lean}.
+
+Fix $a$, $s_l$, and $\tau_l$ as in Lemma~\ref{lem:center}(2). The main result
+of this section says that the rank-one combinations of first and third
+coefficients are governed by the single vector $\tau=(\tau_l)_l$.
+
+\begin{theorem}
+\label{thm:rank-one}
+Let $d\in k^\Lambda$, $\beta\in V^*$, and $\zeta\in k^6$ satisfy
+\[
+\sum_{l\in\Lambda}d_l\,a_l(x)\,z_l=\beta(x)\,\zeta\qquad(x\in V)\,.
+\]
+Then $d$ has at most one nonzero entry, or $d$ is a multiple of $\tau$.
+\end{theorem}
+
+\begin{proof}
+The first step is an exchange. If $d_{i_0}\ne0$, replace the summand $i_0$ by
+$(\beta,d_{i_0}^{-1}b_{i_0},\zeta)$ and, for $l\ne i_0$, replace $b_l$ by
+$b_l-(d_l/d_{i_0})b_{i_0}$. The new summands still decompose $E_4$, since the
+change of the sum is $d_{i_0}^{-1}b_{i_0}(y)$ times
+$\beta(x)\zeta-\sum_{l\ne i_0}d_la_l(x)z_l=d_{i_0}a_{i_0}(x)z_{i_0}$. The new
+decomposition has length nine, so Lemma~\ref{lem:center}(1) gives a nonzero
+form $a'$ in all of its factor planes, and for every $l\ne i_0$ there are
+scalars $\mu_l,\nu_l$ with
+\begin{equation}
+\label{eq:new-center}
+a'=\mu_la_l+\nu_l\bigl(b_l-\tfrac{d_l}{d_{i_0}}b_{i_0}\bigr)
+=(\mu_l+\nu_ls_l)\,a_l+\nu_l\tau_l\,a+\nu_l\tfrac{d_l}{d_{i_0}}\,b_{i_0}\,.
+\end{equation}
+Let $K_0\subseteq V$ be the two-dimensional common kernel of $a_{i_0}$ and
+$b_{i_0}$; the form $a$ vanishes on $K_0$ because $a\in\Pi_{i_0}$.
+
+Suppose now that $d$ has two nonzero entries $d_{i_0}$ and $d_{i_1}$. We show
+that there is $\lambda\ne0$ with $d_i=\lambda\tau_i$ for every $i$ with
+$\Pi_i\ne\Pi_{i_0}$. First, $a'$ vanishes on $K_0$. Otherwise choose $x_1\in K_0$
+with $a'(x_1)\ne0$, and $x_2\ne0$ in the common kernel of $a_{i_0}$, $b_{i_0}$,
+and $a'$. Evaluating \eqref{eq:new-center} at $x_1$ shows
+$\mu_l+\nu_ls_l\ne0$, and evaluating it at $x_2$ then shows $a_l(x_2)=0$, for all
+eight $l\ne i_0$, which contradicts Lemma~\ref{lem:basic}(3).
+
+Second, $a'$ is not a multiple of $a$. Suppose $a'=ca$, and let
+$l\ne i_0$ with $d_l\ne0$. If $\mu_l+\nu_ls_l=0$, then $\nu_l\ne0$ and
+\eqref{eq:new-center} makes $b_{i_0}$ a multiple of $a$, contradicting
+Lemma~\ref{lem:center}(2). So $\mu_l+\nu_ls_l\ne0$, and \eqref{eq:new-center}
+restricted to $K_0$ shows that $a_l$ vanishes on $K_0$, that is,
+$a_l\in\Pi_{i_0}$. By Lemma~\ref{lem:center}(3), $l$ is the unique summand other
+than $i_0$ with factor plane $\Pi_{i_0}$, so $l=i_1$, the vector $d$ is supported
+on $\{i_0,i_1\}$, and $a_{i_1}$ is a nonzero multiple of $b_{i_0}$. Take relations
+$h$ and $h'$ with $(h_{i_0},h_{i_1})=(1,0)$ and $(0,1)$, by
+Lemma~\ref{lem:center}(4). Lemma~\ref{lem:basic}(4) shows that $d_{i_0}a_{i_0}$
+and $d_{i_1}a_{i_1}$ are both multiples of $\beta$, hence of each other, and so
+$b_{i_0}$ is a multiple of $a_{i_0}$, contradicting
+Proposition~\ref{prop:normal}(2).
+
+Third, let $i$ be a summand with $\Pi_i\ne\Pi_{i_0}$, so that $a_i\notin\Pi_{i_0}$
+by Lemma~\ref{lem:center}(3), and choose $x\in K_0$ with $a_i(x)\ne0$. Evaluating
+\eqref{eq:new-center} for $l=i$ at $x$ gives $\mu_i+\nu_is_i=0$, so
+$a'=\nu_i\tau_i\,a+\nu_i(d_i/d_{i_0})\,b_{i_0}$. The forms $a$ and $b_{i_0}$ are
+independent by Lemma~\ref{lem:center}(2), so the two coefficients do not depend
+on $i$, and the second is nonzero because $a'\notin ka$. Hence $\nu_i\ne0$, and
+$d_i/\tau_i$ equals $d_{i_0}$ times the ratio of the two coefficients, a
+nonzero constant $\lambda$.
+
+To finish, apply this with $(i_0,i_1)$. By Lemma~\ref{lem:center}(3), at most two
+summands have factor plane $\Pi_{i_0}$, so there is $i_0'$ with
+$\Pi_{i_0'}\ne\Pi_{i_0}$, and $d_{i_0'}=\lambda\tau_{i_0'}\ne0$. Applying the
+statement with $(i_0',i_0)$ gives $\lambda'$ with $d_i=\lambda'\tau_i$ whenever
+$\Pi_i\ne\Pi_{i_0'}$. At most four summands have plane $\Pi_{i_0}$ or $\Pi_{i_0'}$,
+so some $j$ has neither, and $\lambda\tau_j=d_j=\lambda'\tau_j$ gives
+$\lambda=\lambda'$.
+Every summand has plane different from $\Pi_{i_0}$ or from $\Pi_{i_0'}$, since
+these planes differ, so $d=\lambda\tau$.
+\end{proof}
+
+This is \lean{rankOne\_classification} in
+\lean{LowerBound/ThirteenSingularFourRankOne.lean}, with the exchange
+\lean{exchange} in \lean{LowerBound/ThirteenSingularFourWedge.lean} and the
+second paragraph \lean{rankOne\_step}.
+
+\section{The standard totally singular four-space}
+\label{sec:standard}
+
+Throughout this section, $xy=\sum_{t=1}^{18}\alpha_t(x)\beta_t(y)\gamma_t$ is a
+decomposition of length $18$ in which exactly thirteen labels, forming the set
+$A$, are active on $W=W_4$. Use the identifications of $W$, $P$, and $Q$ with
+$k^4$ and the formula \eqref{eq:four-blocks} from the proof of
+Proposition~\ref{prop:restriction}. For $t\in A$, let $p_t$ and $q_t$ be the
+restrictions of $\beta_t$ to $P$ and $Q$, let $\alpha_t$ also denote the
+restriction of the first coefficient to $W$, and let $z_t\in k^6$ be the
+coordinates $\sigma(i,j)$ of $\gamma_t$, indexed by the pairs $i<j$. Since the
+labels outside $A$ vanish on $W$, \eqref{eq:four-blocks} gives, for $w\in W$,
+$p\in P$, and $q\in Q$,
+\begin{equation}
+\label{eq:local}
+\sum_{t\in A}\alpha_t(w)\,p_t(p)\,z_t=0\,,\qquad
+E_4(w,q)=\sum_{t\in A}\alpha_t(w)\,q_t(q)\,z_t\,.
+\end{equation}
+
+\begin{lemma}
+\label{lem:pivots}
+There is a set $J=\{j_1,\dots,j_4\}\subseteq A$ such that $p_{j_1},\dots,p_{j_4}$
+is a basis of $P^*$. Let $y_1,\dots,y_4\in P$ be the dual basis and
+$c_{kt}=p_t(y_k)$. Then, for each $k$,
+\begin{equation}
+\label{eq:rows}
+\sum_{t\in A\setminus J}c_{kt}\,\alpha_t(w)\,z_t=\alpha_{j_k}(w)\,z_{j_k}\qquad(w\in W)\,,
+\end{equation}
+and the nine labels of $A\setminus J$, with first factors $\alpha_t$, second
+factors $q_t+\sum_kc_{kt}q_{j_k}$, and third coefficients $z_t$, form a
+decomposition of $E_4$.
+\end{lemma}
+
+\begin{proof}
+The forms $p_t$, $t\in A$, span $P^*$ because $wp=(w\cdot p)e_0=\sum_{t\in A}\alpha_t(w)p_t(p)\gamma_t$
+and the pairing is nondegenerate. Taking $p=y_k$ in the first identity of
+\eqref{eq:local} gives \eqref{eq:rows}, since $c_{kj_l}=0$ for $l\ne k$ and
+$c_{kj_k}=1$. Substituting \eqref{eq:rows} into the second identity of
+\eqref{eq:local} gives
+\[
+E_4(w,q)=\sum_{t\in A\setminus J}\alpha_t(w)\,q_t(q)\,z_t+\sum_kq_{j_k}(q)\sum_{t\in A\setminus J}c_{kt}\,\alpha_t(w)\,z_t
+=\sum_{t\in A\setminus J}\alpha_t(w)\Bigl(q_t+\sum_kc_{kt}q_{j_k}\Bigr)(q)\,z_t\,.\qedhere
+\]
+\end{proof}
+
+These are \lean{exists\_pivots}, \lean{row\_relation}, and
+\lean{nonpivotWedge} in \lean{LowerBound/ThirteenSingularFourLocal.lean}.
+
+\begin{lemma}
+\label{lem:small}
+There is a three-dimensional subspace $Y\subseteq P$ such that at most six labels
+$t\in A$ have $p_t$ not identically zero on $Y$.
+\end{lemma}
+
+\begin{proof}
+Let $\tau\in k^{A\setminus J}$ be the vector of Theorem~\ref{thm:rank-one} for
+the decomposition of Lemma~\ref{lem:pivots}. By \eqref{eq:rows}, each row
+$c_k=(c_{kt})_{t\in A\setminus J}$ satisfies the hypothesis of
+Theorem~\ref{thm:rank-one} with $\beta=\alpha_{j_k}$ and $\zeta=z_{j_k}$, so it is
+\emph{thin}, with at most one nonzero entry, or \emph{full}, equal to
+$\lambda_k\tau$ with $\lambda_k\ne0$. For $y\in P$ and $t\in A\setminus J$,
+\[
+p_t(y)=\sum_kp_{j_k}(y)\,c_{kt}\,.
+\]
+If at least two rows are full, let $Y$ be the kernel in $P$ of the nonzero form
+$\sum_{k\text{ full}}\lambda_kp_{j_k}$. On $Y$ the full rows cancel, so a label
+$t\in A\setminus J$ is active on $Y$ only if some thin row has its nonzero entry
+at $t$, and there are at most two thin rows; with the four pivots, at most six
+labels of $A$ are active on $Y$. If at most one row is full, choose $k_0$ to be
+the full row if there is one and any row otherwise, and let $Y=\ker p_{j_{k_0}}$.
+Then $j_{k_0}$ is inactive on $Y$, and a label $t\in A\setminus J$ is active on
+$Y$ only if one of the three thin rows $k\ne k_0$ has its nonzero entry at $t$;
+again at most six labels of $A$ are active on $Y$.
+\end{proof}
+
+This is \lean{exists\_small\_scalar\_space} in
+\lean{LowerBound/ThirteenSingularFourSupport.lean}.
+
+\section{Proofs of the main results}
+\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose that a totally singular four-space of first inputs is active on exactly
+thirteen labels. By the remarks after Lemma~\ref{lem:modes}, we may assume that
+it is $W=W_4$, and we use the notation of Section~\ref{sec:standard}. Let
+$O_7=\{v\in\Oc:v_7=0\}$. By the product formula, the last coordinate of $xy$ is
+$v\cdot x'+bd$ for $x=(a,u,v,b)$ and $y=(c,x',y',d)$, so $T_W$ takes values in
+$O_7$. Since $\rk(T_W)\ge13=|A|$ by Proposition~\ref{prop:restriction}, the
+labels of $A$ give a minimal decomposition of $T_W$, and
+Lemma~\ref{lem:minimal} gives $\gamma_t\in O_7$ for every $t\in A$.
+
+Let $Y\subseteq P$ be the three-space of Lemma~\ref{lem:small}. It is totally
+singular, because $N$ vanishes on $P$. By Proposition~\ref{prop:restriction}
+for second inputs, at least eleven labels are active on $Y$ in the second mode,
+and at most six of them lie in $A$, so all five labels outside $A$ are active on
+$Y$, and exactly eleven labels are. The restriction $T^Y\colon\Oc\times Y\to\Oc$,
+$(x,y)\mapsto xy$, has rank at least eleven, since by $xy=\cj{\cj y\,\cj x}$ it
+has the same rank as $T_{\cj Y}$, and these eleven labels decompose it, so the
+decomposition is minimal. Every $y\in P$ has $x'=0$ and $d=0$, so $T^Y$ takes
+values in $O_7$, and Lemma~\ref{lem:minimal} gives $\gamma_t\in O_7$ for the five
+labels outside $A$. Hence every third coefficient lies in $O_7$, and so does
+every product $xy$. But $e_7e_7=e_7$.
+\end{proof}
+
+This is \lean{zorn\_standard\_singular\_four\_not\_thirteen} together with
+\lean{zorn\_no\_thirteen\_label\_singular\_four} in
+\lean{LowerBound/ThirteenSingularFourExclusion.lean}; the transport to the
+standard space is \lean{exists\_decomposition\_standard\_singular\_four} in
+\lean{LowerBound/ThirteenSingularFourTransport.lean}, and the bound for second
+inputs is \lean{zorn\_singular\_three\_second\_support\_lower}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:fourteen}]
+For first inputs this is Proposition~\ref{prop:restriction} together with
+Theorem~\ref{thm:main}. For second and third inputs, apply this to the
+decompositions of Lemma~\ref{lem:modes} and the conjugate subspace.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:five}]
+By Lemma~\ref{lem:modes} it suffices to treat a nonzero null first input $x$
+active on a set $S$ of five labels. Since $L_x$ has rank four,
+\eqref{eq:sylvester} gives
+$\rank\{\beta_t\}_{t\in S}+\rank\{\gamma_t\}_{t\in S}\le9$, so one of the two
+ranks is at most four. If the second coefficients on $S$ span at most four
+dimensions, their common kernel $Y$ has dimension at least four, and every
+$y\in Y$ has $xy=\sum_{t\in S}\alpha_t(x)\beta_t(y)\gamma_t=0$. So $Y$ lies in the
+four-dimensional totally singular space $\ker L_x$ and equals it, and only the
+thirteen labels outside $S$ can be active on $Y$ in the second mode, which
+contradicts Corollary~\ref{cor:fourteen}. If the third coefficients on $S$ span
+at most four dimensions, let $Z$ be the space of vectors $w$ with
+$B(w,\gamma_t)=0$ for $t\in S$, of dimension at least four, so that the third
+inputs $B(w,\cdot)$, $w\in Z$, kill the third coefficients on $S$. For $w\in Z$
+and all $y$,
+$B(y,\cj xw)=B(xy,w)=\sum_{t\in S}\alpha_t(x)\beta_t(y)B(\gamma_t,w)=0$, so
+$Z\subseteq\ker L_{\cj x}$, which is totally singular of dimension four. Then
+$Z=\ker L_{\cj x}$, only the labels outside $S$ are active on the totally
+singular four-space of third inputs $B(w,\cdot)$, $w\in Z$, and Corollary~\ref{cor:fourteen} is again contradicted.
+\end{proof}
+
+\end{document}

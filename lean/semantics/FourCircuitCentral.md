@@ -1,0 +1,11 @@
+# Central labels of a four-label circuit with non-singular radical
+
+[FourCircuitCentral.lean](../OctonionRank/LowerBound/FourCircuitCentral.lean) treats a circuit whose radical `R` contains a nonnull vector. The premises are `ZornNoThirteenLabelSingularFour F` and `ZornSingularThreeUsesTwelve F`. `R₀` is a two-dimensional subspace of `R` whose members are exactly the null vectors of `R`. It exists by `four_circuit_null_radical`. A label `p ∉ S` is central when `dot (d.a p) r = 0` for all `r ∈ R₀`. Equivalently, its restriction to `R` is proportional to `ν`, since `R₀ = ker ν`. [Written proof](../../proofs/twelve_singular_and_four_circuits.pdf), [one central label](../../proofs/null_radical_schur_obstruction.pdf)
+
+* `four_circuit_generic_plane_point`: a plane contains a nonzero point at which every label nonzero on the plane is active.
+* `four_circuit_central_plane`: for central `p`, `R ⊓ K_p = R₀`.
+* `four_circuit_central_pair_sparse_input`: for two central labels `p ≠ q`, the annihilator of `S ∪ {p,q}` contains `R₀`, so it is polar-zero. It is therefore a totally singular three-space on twelve labels. The concise lemma gives a nonzero second or output input annihilating the twelve labels outside `S ∪ {p,q}`.
+* `four_circuit_sparse_inputs_sharing_label`: two such inputs in the same opposing family, for pairs `{i,j}` and `{i,k}` sharing a label, are impossible. Both annihilate the eleven labels outside `S ∪ {i,j,k}`, which span at least seven dimensions (`zorn_eleven_labels_span_at_least_seven`), so they are proportional. Then the first would annihilate the thirteen labels of `K_i`, whose opposing maps are injective (`four_circuit_single_kernel_opposing_injective`).
+* `four_circuit_three_central_impossible`: three central labels give three pairs. Two pairs sharing a label must use opposite families, and this is impossible for all three pairs. The proof uses the eleven-label rank bound.
+* `four_circuit_two_central_impossible`: assume exactly two central labels `p, q`, so every central label is `p` or `q`. A generic point of `R₀` leaves only `q` inactive among the thirteen labels of `K_p`. The sparse input of the pair supplies the hypothesis of the one-inactive obstruction.
+* `four_circuit_one_central_impossible`: with exactly one central label `p`, a generic point of `R₀` activates all thirteen labels of `K_p`.

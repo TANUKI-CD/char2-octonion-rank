@@ -1,0 +1,143 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{A degeneration of split octonion multiplication with sixteen terms}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+In characteristic two, the multiplication tensor of the split octonions is a
+restriction of the multiplication of the group algebra of $(\mathbb Z/2)^4$, in
+coordinates in which every basis vector is labelled by a four-bit string. A
+deformation of this group algebra into a product of sixteen fields gives a
+degeneration of the octonion tensor with sixteen terms over $\F_2(t)$, so its
+border rank is at most sixteen over every field of characteristic two.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $T$ be the multiplication tensor of the split octonions in characteristic
+two. A \emph{degeneration} of length $r$ of $T$ over a field $k$ is a family
+of tensors over $k[t]$, or over the power series $k[[t]]$, that specializes to
+$T$ at $t=0$ and has tensor rank at most $r$ over $k(t)$, or over the field
+$k((t))$ of Laurent series. A degeneration of length $r$ puts $T$ in the
+Zariski closure of the tensors of rank at most $r$, so the border rank of $T$
+is at most $r$. This note proves the following theorem.
+
+\begin{theorem}
+\label{thm:degeneration}
+For every field $k$ of characteristic two, there is a tensor over $k[t]$ that
+specializes to $T$ at $t=0$ and is a sum of sixteen pure tensors over $k(t)$,
+each of whose factors has coefficients in $\F_2[t,t^{-1}]$. Consequently the
+border rank of $T$ over $k$ is at most $16$.
+\end{theorem}
+
+The degeneration is \lean{OctonionRank.BorderDegeneration.decomposition} in
+\lean{BorderRank/Degeneration.lean}, and the resulting bounds are
+\lean{OctonionRank.borderRank\_le\_16\_characteristicTwo} and
+\lean{OctonionRank.zorn\_laurentDegeneration\_sixteen}. The matching lower
+bound, that the border rank is not at most $15$, is proved in
+\path{border_apolarity.tex}.
+
+\section{The four-bit description of the product}
+\label{sec:labels}
+
+Use the Zorn basis in the order $(a,u_1,u_2,u_3,v_1,v_2,v_3,b)$, in which the
+characteristic-two product is
+\[
+(a,u,v,b)(c,x,y,d)=(ac+u\cdot y,\ ax+du+v\times y,\ cv+by+u\times x,\ v\cdot x+bd)\,.
+\]
+Identify the group $G:=(\mathbb Z/2)^4$ with the four-bit integers, written
+$0,\dots,15$, with addition denoted $\oplus$, and label the basis vectors of the
+first input, of the second input, and of the output as follows:
+\[
+\begin{array}{c|rrrrrrrr}
+ &0&1&2&3&4&5&6&7\\\hline
+ A&0&14&13&11&1&2&4&15\\
+ B&0&9&10&12&14&13&11&7\\
+ C&0&9&10&12&1&2&4&8
+\end{array}
+\]
+A direct check of the $64$ products of basis vectors shows that, in these
+coordinates, the coefficients of $T$ are
+\begin{equation}
+\label{eq:support}
+T_{ijk}=\begin{cases}1&\text{if }A_i\oplus B_j=C_k\,,\\0&\text{otherwise}.\end{cases}
+\end{equation}
+In Lean this is \lean{support\_binary}, checked by the kernel on all $512$
+coefficients. In other words, the product of the $i$th and $j$th basis vectors
+is the output basis vector labelled $A_i\oplus B_j$ when that label occurs in
+the row $C$, and zero otherwise, so that $T$ is the multiplication of the group
+algebra $k[G]$, restricted to the eight group elements of each input row and
+followed by the projection onto the eight group elements of the output row.
+
+\section{The degeneration}
+\label{sec:degeneration}
+
+The group algebra $k[G]$ is the specialization at $t=0$ of the algebra
+\[
+\mathcal A:=k[t][x_1,x_2,x_3,x_4]/(x_r^2-tx_r\mid1\le r\le4)\,,
+\]
+which is free of rank $16$ over $k[t]$. For $g\in G$ with bits $g_r$, put
+$E_g:=\prod_{r:\,g_r=1}(1+x_r)$. These elements form a basis of $\mathcal A$ over
+$k[t]$, by triangularity with respect to the squarefree monomials, and at
+$t=0$, where $(1+x_r)^2=1$, they multiply as $E_gE_h=E_{g\oplus h}$, so that
+$\mathcal A/(t)\cong k[G]$. Over $k(t)$, on the other hand, each relation
+$x_r(x_r-t)=0$ has the two distinct roots $0$ and $t$, and evaluation at the
+sixteen points of $\{0,t\}^4$ is an isomorphism of $\mathcal A\otimes k(t)$
+onto the product $k(t)^{16}$, whose multiplication has rank $16$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:degeneration}]
+Restrict the multiplication of $\mathcal A$ to the inputs $E_{A_i}$ and
+$E_{B_j}$, and keep the coefficients of the outputs $E_{C_k}$. The three maps are
+defined over $k[t]$, so this gives a tensor over $k[t]$, which by the previous
+paragraph has rank at most $16$ over $k(t)$ and specializes at $t=0$ to the
+tensor \eqref{eq:support}.
+\end{proof}
+
+The sixteen terms can be written explicitly. For $s\in G$, with bits $s_r$,
+define
+\[
+a_s(t)_i:=\prod_{r:(A_i)_r=1}(1+ts_r)\,,\qquad
+b_s(t)_j:=\prod_{r:(B_j)_r=1}(1+ts_r)\,,\qquad
+c_s(t)_k:=\prod_{r:(C_k)_r=0}\bigl(1+t(1-s_r)\bigr)\,.
+\]
+Then the degeneration is $t^{-4}\sum_{s\in G}a_s(t)\otimes b_s(t)\otimes c_s(t)$. For
+fixed $(i,j,k)$, its coefficient is $t^{-4}$ times the product over the four
+bits $r$ of
+\[
+(1+t)^{1-(C_k)_r}+(1+t)^{(A_i)_r+(B_j)_r}\,,
+\]
+and each factor is divisible by $t$, with coefficient of $t$ equal to $1$ exactly
+when $(A_i)_r+(B_j)_r\equiv(C_k)_r\pmod2$, since the characteristic is two. The
+product is therefore a polynomial in $t$ whose constant term is the coefficient
+\eqref{eq:support}. The sum is a product of four two-term sums, one for each
+bit, which is the form in which Lean states it: \lean{local\_terms} checks the
+two-term identity for each bit, and \lean{arc\_zero} checks the specialization.
+The independent Python check \path{code/check_degeneration.py} recomputes all
+$512$ coefficients through degree zero from the Zorn formula.
+
+\end{document}

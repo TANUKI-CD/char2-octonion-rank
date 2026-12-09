@@ -1,0 +1,7 @@
+# Autotopies and norm reflections
+
+`ZornAutotopy` records three invertible linear maps on the actual eight-dimensional Zorn coordinates. The law requires multiplication of the two changed inputs to equal the changed output of the original multiplication for every input pair. `ZornAutotopy.trans` composes triples and preserves that law.
+
+The conjugation, flexibility, and left Moufang identities are checked by expansion in Zorn coordinates. For $N(a)\ne0$, the two linear equivalences `zornLeftEquiv` and `zornRightEquiv` have inverses given by the corresponding multiplications by the conjugate, scaled by $N(a)^{-1}$. The Moufang identity yields `zornMoufangAutotopy` with first map $x\mapsto( ax )a$, second map $y\mapsto a^{-1}y$, and output map $z\mapsto az$.
+
+The reflection `zornReflection a x` is $x - B(a,x)a/N(a)$. This equals the sum-form reflection in characteristic two. `zornReflection_first` factors it into conjugation followed by a scaled Moufang autotopy first map. Conjugating the scaled first map for $b$ gives the corresponding map for $\bar b$. `zornReflection_pair` composes the two autotopies to realize the product of the reflections with normals $a,b$ as its first map. The existence of a suitable even product of reflections taking one subspace to another is a separate obligation. [Lean autotopies](../OctonionRank/Autotopy.lean), [written reflection argument](../../proofs/lower_bound_eighteen.pdf)

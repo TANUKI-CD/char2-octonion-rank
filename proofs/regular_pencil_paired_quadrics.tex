@@ -1,0 +1,1249 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\leanbreak}{\textunderscore\allowbreak}
+\newcommand{\lean}[1]{{\let\_\leanbreak\texttt{#1}}}
+\setlength{\emergencystretch}{6em}
+\newcommand{\Alt}{\mathrm{Alt}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\Mat}{\operatorname{Mat}_2}
+\newcommand{\T}{\mathsf T}
+\newcommand{\sq}{^{[2]}}
+
+\title{Paired quadrics of a regular ten-label flat}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two, and consider a
+decomposition of length $18$ of split octonion multiplication over $k$ in which
+every six coefficients of each family are linearly independent and ten first
+coefficients span a six-dimensional space whose annihilator is a regular plane.
+The off-diagonal blocks of left multiplication along the orthogonal complement
+of this plane give two families of ten rank-one $4\times4$ matrices, paired by
+Hodge duality on alternating matrices. Neither family consists of symmetric
+matrices, by a companion note, and this note shows that neither family has a
+four-dimensional space of polar parts. This is reduced to a comparison of two
+quadric surfaces, each smooth or a cone, carrying ten marked points; the marked
+points lie on curves of low degree, and polynomial root counts along these
+curves exclude a smooth surface paired with a cone or with a family whose polar
+parts share a common factor, and reduce two smooth surfaces and two cones to
+normalized data; these and the remaining pairing of a cone with a common factor
+are excluded in companion notes.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+A decomposition of length $18$ of split octonion multiplication over an
+algebraically closed field of characteristic two has every six coefficients of
+each family linearly independent, by the exclusions of short circuits in the
+other notes of this directory, so any ten coefficients of a family span at least
+six dimensions. The proof that no such decomposition exists splits into two
+cases. The case in which every ten coefficients of every family span at least
+seven dimensions is treated in \path{no_ten_flat_mixed_covectors.tex}. In the
+other case some ten coefficients of some family span exactly six dimensions;
+after moving that family to the first position, the ten labels form a
+\emph{ten-label flat}, and \path{six_label_independence_and_maximal_flats.tex}
+shows that its annihilator is a regular plane. That note normalizes the plane to
+the span of the two split idempotents and extracts from the decomposition two
+\emph{sides}: two families of ten rank-one $4\times4$ matrices, the projected
+dyads of the ten labels in the two off-diagonal blocks, whose combinations with
+coefficients given by the first coefficients are the alternating matrices of
+the two blocks, which are Hodge duals of each other. In
+\path{maximal_flat_polar_obstructions.tex} each side is classified by its
+\emph{polar span}, the span of the polar parts $D+D^\T$ of its dyads: either
+every dyad is symmetric, or the polar span is three-dimensional with a common
+factor, or the polar span is four-dimensional with an irreducible Pfaffian.
+
+The exclusion of the regular ten-label flat therefore has three stages: no side
+has only symmetric dyads, no side has a four-dimensional irreducible polar span,
+and the two sides are not both of common-factor type. The first stage is
+proved in \path{maximal_flat_polar_obstructions.tex}, and this note proves the
+second. The third is proved in \path{common_factor_diagonal_obstruction.tex},
+\path{common_factor_quartic_intersection.tex}, and \path{six_label_dependence.tex}.
+Theorem~\ref{thm:paired} records the first two stages together.
+
+\begin{theorem}
+\label{thm:paired}
+Let $k$ be an algebraically closed field of characteristic two, and let $T$ be a
+ten-label flat with regular annihilator in a decomposition of length $18$ of
+split octonion multiplication over $k$ whose three families are six-wise
+independent. Then neither side of $T$ has only symmetric dyads, and neither side
+has a four-dimensional polar span on which the Pfaffian is irreducible.
+\end{theorem}
+
+In Lean the two statements are \lean{regularTenFlat\_no\_square\_side} in
+\lean{LowerBound/\allowbreak RegularTenFlatNoSquare.lean} and
+\lean{regularTenFlat\_no\_four\_dim\_side} in
+\lean{LowerBound/\allowbreak PairedQuadricExclusion.lean}; they are the propositions
+\lean{RegularTenFlatNoSquareSide} and \lean{RegularTenFlatNoFourDimSide} of
+\lean{LowerBound/\allowbreak RegularTenFlatStages.lean}, which \lean{zorn\_no\_regular\_ten\_flat}
+in \lean{Results/ExactRank.lean} combines with the third stage.
+
+Section~\ref{sec:square} recalls the first statement from
+\path{maximal_flat_polar_obstructions.tex}. For the second,
+Section~\ref{sec:four} shows that a four-dimensional irreducible polar span is,
+after a congruence, the space of bivectors meeting two fixed complementary
+planes, whose Pfaffian is a smooth quadric, or a space whose Pfaffian is a
+quadric cone. In both cases the polar parts of the ten dyads become ten points,
+called nodes, on the quadric, and the diagonals of the dyads become linear
+functions of the nodes that satisfy splitting equations at each node.
+Sections~\ref{sec:smooth} and~\ref{sec:cone} show that the nodes lie on the
+graph of a rational function of degree three, respectively on a rational
+quartic curve, and derive uniqueness statements for equations through the
+nodes by counting roots along these curves. Section~\ref{sec:cf} treats a
+partner of common-factor type, Section~\ref{sec:types} excludes a smooth side
+paired with a side of common-factor type or with a cone, and
+Sections~\ref{sec:both-smooth} and~\ref{sec:both-cones} reduce two smooth sides
+and two cones to normalized data. The final exclusions of these two pairings,
+and of a cone paired with a common factor, are in
+\path{smooth_polar_pair_exclusion.tex}, \path{cone_polar_pair_exclusion.tex},
+and \path{cone_with_common_factor_exclusion.tex}.
+Section~\ref{sec:proof} assembles the proof of Theorem~\ref{thm:paired}.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two. Every element of $k$ has a unique square root, and squaring is additive. For
+a vector $x$ we write $x\sq$ for the vector of squares of its coordinates.
+
+\subsection*{Alternating matrices and the Pfaffian}
+Matrices are $4\times4$ with indices $1,\dots,4$ unless stated otherwise, and
+$e_1,\dots,e_4$ is the standard basis of $k^4$. A matrix $M$ is
+\emph{alternating} if it is symmetric with zero diagonal; these matrices form a
+six-dimensional space $\Alt$. The \emph{polar part} of a matrix $M$ is
+$\pi(M):=M+M^\T$, which is alternating, vanishes exactly when $M$ is symmetric,
+and vanishes on $\Alt$. For $x,y\in k^4$ we write $x\wedge y:=\pi(xy^\T)=xy^\T+yx^\T$.
+The \emph{Pfaffian} of an alternating $M$ is
+$\Pf(M):=M_{12}M_{34}+M_{13}M_{24}+M_{14}M_{23}$, a quadratic form on $\Alt$ whose
+polar form $\langle M,N\rangle:=\Pf(M+N)+\Pf(M)+\Pf(N)$ pairs complementary
+index pairs and is nondegenerate. A subspace of $\Alt$ on which $\Pf$ vanishes is
+totally isotropic for $\langle\,,\rangle$ and so has dimension at most three. The
+following identities are checked by expansion:
+\begin{equation}
+\label{eq:pf}
+\begin{gathered}
+\Pf(x\wedge y)=0\,,\qquad
+\langle a\wedge b,c\wedge d\rangle=\det[a,b,c,d]\,,\\
+\Pf(ZMZ^\T)=\det Z\cdot\Pf(M)\,,\qquad
+Z(x\wedge y)Z^\T=Zx\wedge Zy\,,
+\end{gathered}
+\end{equation}
+and a nonzero alternating matrix with zero Pfaffian is $x\wedge y$ for
+independent $x,y$. The \emph{Hodge dual} $\star M$ of an alternating $M$ is the
+alternating matrix with $(\star M)_{ij}=M_{kl}$ whenever $\{i,j,k,l\}=\{1,2,3,4\}$.
+It is an involution of $\Alt$, and for every matrix $Z$
+\begin{equation}
+\label{eq:hodge-congr}
+Z^\T\,\star(ZMZ^\T)\,Z=\det Z\cdot\star M\qquad(M\in\Alt)\,.
+\end{equation}
+In Lean these are \lean{altPf\_polarPart\_dyad}, \lean{pfPolar\_wedge\_det},
+\lean{altPf\_congr}, \lean{exists\_wedge\_of\_altPf\_zero} in
+\lean{LowerBound/\allowbreak PairedQuadricPfaffian.lean}, and \lean{hodgeAlt\_congr} in
+\lean{LowerBound/\allowbreak PairedQuadricPair.lean}.
+
+\subsection*{Sides}
+The two families of dyads of a ten-label flat are instances of the following
+structure, and every argument of this note is about such structures.
+
+\begin{definition}
+\label{def:side}
+A \emph{side} consists of a six-dimensional vector space $X$, a set $T$ of ten
+labels, linear forms $\alpha_t$ on $X$ and vectors $x_t,y_t\in k^4$ for $t\in T$,
+and a linear map $A\colon X\to\Alt$ onto $\Alt$, such that
+\begin{equation}
+\label{eq:side}
+A(v)=\sum_{t\in T}\alpha_t(v)\,x_ty_t^\T\qquad(v\in X)
+\end{equation}
+and no nonzero $v\in X$ is killed by six of the forms $\alpha_t$. The matrices
+$D_t:=x_ty_t^\T$ are its \emph{dyads}, $x_t$ and $y_t$ are the \emph{factors} of
+$t$, the span $J$ of the dyads is its \emph{dyad span}, and the span $U$ of the
+polar parts $\pi(D_t)=x_t\wedge y_t$ is its \emph{polar span}. A label $t$ is
+\emph{square} if $\pi(D_t)=0$, that is, if $D_t$ is symmetric.
+\end{definition}
+
+For an invertible matrix $Z$, the \emph{congruent side} has factors $Zx_t$ and
+$Zy_t$, dyads $ZD_tZ^\T$, and map $v\mapsto ZA(v)Z^\T$; its polar parts are
+$Z\pi(D_t)Z^\T$, and it is again a side. By \eqref{eq:side} and the surjectivity
+of $A$, every alternating matrix lies in $J$. Two sides $s$ and $s'$ with the
+same $X$, $T$, and forms $\alpha_t$ are \emph{Hodge-paired} if there are an
+invertible matrix $Y$ and a scalar $c\ne0$ such that
+\begin{equation}
+\label{eq:paired}
+A'(v)=\Psi(A(v))\qquad(v\in X)\,,\qquad
+\Psi(M):=c\,Y(\star M)Y^\T\,,
+\end{equation}
+where primes refer to $s'$. The map $\Psi$ is a bijection of $\Alt$.
+
+\begin{lemma}
+\label{lem:paired}
+Hodge pairing is symmetric, and if $s$ and $s'$ are Hodge-paired, then so are
+any side congruent to $s$ and any side congruent to $s'$. If $s$ and $s'$ are
+Hodge-paired and $g$, $g'$ are linear maps on matrices with $g'(D'_t)=g(D_t)$ for
+every label $t$, then $g'(\Psi(M))=g(M)$ for every $M\in\Alt$.
+\end{lemma}
+
+\begin{proof}
+Congruence of $s'$ by $Z$ replaces $Y$ by $ZY$. Congruence of $s$ by $Z$
+replaces $A(v)$ by $ZA(v)Z^\T$, and \eqref{eq:hodge-congr} gives
+$\star A(v)=(\det Z)^{-1}Z^\T\star(ZA(v)Z^\T)Z$, so the pairing persists with $Y$
+replaced by $YZ^\T$ and $c$ by $c/\det Z$. For symmetry, solve
+\eqref{eq:paired} for $\star A(v)$, apply $\star$, which is an involution, and use
+\eqref{eq:hodge-congr} with $Z=Y^{-1}$. For the last statement, write
+$M=A(v)$; then $\Psi(M)=A'(v)=\sum_t\alpha_t(v)D'_t$, and applying $g'$ and
+$g$ term by term gives the claim.
+\end{proof}
+
+These are \lean{HodgePaired.symm}, \lean{HodgePaired.congr\_left}, and
+\lean{HodgePaired.congr\_right} in \lean{LowerBound/\allowbreak PairedQuadricPair.lean} and
+\lean{pair\_transfer} in \lean{LowerBound/\allowbreak ConePairTransfer.lean}.
+
+\subsection*{The sides of a regular flat}
+Fix a decomposition $xy=\sum_{t=1}^{18}\alpha_t(x)\beta_t(y)\gamma_t$ of the
+octonion product, as in the other notes, whose three families are
+\emph{six-wise independent}, meaning that every six coefficients of each family
+are linearly independent, and a ten-label flat $T$ with regular annihilator: ten
+labels whose first coefficients span six dimensions and whose common kernel is a
+plane on which the polar form of the norm is nondegenerate. The following
+facts are proved in \path{six_label_independence_and_maximal_flats.tex} and
+\path{maximal_flat_polar_obstructions.tex}.
+
+\begin{proposition}
+\label{prop:input}
+\begin{enumerate}
+\item After an autotopy, the annihilator of $T$ is spanned by the two split
+idempotents of $\Oc$, and with $X$ its six-dimensional orthogonal complement
+there are two sides $s_+$ and $s_-$ with labels $T$ and with the restrictions of
+the first coefficients $\alpha_t$ to $X$ as forms, whose maps $A_+$ and $A_-$ are
+the two off-diagonal blocks of left multiplication by elements of $X$. They
+satisfy $A_-(v)=\star A_+(v)$ and $A_+(v)=\star A_-(v)$, so they are
+Hodge-paired in both orders, and all their factors are nonzero.
+\item The ten dyads of any side with nonzero factors are linearly independent.
+\item Let $s$ be a side with nonzero factors. Then exactly one of the following
+holds: every label of $s$ is square; or $\dim U=3$ and there is a nonzero
+vector $a$ lying in $\spn(x_t,y_t)$ for every nonsquare label $t$; or
+$\dim U=4$ and the restriction of $\Pf$ to $U$ is not a product of two linear
+forms.
+\end{enumerate}
+\end{proposition}
+
+In the second case of (3) the side is of \emph{common-factor type}, and in the
+third it is \emph{four-dimensional}. In Lean, (1) is
+\lean{regularTenFlatPairedData} with \lean{zornAltMinus\_eq\_hodge},
+\lean{zornAltPlus\_eq\_hodge}, and \lean{regularTenFlat\_factors\_ne\_zero}, (2) is
+\lean{RegularSide.dyad\_linearIndependent}, and (3) is
+\lean{RegularSide.polar\_classification}.
+
+The independence of the dyads turns alternating combinations of dyads into
+evaluations of the map $A$, which is the basic mechanism of this note.
+
+\begin{lemma}
+\label{lem:relations}
+Let $s$ be a side with linearly independent dyads, and let $c\in k^T$.
+\begin{enumerate}
+\item If $\sum_tc_tD_t$ is alternating, there is $v\in X$ with $c_t=\alpha_t(v)$ for
+every $t$; then $\sum_tc_tD_t=A(v)$, and $\sum_tc_tD'_t=A'(v)$ for every side
+$s'$ with the same forms $\alpha_t$.
+\item If $\sum_tc_tD_t$ is alternating and at most four of the $c_t$ are nonzero,
+then $c=0$.
+\item A linear form on matrices that vanishes on all ten dyads vanishes on
+$\Alt$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), the alternating matrix equals $A(v)$ for some $v$, and comparing
+coefficients in \eqref{eq:side} by independence gives $c_t=\alpha_t(v)$. For (2),
+the vector $v$ of (1) is killed by six forms $\alpha_t$, so $v=0$ and $c=0$. Part
+(3) holds because $\Alt\subseteq J$.
+\end{proof}
+
+These are \lean{exists\_coef\_of\_alt} in \lean{LowerBound/\allowbreak PairedQuadricFour.lean},
+\lean{coeff\_eq\_zero\_of\_alt\_four} in \lean{LowerBound/\allowbreak RegularTenFlatPolarBasic.lean},
+and \lean{exists\_dyad\_pairing\_ne\_zero} in \lean{LowerBound/\allowbreak RegularTenFlatSide.lean}.
+
+\section{No side has only square labels}
+\label{sec:square}
+
+The first statement of Theorem~\ref{thm:paired} is proved in
+\path{maximal_flat_polar_obstructions.tex}, where it is the step of the
+classification of the sides that excludes a zero polar span.
+
+\begin{proposition}
+\label{prop:no-square}
+Let $s_1$ and $s_2$ be sides with the same forms $\alpha_t$, with
+$A_2(v)=\star A_1(v)$ for every $v$, with linearly independent dyads, and with
+nonzero factors. Then some label of $s_1$ is not square.
+\end{proposition}
+
+This is the proposition on sides whose labels are all square, Proposition
+\lean{prop:no-square} of \path{maximal_flat_polar_obstructions.tex}, whose
+sides have nonzero factors by definition. Its proof compares the diagonals of
+the symmetric dyads of $s_1$ with the polar parts of the dyads of $s_2$, shows
+that the Pfaffian vanishes on the polar span of $s_2$, so that $s_2$ has a
+common factor, and derives a contradiction from the Hodge duals of the matrices
+$b\wedge w$ for a vector $b$ in the kernel of the resulting projection. In Lean
+it is \lean{RegularSide.square\_pair\_false} in
+\lean{LowerBound/\allowbreak RegularTenFlatNoSquare.lean}. Applied to
+$(s_+,s_-)$ and to $(s_-,s_+)$, it proves the first statement of
+Theorem~\ref{thm:paired}, which is \lean{regularTenFlat\_no\_square\_side}.
+
+\section{Four-dimensional sides}
+\label{sec:four}
+
+From now on, the polar span of at least one of the two sides under
+consideration is four-dimensional. Its dyads then determine the whole relation
+structure.
+
+\begin{lemma}
+\label{lem:four}
+Let $s$ be a side with linearly independent dyads and $\dim U=4$.
+\begin{enumerate}
+\item The kernel of $\pi$ on $J$ is $\Alt$, and any four of the polar parts
+$\pi(D_t)$ are linearly independent; in particular no label is square.
+\item Let $s'$ be a side with the same forms $\alpha_t$, and let $g$ be a linear
+map on matrices that vanishes on $\Alt$. There is a linear map $g_0$ on $\Alt$
+with $g(D'_t)=g_0(\pi(D_t))$ for every $t$.
+\item Let $s'$ be Hodge-paired with $s$ through $\Psi$, and let $g$, $g'$ be linear
+maps on matrices with $g'(\Psi(M))=g(M)$ for every $M\in\Alt$. There is a linear
+map $K$ on $\Alt$ with $g'(D'_t)=g(D_t)+K(\pi(D_t))$ for every $t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The map $\pi\colon J\to\Alt$ has image $U$ and kills $\Alt\subseteq J$; since
+$\dim J=10$ and $\dim U=4$, its kernel has dimension six and equals $\Alt$. If
+$\sum_{t\in S}c_t\pi(D_t)=0$ with $|S|\le4$, then $\sum_{t\in S}c_tD_t$ is
+alternating and $c=0$ by Lemma~\ref{lem:relations}(2). For (2) and (3), it
+suffices to show that the maps $c\mapsto g(\sum_tc_tD'_t)$ and
+$c\mapsto g'(\sum_tc_tD'_t)+g(\sum_tc_tD_t)$ vanish whenever
+$\sum_tc_t\pi(D_t)=0$. In that case $\sum_tc_tD_t$ is alternating by (1), so it
+equals $A(v)$ with $c_t=\alpha_t(v)$ and $\sum_tc_tD'_t=A'(v)$ by
+Lemma~\ref{lem:relations}(1); in (2), $A'(v)$ is alternating and killed by $g$,
+and in (3), $g'(A'(v))=g'(\Psi(A(v)))=g(A(v))$.
+\end{proof}
+
+In Lean, (1) is \lean{alt\_of\_polar\_zero\_four} in
+\lean{LowerBound/\allowbreak PairedQuadricFour.lean} together with the field \lean{indep} of
+the node structures below, (2) is \lean{RegularSide.factor\_cross} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothSide.lean}, and (3) is \lean{pair\_factor} in
+\lean{LowerBound/\allowbreak ConePairTransfer.lean}. By (1), $\pi$ identifies the
+four-dimensional quotient $W:=J/\Alt$ with $U$, and (2) says that every linear
+function of the dyads of a side with the same forms that kills $\Alt$ is a
+function on $W$. The images of the ten dyads in $W$, any four of which are
+independent, are the marked points of the abstract.
+
+Two four-dimensional subspaces of $\Alt$ serve as normal forms. Let
+$P:=\spn(e_1,e_2)$ and $Q:=\spn(e_3,e_4)$. The \emph{smooth space} $S$ consists of
+the alternating $M$ with $M_{12}=M_{34}=0$; it is spanned by the $e_i\wedge e_j$
+with $i\in\{1,2\}$ and $j\in\{3,4\}$, and on it $\Pf(M)$ is the determinant of the
+\emph{mixed block} $\mu(M):=(M_{ij})_{i\in\{1,2\},\,j\in\{3,4\}}$, a smooth quadric.
+The \emph{cone space} $C$ consists of the alternating $M$ with $M_{34}=0$ and
+$M_{13}=M_{24}$; its elements are
+\begin{equation}
+\label{eq:cone-coords}
+M=a\,e_1\wedge e_2+b\,(e_1\wedge e_3+e_2\wedge e_4)+c\,e_1\wedge e_4+d\,e_2\wedge e_3\,,
+\end{equation}
+with \emph{cone coordinates} $w(M)=(a,b,c,d)=(M_{12},M_{13},M_{14},M_{23})$, and on
+it $\Pf(M)=b^2+cd$, a quadric cone with vertex $e_1\wedge e_2$.
+
+\begin{proposition}
+\label{prop:normal}
+Let $U\subseteq\Alt$ be four-dimensional and suppose that $\Pf|_U$ is not a
+product of two linear forms. There is an invertible $Z$ with $ZUZ^\T=S$ or
+$ZUZ^\T=C$.
+\end{proposition}
+
+\begin{proof}
+Since $\langle\,,\rangle$ is nondegenerate, the forms $\langle N,\cdot\rangle$
+vanishing on $U$ form a two-dimensional space of \emph{normals} $N\in\Alt$. The
+restriction of $\Pf$ to this space is a binary quadratic form, which has a zero
+because $k$ is algebraically closed, so some nonzero normal has zero Pfaffian and
+equals $a\wedge b$. Complete $a,b$ to a basis and move it to the standard basis
+by a congruence; by \eqref{eq:pf}, every $M\in U$ then satisfies
+$M_{34}=\langle e_1\wedge e_2,M\rangle=0$. Let $m$ be a second normal. If
+$m_{34}\ne0$, then $m':=m+(\Pf(m)/m_{34})\,e_1\wedge e_2$ is a normal with
+$\Pf(m')=0$, so $m'=c\wedge d$, and $\det[e_1,e_2,c,d]=\langle e_1\wedge e_2,m'\rangle=m_{34}\ne0$;
+a congruence fixing $e_1,e_2$ and sending $c,d$ to $e_3,e_4$ then also gives
+$M_{12}=\langle e_3\wedge e_4,M\rangle=0$ on $U$, and $U=S$. If $m_{34}=0$, the mixed
+block $\mu(m)$ is nonzero, since $m$ is not a multiple of $e_1\wedge e_2$. If it is
+invertible, a congruence acting on $\spn(e_3,e_4)$ alone normalizes it so that
+$\langle m,M\rangle=m_{12}M_{34}+M_{13}+M_{24}$, and then $U=C$. If it has rank one,
+then on $U$ the form $\Pf(M)=\det\mu(M)$ is the determinant restricted to the
+hyperplane of $2\times2$ matrices orthogonal to the rank-one matrix $\mu(m)$ for the
+polar form of the determinant, and there it is a product of two linear forms,
+contrary to the hypothesis.
+\end{proof}
+
+This is \lean{exists\_polar\_normal\_form} in
+\lean{LowerBound/\allowbreak PairedQuadricNormalForm.lean}, with the normals from
+\lean{exists\_normals} in \lean{LowerBound/\allowbreak PairedQuadricNormals.lean}; the side
+version is \lean{RegularSide.exists\_side\_normal\_form} and
+\lean{exists\_smooth\_or\_cone}. A \emph{smooth side} is a side with linearly
+independent dyads, nonzero factors, $\dim U=4$, and $U=S$, and a \emph{cone side}
+is the same with $U=C$. By Proposition~\ref{prop:normal}, every four-dimensional
+side with nonzero factors and independent dyads is congruent to a smooth side or
+to a cone side, and by Lemma~\ref{lem:paired} congruences may be applied to the
+two members of a Hodge-paired pair independently. These are
+\lean{RegularSide.SmoothSide} and \lean{RegularSide.ConeSide} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothSideNodes.lean} and
+\lean{LowerBound/\allowbreak PairedQuadricConeSide.lean}.
+
+\section{Smooth sides}
+\label{sec:smooth}
+
+Throughout this section $s$ is a smooth side. Matrices of size $2\times2$ have
+indices $0,1$, with matrix units $E_{ij}$, and $\Mat$ is the space they span. For
+$p,p'\in k^2$ write $p\wedge p':=p_0p'_1+p_1p'_0$.
+
+\subsection*{Nodes and splitting equations}
+The \emph{node} of a label $t$ is the mixed block $u_t:=\mu(\pi(D_t))$, which
+determines $\pi(D_t)\in S$. By Lemma~\ref{lem:four}(1), any four nodes are
+linearly independent, so the nodes span $\Mat$, and $\det u_t=\Pf(\pi(D_t))=0$
+with $u_t\ne0$, so $u_t=p_tq_t^\T$ for nonzero $p_t,q_t\in k^2$. By
+Lemma~\ref{lem:four}(2), applied with $s'=s$ to the diagonal entries, there are
+linear maps $L_P,L_Q\colon\Mat\to k^2$ with
+\[
+L_P(u_t)=\bigl((D_t)_{11},(D_t)_{22}\bigr)\,,\qquad
+L_Q(u_t)=\bigl((D_t)_{33},(D_t)_{44}\bigr)\,,
+\]
+the \emph{square coefficients} of the label: the diagonal entries of $D_t$ are
+the coefficients of the squares $X_i^2$ in the quadratic form
+$(x_t\cdot X)(y_t\cdot X)$.
+
+\begin{lemma}
+\label{lem:split}
+For every label $t$ and all $v,w\in k^2$ with $v^\T u_t=0$ and $u_tw=0$,
+\begin{equation}
+\label{eq:FG}
+v_0^2\,L_P(u_t)_0+v_1^2\,L_P(u_t)_1=0\,,\qquad
+w_0^2\,L_Q(u_t)_0+w_1^2\,L_Q(u_t)_1=0\,.
+\end{equation}
+Moreover $L_P\ne0$, $L_Q\ne0$, and $(D_t)_{12}^2=(D_t)_{11}(D_t)_{22}$,
+$(D_t)_{34}^2=(D_t)_{33}(D_t)_{44}$ for every $t$.
+\end{lemma}
+
+\begin{proof}
+Write $x=(x_P,x_Q)$ and $y=(y_P,y_Q)$ for the factors of $t$, with
+$x_P,y_P,x_Q,y_Q\in k^2$. The condition $(x\wedge y)_{12}=0$ says that
+$x_Py_P^\T$ is symmetric; hence $(x_1y_2)^2=x_1y_2x_2y_1$, which is the first
+product formula, and
+$v_0^2x_1y_1+v_1^2x_2y_2=(v\cdot x_P)(v\cdot y_P)$. Also
+$v^\T u_t=(v\cdot x_P)\,y_Q^\T+(v\cdot y_P)\,x_Q^\T=0$. If both $v\cdot x_P$ and
+$v\cdot y_P$ were nonzero, then $y_Q=\lambda x_Q$ with
+$\lambda=(v\cdot y_P)/(v\cdot x_P)$, and applying the symmetric matrix $x_Py_P^\T$ to
+$v$ gives $y_P=\lambda x_P$, so $y=\lambda x$ and $t$ would be square, contrary to
+Lemma~\ref{lem:four}(1). This proves the first equation, and the second and the
+second product formula are symmetric. If $L_P=0$, then $(D_t)_{11}=(D_t)_{22}=0$,
+so $(D_t)_{12}=0$ for every $t$, and the form $M\mapsto M_{12}$ vanishes on all
+dyads but not on $e_1\wedge e_2$, contrary to Lemma~\ref{lem:relations}(3).
+\end{proof}
+
+This is \lean{smooth\_splitP} and \lean{smooth\_splitQ} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothSide.lean}, \lean{SmoothSide.nodes} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothSideNodes.lean}, and \lean{dyad\_pure\_sq} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothPairDiag.lean}. Equation~\eqref{eq:FG} says
+that $L_P(u_t)$ is a multiple of $p_t\sq$ and $L_Q(u_t)$ a multiple of $q_t\sq$.
+The remaining results of this section use only the nodes, any four of which are
+independent, the maps $L_P,L_Q\ne0$, and \eqref{eq:FG}; this is the structure
+\lean{SmoothNodes} of \lean{LowerBound/\allowbreak PairedQuadricSmoothNodes.lean}. These data are
+covariant under changes of coordinates in $P$ and $Q$: replacing $u_t$ by
+$Au_tB^\T$ for invertible $A,B$, and $L_P$, $L_Q$ by
+$A\sq L_P(A^{-1}\,\cdot\,B^{-\T})$ and $B\sq L_Q(A^{-1}\,\cdot\,B^{-\T})$, where
+$A\sq$ is the entrywise square, preserves all of them, because the annihilating
+vectors transform contragrediently and squaring is additive.
+
+\subsection*{The graph of the splitting equations}
+For $x,y\in k$ the matrix $\left(\begin{smallmatrix}1&y\\x&xy\end{smallmatrix}\right)$
+is the rank-one matrix with $p=(1,x)$ and $q=(1,y)$, with left kernel spanned by
+$(x,1)$ and right kernel by $(y,1)$. Define the polynomials
+\[
+\Phi_j(x):=x^2L_P(E_{0j}+xE_{1j})_0+L_P(E_{0j}+xE_{1j})_1\,,\qquad
+\Psi_i(y):=y^2L_Q(E_{i0}+yE_{i1})_0+L_Q(E_{i0}+yE_{i1})_1\,,
+\]
+of degree at most three. By \eqref{eq:FG}, a node with $(u_t)_{00}\ne0$, so that
+$u_t$ is a multiple of the matrix above with $(x,y)=(x_t,y_t)$, satisfies
+\begin{equation}
+\label{eq:FG-chart}
+F(x_t,y_t):=\Phi_0(x_t)+y_t\Phi_1(x_t)=0\,,\qquad
+G(x_t,y_t):=\Psi_0(y_t)+x_t\Psi_1(y_t)=0\,,
+\end{equation}
+equations of bidegrees $(3,1)$ and $(1,3)$. The coefficients of $\Phi_j$ are the
+values $L_P(E_{ij})_l$, so $\Phi_0$ and $\Phi_1$ do not both vanish. A
+\emph{chart} is a choice of coordinates in which every node has $(u_t)_{00}\ne0$,
+one of $\Phi_0,\Phi_1$ has degree exactly three, and one of $\Psi_0,\Psi_1$ has
+degree exactly three. Since $k$ is infinite, a chart is obtained by a change of
+coordinates in $P$ and $Q$ that avoids finitely many values: the points at
+infinity of $P$ and $Q$ must avoid the kernels of the nodes and the roots of
+nonzero polynomials among the $\Phi_j$ and $\Psi_i$. This is
+\lean{SmoothNodes.exists\_chart} in \lean{LowerBound/\allowbreak PairedQuadricSmoothNodes.lean}.
+
+In a chart, the nodes are ten distinct points $(x_t,y_t)$, since proportional
+nodes would contradict independence; at most two of them lie on a line $x=c$ or
+$y=c$, since such nodes lie in a two-dimensional space of matrices; and at most
+three lie on a curve $a+bx+cy+dxy=0$ with $(a,b,c,d)\ne0$, since such nodes lie in
+the kernel of a nonzero linear form on $\Mat$.
+
+\begin{lemma}
+\label{lem:graph}
+In a chart, $\Phi_0$ and $\Phi_1$ are coprime and the ten abscissae $x_t$ are
+distinct.
+\end{lemma}
+
+\begin{proof}
+Let $h$ be the greatest common divisor of $\Phi_0,\Phi_1$ and write
+$\Phi_i=hA_i$ with $A_0,A_1$ coprime of degree at most $e:=3-\deg h$, one of them
+of formal degree exactly $e$ because of the chart. At most $2\deg h$ nodes have
+$h(x_t)=0$, two on each line $x=x_t$. Every other node has $A_1(x_t)\ne0$, since
+otherwise also $A_0(x_t)=0$, and so lies on the graph $y=A_0(x)/A_1(x)$, on which
+$x$ determines the point. The polynomial
+$R:=\sum_l\Psi_{0,l}A_0^lA_1^{3-l}+X\sum_l\Psi_{1,l}A_0^lA_1^{3-l}$, which is $A_1^3$
+times $G$ along the graph, has degree at most $1+3e$ and vanishes at the
+abscissae of the graph nodes. If $R\ne0$, the number of nodes is at most
+$2\deg h+1+3e=10-\deg h$, so $\deg h=0$, all nodes lie on the graph, and the
+claims hold. If $R=0$ and $\deg h\ge2$, the graph is a horizontal line or lies
+on a curve $a+bx+cy+dxy=0$, so it carries at most three nodes, and there are at
+most $2\deg h+3\le9$ nodes in all.
+
+It remains to exclude $R=0$ with $\deg h\le1$, where $e\ge2$ and $A_0/A_1$ is not
+constant. Write $\Psi_i=g\Psi'_i$ with $\Psi'_0,\Psi'_1$ coprime of formal degree
+$f:=3-\deg g$, one of exact degree $f$ by the chart, so that the binary forms
+$\hat\Psi'_i(a,b):=a^f\Psi'_i(b/a)$ have no common zero $(a,b)\ne(0,0)$. Along the
+graph, $g(A_0/A_1)\ne0$, so the polynomials
+$\hat A:=\hat\Psi'_0(A_1,A_0)$ and $\hat B:=\hat\Psi'_1(A_1,A_0)$ satisfy
+$\hat A+X\hat B=0$. At a root $\xi$ of $\hat B$ also $\hat A(\xi)=0$, so the
+nonzero pair $(A_1(\xi),A_0(\xi))$ would be a common zero; hence $\hat B$ is a
+nonzero constant and $\hat A$ has degree one. But the coefficients of degree
+$fe$ in $\hat A$ and $\hat B$ are the values of $\hat\Psi'_0$ and $\hat\Psi'_1$ at the
+nonzero pair of coefficients of degree $e$ of $(A_1,A_0)$, and they cannot both
+vanish; if $f\ge1$ then $fe\ge2$ contradicts the degrees of $\hat A$ and $\hat B$,
+and if $f=0$ then $\hat A$ and $\hat B$ are the constants $\Psi'_0,\Psi'_1$, which
+cannot satisfy $\hat A+X\hat B=0$ without both vanishing.
+\end{proof}
+
+This is \lean{graph\_core} in \lean{LowerBound/\allowbreak PairedQuadricGraphCore.lean},
+applied as \lean{SmoothNodes.graph} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothGraph.lean}, with the incidence bounds
+\lean{node\_dist}, \lean{node\_vertical}, \lean{node\_horizontal}, and
+\lean{node\_plane}. In a chart, $\Phi_1(x_t)\ne0$ at every node, $y_t=\Phi_0(x_t)/\Phi_1(x_t)$,
+and the matrix
+\[
+\mathcal C(x):=\begin{pmatrix}1\\x\end{pmatrix}\bigl(\Phi_1(x),\ \Phi_0(x)\bigr)\,,
+\]
+with entries of degree at most four, satisfies $u_t=\kappa_t\,\mathcal C(x_t)$ with
+$\kappa_t:=(u_t)_{00}/\Phi_1(x_t)\ne0$. This is the \emph{node curve} of the smooth
+side (\lean{node\_on\_curve} in \lean{LowerBound/\allowbreak PairedQuadricSmoothCurve.lean}).
+
+\subsection*{Uniqueness of equations through the nodes}
+
+\begin{proposition}
+\label{prop:unique}
+\begin{enumerate}
+\item If a linear map $L\colon\Mat\to k^2$ satisfies the first equation of
+\eqref{eq:FG} at every node in place of $L_P$, then $L=\kappa L_P$ for a scalar
+$\kappa$; the same holds for the second equation and $L_Q$.
+\item If $\beta$ is a bilinear form on $\Mat$ with $\beta(u_t,u_t)=0$ for every
+node, then $\beta(u,u)=\rho\det u$ for a scalar $\rho$ and all $u\in\Mat$.
+\end{enumerate}
+In words,
+\begin{equation}
+\label{eq:ideal}
+\begin{gathered}
+\text{the $(3,1)$-forms through the nodes are } kF\,,\quad
+\text{the $(1,3)$-forms through them are } kG\,,\\
+\text{and the quadrics in }\mathbb P(\Mat)\text{ through them are }k\det\,.
+\end{gathered}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The statements are invariant under changes of coordinates in $P$ and $Q$, so we
+may work in a chart. For (1), let $\Phi^L_j$ be the polynomials defined from $L$
+as the $\Phi_j$ are from $L_P$. At the left kernel vector $(x,1)$ of $\mathcal C(x)$,
+the expression $x^2L(\mathcal C(x))_0+L(\mathcal C(x))_1$ equals
+$\Phi_1\Phi^L_0+\Phi_0\Phi^L_1$, because
+$\mathcal C(x)=\Phi_1(x)(E_{00}+xE_{10})+\Phi_0(x)(E_{01}+xE_{11})$. This polynomial
+has degree at most six and vanishes at the ten distinct $x_t$, so it is zero.
+Since $\Phi_0,\Phi_1$ are coprime and one of them has degree three, and
+$\deg\Phi^L_j\le3$, it follows that $\Phi^L_j=\kappa\Phi_j$, and the coefficients of
+these polynomials are the values of $L$ and $L_P$ on the matrix units. The
+statement for $L_Q$ follows by exchanging the roles of $P$ and $Q$, which
+transposes the nodes. For (2), $\beta(\mathcal C(x),\mathcal C(x))$ has the form
+$\Phi_1^2K_0+\Phi_1\Phi_0K_1+\Phi_0^2K_2$ with $\deg K_i\le2$; it has degree at most
+eight and vanishes at the ten $x_t$, so it is zero. If, say, $\Phi_1$ has degree
+three, it divides $\Phi_0^2K_2$, hence $K_2$, so $K_2=0$, and then in the same way
+$K_1=K_0=0$. The nine linear conditions $K_i=0$ on the coefficients of $\beta$
+say exactly that $\beta(u,u)=\rho\det u$ with
+$\rho=\beta(E_{00},E_{11})+\beta(E_{11},E_{00})$.
+\end{proof}
+
+These are \lean{unique31\_nodes} and \lean{unique13\_nodes} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothPairDiag.lean} and \lean{unique22\_nodes} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothCone.lean}, with the chart versions
+\lean{unique31} in \lean{LowerBound/\allowbreak PairedQuadricSmoothCurve.lean} and
+\lean{unique22} in \lean{LowerBound/\allowbreak PairedQuadricSmoothQuad.lean}.
+Proposition~\ref{prop:unique}(2) shows in particular that a quadratic relation
+$a(u_t)b(u_t)=c(u_t)d(u_t)$ between linear forms that holds at the nodes holds at
+every rank-one matrix (\lean{quad\_zero\_rank\_one}).
+
+\begin{corollary}
+\label{cor:kernels}
+Two distinct nodes have distinct left kernels and distinct right kernels. If
+$t\ne t'$, then $(p_t\wedge p_{t'})(q_t\wedge q_{t'})\ne0$; this is the value of the
+polar form of $\det$ at $(u_t,u_{t'})$.
+\end{corollary}
+
+\begin{proof}
+In a chart the left kernel of $u_t$ is spanned by $(x_t,1)$, so the first claim
+is Lemma~\ref{lem:graph}, and the claim for right kernels follows by
+transposing. The polar form of $\det$ at $(pq^\T,p'q'^\T)$ is
+$(p\wedge p')(q\wedge q')$, and a zero factor would give a common left or right
+kernel.
+\end{proof}
+
+This is \lean{left\_ker\_unique} and \lean{right\_ker\_unique} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothCoreBasic.lean} and \lean{polar\_ne} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothSS4a.lean}.
+
+\section{Cone sides}
+\label{sec:cone}
+
+Throughout this section $s$ is a cone side. Its \emph{nodes} are the cone
+coordinates $w_t:=w(\pi(D_t))=(a_t,b_t,c_t,d_t)$ of its polar parts, any four of
+which are independent by Lemma~\ref{lem:four}(1), and which satisfy
+$b_t^2=c_td_t$ by \eqref{eq:pf}. By Lemma~\ref{lem:four}(2) there is a linear map
+$L=(L_1,L_2,L_3,L_4)\colon k^4\to k^4$ with $L(w_t)=\operatorname{diag}(D_t)$. Let
+$e_a:=(1,0,0,0)$ be the vertex of the cone.
+
+\begin{lemma}
+\label{lem:cone-nodes}
+At every node $w=(a,b,c,d)$, with $L_j=L_j(w)$,
+\begin{align}
+\label{eq:cone2}
+cL_3+dL_4&=0\,,\\
+\label{eq:cone-second}
+c^2L_2+b^2L_1+a^2L_4+abc&=0\,,\qquad d^2L_1+b^2L_2+a^2L_3+abd=0\,,
+\end{align}
+and if $c=d=0$ then $L_3=L_4=0$. There is no scalar $\lambda$ with $L_3(w)=\lambda d$
+and $L_4(w)=\lambda c$ for all $w\in k^4$.
+\end{lemma}
+
+\begin{proof}
+The three identities are polynomial identities in the entries of the factors
+$x,y$, given that $x\wedge y\in C$, and are checked by expansion. When $c\ne0$
+they have the following meaning. Put $\xi:=b/c$; then $d=c\xi^2$, and $x\wedge y$ is
+$c\,e\wedge f$ for $e=(1,\xi,0,0)$ and $f=(0,a/c,\xi,1)$, so the factors lie in the
+plane spanned by $e$ and $f$, $D=c(See^\T+ref^\T+(r+1)fe^\T+Tff^\T)$ for scalars
+$S,T,r$, and the diagonal of $D$ is
+$c\,(S,\ \xi^2S+(a/c)\xi+(a/c)^2T,\ \xi^2T,\ T)$, from which the identities can be
+read off. If $c=d=0$, then $b=0$ and $a\ne0$ by Lemma~\ref{lem:four}(1); the
+identities $a\,x_3=x_2(x\wedge y)_{13}+x_1(x\wedge y)_{23}$ and
+$a\,x_4=x_2(x\wedge y)_{14}+x_1(x\wedge y)_{24}$ give $x_3=x_4=0$, so
+$D_{33}=D_{44}=0$. Finally, if $L_3=\lambda d$ and $L_4=\lambda c$, then for every
+dyad $D=xy^\T$ the value $\varphi(D):=D_{34}+\lambda\,\pi(D)_{13}$ satisfies
+$\varphi(D)^2=D_{33}D_{44}+\lambda^2b^2=\lambda^2(cd+b^2)=0$, using $x_3y_4=x_4y_3$; so
+$\varphi$ vanishes on all dyads but takes the value $1$ on $e_3\wedge e_4$, contrary
+to Lemma~\ref{lem:relations}(3).
+\end{proof}
+
+This is \lean{ConeSide.nodes} in \lean{LowerBound/\allowbreak PairedQuadricConeSide.lean},
+whose fields \lean{N1}, \lean{N2}, \lean{N3}, \lean{vertex}, and \lean{nondeg}
+are the five statements; the abstract structure \lean{ConeNodes} of
+\lean{LowerBound/\allowbreak PairedQuadricConeNodes.lean} records them together with the
+independence of any four nodes. The Lean indices of $L$ and of the coordinates
+are $0,\dots,3$.
+
+\subsection*{Ruling charts}
+For $\gamma\in k$ the substitution $(a,b,c,d)\mapsto(a,b+\gamma c,d+\gamma^2c,c)$
+preserves $b^2+cd$ and changes the parameter on the rulings of the cone; it is
+the action on cone coordinates of the congruence by the block diagonal matrix
+with blocks $\left(\begin{smallmatrix}\gamma&1\\1&0\end{smallmatrix}\right)$ and
+its inverse transpose, and the congruent side is again a cone side whose nodes
+and diagonal map are the transformed ones (\lean{ConeNodes.transform},
+\lean{chartZ}, \lean{ConeSide.chart\_nodes} in
+\lean{LowerBound/\allowbreak ConePairCongr.lean}). A node with $c_t\ne0$ is
+$w_t=c_t(a'_t,\xi_t,1,\xi_t^2)$ with $\xi_t:=b_t/c_t$ and $a'_t:=a_t/c_t$. Write
+$\alpha_j:=L_j(e_a)$ and $f_j(\xi):=L_j(0,\xi,1,\xi^2)$, of degree at most two, so
+that $L_j(a',\xi,1,\xi^2)=\alpha_ja'+f_j(\xi)$, and put
+\begin{gather*}
+A:=\alpha_3+\alpha_4X^2\,,\qquad B:=f_3+X^2f_4\,,\qquad
+C:=\alpha_4f_3+\alpha_3f_4=\alpha_4B+Af_4\,,\\
+N_j:=\alpha_jB+Af_j\,,\qquad
+\mathcal P:=A^2N_2+XBA^2+X^2A^2N_1+B^2C\,,
+\end{gather*}
+so that $\deg\mathcal P\le10$. Dividing \eqref{eq:cone2} by $c_t^2$ and the first
+identity of \eqref{eq:cone-second} by $c_t^3$ gives, at every node with
+$c_t\ne0$,
+\begin{equation}
+\label{eq:cone-chart}
+A(\xi_t)\,a'_t+B(\xi_t)=0\,,\qquad
+L_2+\xi_ta'_t+\xi_t^2L_1+a_t'^2L_4=0\,,
+\end{equation}
+with $L_j=\alpha_ja'_t+f_j(\xi_t)$, and if moreover $A(\xi_t)\ne0$, substituting
+$a'_t=B(\xi_t)/A(\xi_t)$ in the second equation and multiplying by $A(\xi_t)^3$
+gives $\mathcal P(\xi_t)=0$; the two terms of degree eleven and twelve combine to
+$B^2C$ because $L_4=C/A$ along the first equation.
+
+\begin{proposition}
+\label{prop:cone-chart}
+After a change of the ruling parameter, $\alpha_4\ne0$, every node has $c_t\ne0$,
+the ten $\xi_t$ are distinct, $A(\xi_t)\ne0$ for every $t$, $A$ and $B$ have no
+common root, and $\mathcal P\ne0$. Consequently
+\[
+w_t=\kappa_t\bigl(B(\xi_t),\ \xi_tA(\xi_t),\ A(\xi_t),\ \xi_t^2A(\xi_t)\bigr)\,,\qquad
+\kappa_t:=c_t/A(\xi_t)\ne0\,,
+\]
+and $\mathcal P=v\prod_t(X-\xi_t)$ for a scalar $v\ne0$.
+\end{proposition}
+
+\begin{proof}
+The substitution with parameter $\gamma$ sends $c_t$ to $d_t+\gamma^2c_t$ and the pair
+$(\alpha_3,\alpha_4)$ to $(\alpha_4,\alpha_3+\gamma^2\alpha_4)$, while vertex nodes,
+those with $c_t=d_t=0$, stay vertex nodes. Choosing $\gamma$ outside finitely many
+values, we may therefore assume that every node with $(c_t,d_t)\ne0$ has
+$c_t\ne0$, and that $\alpha_4\ne0$ unless $\alpha_3=\alpha_4=0$. Two facts will be
+used repeatedly: at most two nodes with $c_t\ne0$ share a value of $\xi$, because
+they lie in the plane spanned by $e_a$ and $(0,\xi,1,\xi^2)$; and at most one node
+is a vertex node, because such nodes are multiples of $e_a$. A vertex node
+forces $\alpha_3=\alpha_4=0$, by the vertex statement of
+Lemma~\ref{lem:cone-nodes}.
+
+If $\alpha_3=\alpha_4=0$, then $A=0$, and $B\ne0$, since otherwise comparing
+coefficients in $f_3+X^2f_4=0$ gives $L_3=\lambda d$ and $L_4=\lambda c$ with
+$\lambda:=f_4$, contrary to Lemma~\ref{lem:cone-nodes}. The first equation of
+\eqref{eq:cone-chart} then puts every non-vertex node on one of the at most four
+roots of $B$, with at most two nodes on each, and with at most one vertex node
+there are at most nine nodes, a contradiction.
+
+So $\alpha_4\ne0$, there is no vertex node, and $A=\alpha_4(X+z)^2$ with
+$z^2=\alpha_3/\alpha_4$. At most two nodes lie on the exceptional ruling $\xi=z$.
+Suppose $B(z)=0$. If $(X+z)^2$ divides $B$, the nodes off the exceptional ruling
+have $a'_t=B(\xi_t)/A(\xi_t)$, a polynomial of degree at most two in $\xi_t$, so they
+lie in a three-dimensional space and number at most three; with the exceptional
+ruling there are at most five nodes. If $z$ is a simple root of $B$, then
+$C(z)=\alpha_4B(z)=0$, and writing $B=(X+z)B_1$ with $B_1(z)\ne0$, a direct
+computation gives $\mathcal P=(X+z)^3K$ with $K:=\alpha_4^2(X+z)(N_2+XB+X^2N_1)+\alpha_4B_1^2(B_1+(X+z)f_4)$,
+so that $\deg K\le7$ and $K(z)=\alpha_4B_1(z)^3\ne0$. The nodes off the exceptional ruling have distinct $\xi_t$, since
+$a'_t$ is determined by $\xi_t$ and nodes with the same $(\xi_t,a'_t)$ are
+proportional, and they are roots of $K$; there are at most $7+2$ nodes. Hence
+$B(z)\ne0$. Then no node lies on the exceptional ruling, because there the first
+equation of \eqref{eq:cone-chart} would give $B(z)=0$; the $\xi_t$ are distinct
+by the argument just given; $A$ and $B$ have no common root; and
+$\mathcal P(z)=B(z)^2C(z)=\alpha_4B(z)^3\ne0$. The formula for $w_t$ follows from
+$a'_t=B(\xi_t)/A(\xi_t)$, and $\mathcal P$, of degree at most ten, vanishes at the ten
+distinct $\xi_t$.
+\end{proof}
+
+This is \lean{ConeNodes.cone\_graph} in
+\lean{LowerBound/\allowbreak PairedQuadricConeGraphMain.lean}, \lean{exists\_chart\_graph} in
+\lean{LowerBound/\allowbreak PairedQuadricConeChart.lean}, and \lean{ConeNodes.curve} and
+\lean{P10\_eq\_node} in \lean{LowerBound/\allowbreak PairedQuadricConeCurve.lean}. A choice of
+ruling parameter for which the conclusions of Proposition~\ref{prop:cone-chart}
+hold is called a \emph{ruling chart}. In it, every linear form $\ell$ on $k^4$ satisfies
+$\ell(w_t)=\kappa_t\,\ell^c(\xi_t)$, where
+$\ell^c:=\ell(B,XA,A,X^2A)$ has degree at most four; the curve
+$\xi\mapsto(B,\xi A,A,\xi^2A)(\xi)$ is the rational quartic of the cone side, and it
+passes through the vertex at $\xi=z$.
+
+\begin{proposition}
+\label{prop:cone-pencil}
+Let $\beta$ be a bilinear form on $k^4$ with $\beta(w_t,w_t)=0$ for every node.
+Then $\beta(e_a,e_a)=0$. In a ruling chart, moreover,
+$\beta(w,w)=l\,(b^2+cd)+m\,\bigl(cL_3(w)+dL_4(w)\bigr)$ for scalars $l,m$ and all $w$.
+\end{proposition}
+
+\begin{proof}
+The first statement is invariant under changes of the ruling parameter, which fix
+$e_a$, so we may work in a ruling chart. Let $V:=(B,XA,A,X^2A)$. The polynomial
+$\beta(V,V)$ has degree at most eight and vanishes at the ten $\xi_t$, so it is
+zero, and at the root $z$ of $A$ it equals $\beta(e_a,e_a)B(z)^2$; hence
+$\beta(e_a,e_a)=0$. Write $\beta(w,w)=a\,g_1(b,c,d)+g_2(b,c,d)$ with $g_1$ linear and
+$g_2$ quadratic, and $\hat g_1(X):=g_1(X,1,X^2)$, $\hat g_2(X):=g_2(X,1,X^2)$. Then
+$\beta(V,V)=A(B\hat g_1+A\hat g_2)=0$. At $z$ this gives $\hat g_1(z)=0$, and the
+derivative at $z$, in which $A'=0$ because the characteristic is two, gives
+$B(z)\hat g_1'(z)=0$; so $\hat g_1$, of degree at most two, is a multiple
+$\mu A$, and then $\hat g_2=\mu B$. Comparing coefficients, $g_1=\mu(\alpha_3c+\alpha_4d)$,
+which is the part of $cL_3+dL_4$ involving $a$; the difference
+$\beta(w,w)-\mu(cL_3+dL_4)$ is then a quadratic form $g$ in $(b,c,d)$ with
+$g(X,1,X^2)=\hat g_2-\mu B=0$, and comparing coefficients again shows that $g$ is
+a multiple of $b^2+cd$.
+\end{proof}
+
+These are \lean{vertex\_of\_nodes} and \lean{pencil\_of\_chart} in
+\lean{LowerBound/\allowbreak ConePairPencil.lean}. So the ten nodes of a cone side lie on
+exactly the pencil of quadrics spanned by the cone and the quadric
+\eqref{eq:cone2}, and every quadric through them passes through the vertex.
+
+\section{A partner of common-factor type}
+\label{sec:cf}
+
+This section collects what is used about a side $s'$ of common-factor type with
+nonzero factors and dyads $D'_t$. After a congruence, which by
+Lemma~\ref{lem:paired} does not affect a Hodge pairing, its common vector is
+$e_1$. For a matrix $M$ let $\bar M$ be the lower right $3\times3$ block, with indices
+$2,3,4$, and for a vector $x$ let $\bar x$ be its last three coordinates. Since
+either $y'_t$ is a multiple of $x'_t$ or $e_1$ lies in their span, $\bar x'_t$ and
+$\bar y'_t$ are proportional, so $\bar D'_t$ is symmetric of rank at most one. Let
+\[
+\Lambda(t):=\bigl((D'_t)_{22},(D'_t)_{33},(D'_t)_{44}\bigr)\,,\qquad
+M(t):=\bigl(\pi(D'_t)_{12},\pi(D'_t)_{13},\pi(D'_t)_{14}\bigr)
+\]
+be the diagonal of $\bar D'_t$ and the first row of the polar part. Then
+$\pi(D'_t)=e_1\wedge(0,M(t))$, and since $\dim U'=3$, the vectors $M(t)$ span $k^3$.
+Writing $\bar y'_t=\lambda\bar x'_t$ (or the reverse) and expanding shows
+\begin{equation}
+\label{eq:cf-rel}
+\Lambda(t)_k\,M(t)_l^2=\Lambda(t)_l\,M(t)_k^2\qquad(k,l\in\{1,2,3\})\,.
+\end{equation}
+These are \lean{cf\_normalize} in \lean{LowerBound/\allowbreak PairedQuadricSmoothCFMain.lean} and
+\lean{conc\_proj}, \lean{conc\_polar}, \lean{finrank\_polarSpan\_firstRow}, and
+\lean{conc\_rel} in \lean{LowerBound/\allowbreak RegularTenFlatConcurrent.lean}.
+
+\begin{lemma}
+\label{lem:conic}
+\begin{enumerate}
+\item If $\mu\in k^3$ satisfies $\sum_k\mu_k^2\Lambda(t)_k=0$ for every $t$, then $\mu=0$.
+\item There are no quadratic form $Q\ne0$ on $k^3$, vectors $g_t\in k^3$, and scalars
+$\rho_t$ with $Q(g_t)=0$ and $\Lambda(t)=\rho_t\,g_t\sq$ for every $t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), since $\bar x'_t$ and $\bar y'_t$ are proportional,
+$\sum_k\mu_k^2\Lambda(t)_k=(\mu\cdot\bar x'_t)(\mu\cdot\bar y'_t)$, and if one factor
+vanishes so does the other. Hence for each $k$ the linear form
+$D\mapsto\sum_l\mu_lD_{k+1,l+1}$ vanishes on every dyad $x'_ty_t'^\T$, so on $\Alt$
+by Lemma~\ref{lem:relations}(3), and its value $\mu_l$ on $e_{k+1}\wedge e_{l+1}$ for
+$l\ne k$ vanishes. For (2), a symmetric matrix of rank at most one is determined
+by its diagonal, so $\bar D'_t=\rho_tg_tg_t^\T$. Writing $Q(g)=\sum_{k,l}Q_{kl}g_kg_l$,
+the linear form $D\mapsto\sum_{k,l}Q_{kl}D_{k+1,l+1}$ takes the value $\rho_tQ(g_t)=0$
+on every dyad, hence vanishes on $\Alt$, which gives $Q_{kl}=Q_{lk}$ for $k\ne l$;
+so $Q(g)=\sum_kQ_{kk}g_k^2$, and with $\mu_k^2=Q_{kk}$ the vanishing at the dyads
+is the hypothesis of (1). Hence $\mu=0$ and $Q=0$.
+\end{proof}
+
+These are \lean{cf\_diag\_square\_zero} and \lean{cf\_conic\_false} in
+\lean{LowerBound/\allowbreak PairedQuadricCFSide.lean}. The next proposition is the common
+step of the two exclusions of a common-factor partner. It concerns ten points
+on a curve of degree four. Precisely, a \emph{node curve} on a four-dimensional
+space $V$ consists of vectors $w_t\in V$, distinct scalars $x_t$, nonzero scalars
+$\kappa_t$, and a linear map $\ell\mapsto\ell^c$ from linear forms on $V$ to
+polynomials of degree at most four with $\ell(w_t)=\kappa_t\ell^c(x_t)$ for all
+$\ell$ and $t$. The nodes of a smooth side in a chart, with $\ell^c:=\ell(\mathcal C)$,
+and the nodes of a cone side in a ruling chart, with $\ell^c$ as in
+Section~\ref{sec:cone}, are node curves. For a linear map $\Lambda$ to $k^3$ write
+$\Lambda^c$ for the vector of polynomials $\Lambda_k^c$, let $\mathcal N:=\prod_t(X-x_t)$, and
+let $\times$ be the cross product, which has no signs in characteristic two.
+
+\begin{proposition}
+\label{prop:dichotomy}
+Let $(w_t,x_t,\kappa_t)$ be a node curve and $\Lambda,M\colon V\to k^3$ linear maps
+such that $\Lambda(w_t)_kM(w_t)_l^2=\Lambda(w_t)_lM(w_t)_k^2$ for all $t,k,l$, and such
+that neither the vectors $\Lambda(w_t)$ nor the vectors $M(w_t)$ lie in a plane.
+Then one of the following holds.
+\begin{enumerate}
+\item There are a quadratic form $Q\ne0$ on $k^3$, vectors $g_t$, and scalars
+$\rho_t$ with $Q(g_t)=0$ and $\Lambda(w_t)=\rho_tg_t\sq$ for every $t$.
+\item There are $a,c\in k^3$ with $c\times a\ne0$ such that, with $\tilde a,\tilde c$
+their coordinatewise square roots,
+\begin{gather}
+\label{eq:O1}
+x_t^2\,c\cdot\Lambda(w_t)+a\cdot\Lambda(w_t)=0\,,\qquad
+(\tilde a+x_t\tilde c)\cdot M(w_t)=0\qquad\text{for every }t\,,\\
+\label{eq:O3}
+(c\cdot\Lambda^c)\,(M_k^c)^2+\Lambda_k^c\,(\tilde c\cdot M^c)^2=\mathcal N\,(c\times a)_k
+\qquad(k=1,2,3)\,.
+\end{gather}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The polynomials $W_{kl}:=\Lambda_k^c(M_l^c)^2+\Lambda_l^c(M_k^c)^2$ have degree at
+most twelve and vanish at the ten $x_t$, because $\kappa_t^3W_{kl}(x_t)$ is the
+hypothesis; so $W_{kl}=\mathcal NV_{kl}$ with $\deg V_{kl}\le2$, where $V$ is symmetric
+with zero diagonal. Let $v:=(V_{23},V_{31},V_{12})$. The identities
+$\sum_k(M_k^c)^2v_k=0$ and $\sum_k\Lambda_k^cv_k=0$ hold after multiplication by
+$\mathcal N$, where they are expansions in which every term occurs twice. Write
+$v_k=\tilde a_k^2+\tilde b_k^2X+\tilde c_k^2X^2$. The first identity reads
+$S_1^2+XS_2^2=0$ with $S_1:=\sum_kM_k^c(\tilde a_k+\tilde c_kX)$ and
+$S_2:=\sum_k\tilde b_kM_k^c$, and comparing even and odd parts gives $S_1=S_2=0$.
+Evaluating $S_2$ at the nodes shows that $\tilde b\cdot M(w_t)=0$ for every $t$, so
+$\tilde b=0$, and $v=a+cX^2$ with $a:=\tilde a\sq$, $c:=\tilde c\sq$.
+
+If $v\ne0$, the second identity at the nodes is the first equation of
+\eqref{eq:O1}, and $S_1$ at the nodes is the second. If $c\times a=0$, then
+$\tilde a$ and $\tilde c$ are proportional, so $S_1=0$ gives
+$(\lambda+\mu X)\sum_kr_kM_k^c=0$ for a nonzero $r$ with $(\tilde a,\tilde c)=(\lambda r,\mu r)$,
+which forces $r\cdot M(w_t)=0$ for all $t$, a contradiction. For \eqref{eq:O3},
+$\sum_lc_lW_{lk}=(c\cdot\Lambda^c)(M_k^c)^2+\Lambda_k^c(\tilde c\cdot M^c)^2$, while
+$\sum_lc_lV_{lk}$, computed from $v=a+cX^2$ and the symmetry of $V$, is
+$(c\times a)_k$.
+
+If $v=0$, then $\Lambda_k^c(M_l^c)^2=\Lambda_l^c(M_k^c)^2$. The greatest common divisor
+$g$ of the $M_k^c$ is nonzero, since the $M(w_t)$ span, and with $\hat M_k:=M_k^c/g$
+and a B\'ezout identity $\sum_ls_l\hat M_l=1$, squaring additively gives
+$\Lambda^c_k=\Lambda^c_k\sum_ls_l^2\hat M_l^2=h\,\hat M_k^2$ with $h:=\sum_ls_l^2\Lambda^c_l$. Here
+$h\ne0$ because the $\Lambda(w_t)$ span, so $\deg\hat M_k\le2$, and the curve
+$x\mapsto\hat M(x)$, of degree at most two, lies on a nonzero conic $Q$: if its three
+coefficient vectors are dependent it lies in a plane $\nu\cdot y=0$ and
+$Q=(\nu\cdot y)^2$ works, and otherwise an explicit conic through it is built from
+their cross products. With $g_t:=\hat M(x_t)$ and $\rho_t:=\kappa_th(x_t)$ this is the
+first alternative.
+\end{proof}
+
+This is \lean{NodeCurve.curve\_cross} in
+\lean{LowerBound/\allowbreak PairedQuadricCurveCross.lean}, with \lean{exists\_mul\_nodePoly},
+\lean{sq\_add\_X\_mul\_sq\_eq\_zero}, and \lean{exists\_conic} in
+\lean{LowerBound/\allowbreak PairedQuadricCFCurve.lean}; for a smooth side in a chart the
+same argument is \lean{SmoothNodes.cf\_dichotomy}.
+
+\section{Smooth sides paired with a common factor or a cone}
+\label{sec:types}
+
+\begin{theorem}
+\label{thm:types}
+Let $s_1$ and $s_2$ be Hodge-paired sides, with $s_1$ smooth and the factors of
+$s_2$ nonzero.
+\begin{enumerate}
+\item The side $s_2$ is not of common-factor type.
+\item The side $s_2$ is not a cone side.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of \textup{(1)}]
+Suppose that $s_2$ is of common-factor type, normalized as in
+Section~\ref{sec:cf}, and write $D_t$, $D'_t$ for the dyads of $s_1$, $s_2$. The
+projected diagonal and the first polar row of a matrix vanish on $\Alt$, so by
+Lemma~\ref{lem:four}(2) there are linear maps $\hat\Lambda,\hat M\colon\Mat\to k^3$
+with $\hat\Lambda(u_t)=\Lambda(t)$ and $\hat M(u_t)=M(t)$ at the nodes $u_t$ of
+$s_1$. Choose a chart for the nodes of $s_1$ and apply
+Proposition~\ref{prop:dichotomy} to its node curve; the hypotheses are
+\eqref{eq:cf-rel}, the spanning of the $M(t)$, and Lemma~\ref{lem:conic}(1). The
+first alternative contradicts Lemma~\ref{lem:conic}(2). In the second, the left
+kernel of $u_t$ is spanned by $(x_t,1)$, so the first equation of \eqref{eq:O1}
+says that $L:=(c\cdot\hat\Lambda,\ a\cdot\hat\Lambda)$ satisfies the first equation of
+\eqref{eq:FG} at every node. By Proposition~\ref{prop:unique}(1), $L=\kappa L_P$, and
+$\kappa\ne0$, since otherwise $c\cdot\Lambda(t)=a\cdot\Lambda(t)=0$ for every $t$ and
+$a=c=0$ by Lemma~\ref{lem:conic}(1). So $L_P(u_t)=\Theta_P(\Lambda(t))$ for a linear
+$\Theta_P\colon k^3\to k^2$, and exchanging the roles of $P$ and $Q$ gives
+$L_Q(u_t)=\Theta_Q(\Lambda(t))$ in the same way.
+
+Write the two components of $\Theta_P$ as $\Lambda\mapsto\sum_k\rho_k^2\Lambda_k$ and
+$\Lambda\mapsto\sum_k\sigma_k^2\Lambda_k$. The matrix $\bar D'_t$ is symmetric of rank at
+most one, so $(\bar D'_t)_{kl}^2=(\bar D'_t)_{kk}(\bar D'_t)_{ll}$, and by
+Lemma~\ref{lem:split} $(D_t)_{12}^2=(D_t)_{11}(D_t)_{22}$. Squaring shows that
+\[
+(D_t)_{12}=\sum_{k,l}\rho_k\sigma_l\,(\bar D'_t)_{kl}=:\theta_P(\bar D'_t)\,,
+\]
+because both sides have the square
+$(\sum_k\rho_k^2(\bar D'_t)_{kk})(\sum_l\sigma_l^2(\bar D'_t)_{ll})$. In the same way
+$(D_t)_{34}=\theta_Q(\bar D'_t)$ for a linear form $\theta_Q$. By
+Lemma~\ref{lem:paired}, $M_{12}=\theta_P(\overline{\Psi(M)})$ and
+$M_{34}=\theta_Q(\overline{\Psi(M)})$ for every $M\in\Alt$. For $k=2,3,4$ let
+$M_k\in\Alt$ be the matrix with $\Psi(M_k)=e_1\wedge e_k$, whose lower block
+vanishes; then $(M_k)_{12}=(M_k)_{34}=0$. By \eqref{eq:paired},
+$\star M_k=c^{-1}Y^{-1}(e_1\wedge e_k)Y^{-\T}=c^{-1}f\wedge g_k$ with $f:=Y^{-1}e_1$ and
+$g_k:=Y^{-1}e_k$, and $(M_k)_{12}=(\star M_k)_{34}$, $(M_k)_{34}=(\star M_k)_{12}$.
+Hence the linear forms $g\mapsto f_3g_4+f_4g_3$ and $g\mapsto f_1g_2+f_2g_1$ vanish at
+$g_2,g_3,g_4$, and also at $g_1=f$. Since $g_1,\dots,g_4$ are the columns of the
+invertible matrix $Y^{-1}$, both forms vanish identically, which forces $f=0$, a
+contradiction. In other words, $\Psi^{-1}$ would map the three-space
+$e_1\wedge k^4$ into the smooth space $S$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(2)}]
+Suppose that $s_2$ is a cone side with nodes $w_t$ and diagonal map $L$. The cone
+coordinates of the polar part vanish on $\Alt$ after applying $\pi$, so by
+Lemma~\ref{lem:four}(2) there is a linear map $\omega\colon\Mat\to k^4$ with
+$\omega(u_t)=w_t$. It is injective: if $\omega(\sum_tc_tu_t)=0$, then
+$\sum_tc_t\pi(D'_t)=0$, so $\sum_tc_tD'_t$ is alternating by
+Lemma~\ref{lem:four}(1) applied to $s_2$, hence $\sum_tc_tD_t=A_1(v)$ is
+alternating by Lemma~\ref{lem:relations}(1), and $\sum_tc_tu_t=0$. So $\omega$ is a
+bijection. The quadratic forms $(b^2+cd)\circ\omega$ and $(cL_3+dL_4)\circ\omega$ vanish
+at the nodes of $s_1$, by \eqref{eq:pf} and \eqref{eq:cone2}, so by
+Proposition~\ref{prop:unique}(2) they are $\rho_1\det$ and $\rho_2\det$. At the matrix
+$u$ with $\omega(u)=(0,1,0,0)$ the first gives $\rho_1\det u=1$, so $\det u\ne0$, and the
+second gives $\rho_2\det u=0$, so $\rho_2=0$. Hence $cL_3(w)+dL_4(w)=0$ for every
+$w\in k^4$, and comparing coefficients gives $L_3=\lambda d$ and $L_4=\lambda c$ for a
+scalar $\lambda$, contrary to Lemma~\ref{lem:cone-nodes}.
+\end{proof}
+
+Part (1) is \lean{smooth\_cf\_pair\_false} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothCFMain.lean}, with
+\lean{SmoothNodes.cf\_dichotomy\_nodes} in \lean{LowerBound/\allowbreak PairedQuadricSmoothCF.lean},
+\lean{sqrt\_combination}, and \lean{smooth\_cf\_final} in
+\lean{LowerBound/\allowbreak PairedQuadricCFSide.lean}. Part (2) is
+\lean{smooth\_cone\_pair\_false} in \lean{LowerBound/\allowbreak PairedQuadricSmoothCone.lean},
+with \lean{cone\_quad\_zero\_degenerate}.
+
+\section{Two smooth sides}
+\label{sec:both-smooth}
+
+When both sides are smooth, the comparison of the two sides is reduced to the
+following data, which are the object of \path{smooth_polar_pair_exclusion.tex}.
+
+\begin{definition}
+\label{def:core}
+\emph{Core data} consist of ten nodes $u_t\in\Mat$ with square coefficient maps
+$L_P,L_Q$ as in Section~\ref{sec:smooth}, invertible $G,H\in\Mat$, a linear map
+$D\colon\Mat\to\Mat$, and scalars $r_t,r'_t$, such that for every $t$
+\begin{gather}
+\label{eq:core-eigen}
+D(u_t)=r'_tu_t+r_t\,Gu_t^\T H\,,\\
+\label{eq:core-rk}
+L_P(u_t)_iL_Q(u_t)_j=(r_t^2+r_t)(u_t)_{ij}^2\,,\qquad
+r_t'^2+r'_t=\det G\det H\,(r_t^2+r_t)\,,
+\end{gather}
+and for every $X\in\Mat$ there is $c\in k^T$ with $\sum_tc_tu_t=0$ and
+$\sum_tc_tr_tu_t=X$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:both}
+Let $s_1$ and $s_2$ be Hodge-paired smooth sides.
+\begin{enumerate}
+\item Core data exist, with nodes the nodes of $s_1$. Here $r_t$ and $r'_t$ are the
+coefficients with which the upper right blocks of the dyads of $s_1$ and of a
+congruent copy of $s_2$ are multiples of $u_t$, and $X\mapsto GX^\T H$ is the action
+of the pairing on mixed blocks, which exchanges the two rulings of the quadric
+$\det=0$.
+\item After a change of coordinates in $P$ and $Q$, the core data have $G=1$ and
+$H$ is scalar, diagonal with distinct diagonal entries, or
+$\sigma\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ with $\sigma\ne0$.
+\item The matrix $H$ of \textup{(2)} is not scalar.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of \textup{(1)}]
+Write $D_t$, $D'_t$ for the dyads and $u_t$, $u'_t$ for the nodes of $s_1$, $s_2$.
+By Lemma~\ref{lem:four}(2), there is a linear map $\omega\colon\Mat\to\Mat$ with
+$\omega(u_t)=u'_t$, and it is a bijection, by the argument in the proof of
+Theorem~\ref{thm:types}(2). The quadratic form $\det\circ\,\omega$ vanishes at the
+nodes, so $\det\omega(u)=\rho\det u$ by Proposition~\ref{prop:unique}(2), with
+$\rho\ne0$ since $\omega$ is onto. A linear map of $\Mat$ multiplying the determinant
+by a nonzero scalar has the form $X\mapsto AXB$ or $X\mapsto AX^\T B$ with invertible
+$A,B$, and a congruence of $s_2$ by a block diagonal or block antidiagonal matrix
+built from $A$ and $B$ undoes it while keeping $s_2$ smooth; so we may assume
+$u'_t=u_t$. Then the square coefficient maps of $s_2$ satisfy the splitting
+equations at the nodes of $s_1$, so by Proposition~\ref{prop:unique}(1) they are
+$\mu L_P$ and $\nu L_Q$ with $\mu,\nu\ne0$; and by the product formulas of
+Lemma~\ref{lem:split} and uniqueness of square roots,
+$(D'_t)_{12}=\mu(D_t)_{12}$ and $(D'_t)_{34}=\nu(D_t)_{34}$. By Lemma~\ref{lem:paired},
+$\Psi(M)_{12}=\mu M_{12}$ and $\Psi(M)_{34}=\nu M_{34}$ for every $M\in\Alt$, and
+evaluating at the six matrices $e_i\wedge e_j$ shows that the two diagonal
+$2\times2$ blocks of $Y$ vanish and that the mixed block of $\Psi(M)$ is
+$G\mu(M)^\T H$ with $G:=cY_{PQ}J$ and $H:=JY_{QP}^\T$, where $Y_{PQ}$, $Y_{QP}$ are the
+off-diagonal blocks of $Y$ and $J=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$;
+moreover $\det G\det H=\mu\nu$.
+
+The upper right block of a dyad of a smooth side is $r_tu_t$ for a scalar $r_t$,
+and its lower left block is $(r_t+1)u_t^\T$; this follows from
+$(x\wedge y)_{12}=(x\wedge y)_{34}=0$. Let $r_t$ and $r'_t$ be these scalars for
+$D_t$ and $D'_t$. If $\sum_tc_tu_t=0$, then $\sum_tc_tD_t$ is alternating and equal
+to $A_1(v)$, and $\sum_tc_tD'_t=\Psi(A_1(v))$; comparing upper right blocks gives
+$\sum_tc_tr'_tu_t=G(\sum_tc_tr_tu_t)^\T H$. Hence the map
+$\sum_tc_tu_t\mapsto\sum_tc_t(r'_tu_t+r_tGu_t^\T H)$ is well defined on $\Mat$, which
+the nodes span, and it is the map $D$ of \eqref{eq:core-eigen}. For
+\eqref{eq:core-rk}, a rank-one dyad satisfies $D_{ii}D_{jj}=D_{ij}D_{ji}$, and with
+$i\in\{1,2\}$, $j\in\{3,4\}$ this is $(r_t^2+r_t)(u_t)^2_{ij}$; for $D'_t$ the
+diagonal entries are $\mu$ and $\nu$ times those of $D_t$, which gives the second
+relation after choosing $(i,j)$ with $(u_t)_{ij}\ne0$. Finally, for $X\in\Mat$, the
+alternating matrix in $S$ with mixed block $X$ is $A_1(v)$ for some $v$, and
+$c_t:=\alpha_t(v)$ gives $\sum_tc_tu_t=\mu(\pi(A_1(v)))=0$ and
+$\sum_tc_tr_tu_t=X$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(2)}]
+For invertible $A,B$, replacing $u_t$ by $Au_tB^\T$, $L_P$ and $L_Q$ as in
+Section~\ref{sec:smooth}, $G$ by $AGB^{-1}$, $H$ by $A^{-\T}HB^\T$, and $D$ by
+$X\mapsto AD(A^{-1}XB^{-\T})B^\T$ preserves the core data. Choose an invertible $R$ with
+$HG^\T R=RN$, where $N$ is a normal form of $HG^\T$ under conjugation over the
+algebraically closed field $k$: scalar, diagonal with distinct entries, or
+$\sigma\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$. With $A:=R^\T$ and
+$B:=R^\T G$ the new $G$ is $1$ and the new $H$ is $N$.
+\end{proof}
+
+The following lemma, used for (3) and throughout
+\path{smooth_polar_pair_exclusion.tex}, expresses the twist through the nodes.
+
+\begin{lemma}
+\label{lem:spread}
+Suppose $G=1$. For $\sigma\in k$ put $z_t:=r'_t+\sigma r_t$. For every $z_0\in k$ and
+$X\in\Mat$ there is $c\in k^T$ with
+\[
+X^\T H+\sigma X=\sum_tc_t\,(z_t+z_0)\,u_t\,.
+\]
+In particular, if $z_t=z_0$ for every $t$, then $X^\T H+\sigma X=0$ for every $X$.
+\end{lemma}
+
+\begin{proof}
+Take $c$ from the last condition of Definition~\ref{def:core}. By
+\eqref{eq:core-eigen}, $r_tu_t^\T H=D(u_t)+r'_tu_t$, so
+$X^\T H=\sum_tc_tr_tu_t^\T H=D(\sum_tc_tu_t)+\sum_tc_tr'_tu_t=\sum_tc_tr'_tu_t$.
+Adding $\sigma X=\sum_tc_t\sigma r_tu_t$ and $z_0\sum_tc_tu_t=0$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(3)}]
+Suppose $G=1$ and $H=\delta\cdot1$, with $\delta\ne0$. Then
+$D(u_t)=r'_tu_t+\delta r_tu_t^\T$. The three linear forms $f_0(X)=X_{00}$,
+$f_1(X)=X_{11}$, and $f_2(X)=X_{01}+X_{10}$ are invariant under transposition, so
+with $z_t:=r'_t+\delta r_t$ they satisfy $f_a(D(u_t))=z_tf_a(u_t)$. Hence
+$f_a(D(u))f_b(u)=f_b(D(u))f_a(u)$ holds at every node, and therefore at every
+rank-one $u$ by Proposition~\ref{prop:unique}(2). Evaluating these relations at
+the rank-one matrices $E_{ij}$, $E_{00}+E_{01}$, $E_{00}+E_{10}$, and $E_{11}+E_{01}$
+shows that $f_a(D(u))=a_0f_a(u)$ for every $u$ and $a$, where $a_0:=D(E_{00})_{00}$.
+Then $(z_t+a_0)f_a(u_t)=0$ for $a=0,1,2$. If $z_t\ne a_0$, the node $u_t$ has zero
+diagonal and $(u_t)_{01}=(u_t)_{10}$, so $\det u_t=(u_t)_{01}^2=0$ forces $u_t=0$,
+which is impossible. So $z_t=a_0$ for every $t$, and Lemma~\ref{lem:spread} with
+$\sigma=\delta$ gives $\delta(X^\T+X)=0$ for every $X$, which fails at $X=E_{01}$.
+\end{proof}
+
+Part (1) is \lean{RegularSide.smooth\_pair\_core} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothPairCore.lean}, with
+\lean{exists\_common\_nodes} and \lean{det\_similitude\_preserver} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothPairNodes.lean} and
+\lean{LowerBound/\allowbreak DetPreserver.lean}, \lean{pure\_proportional} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothPairDiag.lean}, \lean{smooth\_pair\_cross} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothPairHodge.lean}, and \lean{cross\_coeff}; the
+core data are \lean{SmoothPairCore} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothCoreDef.lean}. Part (2) is
+\lean{SmoothPairCore.exists\_normal} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothCoreNormal.lean}, and part (3) and
+Lemma~\ref{lem:spread} are \lean{false\_of\_scalar} and \lean{spread\_W} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothCoreScalar.lean}.
+
+\section{Two cones}
+\label{sec:both-cones}
+
+When both sides are cones, they can be brought to the same nodes, and then their
+last diagonal coefficients agree. The remaining exclusion is in
+\path{cone_polar_pair_exclusion.tex}.
+
+\begin{proposition}
+\label{prop:cone-align}
+Let $s_1$ and $s_2$ be Hodge-paired cone sides. After a change of the ruling
+parameter of $s_1$ and a congruence of $s_2$, both are still cone sides and
+Hodge-paired, $s_1$ is in a ruling chart, and the two sides have the same nodes
+$w_t$.
+\end{proposition}
+
+\begin{proof}
+Choose a ruling chart for $s_1$ by Proposition~\ref{prop:cone-chart}, realized by a
+congruence. As in the proof of Theorem~\ref{thm:types}(2), Lemma~\ref{lem:four}
+gives a linear bijection $\omega$ of $k^4$ with $\omega(w^1_t)=w^2_t$, where $w^1_t$ and
+$w^2_t$ are the nodes. Let $\Pf(w):=b^2+cd$. By Proposition~\ref{prop:cone-pencil},
+$\Pf\circ\,\omega=l\Pf+m\,(cL^1_3+dL^1_4)$ for scalars $l,m$, since the left side vanishes
+at the nodes of $s_1$. Let $v:=\omega^{-1}(e_a)$. Applying the first statement of
+Proposition~\ref{prop:cone-pencil} to $s_2$ and the pull-backs of $\Pf$ and of
+$cL^1_3+dL^1_4$ by $\omega^{-1}$ shows that $\Pf(v)=0$ and $cL^1_3(v)+dL^1_4(v)=0$. Since
+$e_a$ lies in the radical of $\Pf$, also $\Pf(\omega(v+w))=\Pf(\omega(w))$ for every $w$,
+so the polar form of $l\Pf+m(cL^1_3+dL^1_4)$ vanishes on $(v,w)$ for every $w$.
+Suppose $m\ne0$, and let $z$ be the root of $A$. At $w=e_a$ the polar form gives
+$\alpha_3v_c+\alpha_4v_d=0$, so $v_d=z^2v_c$; then $\Pf(v)=0$ gives $v_b=zv_c$, and the
+second vanishing gives $v_c^2B(z)=0$, so $v_c=v_b=v_d=0$; at $w=(0,0,0,1)$ the polar
+form then gives $m\alpha_4v_a=0$, so $v=0$, which is impossible. Hence $m=0$, and
+$l\ne0$ because $\omega$ is onto: $\omega$ is a similitude of the cone.
+
+Every similitude of $\Pf$ is the action on cone coordinates of a congruence by a
+matrix $\left(\begin{smallmatrix}R&E\\0&\nu\operatorname{adj}(R)^\T\end{smallmatrix}\right)$
+with $\nu\ne0$ and $R$ invertible, which preserves $\spn(e_1,e_2)$ and the cone
+space; the similitude fixes the vertex line, the entries of $R$ are the square
+roots of the entries of its $(c,d)$ block divided by $\nu$, and $E$ is then
+determined by its first row. Applying the congruence that realizes $\omega^{-1}$ to
+$s_2$ replaces its nodes by $\omega^{-1}(w^2_t)=w^1_t$.
+\end{proof}
+
+This is the assembly in \lean{RegularSide.cone\_cone\_pair\_false} of
+\lean{LowerBound/\allowbreak ConePairMain.lean}, with \lean{exists\_node\_map}, and
+\lean{ConeNodes.similitude} and \lean{exists\_coneZ\_of\_similitude} in
+\lean{LowerBound/\allowbreak ConePairAlign.lean}; the congruences are \lean{coneZ} and
+\lean{ConeSide.congr\_cone} in \lean{LowerBound/\allowbreak ConePairCongr.lean}.
+
+\begin{proposition}
+\label{prop:conecomp}
+In the situation of Proposition~\ref{prop:cone-align}, the diagonal maps $L^1$ and
+$L^2$ of the two sides satisfy
+\begin{equation}
+\label{eq:conecomp}
+L^2_4(w_t)=L^1_4(w_t)\qquad\text{for every node }w_t\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $A,B,\alpha_j,f_j$ for the chart data of $s_1$ and $A_2,B_2,\alpha'_j,f'_j$ for
+those of $s_2$, which are formed from the same nodes. The first equation of
+\eqref{eq:cone-chart} for both sides gives $A_2(\xi_t)B(\xi_t)+A(\xi_t)B_2(\xi_t)=0$,
+a polynomial of degree at most six vanishing at the ten $\xi_t$, hence zero. At
+the root $z$ of $A$ it gives $A_2(z)=0$, and since $A_2=\alpha'_3+\alpha'_4X^2$ is a
+square up to a constant, $A_2=\mu A$ and then $B_2=\mu B$. Comparing coefficients,
+$L^2_4=\mu L^1_4+\delta c$ and $L^2_3=\mu L^1_3+\delta d$ at the nodes for a scalar
+$\delta$. Subtract $\mu$ times the second equation of \eqref{eq:cone-chart} for $s_1$
+from that for $s_2$ and multiply by $A^2$; using $a'=B/A$ this gives the
+polynomial identity
+\[
+AB\bigl(\beta_2+(1+\mu)X+\beta_1X^2\bigr)+A^2g+\delta B^2=0
+\]
+with constants $\beta_j$ and a polynomial $g$, after checking that it has degree
+at most eight and vanishes at the ten $\xi_t$. Its value at $z$ is
+$\delta B(z)^2$, so $\delta=0$. Dividing by $A$, evaluating at $z$, and then taking
+the derivative at $z$, where $A'=0$, gives $(1+\mu)B(z)=0$, so $\mu=1$.
+\end{proof}
+
+This is \lean{ConeNodes.compare\_last} in \lean{LowerBound/\allowbreak ConePairCompare.lean}.
+
+\section{Proof of the main theorem}
+\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:paired}]
+Let $s_+$ and $s_-$ be the two sides of $T$, Hodge-paired in both orders by
+Proposition~\ref{prop:input}(1), with nonzero factors and, by
+Proposition~\ref{prop:input}(2), independent dyads. Proposition~\ref{prop:no-square},
+applied to $(s_+,s_-)$ and to $(s_-,s_+)$, shows that neither side has only square
+labels. Suppose that one side, say $s_1$, is four-dimensional, and let $s_2$ be
+the other. By Proposition~\ref{prop:normal} and Lemma~\ref{lem:paired} we may
+assume that $s_1$ is smooth or a cone. Since $s_2$ does not have only square
+labels, Proposition~\ref{prop:input}(3) leaves two cases. If $s_2$ is of
+common-factor type, Theorem~\ref{thm:types}(1) excludes a smooth $s_1$, and the
+main theorem of \path{cone_with_common_factor_exclusion.tex} excludes a cone. If
+$s_2$ is four-dimensional, we may also assume that $s_2$ is smooth or a cone. Two
+smooth sides are excluded by Theorem~\ref{thm:both} and the main theorem of
+\path{smooth_polar_pair_exclusion.tex}, a smooth side and a cone side, in either
+order, by Theorem~\ref{thm:types}(2) and the symmetry of Hodge pairing, and two
+cones by the main theorem of \path{cone_polar_pair_exclusion.tex}.
+\end{proof}
+
+In Lean this is \lean{four\_dim\_pair\_false\_of} in
+\lean{LowerBound/\allowbreak PairedQuadricFourDim.lean}, \lean{regularTenFlat\_no\_four\_dim\_side\_of}
+in \lean{LowerBound/\allowbreak PairedQuadricTenFlat.lean}, and
+\lean{regularTenFlat\_no\_four\_dim\_side} in
+\lean{LowerBound/\allowbreak PairedQuadricExclusion.lean}.
+
+\end{document}

@@ -1,0 +1,61 @@
+import OctonionRank.BorderRank.Certificate.Third.Flags12
+
+/-! Generated finite certificate. See `code/generate_border_certificate.py`. -/
+set_option Elab.async false
+
+namespace OctonionRank.BorderApolarity.Certificate
+open BorderPartition Module Submodule
+
+namespace Third
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 7000000
+
+private def cases_p10 : List Branch := [⟨33,p13⟩, ⟨34,p52⟩, ⟨37,p53⟩]
+private theorem cert_p10 : flagCheck 2 p10 cases_p10 230547854576619807682771761931816855932237172842546176644842802884415127086962894003828309688053020243831291468021264708621804893433464261828764457408170581845145451550027366742345007307761223135037618358676716349097637451397858747125898948036516254175481977169274653636485924785946174718211396449256794221840818645059366687280652709145401350943642833197793918461232433958545093057169709858821 = true := by decide +kernel
+
+theorem from_p10 {K : Type*} [Field K] [CharP K 2] {E : PairSpace K} (h : PairConditions 2 E)
+    (hLE : pairPlane K p10 ≤ E) : Fits E := by
+  have hno : ¬ E ≤ pairPlane K p10 := fun he => by
+    have hd := finrank_mono he; rw [h.dim, dim_p10] at hd; omega
+  apply via_flag h.invariant p10 hno cases_p10 230547854576619807682771761931816855932237172842546176644842802884415127086962894003828309688053020243831291468021264708621804893433464261828764457408170581845145451550027366742345007307761223135037618358676716349097637451397858747125898948036516254175481977169274653636485924785946174718211396449256794221840818645059366687280652709145401350943642833197793918461232433958545093057169709858821 cert_p10
+  intro b hb z hx hn hq
+  simp only [cases_p10, List.mem_cons, List.not_mem_nil, or_false] at hb
+  rcases hb with rfl | rfl | rfl
+  · exact from_p13 h (fill (space_le pairIndex (by decide : refines p10 p13 = true)) hLE (by rw [dim_p13, dim_p10]) hq hx hn)
+  · exact from_p52 h (fill (space_le pairIndex (by decide : refines p10 p52 = true)) hLE (by rw [dim_p52, dim_p10]) hq hx hn)
+  · exact from_p53 h (fill (space_le pairIndex (by decide : refines p10 p53 = true)) hLE (by rw [dim_p53, dim_p10]) hq hx hn)
+
+private def cases_p11 : List Branch := [⟨31,p12⟩, ⟨32,p14⟩, ⟨38,p13⟩]
+private theorem cert_p11 : flagCheck 2 p11 cases_p11 9093392953626615264911434788279871403765524327829101593319513541940807349788397449005026156822862264976293904005295661433357051283311383834868382069050711250752104152921884311529926118822321987782946622491050540472655149326763678733306536574701843145764267105731190692614747378635054047975560490495886341051257860491478870028899067083442613567710914400361975144676227052812257373706631388126174217502725 = true := by decide +kernel
+
+theorem from_p11 {K : Type*} [Field K] [CharP K 2] {E : PairSpace K} (h : PairConditions 2 E)
+    (hLE : pairPlane K p11 ≤ E) : Fits E := by
+  have hno : ¬ E ≤ pairPlane K p11 := fun he => by
+    have hd := finrank_mono he; rw [h.dim, dim_p11] at hd; omega
+  apply via_flag h.invariant p11 hno cases_p11 9093392953626615264911434788279871403765524327829101593319513541940807349788397449005026156822862264976293904005295661433357051283311383834868382069050711250752104152921884311529926118822321987782946622491050540472655149326763678733306536574701843145764267105731190692614747378635054047975560490495886341051257860491478870028899067083442613567710914400361975144676227052812257373706631388126174217502725 cert_p11
+  intro b hb z hx hn hq
+  simp only [cases_p11, List.mem_cons, List.not_mem_nil, or_false] at hb
+  rcases hb with rfl | rfl | rfl
+  · exact from_p12 h (fill (space_le pairIndex (by decide : refines p11 p12 = true)) hLE (by rw [dim_p12, dim_p11]) hq hx hn)
+  · exact from_p14 h (fill (space_le pairIndex (by decide : refines p11 p14 = true)) hLE (by rw [dim_p14, dim_p11]) hq hx hn)
+  · exact from_p13 h (fill (space_le pairIndex (by decide : refines p11 p13 = true)) hLE (by rw [dim_p13, dim_p11]) hq hx hn)
+
+private def cases_p81 : List Branch := [⟨31,p82⟩, ⟨35,p53⟩, ⟨36,p83⟩]
+private theorem cert_p81 : flagCheck 2 p81 cases_p81 72219537258349434461369778407852671885198202509958671995585890263119711385619753472265371555903124440155508360988198385293210167595882699690244557066487992129866346800892617822822283459777228462408268276612680761428825503021737558391466954816695360406616236359601957099159312403651292118105455587353355410024105996221789062707864518346198353082372752483016920859911651333 = true := by decide +kernel
+
+theorem from_p81 {K : Type*} [Field K] [CharP K 2] {E : PairSpace K} (h : PairConditions 2 E)
+    (hLE : pairPlane K p81 ≤ E) : Fits E := by
+  have hno : ¬ E ≤ pairPlane K p81 := fun he => by
+    have hd := finrank_mono he; rw [h.dim, dim_p81] at hd; omega
+  apply via_flag h.invariant p81 hno cases_p81 72219537258349434461369778407852671885198202509958671995585890263119711385619753472265371555903124440155508360988198385293210167595882699690244557066487992129866346800892617822822283459777228462408268276612680761428825503021737558391466954816695360406616236359601957099159312403651292118105455587353355410024105996221789062707864518346198353082372752483016920859911651333 cert_p81
+  intro b hb z hx hn hq
+  simp only [cases_p81, List.mem_cons, List.not_mem_nil, or_false] at hb
+  rcases hb with rfl | rfl | rfl
+  · exact from_p82 h (fill (space_le pairIndex (by decide : refines p81 p82 = true)) hLE (by rw [dim_p82, dim_p81]) hq hx hn)
+  · exact from_p53 h (fill (space_le pairIndex (by decide : refines p81 p53 = true)) hLE (by rw [dim_p53, dim_p81]) hq hx hn)
+  · exact from_p83 h (fill (space_le pairIndex (by decide : refines p81 p83 = true)) hLE (by rw [dim_p83, dim_p81]) hq hx hn)
+
+end Third
+
+end OctonionRank.BorderApolarity.Certificate

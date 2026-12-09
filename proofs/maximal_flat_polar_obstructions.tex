@@ -1,0 +1,895 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\Kb}{\overline{\mathbb F}_2}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\diag}{\operatorname{diag}}
+\setlength{\emergencystretch}{3em}
+
+\title{The annihilator of a ten-label flat and the polar images of its sides}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two, and consider a
+decomposition with $18$ terms of split octonion multiplication over $k$ in which
+every six coefficients of each family are linearly independent. This note
+proves three results about such a decomposition. First, every totally singular
+plane of first inputs is active on at least nine labels; this is the step that
+makes the annihilator of ten first coefficients spanning six dimensions a
+regular plane. Second, each of the two off-diagonal sides of such a regular
+ten-label flat has a polar image of dimension three with a common factor, or of
+dimension four with a Pfaffian that does not factor. Third, when both sides are
+of the first kind, the two common factors are orthogonal and the common
+quadratic map of the flat has a nonzero kernel of a prescribed shape.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+A decomposition of length $18$ of split octonion multiplication over an
+algebraically closed field of characteristic two has every six coefficients of
+each family linearly independent, by the exclusions of short circuits in the
+other notes of this directory. Under this independence, any ten coefficients of
+a family span at least six dimensions. When every ten span at least seven, the
+decomposition is excluded in \path{no_ten_flat_mixed_covectors.tex}. In the
+remaining case some ten coefficients of some family span exactly six
+dimensions, and, after a change of modes, ten first coefficients do. Their
+common kernel is then a plane of first inputs, and the analysis of this
+\emph{ten-label flat} is the subject of
+\path{six_label_independence_and_maximal_flats.tex}, of this note, and of the
+notes on paired quadrics and common factors.
+
+The first result of this note shows that the plane cannot be totally singular.
+
+\begin{theorem}
+\label{thm:singular}
+Let $k$ be an algebraically closed field of characteristic two, and consider a
+decomposition of length $18$ of split octonion multiplication over $k$ in which
+every six coefficients of each family are linearly independent. Then every
+totally singular two-dimensional subspace of first inputs is active on at least
+nine labels.
+\end{theorem}
+
+The annihilator of ten first coefficients is active only on the other eight
+labels, so Theorem~\ref{thm:singular}, together with the bound twelve of
+\path{lower_bound_eighteen.tex} for subspaces that contain a non-null vector and
+an orthogonal nonzero null vector, shows that it is a regular plane; this is the theorem on the regular annihilator
+of a ten-label flat in \path{six_label_independence_and_maximal_flats.tex}. That
+note puts the regular plane in a standard frame, splits left multiplication
+along the plane into two off-diagonal blocks, and attaches to each block a
+\emph{side}: ten rank-one $4\times4$ matrices, the dyads, whose combinations
+weighted by the first coefficients give all alternating matrices. It proves that
+the ten dyads of each side are linearly independent. The second result of this
+note classifies the polar images of the sides.
+
+\begin{theorem}
+\label{thm:regular}
+In the situation of Theorem~\ref{thm:singular}, let ten first coefficients span
+six dimensions, and consider either side of the resulting regular flat, with
+polar image $U$. Then exactly one of the following holds.
+\begin{enumerate}
+\item $\dim U=3$, some nonzero vector lies in the factor plane of every
+nonsquare label, and at most one label is square.
+\item $\dim U=4$, no label is square, and the Pfaffian restricted to $U$ is not
+the product of two linear forms on $U$.
+\end{enumerate}
+\end{theorem}
+
+The terms of Theorem~\ref{thm:regular} are defined in
+Section~\ref{sec:sides}. Alternative~(2) for either side is excluded in
+\path{regular_pencil_paired_quadrics.tex},
+\path{smooth_polar_pair_exclusion.tex}, \path{cone_polar_pair_exclusion.tex},
+and \path{cone_with_common_factor_exclusion.tex}, and alternative~(1) for both sides is excluded in
+\path{common_factor_diagonal_obstruction.tex},
+\path{common_factor_quartic_intersection.tex}, and
+\path{six_label_dependence.tex}. The third result of this note,
+Theorem~\ref{thm:incidence} in Section~\ref{sec:incidence}, describes how the
+common factors of the two sides meet, and it is used in the first of these.
+
+The arguments are formalized in Lean. Theorem~\ref{thm:singular} is
+\lean{zorn\_null\_pencil\_support\_ge\_nine} in
+\lean{LowerBound/EightLabelPencils.lean}. Theorem~\ref{thm:regular} is the
+combination of \lean{RegularSide.polar\_classification} in
+\lean{LowerBound/RegularTenFlatPolarClass.lean} and
+\lean{regularTenFlat\_no\_square\_side} in
+\lean{LowerBound/RegularTenFlatNoSquare.lean}, as assembled in
+\lean{zorn\_no\_regular\_ten\_flat\_of\_stages} of
+\lean{LowerBound/RegularTenFlatStages.lean}. Theorem~\ref{thm:incidence} is
+\lean{regularTenFlat\_commonFactor\_incidence} in
+\lean{LowerBound/RegularTenFlatIncidence.lean}. The verification notes with the
+same names in \lean{lean/semantics} explain how the formal statements match the
+statements here.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two and $\Oc=k^8$ is the split octonion algebra over $k$ in Zorn's
+vector-matrix form, with product
+\[
+(a,u,v,b)(c,x,y,d)=(ac+u\cdot y,\ ax+du+v\times y,\ cv+by+u\times x,\ v\cdot x+bd)\,.
+\]
+Its norm is $N(a,u,v,b)=ab+u\cdot v$, its polar form is
+$B(x,y)=N(x+y)+N(x)+N(y)$, which is nondegenerate and alternating, and its
+conjugation is $(a,u,v,b)\mapsto(b,u,v,a)$, written $x\mapsto\cj x$. A vector
+$x$ is \emph{null} if $N(x)=0$, and a subspace is \emph{totally singular} if $N$
+vanishes on it and \emph{regular} if $B$ is nondegenerate on it. Write $L_x$ and
+$R_x$ for left and right multiplication by $x$. For all $x,y,z\in\Oc$,
+\begin{equation}
+\label{eq:identities}
+x(\cj xz)=N(x)z\,,\qquad
+\cj x(yz)+\cj y(xz)=B(x,y)z\,,\qquad
+B(xy,z)=B(y,\cj xz)\,,
+\end{equation}
+and if $x$ is null and nonzero, then $L_x$ has rank four and
+$\ker L_x=\im L_{\cj x}$, by \path{lower_bound_eighteen.tex}. Since
+$\cj{xy}=\cj y\,\cj x$, right multiplication by a nonzero null $y$ is
+conjugate to left multiplication by $\cj y$ and also has rank four. If
+$N(x)\ne0$, then $L_x$ and $R_x$ are invertible.
+
+Fix a decomposition of length $18$,
+\[
+xy=\sum_{t=1}^{18}\alpha_t(x)\,\beta_t(y)\,\gamma_t\qquad(x,y\in\Oc)\,,
+\]
+with \emph{labels} $t$ and first, second, and third coefficients $\alpha_t$,
+$\beta_t$, and $\gamma_t$. A label $t$ is \emph{active} at a first input $x$ if
+$\alpha_t(x)\ne0$, at a second input $y$ if $\beta_t(y)\ne0$, and at a third
+input, which is a linear form $\zeta$ on $\Oc$, if $\zeta(\gamma_t)\ne0$; the set
+of active labels is the \emph{support} of the input, and the support of a
+subspace of inputs is the union of the supports of its members. A third input
+$\zeta$ is written $\zeta=B(z,\cdot)$, and it is \emph{null} if $z$ is null. An
+input is \emph{short} if it is nonzero and active on exactly four labels. Every
+nonzero input of every mode is active on at least four labels, since the
+corresponding multiplication map has rank at least four. For a set $S$ of labels,
+$K(S)$ is the common kernel of the first coefficients on $S$.
+
+The three families play symmetric roles: the cyclic change of the trilinear form
+$(x,y,\zeta)\mapsto\zeta(xy)$ turns the decomposition into one whose first,
+second, and third families are the second, third, and first families of the
+original, up to norm-preserving changes of coordinates, as explained in
+\path{six_label_independence_and_maximal_flats.tex}. In particular,
+Sylvester's inequality of \path{lower_bound_eighteen.tex} holds in every mode: if
+a nonzero null input of one mode is active on a set $I$ of labels, the
+coefficients of the other two families on $I$ span spaces whose dimensions add up
+to at most $4+|I|$, and each of these dimensions is at least four.
+
+Throughout this note, the decomposition satisfies
+\begin{enumerate}
+\item[(H1)] in each of the three families, every six coefficients are linearly
+independent,
+\end{enumerate}
+which is \lean{ZornSixWise} in Lean. Two consequences of (H1) proved in
+\path{six_label_independence_and_maximal_flats.tex} are used repeatedly: by the
+lemma on inputs with few active labels, a nonzero input of any mode that is active
+on fewer than eight labels is null and short; and by the lemma on short inputs
+of different modes, the supports of two short inputs of different modes meet in
+exactly one label.
+
+\section{Totally singular planes}
+\label{sec:singular}
+
+This section proves Theorem~\ref{thm:singular}. The proof compares the common
+kernel of a totally singular plane with the labels outside its support, and it
+rests on the following description of such a plane, which is a direct
+computation in a standard frame.
+
+\begin{lemma}
+\label{lem:pencil}
+Let $x,q\in\Oc$ be independent null vectors with $B(x,q)=0$, and let
+\[
+C:=\{y\in\Oc:xy=qy=0\}\,,\qquad I:=\im L_x+\im L_q\,.
+\]
+Then $\dim C=2$, $\dim I=6$, and the products $ty$ with $t\in\Oc$ and $y\in C$
+span $I$.
+\end{lemma}
+
+\begin{proof}
+Let $e_0=(1,0,0,0)$ and $e_1=(0,\varepsilon_1,0,0)$, where $\varepsilon_1$ is
+the first coordinate vector of $k^3$. These are independent orthogonal null
+vectors, and for $w=(c,x',y',d)$ the product formula gives
+$e_0w=(c,x',0,0)$ and $e_1w=(y'_1,d\varepsilon_1,\varepsilon_1\times x',0)$.
+Hence the common kernel of $L_{e_0}$ and $L_{e_1}$ consists of the vectors
+$(0,0,y',0)$ with $y'_1=0$, a plane, and $\im L_{e_0}+\im L_{e_1}$ is the
+six-dimensional space of vectors $(a,u,v,0)$ with $v_1=0$. For
+$y=(0,0,y',0)$ in the kernel and $t=(a,u,v,b)$, the product is
+$ty=(u\cdot y',v\times y',by',0)$; as $u$, $v$, $b$, and $y'\in\spn(\varepsilon_2,\varepsilon_3)$
+vary, these products span the same six-dimensional space. Two independent
+orthogonal null vectors can be completed to a frame, so by the transport lemma
+of \path{lower_bound_eighteen.tex} there is an autotopy $(f,g,h)$ with
+$f(e_0)=x$ and $f(e_1)=q$. Since $f(w)g(y)=h(wy)$, the map $g$ carries the common
+kernel for $(e_0,e_1)$ onto $C$, and $h$ carries the image sum and the span of
+the products onto $I$ and the span of the products for $(x,q)$.
+\end{proof}
+
+This is \lean{zorn\_null\_pencil\_geometry} in
+\lean{LowerBound/NullPencilGeometry.lean}; the frame is produced by
+\lean{zorn\_quadFrame\_of\_two\_orthogonal\_nulls} and
+\lean{zorn\_autotopy\_maps\_quad\_frame}. The second ingredient excludes a
+particular null second input of activity eight.
+
+\begin{lemma}
+\label{lem:eight-disjoint}
+Under (H1), let $x$ be a short first input and $y$ a nonzero null second input
+active on exactly eight labels. Then the supports of $x$ and $y$ meet.
+\end{lemma}
+
+\begin{proof}
+Suppose the supports $A$ of $x$ and $D$ of $y$ are disjoint. Every term of
+$xy=\sum_t\alpha_t(x)\beta_t(y)\gamma_t$ then vanishes, so $xy=0$, and $x$ is
+null because $y\ne0$. By the polarized identity of \eqref{eq:identities}, for
+every $a\in\Oc$,
+\[
+\cj x(ay)=\cj x(ay)+\cj a(xy)=B(x,a)\,y\,,
+\]
+so $L_{\cj x}$ maps the four-dimensional space $\im R_y$ into the line $ky$, and
+$\im R_y\cap\ker L_{\cj x}$ has dimension at least three. Here
+$\ker L_{\cj x}=\im L_x$. Now $L_x=\sum_{t\in A}\alpha_t(x)\beta_t(\cdot)\gamma_t$
+has rank four and four terms, so the third coefficients on $A$ span exactly
+$\im L_x$. Similarly $R_y=\sum_{t\in D}\beta_t(y)\alpha_t(\cdot)\gamma_t$, so the
+third coefficients on $D$ span a space containing $\im R_y$, and by Sylvester's
+inequality at $y$ and (H1) this space has dimension exactly six. Hence the third
+coefficients on the twelve labels of $A\cup D$ span at most $4+6-3=7$
+dimensions, and some nonzero third input $\zeta$ vanishes on all of them. It is
+active on at most six labels, so by the lemma on inputs with few active labels
+it is short, and its support misses $A$. This contradicts the lemma on short
+inputs of different modes.
+\end{proof}
+
+This is \lean{zorn\_short\_eight\_supports\_intersect\_of\_no\_five\_six} in
+\lean{LowerBound/DisjointShorts.lean}, whose hypothesis that no nonzero null
+third input is active on five or six labels follows from (H1).
+
+\begin{proof}[Proof of Theorem~\ref{thm:singular}]
+Let $W$ be a totally singular plane of first inputs with support $A$. By the
+restriction bound eight for two-dimensional subspaces in
+\path{lower_bound_eighteen.tex} and the restriction inequality, $|A|\ge8$.
+Suppose $|A|=8$, and let $D$ be the set of the ten other labels.
+
+First, $W$ contains a short first input. Pick $i\in A$ and a nonzero $x\in W$
+with $\alpha_i(x)=0$. Its support lies in $A\setminus\{i\}$, so $x$ is active on
+at most seven labels and is short by the lemma on inputs with few active labels.
+
+Second, since $k$ is infinite and each label of $A$ is active somewhere on $W$,
+some $u\in W$ is active on all of $A$. It is null and nonzero, so by Sylvester's
+inequality the second and third coefficients on $A$ span spaces of dimensions
+adding up to at most twelve, each at least six by (H1); both are six. Let
+\[
+Y:=\{y\in\Oc:\beta_t(y)=0\text{ for all }t\in A\}\,,
+\]
+a plane. For $w\in W$ and $y\in Y$, every term of
+$wy=\sum_t\alpha_t(w)\beta_t(y)\gamma_t$ vanishes, because $\alpha_t(w)=0$ for
+$t\notin A$, so $wy=0$. Write $W=\spn(x,q)$; then $B(x,q)=0$ since $W$ is totally
+singular, and in the notation of Lemma~\ref{lem:pencil}, $Y\subseteq C$ and hence
+$Y=C$. Moreover $\im L_w$ lies in the span of the third coefficients on $A$ for
+every $w\in W$, so $I$ is contained in this six-dimensional span, and the two
+coincide. By Lemma~\ref{lem:pencil}, the products $ty$ with $t\in\Oc$ and
+$y\in Y$ span the third coefficients on $A$.
+
+Third, the third coefficients on $D$ span $\Oc$. Let $\zeta$ be a third input
+vanishing on them. For $t\in\Oc$ and $y\in Y$,
+$\zeta(ty)=\sum_s\alpha_s(t)\beta_s(y)\zeta(\gamma_s)=0$, because $\beta_s(y)=0$
+for $s\in A$ and $\zeta(\gamma_s)=0$ for $s\in D$. By the previous paragraph
+$\zeta$ vanishes on the third coefficients on $A$ as well, hence on all third
+coefficients, and then $\zeta(w)=\zeta(1\cdot w)=0$ for every $w$, so $\zeta=0$.
+
+Fourth, every nonzero $y\in Y$ is active on at least nine labels. Since $xy=0$
+and $x\ne0$, the vector $y$ is null, and its support lies in $D$, so it misses
+the support of $x$. It is active on at least four labels. Activity four is
+excluded by the lemma on short inputs of different modes, activities five,
+six, and seven by the lemma on inputs with few active labels, and activity
+eight by Lemma~\ref{lem:eight-disjoint}.
+
+Finally, let $i\in D$, and choose a nonzero $y\in Y$ with $\beta_i(y)=0$. Its
+support lies in $D\setminus\{i\}$ and has at least nine elements, so it equals
+$D\setminus\{i\}$. Sylvester's inequality at $y$ bounds the sum of the dimensions
+spanned by the first and third coefficients on $D\setminus\{i\}$ by $4+9$, and
+the first coefficients span at least six dimensions by (H1), so the third
+coefficients on $D\setminus\{i\}$ span at most seven dimensions. Since all ten
+third coefficients on $D$ span $\Oc$, the coefficient $\gamma_i$ is not in the
+span of the other nine. This holds for every $i\in D$, so the ten third
+coefficients on $D$ are linearly independent in the eight-dimensional space
+$\Oc$, which is impossible. Hence $|A|\ge9$.
+\end{proof}
+
+In Lean, the case $|A|=8$ is excluded by
+\lean{zorn\_no\_short\_in\_eight\_label\_null\_pencil}, and the theorem is
+\lean{zorn\_null\_pencil\_support\_ge\_nine}, both in
+\lean{LowerBound/EightLabelPencils.lean}; they are stated with the exclusion of
+null activities five to seven as hypotheses, which the theorem on the regular
+annihilator discharges by (H1). The third-mode version is
+\lean{zorn\_output\_null\_pencil\_support\_ge\_nine}. The final count, that ten
+vectors whose deletions each lower the rank cannot lie in $\Oc$, is
+\lean{finrank\_labelSpan\_le\_of\_erasures} in
+\lean{LowerBound/EssentialLabels.lean}.
+
+\section{The sides of a regular flat}
+\label{sec:sides}
+
+From now on, ten first coefficients, on a label set $T$, span six dimensions. By
+\path{six_label_independence_and_maximal_flats.tex}, the plane $K(T)$ is regular,
+and after an autotopy it is spanned by the two split idempotents $(1,0,0,0)$ and
+$(0,0,0,1)$. Left multiplication by a vector of the six-dimensional complement
+$X=\{(0,u,v,0)\}$ then has two off-diagonal $4\times4$ blocks, and these give two
+sides in the following sense.
+
+\begin{definition}
+\label{def:side}
+A \emph{side} consists of ten linear forms $\alpha_t$ ($t\in T$) on a
+six-dimensional space $X$, any six of which are linearly independent, nonzero
+vectors $x_t,y_t\in k^4$, and a linear map $A$ from $X$ onto the space $\Alt$ of
+alternating $4\times4$ matrices such that
+\[
+\sum_{t\in T}\alpha_t(v)\,x_ty_t^{\mathsf T}=A(v)\qquad(v\in X)\,.
+\]
+\end{definition}
+
+In characteristic two, a matrix is alternating if it is symmetric with zero
+diagonal. On a side, the \emph{dyad} of $t$ is $d_t:=x_ty_t^{\mathsf T}$, and $J$
+is the span of the ten dyads; it contains $\Alt$. For $p,q\in k^4$ write
+$p\wedge q:=pq^{\mathsf T}+qp^{\mathsf T}$, an alternating matrix, and
+$p\cdot q$ for the coordinate pairing. The \emph{polar part} of a matrix $M$ is
+$M+M^{\mathsf T}$, the polar part of $d_t$ is $\omega_t:=x_t\wedge y_t$, and $U$
+is the span of the ten $\omega_t$, the \emph{polar image} of the side. A label is
+\emph{square} if $\omega_t=0$, which happens exactly when $y_t$ is a multiple of
+$x_t$, and \emph{nonsquare} otherwise; a nonsquare label has the \emph{factor
+plane} $\spn(x_t,y_t)$. If $x\wedge y=c\,(p\wedge q)$ with $x,y$ independent and
+$c\ne0$, then $x$ and $y$ lie in $\spn(p,q)$, as one sees by applying both sides to
+vectors dual to $x$ and $y$. The quadric of a matrix $M$ is the quadratic form
+$X\mapsto X^{\mathsf T}MX$; its kernel is exactly $\Alt$.
+
+The two sides of the flat have the same forms $\alpha_t$, the restrictions of the
+first coefficients to $X$. On the first, $x_t$ and $y_t$ are the second
+coefficient on the block $(a,u)$ and the third coefficient on the block $(b,v)$,
+and $A_+(u,v)=\left(\begin{smallmatrix}0&v^{\mathsf T}\\v&[u]_\times\end{smallmatrix}\right)$;
+on the second, the roles of the blocks are exchanged and
+$A_-(u,v)=\left(\begin{smallmatrix}0&u^{\mathsf T}\\u&[v]_\times\end{smallmatrix}\right)$.
+Thus $A_-(v)=*A_+(v)$, where the \emph{Hodge map} $*$ on alternating matrices
+exchanges the entries at complementary index pairs $\{0,1\}\leftrightarrow\{2,3\}$,
+$\{0,2\}\leftrightarrow\{1,3\}$, and $\{0,3\}\leftrightarrow\{1,2\}$; it is an
+involution of $\Alt$. All factors $x_t,y_t$ are nonzero.
+
+These facts are \lean{RegularPairedData}, \lean{RegularPairedData.plusSide},
+\lean{RegularPairedData.minusSide}, \lean{regularTenFlat\_factors\_ne\_zero}, and
+\lean{zornAltMinus\_eq\_hodge} in the modules \lean{RegularTenFlat*}; a side is
+\lean{RegularSide}. We use the following results of
+\path{six_label_independence_and_maximal_flats.tex}, valid for every side:
+\begin{enumerate}
+\item the \emph{four-label rule}: a subspace of matrices that contains $\Alt$ and
+four of the dyads contains all ten, and a subspace of $\Alt$ that contains four of
+the $\omega_t$ contains all ten;
+\item the \emph{cross pair}: there are no independent $l,m\in k^4$ with
+$(l\cdot x_t)(m\cdot y_t)=0$ for every $t$; equivalently, a linear functional
+that is nonzero on some alternating matrix is nonzero on some dyad;
+\item the \emph{meeting planes}: planes in $k^4$ that meet pairwise all contain a
+common nonzero vector or all lie in a common three-dimensional subspace;
+\item the \emph{coplanar exclusion}: if at most three labels are square, no
+nonzero $l$ satisfies $l\cdot x_t=l\cdot y_t=0$ for every nonsquare $t$;
+\item the \emph{complementary normal form}: if $\dim U\le3$ and two nonsquare
+labels $a,b$ have complementary factor planes, normalized by a congruence
+$M\mapsto ZMZ^{\mathsf T}$ to $x_a=e_0$, $y_a=e_1$, $x_b=e_2$, $y_b=e_3$, then
+$\dim U=3$, and there are $r_{02},r_{03},r_{12},r_{13}$ with
+$\delta:=r_{02}r_{13}+r_{03}r_{12}\ne0$ such that both factors of every nonsquare
+label lie in a plane
+\[
+S_{(l:m)}:=\spn\bigl((l,0,mr_{12},mr_{13}),\,(0,l,mr_{02},mr_{03})\bigr)
+\]
+for some $(l,m)\ne(0,0)$; the functional
+$f(M):=r_{13}M_{20}+r_{03}M_{21}+r_{12}M_{03}+r_{02}M_{13}$ vanishes on $xy^{\mathsf T}$
+whenever $x$ and $y$ lie in one plane $S_{(l:m)}$, and it takes the value $\delta$
+on an alternating matrix;
+\item the \emph{concurrent case}: if, after a congruence, $e_0$ lies in every
+nonsquare factor plane, then the lower right $3\times3$ block of every dyad is
+symmetric, $\omega_t=e_0\wedge\ell_t$ with
+$\ell_t(i)=x_t(0)y_t(i)+x_t(i)y_t(0)$ for $i=1,2,3$, $\dim U$ is the dimension of
+the span of the $\ell_t$, and if at most three labels are square this dimension is
+three;
+\item a side transported by an invertible $Z$, with factors $Zx_t$, $Zy_t$ and map
+$ZA(v)Z^{\mathsf T}$, is again a side;
+\item the \emph{independence of the dyads}: the ten dyads of a side are linearly
+independent.
+\end{enumerate}
+In Lean these are \lean{dyad\_mem\_of\_four} and \lean{polar\_mem\_of\_four},
+\lean{cross\_pair\_false} and \lean{exists\_functional\_dyad\_ne\_zero},
+\lean{planes\_concurrent\_or\_coplanar}, \lean{coplanar\_false\_of\_card},
+\lean{complementary\_canonical\_structure} and \lean{equal\_blocks\_dyad\_zero},
+\lean{conc\_proj}, \lean{conc\_polar}, \lean{finrank\_polarSpan\_firstRow}, and
+\lean{conc\_low\_false\_of\_card}, \lean{RegularSide.congr}, and
+\lean{RegularSide.dyad\_linearIndependent}.
+
+The Pfaffian of an alternating matrix $M$ is
+$\Pf(M):=M_{01}M_{23}+M_{02}M_{13}+M_{03}M_{12}$, a quadratic form on $\Alt$ whose
+polar form pairs complementary coordinates and is therefore nondegenerate. For
+$M=p\wedge q$ the entries are $M_{ij}=p_iq_j+p_jq_i$, and $\Pf(M)=0$ is the Plücker
+relation; so $\Pf$ vanishes on every $\omega_t$. If $\Pf$ vanishes on a subspace
+$V\subseteq\Alt$, then $V$ is totally isotropic for the polar form of $\Pf$, and
+$\dim V\le3$. These are \lean{altPf\_polarPart\_dyad} and
+\lean{finrank\_le\_three\_of\_altPf\_zero} in
+\lean{LowerBound/RegularTenFlatPolarBasic.lean}.
+
+\begin{lemma}
+\label{lem:basics}
+On a side whose dyads are linearly independent, the following hold.
+\begin{enumerate}
+\item If a combination $\sum_tc_td_t$ is alternating and six of the $c_t$ vanish,
+then all vanish; in particular no nonzero combination of at most four dyads is
+alternating.
+\item $\dim J=10$ and $\dim U\le4$.
+\item If $\dim U=4$, no label is square.
+\item If $\dim U=3$, at most one label is square. If $t_0$ is square, every
+$M\in J$ with zero polar part lies in $\Alt+k\,d_{t_0}$, and no two distinct
+labels $u,v\ne t_0$ have proportional polar parts.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), an alternating combination equals $A(v)=\sum_t\alpha_t(v)d_t$ for some
+$v\in X$, so $c_t=\alpha_t(v)$ by independence; six of the $\alpha_t$ vanish at
+$v$, so $v=0$ and $c=0$. For (2), $\dim J=10$ by independence, and the polar part
+maps $J$ onto $U$ with kernel containing the six-dimensional space $\Alt$, since
+an alternating matrix is symmetric. A square dyad $c\,x_tx_t^{\mathsf T}$ with
+$c\ne0$ has nonzero diagonal and is not alternating, so a square label enlarges
+the kernel of the polar part to dimension seven. This gives (3), and for (4) the
+kernel has dimension exactly $10-3=7$: two square labels $t\ne t'$ would give
+either a nonzero alternating combination of $d_t$ and $d_{t'}$, excluded by (1),
+or a kernel of dimension eight, and with one square label $t_0$ the kernel is
+$\Alt\oplus k\,d_{t_0}$. Finally, if $\omega_u=\kappa\,\omega_v$, then $d_u-\kappa
+d_v$ has zero polar part, so $d_u-\kappa d_v-c\,d_{t_0}$ is alternating for some
+$c$, a combination of three dyads with coefficient one on $u$, contrary to (1).
+\end{proof}
+
+These are \lean{coeff\_eq\_zero\_of\_alt}, \lean{coeff\_eq\_zero\_of\_alt\_four},
+\lean{finrank\_dyadSpan\_ten}, \lean{finrank\_polarSpan\_le\_four},
+\lean{polarPart\_ne\_zero\_of\_four}, and \lean{square\_unique\_of\_three} in
+\lean{LowerBound/RegularTenFlatPolarBasic.lean}, and
+\lean{polar\_ker\_mem\_of\_square} and \lean{polar\_proportional\_false} in
+\lean{LowerBound/RegularTenFlatPolarSquare.lean}.
+
+\section{Complementary planes with a three-dimensional polar image}
+\label{sec:complementary}
+
+When the dyads are dependent, the complementary normal form already gives a
+contradiction, since then no label is square and the functional $f$ kills all
+ten dyads. With independent dyads one square label may remain, and the following
+proposition excludes this case by a degree count along the conic of factor
+planes.
+
+\begin{proposition}
+\label{prop:complementary}
+On a side with independent dyads and $\dim U=3$, no two nonsquare labels have
+complementary factor planes.
+\end{proposition}
+
+\begin{proof}
+Suppose labels $a$ and $b$ have complementary factor planes. After a congruence,
+which preserves independence of the dyads, the dimension of $U$, and the square
+labels, $x_a=e_0$, $y_a=e_1$, $x_b=e_2$, and $y_b=e_3$. Take
+$r_{02},r_{03},r_{12},r_{13}$, $\delta\ne0$, the planes $S_{(l:m)}$, and the
+functional $f$ from the complementary normal form. Since $f$ is nonzero on an
+alternating matrix, it is nonzero on some dyad $d_{t_0}$; since it vanishes on
+the dyads of all nonsquare labels, $t_0$ is square, and by
+Lemma~\ref{lem:basics}(4) it is the only square label. Write $\rho:=x_{t_0}$ and
+$y_{t_0}=c\rho$ with $c\ne0$. Then $\rho$ lies in no plane $S_{(l:m)}$, since
+otherwise $f(d_{t_0})=0$.
+
+For $\mu\in k$ put $P_1(\mu)=(1,0,\mu r_{12},\mu r_{13})$ and
+$P_2(\mu)=(0,1,\mu r_{02},\mu r_{03})$, which span $S_{(1:\mu)}$; the remaining
+plane $S_{(0:1)}$ is $\spn(e_2,e_3)$, because $\delta\ne0$. Let $R$ be the
+alternating matrix with entries $r_{02},r_{03},r_{12},r_{13}$ at the positions
+$(0,2),(0,3),(1,2),(1,3)$ and their transposes. A direct expansion gives
+\begin{equation}
+\label{eq:chart}
+P_1(\mu)\wedge P_2(\mu)=\omega_a+\mu R+\mu^2\delta\,\omega_b\,.
+\end{equation}
+Let $u\notin\{b,t_0\}$; there are eight such labels, among them $a$. The label
+$u$ is nonsquare, and its factors lie in some $S_{(l:m)}$. If $l=0$, they lie in
+$\spn(e_2,e_3)$ and $\omega_u$ is a multiple of $\omega_b$, which
+Lemma~\ref{lem:basics}(4) excludes. So both factors lie in $S_{(1:\mu_u)}$ for a
+unique $\mu_u\in k$: write $x_u=p_1P_1+p_2P_2$ and $y_u=q_1P_1+q_2P_2$ with
+$P_i=P_i(\mu_u)$. In characteristic two,
+\begin{equation}
+\label{eq:combination}
+\omega_u=\varepsilon_u\,P_1\wedge P_2\,,\qquad
+\bigl(x_u(i)y_u(i)\bigr)_i=\varepsilon_u\,P_1\odot P_2+p_1q_1P_1^{[2]}+p_2q_2P_2^{[2]}\,,
+\end{equation}
+where $\varepsilon_u:=p_1q_2+p_2q_1$, the product $\odot$ is coordinatewise, and
+$P^{[2]}$ is the coordinatewise square; $\varepsilon_u\ne0$ because $u$ is
+nonsquare. By \eqref{eq:chart} and Lemma~\ref{lem:basics}(4), the map
+$u\mapsto\mu_u$ is injective on these eight labels, so some $u_1$ has
+$\mu_{u_1}\ne0$.
+
+Write $\diag(M)$ for the diagonal of $M$ as a vector of $k^4$, put
+$d_0:=\diag(d_{t_0})=c\rho^{[2]}$ and
+$d_B:=(\mu_{u_1}\varepsilon_{u_1})^{-1}\diag(d_{u_1})$, and note that $d_a$ and
+$d_b$ have zero diagonal. For each of the eight labels $u$, the matrix
+\[
+N_u:=d_u-\varepsilon_ud_a-\varepsilon_u\mu_u^2\delta\,d_b
+-\frac{\varepsilon_u\mu_u}{\varepsilon_{u_1}\mu_{u_1}}\bigl(d_{u_1}-\varepsilon_{u_1}d_a-\varepsilon_{u_1}\mu_{u_1}^2\delta\,d_b\bigr)
+\]
+lies in $J$ and has zero polar part by \eqref{eq:chart} and
+\eqref{eq:combination}. By Lemma~\ref{lem:basics}(4), $N_u-\kappa_ud_{t_0}$ is
+alternating for some $\kappa_u\in k$, and comparing diagonals gives
+\begin{equation}
+\label{eq:diagonal}
+\diag(d_u)=\varepsilon_u\mu_u\,d_B+\kappa_u\,d_0\,.
+\end{equation}
+
+Now consider the two linear forms on $k^4$
+\[
+\Phi_{1,\mu}(w)=w_2+\mu^2(r_{12}^2w_0+r_{02}^2w_1)\,,\qquad
+\Phi_{2,\mu}(w)=w_3+\mu^2(r_{13}^2w_0+r_{03}^2w_1)\,.
+\]
+Since $\Phi_{1,\mu}(\sigma^{[2]})=(\sigma_2+\mu(r_{12}\sigma_0+r_{02}\sigma_1))^2$
+and similarly for $\Phi_{2,\mu}$, both forms vanish at $\sigma^{[2]}$ exactly
+when $\sigma\in S_{(1:\mu)}$. They therefore vanish on $P_1^{[2]}$ and
+$P_2^{[2]}$, while $\Phi_{1,\mu}(P_1\odot P_2)=\mu^2r_{12}r_{02}$ and
+$\Phi_{2,\mu}(P_1\odot P_2)=\mu^2r_{13}r_{03}$. Applying $\Phi_{i,\mu_u}$ to
+\eqref{eq:combination} and \eqref{eq:diagonal} gives
+\[
+\varepsilon_u\mathcal A_i(\mu_u)=\kappa_u\mathcal B_i(\mu_u)\qquad(i=1,2)\,,
+\]
+where $\mathcal A_1(\mu)=\mu^2r_{12}r_{02}+\mu\,\Phi_{1,\mu}(d_B)$ and
+$\mathcal A_2(\mu)=\mu^2r_{13}r_{03}+\mu\,\Phi_{2,\mu}(d_B)$ are polynomials of
+degree at most three, and $\mathcal B_i(\mu)=\Phi_{i,\mu}(d_0)=b_{i0}+b_{i2}\mu^2$
+are even polynomials of degree at most two. Hence the polynomial
+$\mathcal A_1\mathcal B_2-\mathcal A_2\mathcal B_1$, of degree at most five,
+vanishes at the eight distinct values $\mu_u$, since
+$\varepsilon_u(\mathcal A_1\mathcal B_2-\mathcal A_2\mathcal B_1)(\mu_u)=
+\kappa_u(\mathcal B_1\mathcal B_2-\mathcal B_2\mathcal B_1)(\mu_u)=0$, and it is
+zero.
+
+The determinant $\Delta:=b_{10}b_{22}-b_{12}b_{20}$ is nonzero. Indeed, if
+$b_{12}=b_{22}=0$, then $d_0=c\rho^{[2]}$ gives
+$(r_{12}\rho_0+r_{02}\rho_1)^2=(r_{13}\rho_0+r_{03}\rho_1)^2=0$, so $\rho_0=\rho_1=0$
+because $\delta\ne0$, and $\rho\in\spn(e_2,e_3)=S_{(0:1)}$. Otherwise, if
+$\Delta=0$, the even quadratics $\mathcal B_1$ and $\mathcal B_2$ have a common
+root $m$, obtained by taking a square root, and then
+$\Phi_{1,m}(\rho^{[2]})=\Phi_{2,m}(\rho^{[2]})=0$ puts $\rho$ in $S_{(1:m)}$. Both
+contradict the choice of $t_0$. Since $\Delta\ne0$, the polynomial
+$\kappa:=\Delta^{-1}(b_{22}\mathcal A_1-b_{12}\mathcal A_2)$ satisfies
+$\kappa\mathcal B_i=\mathcal A_i$, and comparing degrees with a $\mathcal B_i$ of
+degree two shows that $\kappa=k_0+k_1\mu$ is affine. Because $\mathcal B_1$ and
+$\mathcal B_2$ have no common root, the relations above give
+$\kappa_u=\varepsilon_u(k_0+k_1\mu_u)$ for each of the eight labels.
+
+Choose four of these labels $u_1',\dots,u_4'$. The four vectors
+$(1,\mu,\mu^2)$ at their parameters are dependent, so there are scalars $g_j$,
+not all zero, with $\sum_jg_j=\sum_jg_j\mu_{u_j'}=\sum_jg_j\mu_{u_j'}^2=0$. The
+combination $M:=\sum_j(g_j/\varepsilon_{u_j'})d_{u_j'}$ has polar part
+$\sum_jg_j(\omega_a+\mu_{u_j'}R+\mu_{u_j'}^2\delta\omega_b)=0$ by
+\eqref{eq:chart} and \eqref{eq:combination}, and diagonal
+$\sum_jg_j\mu_{u_j'}d_B+\sum_jg_j(k_0+k_1\mu_{u_j'})d_0=0$ by
+\eqref{eq:diagonal}. So $M$ is a nonzero alternating combination of four dyads,
+contrary to Lemma~\ref{lem:basics}(1).
+\end{proof}
+
+This is \lean{RegularSide.complementary\_three\_false} in
+\lean{LowerBound/RegularTenFlatPolarSquareFinal.lean}, with the chart
+\lean{complementary\_chart} and \lean{chart\_polar\_decomp} in
+\lean{LowerBound/RegularTenFlatPolarSquareMain.lean}, and the identities
+\eqref{eq:combination} and the division by even quadratics,
+\lean{polarPart\_combination}, \lean{diag\_combination}, and
+\lean{even\_quadratic\_quotient}, in
+\lean{LowerBound/RegularTenFlatPolarSquareAlg.lean}.
+
+\section{The polar classification}
+\label{sec:classification}
+
+\begin{theorem}
+\label{thm:classification}
+Let a side have linearly independent dyads. Then exactly one of the following
+holds: every label is square; $\dim U=3$ and some nonzero vector lies in the
+factor plane of every nonsquare label; or $\dim U=4$ and $\Pf|_U$ is not the
+product of two linear forms on $U$.
+\end{theorem}
+
+\begin{proof}
+Suppose some label is nonsquare. Then at most three labels are square, since four
+square labels would make all ten square by the four-label rule applied to the
+zero subspace. By Lemma~\ref{lem:basics}(2), $\dim U\le4$.
+
+Let $\dim U=4$, and suppose $\Pf=l_1l_2$ on $U$ for linear forms $l_1,l_2$. Each
+$\omega_t$ has $\Pf(\omega_t)=0$ and so lies in $\ker l_1$ or in $\ker l_2$. Neither
+kernel contains every $\omega_t$, since $\Pf$ would then vanish on $U$, whose
+dimension exceeds three. By the four-label rule each kernel therefore contains at
+most three of the $\omega_t$, and $3+3<10$, a contradiction.
+
+Let $\dim U\le3$. If two nonsquare labels have complementary factor planes, the
+complementary normal form gives $\dim U=3$, and Proposition~\ref{prop:complementary}
+gives a contradiction. So the factor planes of the nonsquare labels meet
+pairwise, and by the meeting planes they all contain a common nonzero vector $e$
+or all lie in a three-dimensional subspace. The second alternative is excluded
+by the coplanar exclusion, applied to a nonzero $l$ vanishing on that subspace. In
+the first alternative, if $\dim U=3$ the second case of the theorem holds; if
+$\dim U\le2$, a congruence moves $e$ to $e_0$, and the concurrent case shows that
+$\dim U=3$, since at most three labels are square, which is a contradiction.
+\end{proof}
+
+This is \lean{RegularSide.polar\_classification} in
+\lean{LowerBound/RegularTenFlatPolarClass.lean}, with the auxiliary
+\lean{RegularSide.polar\_two\_subspaces\_false} for the count in two subspaces.
+The first alternative is excluded for the sides of a flat by comparing the two
+sides through the Hodge map. The comparison uses the following facts about
+$*$, each a direct computation from the identity
+\begin{equation}
+\label{eq:hodge-det}
+\varphi^{\mathsf T}\,*(p\wedge q)\,\psi=\det(p,q,\varphi,\psi)\qquad(p,q,\varphi,\psi\in k^4)\,,
+\end{equation}
+valid in characteristic two. Say that an alternating matrix $M$ lies in the
+\emph{star} of a nonzero vector $p$ if $M=p\wedge q$ for some $q$; this holds
+exactly when $\varphi^{\mathsf T}M\psi=0$ for all $\varphi,\psi$ with
+$\varphi\cdot p=\psi\cdot p=0$.
+
+\begin{lemma}
+\label{lem:hodge}
+Let $p,q,b\in k^4$ with $b\ne0$, and let $M$ be alternating.
+\begin{enumerate}
+\item $*(b\wedge q)\,b=0$; hence, if $*M$ lies in the star of $b$, then $Mb=0$.
+\item If $p\cdot b=q\cdot b=0$, then $*(p\wedge q)$ lies in the star of $b$.
+\item $(p\wedge q)\,b=(q\cdot b)\,p+(p\cdot b)\,q$; hence, if $p\cdot b\ne0$ and
+$(p\wedge q)b=0$, then $p\wedge q=0$.
+\item If $p,p'$ are independent and $M$ lies in the stars of both, then $M$ is a
+multiple of $p\wedge p'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:hodge-det}, $\varphi^{\mathsf T}*(b\wedge q)b=\det(b,q,\varphi,b)=0$
+for every $\varphi$, and if $*M=b\wedge q$, then $M=**M=*(b\wedge q)$. In~(2), the
+four vectors $p,q,\varphi,\psi$ lie in the three-dimensional space $b^\perp$ when
+$\varphi,\psi\in b^\perp$, so the determinant vanishes. Part~(3) is the definition
+of $p\wedge q$, and $q$ is then a multiple of $p$. For~(4), write
+$M=p\wedge q=p'\wedge q'$ and assume $M\ne0$. Then $p,q$ are independent and so are
+$p',q'$, and by the remark on factor planes in Section~\ref{sec:sides}, $p'$ lies in
+$\spn(p,q)$, say $p'=\lambda p+\mu q$ with $\mu\ne0$ because $p,p'$ are independent.
+Then $p\wedge p'=\mu\,p\wedge q$, so $M$ is a multiple of $p\wedge p'$.
+\end{proof}
+
+These are \lean{hodgeAlt\_wedge\_mulVec}, \lean{mulVec\_eq\_zero\_of\_hodge\_star},
+\lean{hodge\_wedge\_star}, \lean{wedge\_eq\_zero\_of\_mulVec}, \lean{star\_inter},
+and \lean{starVanish\_iff} in \lean{LowerBound/RegularTenFlatWedge.lean} and
+\lean{LowerBound/RegularTenFlatHodge.lean}.
+
+\begin{proposition}
+\label{prop:no-square}
+Let $s_1$ and $s_2$ be sides with the same forms $\alpha_t$, with independent
+dyads, and with $A_2(v)=*A_1(v)$ for all $v$. Then not every label of $s_1$ is
+square.
+\end{proposition}
+
+\begin{proof}
+Suppose every label of $s_1$ is square, with $y_t=c_tx_t$ and $c_t\ne0$, and write
+$d_t$ and $d'_t$ for the dyads of $s_1$ and $s_2$. The diagonals
+$\diag(d_t)=c_tx_t^{[2]}$ span $k^4$: otherwise a nonzero $\nu$ is orthogonal to all
+of them, its coordinatewise square root $\mu$ satisfies $(\mu\cdot x_t)^2=0$ and
+so kills every factor of $s_1$, and $(l,\mu)$ is a cross pair for any $l$
+independent of $\mu$.
+
+If $\sigma\in k^T$ satisfies $\sum_t\sigma_t\diag(d_t)=0$, then
+$\sum_t\sigma_td_t$ is symmetric with zero diagonal, hence alternating, and equal
+to $A_1(v)$ for some $v$; by independence $\sigma_t=\alpha_t(v)$, so
+$\sum_t\sigma_td'_t=A_2(v)=*A_1(v)$ is alternating. Consequently every linear
+function of $\sum_t\sigma_td'_t$ that vanishes on alternating matrices factors
+through the surjective map $\sigma\mapsto\sum_t\sigma_t\diag(d_t)$.
+
+Applied to the polar part, this gives a linear map $\Lambda\colon k^4\to\Alt$ with
+$\omega'_t=\Lambda(\diag(d_t))$ for every $t$. The function $w\mapsto\Pf(\Lambda(w))$
+is a quadratic form on $k^4$; let $S$ be the quadratic form whose coefficients are
+the square roots of those of $\Pf\circ\Lambda$, so that
+$\Pf(\Lambda(c\,\xi^{[2]}))=(c\,S(\xi))^2$. Since $\Pf(\omega'_t)=0$, the form $S$
+vanishes at every $x_t$. Let $\phi$ be the linear functional on matrices with
+$\phi(\xi\xi^{\mathsf T})=S(\xi)$, which uses the coefficients of $S$ at the
+diagonal and upper positions. It vanishes on every $d_t=c_tx_tx_t^{\mathsf T}$,
+hence on $\Alt$, which forces its upper coefficients, and so the mixed coefficients
+of $S$, to vanish; then $\phi(d_t)$ depends only on $\diag(d_t)$, and since these
+diagonals span $k^4$ the square coefficients of $S$ vanish as well. So
+$\Pf\circ\Lambda=0$, and $\Pf$ vanishes on $U_2\subseteq\im\Lambda$. By
+Theorem~\ref{thm:classification}, applied to $s_2$, the third alternative is
+excluded, and some nonzero $e$ lies in the factor plane of every nonsquare label
+of $s_2$ (if every label of $s_2$ is square, any $e$ will do).
+
+After a congruence of $s_2$ by an invertible $Z$ with $Ze=e_0$, let $\pi$ consist
+of the last three rows of $Z$. By the concurrent case, each $\pi d'_t\pi^{\mathsf T}$
+is symmetric of rank at most one. Applying the factorization of the second
+paragraph to the diagonal of $\pi(\sum_t\sigma_td'_t)\pi^{\mathsf T}$, which
+vanishes on alternating matrices, gives a $3\times4$ matrix $\Gamma$ with
+$\diag(\pi d'_t\pi^{\mathsf T})=\Gamma\diag(d_t)$; let $\gamma$ be its coordinatewise
+square root. Then $\diag(\pi d'_t\pi^{\mathsf T})$ is the coordinatewise square of
+$\sqrt{c_t}\,\gamma x_t$, and a symmetric matrix of rank at most one in
+characteristic two is determined by its diagonal in this way, so
+$\pi d'_t\pi^{\mathsf T}=c_t(\gamma x_t)(\gamma x_t)^{\mathsf T}=\gamma d_t\gamma^{\mathsf T}$.
+Summing with weights $\alpha_t(v)$ gives
+\begin{equation}
+\label{eq:projection}
+\pi\,(*M)\,\pi^{\mathsf T}=\gamma M\gamma^{\mathsf T}\qquad(M\in\Alt)\,.
+\end{equation}
+Take $b\ne0$ with $\gamma b=0$. For every $w$, the matrix
+$Z\,{*(b\wedge w)}\,Z^{\mathsf T}$ is alternating with lower right block
+$\gamma(b\wedge w)\gamma^{\mathsf T}=0$ by \eqref{eq:projection}, so it is of the form
+$e_0\wedge y$, and $*(b\wedge w)=e\wedge z_w$ for some $z_w$. By
+Lemma~\ref{lem:hodge}(1) and~(3), $(z_w\cdot b)\,e+(e\cdot b)\,z_w=0$. If
+$e\cdot b\ne0$, then $z_w$ is a multiple of $e$ and $*(b\wedge w)=0$ for every $w$,
+which is false for $w$ independent of $b$. If $e\cdot b=0$, then $z_w\cdot b=0$ for
+all $w$; choose $m$ with $b_m\ne0$ and let $w_1,w_2,w_3$ be the other three
+coordinate vectors. The four vectors $e,z_{w_1},z_{w_2},z_{w_3}$ lie in the
+three-dimensional space $b^\perp$, so $c_0e+\sum_jc_jz_{w_j}=0$ with not all $c$
+zero. Then $*(b\wedge\sum_jc_jw_j)=e\wedge(-c_0e)=0$, so $\sum_jc_jw_j$ is a
+multiple of $b$; comparing the coordinate $m$ shows that the multiple is zero,
+hence all $c_j=0$, and then $c_0=0$. This is a contradiction.
+\end{proof}
+
+This is \lean{RegularSide.square\_pair\_false} in
+\lean{LowerBound/RegularTenFlatNoSquare.lean}, with
+\lean{square\_partner\_common}, \lean{altPf\_comp\_eq\_zero}, and
+\lean{diagSig\_surjective} in \lean{LowerBound/RegularTenFlatNoSquareSetup.lean}
+and the projection identity \eqref{eq:projection},
+\lean{square\_pair\_projection}, in \lean{LowerBound/RegularTenFlatNoSquare.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:regular}]
+Both sides of the flat have independent dyads by the independence of the dyads,
+and $A_-=*A_+$ with $*$ an involution, so Proposition~\ref{prop:no-square} applies
+in both orders and neither side has only square labels.
+Theorem~\ref{thm:classification} leaves the two alternatives of
+Theorem~\ref{thm:regular}, and Lemma~\ref{lem:basics}(3) and~(4) give the
+statements about square labels.
+\end{proof}
+
+\section{Two common factors}
+\label{sec:incidence}
+
+This section treats a flat whose two sides are both of the first kind in
+Theorem~\ref{thm:regular}, with common vectors $a$ on the side of $A_+$ and $b$ on
+the side of $A_-$. Both sides share the forms $\alpha_t$, and the relations among
+these forms give coordinates common to both. Let
+\[
+D:=\Bigl\{g\in k^T:\sum_tg_t\alpha_t=0\Bigr\}\,,
+\]
+the space of relations; since any six forms are independent, the ten span the
+dual of $X$, and $\dim D=4$. Fix a basis of $D$, and let $w_t\in k^4$ collect the
+values of the basis at $t$, so that every relation is $t\mapsto c\cdot w_t$ for a
+unique $c\in k^4$. A nonzero $c$ vanishes on at most three of the $w_t$, because a
+relation vanishing on four labels is supported on six and is zero. Let $r_t$ be
+the coordinatewise square root of $w_t$, and put
+\[
+\mathcal X(v):=\sum_t\alpha_t(v)\,r_tr_t^{\mathsf T}\qquad(v\in X)\,.
+\]
+It is symmetric, and its diagonal entries $\sum_t\alpha_t(v)w_t(i)$ vanish because
+each coordinate of $w_t$ is a relation, so $\mathcal X(v)$ is alternating. These
+are \lean{RegularPairedData.relKer}, \lean{finrank\_relKer}, \lean{w\_four},
+\lean{r}, \lean{X}, and \lean{X\_isAlt} in
+\lean{LowerBound/RegularTenFlatCoords.lean}.
+
+\begin{lemma}
+\label{lem:side-root}
+Let a side with forms $\alpha_t$ have a nonzero vector $a$ in the factor plane of
+every nonsquare label. Then there is a map $\gamma\colon k^4\to k^4$ such that
+\[
+\varphi^{\mathsf T}A(v)\,\psi=\gamma(\varphi)^{\mathsf T}\,\mathcal X(v)\,\gamma(\psi)
+\qquad\text{whenever }\varphi\cdot a=\psi\cdot a=0\,.
+\]
+\end{lemma}
+
+\begin{proof}
+For every $\varphi$, the function $t\mapsto(\varphi\cdot x_t)(\varphi\cdot y_t)$ is a
+relation, since $\sum_t\alpha_t(v)(\varphi\cdot x_t)(\varphi\cdot y_t)=
+\varphi^{\mathsf T}A(v)\varphi=0$ for an alternating $A(v)$. So it equals
+$t\mapsto c(\varphi)\cdot w_t$, and with $\gamma(\varphi)$ the coordinatewise square
+root of $c(\varphi)$, Frobenius additivity gives
+$(\varphi\cdot x_t)(\varphi\cdot y_t)=(\gamma(\varphi)\cdot r_t)^2$. If $\varphi$ and
+$\psi$ vanish at $a$, then
+$(\varphi\cdot x_t)(\psi\cdot y_t)=(\psi\cdot x_t)(\varphi\cdot y_t)$: for a square
+label this is clear, and for a nonsquare label, writing $a=c\,x_t+d\,y_t$ with
+$(c,d)\ne0$, the pairs $(\varphi\cdot x_t,\varphi\cdot y_t)$ and
+$(\psi\cdot x_t,\psi\cdot y_t)$ are both orthogonal to $(c,d)$ and hence
+proportional. Therefore
+$((\varphi\cdot x_t)(\psi\cdot y_t))^2=(\gamma(\varphi)\cdot r_t)^2(\gamma(\psi)\cdot r_t)^2$,
+and since squaring is injective in characteristic two,
+$(\varphi\cdot x_t)(\psi\cdot y_t)=(\gamma(\varphi)\cdot r_t)(\gamma(\psi)\cdot r_t)$.
+Summing with weights $\alpha_t(v)$ gives the identity.
+\end{proof}
+
+This is \lean{RegularPairedData.side\_root} in
+\lean{LowerBound/RegularTenFlatCoords.lean}.
+
+\begin{lemma}
+\label{lem:star-transfer}
+In the situation of Lemma~\ref{lem:side-root}, there is a nonzero $\kappa\in k^4$
+such that, for every $v\in X$, $A(v)$ lies in the star of $a$ if and only if
+$\mathcal X(v)$ lies in the star of $\kappa$.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi_1,\varphi_2,\varphi_3$ be a basis of $a^\perp$ and $g_j:=\gamma(\varphi_j)$.
+The $g_j$ are independent: if $\sum_jc_jg_j=0$, then for every $v$ and $k$,
+$(\sum_jc_j\varphi_j)^{\mathsf T}A(v)\varphi_k=\sum_jc_j\,g_j^{\mathsf T}\mathcal X(v)g_k=0$,
+and since $A$ is onto $\Alt$, a nonzero $\sum_jc_j\varphi_j$ would be paired to zero
+with every $\varphi_k$ by every alternating matrix, which fails for a suitable
+$\varphi_k$ independent of it. Let $\kappa\ne0$ be orthogonal to $g_1,g_2,g_3$,
+which then span $\kappa^\perp$. Now $A(v)$ lies in the star of $a$ if and only if
+$\varphi_j^{\mathsf T}A(v)\varphi_k=0$ for all $j,k$, that is,
+$g_j^{\mathsf T}\mathcal X(v)g_k=0$ for all $j,k$, which by bilinearity says that
+$\mathcal X(v)$ lies in the star of $\kappa$.
+\end{proof}
+
+This is \lean{star\_transfer} in \lean{LowerBound/RegularTenFlatIncidence.lean}.
+
+\begin{theorem}
+\label{thm:incidence}
+Suppose both sides of the flat are of the first kind in Theorem~\ref{thm:regular},
+with nonzero vectors $a$ in every nonsquare factor plane of the side of $A_+$ and
+$b$ in every nonsquare factor plane of the side of $A_-$. Then $a\cdot b=0$, the map
+$\mathcal X$ has a nonzero kernel, and every $v$ with $\mathcal X(v)=0$ satisfies
+$A_+(v)=a\wedge u$ for some $u$ with $u\cdot b=0$.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:star-transfer} gives $\kappa_+$ for the first side and $\kappa_-$
+for the second. Three consequences hold for every $v$. If $\mathcal X(v)$ lies in
+the star of $\kappa_+$, then $A_+(v)=a\wedge u$ for some $u$. If $\mathcal X(v)$
+lies in the star of $\kappa_-$, then $*A_+(v)=A_-(v)$ lies in the star of $b$, and
+$A_+(v)b=0$ by Lemma~\ref{lem:hodge}(1). If $a\cdot b=0$, $u\cdot b=0$, and
+$A_+(v)=a\wedge u$, then $\mathcal X(v)$ lies in both stars, by
+Lemma~\ref{lem:hodge}(2) for the second. In particular, every $v$ in the kernel of
+$\mathcal X$ has $A_+(v)=a\wedge u$ with $(a\wedge u)b=0$.
+
+Suppose $\mathcal X$ is injective. If $a\cdot b\ne0$, then $\mathcal X$ maps the
+six-dimensional $X$ onto $\Alt$, and a nonzero alternating matrix lies in both
+stars: $\kappa_+\wedge\kappa_-$ if these are independent, and $\kappa_+\wedge m$
+for any $m$ independent of $\kappa_+$ otherwise. Writing it as $\mathcal X(v)$ gives
+$A_+(v)=a\wedge u$ with $(a\wedge u)b=0$, so $a\wedge u=0$ by
+Lemma~\ref{lem:hodge}(3), and $v=0$ because $A_+$ is injective, a contradiction.
+If $a\cdot b=0$ and $\kappa_-$ is a multiple of $\kappa_+$, take $j$ with $b_j\ne0$
+and $v$ with $A_+(v)=a\wedge e_j$; then $\mathcal X(v)$ lies in the star of
+$\kappa_+$, which is the star of $\kappa_-$, so $(a\wedge e_j)b=b_j\,a=0$, which is false. If
+$a\cdot b=0$ and $\kappa_\pm$ are independent, let $q_1,q_2,q_3$ be a basis of
+$b^\perp$ and $V_j$ the vector with $A_+(V_j)=a\wedge q_j$. By the third
+consequence and Lemma~\ref{lem:hodge}(4), $\mathcal X(V_j)=c_j\,\kappa_+\wedge\kappa_-$.
+If all $c_j$ vanish, injectivity gives $V_j=0$ and every $q_j$ is a multiple of $a$.
+Otherwise $c_{j_0}\ne0$, and injectivity gives $c_{j_0}V_j=c_jV_{j_0}$, so
+$a\wedge(c_{j_0}q_j-c_jq_{j_0})=0$ and every $q_j$ lies in $\spn(a,q_{j_0})$. Either
+way three independent vectors lie in a plane, a contradiction. So $\mathcal X$ has
+a nonzero kernel.
+
+If $a\cdot b\ne0$, a nonzero kernel vector $v$ would have $A_+(v)=a\wedge u$ with
+$(a\wedge u)b=0$, hence $A_+(v)=0$ and $v=0$. So $a\cdot b=0$, and then
+$(a\wedge u)b=(u\cdot b)\,a=0$ gives $u\cdot b=0$ for every kernel vector.
+\end{proof}
+
+This is \lean{RegularPairedData.commonFactor\_incidence} in
+\lean{LowerBound/RegularTenFlatIncidence.lean}, stated for the flat as
+\lean{regularTenFlat\_commonFactor\_incidence}. Since $A_+$ is injective and the
+matrices $a\wedge u$ with $u\cdot b=0$ form a plane when $a\cdot b=0$, the kernel of
+$\mathcal X$ has dimension one or two. The theorem is restated as the
+proposition on the incidence of the two common factors, Proposition
+\lean{prop:incidence} of \path{common_factor_diagonal_obstruction.tex}, and used
+there in the proof of its main theorem, Theorem \lean{thm:core}.
+
+\end{document}

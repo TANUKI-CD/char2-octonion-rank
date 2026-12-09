@@ -1,0 +1,472 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{The polynomial contradiction for two cuspidal sides}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+This note completes the exclusion of a regular ten-label flat whose two sides
+have common-factor type, in a hypothetical decomposition of length $18$ of split
+octonion multiplication over an algebraically closed field of characteristic
+two. Along the cuspidal quartic that carries the ten labels, each side has a
+normal form, with a quadratic polynomial common to the two sides. Hodge duality
+between the two sides links their mixed blocks, and at every label these links,
+together with an Artin--Schreier equation for the two factors of the plus side,
+make a fixed polynomial of degree at most eight vanish. Its linear coefficient is
+nonzero, while it has ten roots.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $k$ be an algebraically closed field of characteristic two, and consider a
+decomposition of length $18$ of split octonion multiplication over $k$ in which
+every six coefficients of each family are linearly independent. If some ten
+coefficients of some family span only six dimensions, they form a regular
+ten-label flat, and its two sides are families of ten rank-one $4\times4$ matrices
+whose combinations are the two off-diagonal blocks of left multiplication. After
+the exclusions of the other kinds of sides, it remains to exclude a flat whose
+two sides both have common-factor type. The note
+\path{common_factor_diagonal_obstruction.tex} turns such a flat into parameter
+data, and \path{common_factor_quartic_intersection.tex} shows that the square-root
+columns of the flat then lie on a cuspidal quartic and that each side has a normal
+form along it, with a quadratic polynomial $C=1+\kappa X+\mu X^2$ common to both
+sides. This note shows that the two normal forms are incompatible.
+
+\begin{theorem}
+\label{thm:main}
+A canonical regular ten-label flat of a decomposition of length $18$, with every
+six coefficients of each family linearly independent, does not have two sides of
+common-factor type.
+\end{theorem}
+
+The two sides are linked through the first two coordinates of their normal forms,
+which are the same polynomials $C$ and $X^2C$ on both sides.
+Hodge duality first forces the corresponding covectors of the two sides to be
+orthogonal (Lemma~\ref{lem:link}), and in a frame adapted to this, Hodge duality
+exchanges the mixed blocks of the two sides, which gives four relations among
+their coefficients (Lemma~\ref{lem:mixed}). One combination of these relations is
+the square of a polynomial $F$ of degree at most four (Lemma~\ref{lem:F}). At each
+label, the two factors of the plus side are determined by a root $s$ of an
+Artin--Schreier equation, and eliminating $s$ shows that the polynomial
+\eqref{eq:contradiction} of degree at most eight vanishes at the label
+(Proposition~\ref{prop:local}). Its linear coefficient comes from one term only and
+is nonzero, so it cannot have ten roots.
+
+Section~\ref{sec:consequences} records the consequences: with the exclusions of
+the other kinds of sides, no decomposition of length $18$ with every six
+coefficients of each family independent has a regular ten-label flat, and with
+\path{no_ten_flat_mixed_covectors.tex} no such decomposition exists at all.
+
+In Lean, Theorem~\ref{thm:main} is \lean{regularTenFlat\_no\_common\_factor\_pair\_of\_cusp}
+in \lean{LowerBound/RegularTenFlatCuspTerminal.lean}, applied to the results of
+\path{common_factor_quartic_intersection.tex}; its core is
+\lean{cusp\_terminal} in the same file. The verification notes
+\lean{RegularTenFlatCuspTerminal.md} and \lean{SixLabelPolynomialContradiction.md}
+in \lean{lean/semantics} explain how the formal statements match the statements
+here.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic two.
+Vectors and covectors of $k^4$ are both written as elements of $k^4$ and paired by
+$u\cdot z=\sum_iu_iz_i$. Signs play no role, and square roots are unique. For an
+alternating $4\times4$ matrix $M$ and $u,v\in k^4$ we write $M(u,v):=u^{\mathsf T}Mv$, a
+symmetric bilinear form with $M(u,u)=0$, and $u\wedge v:=uv^{\mathsf T}+vu^{\mathsf T}$.
+The Hodge dual $\star M$ is the alternating matrix with $(\star M)_{ij}=M_{kl}$ for
+$\{i,j,k,l\}=\{1,2,3,4\}$; it satisfies
+$(\star(u\wedge v))(\varphi,\psi)=\det(u,v,\varphi,\psi)$.
+
+We use the paired data of the flat as in
+\path{common_factor_diagonal_obstruction.tex}. There are ten labels $t$, linear
+forms $\alpha_t$ on a six-dimensional space $V$, and nonzero vectors
+$x_t,y_t,x'_t,y'_t\in k^4$, such that, for every $v\in V$,
+\[
+\sum_t\alpha_t(v)\,x_ty_t^{\mathsf T}=A_+(v)\,,\qquad
+\sum_t\alpha_t(v)\,x'_ty_t'^{\mathsf T}=A_-(v)=\star A_+(v)\,,
+\]
+where $A_+$ is a linear isomorphism onto the alternating matrices. A
+\emph{relation} is a vector $h\in k^{10}$ with $\sum_th_t\alpha_t=0$. For covectors
+$\varphi,\psi$, the function $t\mapsto(\varphi\cdot x_t)(\psi\cdot y_t)$ sums against
+$\alpha_t(v)$ to $A_+(v)(\varphi,\psi)$, and similarly on the minus side; in
+particular $t\mapsto(\varphi\cdot x_t)(\varphi\cdot y_t)$ is a relation, because
+$A_+(v)$ is alternating. The plus side has a common factor $a\ne0$ and the minus side
+a common factor $b\ne0$.
+
+By the theorems of \path{common_factor_quartic_intersection.tex} on the cuspidal
+quartic and on the sides along it, and by its lemma on the sections of the
+quartic, Lemma \lean{lem:sections} there, there are a scalar $\kappa$, distinct nonzero
+parameters $\tau_t$, and nonzero scalars $\lambda_t$ with the following properties.
+Let $\mathcal E$ be the span of $1+\kappa X$, $X^2$, $X^3$, and $X^4$ in $k[X]$; then
+every relation has the form $t\mapsto\lambda_t^2f(\tau_t)^2$ for some $f\in\mathcal
+E$. There is a scalar $\mu$ such that, with $C:=1+\kappa X+\mu X^2$, the two sides
+have the following normal forms. For the plus side there are a basis
+$\xi_0,\xi_1,\xi_2$ of the covectors orthogonal to $a$, a covector $\chi$ with
+$\chi\cdot a=1$, polynomials $U,L\in\mathcal E$ with $L(0)\ne0$, and a polynomial $h$
+of degree at most one such that, for all $i,j$ and every label $t$,
+\begin{equation}
+\label{eq:plus}
+(\xi_i\cdot x_t)(\xi_j\cdot y_t)=\lambda_t^2g_i(\tau_t)g_j(\tau_t)\,,\qquad
+(\xi_i\cdot x_t)(\chi\cdot y_t)+(\chi\cdot x_t)(\xi_i\cdot y_t)=\lambda_t^2\ell_i(\tau_t)^2\,,
+\end{equation}
+with $(g_0,g_1,g_2)=(C,X^2C,U)$ and $(\ell_0,\ell_1,\ell_2)=(X^2h,X^3h,L)$. For the
+minus side there are, in the same way, a basis $\eta_0,\eta_1,\eta_2$ of the
+covectors orthogonal to $b$, a covector $\chi'$, and polynomials $U',L',h'$ such
+that \eqref{eq:plus} holds with $x'_t,y'_t,\eta,\chi'$ in place of
+$x_t,y_t,\xi,\chi$ and with $(g'_0,g'_1)=(C,X^2C)$ and $(\ell'_0,\ell'_1)=(X^2h',X^3h')$.
+The polynomial $C$, and hence $\mu$, is the same for both sides. In Lean these
+normal forms are the structure \lean{CuspSideForm} of
+\lean{LowerBound/RegularTenFlatCuspSideForm.lean}, and the statement that every
+relation is a square along the quartic is \lean{CuspFrame.rel\_poly} in
+\lean{LowerBound/RegularTenFlatCuspPoly.lean}.
+
+\section{The two sides in a common frame}
+\label{sec:frame}
+
+The first two covectors of the two normal forms are linked by Hodge duality.
+
+\begin{lemma}
+\label{lem:link}
+For $i,j\in\{0,1\}$, $\xi_i\cdot\eta_j=0$.
+\end{lemma}
+
+\begin{proof}
+For every $v\in V$, the normal forms give
+$A_+(v)(\xi_0,\xi_1)=\sum_t\alpha_t(v)\lambda_t^2C(\tau_t)\tau_t^2C(\tau_t)=A_-(v)(\eta_0,\eta_1)$.
+Since $A_+$ is onto the alternating matrices, $M(\xi_0,\xi_1)=(\star M)(\eta_0,\eta_1)$
+for every alternating $M$. For $M=\eta_j\wedge u$ the right side is
+$\det(\eta_j,u,\eta_0,\eta_1)=0$, so
+$(\xi_0\cdot\eta_j)(\xi_1\cdot u)+(\xi_0\cdot u)(\xi_1\cdot\eta_j)=0$ for every $u$.
+Since $\xi_0$ and $\xi_1$ are independent, we may choose $u$ with $\xi_1\cdot u=1$
+and $\xi_0\cdot u=0$, or the reverse, which gives the claim.
+\end{proof}
+
+This is \lean{cusp\_link\_perp} in \lean{LowerBound/RegularTenFlatCuspLink.lean}.
+So the plane $H:=\spn(\eta_0,\eta_1)$ is killed by $\xi_0$ and $\xi_1$, and since
+both spaces have dimension two, $H$ is the common kernel of $\xi_0$ and $\xi_1$. We
+now choose a frame adapted to this. Since $\xi_0,\xi_1,\xi_2$ are independent,
+there are vectors $f_0,f_1$ with $\xi_i\cdot f_j=\delta_{ij}$ for $i\in\{0,1\}$ and
+$\xi_2\cdot f_0=\xi_2\cdot f_1=0$. The vectors
+\[
+v_0:=\eta_0\,,\quad v_1:=\eta_1\,,\quad v_2:=f_0\,,\quad v_3:=f_1
+\]
+form a basis of $k^4$, and its dual basis $\theta_0,\theta_1,\theta_2,\theta_3$ has
+$\theta_2=\xi_0$ and $\theta_3=\xi_1$, since $\xi_0$ and $\xi_1$ vanish on $H$. Let
+$D:=\det(v_0,v_1,v_2,v_3)\ne0$.
+
+\begin{lemma}
+\label{lem:mixed}
+For every alternating matrix $M$ and every arrangement
+$\{p,r,p',r'\}=\{0,1,2,3\}$, $(\star M)(v_p,v_r)=D\,M(\theta_{p'},\theta_{r'})$.
+Consequently, for $(p,r,p',r')$ equal to $(1,3,0,2)$, $(0,3,1,2)$, $(1,2,0,3)$, and
+$(0,2,1,3)$, there are polynomials $q_a,q_b,q_c,q_d\in\mathcal E$, respectively, with
+\[
+(v_p\cdot x'_t)(v_r\cdot y'_t)+D\,(\theta_{p'}\cdot x_t)(\theta_{r'}\cdot y_t)=\lambda_t^2q(\tau_t)^2
+\]
+at every label.
+\end{lemma}
+
+\begin{proof}
+Both sides of the first identity are linear in $M$, so we may take $M=u\wedge u'$.
+Writing $u$ and $u'$ in the basis $v$, with coordinates $\theta_i\cdot u$ and
+$\theta_i\cdot u'$, the determinant $(\star M)(v_p,v_r)=\det(u,u',v_p,v_r)$ is $D$
+times the $2\times2$ minor of these coordinates in the positions $p',r'$, which is
+$M(\theta_{p'},\theta_{r'})$. For the second statement, the function of $t$ on the
+left sums against $\alpha_t(v)$ to
+$A_-(v)(v_p,v_r)+D\,A_+(v)(\theta_{p'},\theta_{r'})=2D\,A_+(v)(\theta_{p'},\theta_{r'})=0$,
+so it is a relation, and every relation has the stated form.
+\end{proof}
+
+This is \lean{CuspBasis.mixed} and \lean{exists\_cuspBasis} in
+\lean{LowerBound/RegularTenFlatCuspMixed.lean}, and \lean{mixed\_rel} in
+\lean{LowerBound/RegularTenFlatCuspTerminal.lean}. Since $\theta_2=\xi_0$ and
+$\theta_3=\xi_1$, the four relations read
+\begin{equation}
+\label{eq:four}
+\begin{aligned}
+(\eta_1\cdot x'_t)(f_1\cdot y'_t)+D(\theta_0\cdot x_t)(\xi_0\cdot y_t)&=\lambda_t^2q_a(\tau_t)^2\,,\\
+(\eta_0\cdot x'_t)(f_1\cdot y'_t)+D(\theta_1\cdot x_t)(\xi_0\cdot y_t)&=\lambda_t^2q_b(\tau_t)^2\,,\\
+(\eta_1\cdot x'_t)(f_0\cdot y'_t)+D(\theta_0\cdot x_t)(\xi_1\cdot y_t)&=\lambda_t^2q_c(\tau_t)^2\,,\\
+(\eta_0\cdot x'_t)(f_0\cdot y'_t)+D(\theta_1\cdot x_t)(\xi_1\cdot y_t)&=\lambda_t^2q_d(\tau_t)^2\,.
+\end{aligned}
+\end{equation}
+The normal forms make the first two coordinates of one factor on each side
+proportional to $(1,\tau_t^2)$.
+
+\begin{lemma}
+\label{lem:rows}
+At every label, $\xi_1\cdot y_t=\tau_t^2\,\xi_0\cdot y_t$ and
+$\eta_1\cdot x'_t=\tau_t^2\,\eta_0\cdot x'_t$.
+\end{lemma}
+
+\begin{proof}
+Consider the plus side at a label, and write $\tau=\tau_t$. If $\xi_i\cdot x_t\ne0$
+for some $i$, then by \eqref{eq:plus},
+$\xi_j\cdot y_t=\lambda_t^2g_i(\tau)g_j(\tau)/(\xi_i\cdot x_t)$ for every $j$, and the
+claim follows from $g_1=X^2g_0$. Otherwise $x_t$ is killed by a basis of the
+covectors orthogonal to $a$, so it is a nonzero multiple of $a$ and $\chi\cdot
+x_t\ne0$; the second identity of \eqref{eq:plus} then gives
+$\xi_i\cdot y_t=\lambda_t^2\ell_i(\tau)^2/(\chi\cdot x_t)$, and the claim follows from
+$\ell_1=X\ell_0$. On the minus side, the right sides of \eqref{eq:plus} are symmetric
+in $i$ and $j$, and the polar identity is symmetric in the two factors, so the same
+argument with the roles of $x'_t$ and $y'_t$ exchanged, using $y'_t\ne0$, gives the
+second claim.
+\end{proof}
+
+This is \lean{cusp\_row} in \lean{LowerBound/RegularTenFlatCuspLabel.lean}.
+
+\begin{lemma}
+\label{lem:F}
+Let $F:=q_a+Xq_b$. Then $\deg F\le4$, and at every label
+\begin{equation}
+\label{eq:F}
+\lambda_t^2F(\tau_t)^2=D\,\bigl(\theta_0\cdot x_t+\tau_t^2\,\theta_1\cdot x_t\bigr)\,(\xi_0\cdot y_t)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\tau=\tau_t$. Adding the first relation of \eqref{eq:four} to $\tau^2$ times
+the second, and using $\eta_1\cdot x'_t=\tau^2\eta_0\cdot x'_t$, gives
+$\lambda_t^2(q_a(\tau)^2+\tau^2q_b(\tau)^2)=D(\theta_0\cdot x_t+\tau^2\theta_1\cdot
+x_t)(\xi_0\cdot y_t)$, and the left side is $\lambda_t^2F(\tau)^2$. In the same way,
+the last two relations of \eqref{eq:four} and $\xi_1\cdot y_t=\tau^2\xi_0\cdot y_t$
+give $\lambda_t^2(q_c(\tau)+\tau q_d(\tau))^2=\tau^2\lambda_t^2F(\tau)^2$, so
+$q_c(\tau)+\tau q_d(\tau)=\tau F(\tau)$. The polynomial $q_c+Xq_d+XF$ has degree at most
+six and vanishes at the ten distinct parameters, so it is zero, and
+$XF=q_c+Xq_d$ has degree at most five.
+\end{proof}
+
+This is the first part of \lean{cusp\_terminal} in
+\lean{LowerBound/RegularTenFlatCuspTerminal.lean}.
+
+\section{The computation at a label}
+\label{sec:local}
+
+To compute the right side of \eqref{eq:F}, we complete the frame of the plus side.
+The covector $\xi_2$ does not vanish on $H$, since otherwise it would vanish on
+$\eta_0,\eta_1,f_0,f_1$; choose $e=c_0\eta_0+c_1\eta_1\in H$ with $\xi_2\cdot e=1$.
+The common factor $a$ is killed by $\xi_0$ and $\xi_1$, so it lies in $H$, and we
+write $a=a_0\eta_0+a_1\eta_1$. Since $\xi_2\cdot a=0$ and $\xi_2\cdot e=1$, the vectors
+$a$ and $e$ are independent, that is, $a_0c_1+a_1c_0\ne0$. Then $a,e,f_0,f_1$ is a
+basis of $k^4$, and its dual basis is $\zeta,\xi_2,\xi_0,\xi_1$ for a covector $\zeta$
+with $\zeta\cdot a=1$ and $\zeta\cdot e=\zeta\cdot f_0=\zeta\cdot f_1=0$. Hence, for every
+covector $\omega$ and vector $u$,
+\begin{equation}
+\label{eq:expand}
+\omega\cdot u=(\zeta\cdot u)(\omega\cdot a)+(\xi_2\cdot u)(\omega\cdot e)
++(\xi_0\cdot u)(\omega\cdot f_0)+(\xi_1\cdot u)(\omega\cdot f_1)\,.
+\end{equation}
+The function $t\mapsto(\zeta\cdot x_t)(\zeta\cdot y_t)$ is a relation, so there is
+$\Delta\in\mathcal E$ with $(\zeta\cdot x_t)(\zeta\cdot y_t)=\lambda_t^2\Delta(\tau_t)^2$.
+Finally, let $A$ and $G$ be the polynomials of degree at most one with
+\[
+A(\tau)^2=D(a_0+\tau^2a_1)\,,\qquad G(\tau)^2=D(c_0+\tau^2c_1)\,,
+\]
+namely $A=\sqrt{Da_0}+\sqrt{Da_1}X$ and $G=\sqrt{Dc_0}+\sqrt{Dc_1}X$. The square of
+the coefficient of $X$ in $AG$ is $D^2(a_0c_1+a_1c_0)\ne0$.
+
+\begin{proposition}
+\label{prop:local}
+Let $t$ be a label, write $\tau=\tau_t$, and evaluate all polynomials at $\tau$.
+\begin{enumerate}
+\item If $C(\tau)\ne0$, there are scalars $s,s'$ with $ss'=\Delta^2$,
+$(s+s')C=\tau^4h^2$, and $F^2=C(G^2U+A^2s)$, and
+\begin{equation}
+\label{eq:split}
+CL^2+\tau^4h^2U=0\,.
+\end{equation}
+In particular $s$ is a root of the Artin--Schreier equation
+\begin{equation}
+\label{eq:artin}
+s^2+s\,\frac{\tau^4h^2}{C}+\Delta^2=0\,.
+\end{equation}
+\item If $C(\tau)=0$, then $F=0$ or $F=\tau^2hA$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $X_i:=\xi_i\cdot x_t$, $Y_i:=\xi_i\cdot y_t$, $Z:=\zeta\cdot x_t$,
+$Z':=\zeta\cdot y_t$, $K:=\chi\cdot x_t$, $K':=\chi\cdot y_t$, and $\lambda:=\lambda_t$.
+By \eqref{eq:expand}, since $\chi\cdot a=1$,
+\[
+K=Z+X_2(\chi\cdot e)+X_0(\chi\cdot f_0)+X_1(\chi\cdot f_1)\,,
+\]
+and similarly for $K'$ with $Y$ and $Z'$. Also by \eqref{eq:expand}, since $\theta_i$
+vanishes at $f_0,f_1$ and takes the values $a_i$ at $a$ and $c_i$ at $e$,
+$\theta_0\cdot x_t+\tau^2\theta_1\cdot x_t=Z(a_0+\tau^2a_1)+X_2(c_0+\tau^2c_1)$, so
+that \eqref{eq:F} becomes
+\begin{equation}
+\label{eq:F-local}
+\lambda^2F^2=(A^2Z+G^2X_2)\,Y_0\,.
+\end{equation}
+The normal form \eqref{eq:plus} gives $X_iY_j=\lambda^2g_ig_j$ and
+$X_iK'+KY_i=\lambda^2\ell_i^2$, and $ZZ'=\lambda^2\Delta^2$.
+
+Suppose $C\ne0$. Then $X_0Y_0=\lambda^2C^2\ne0$, and with $\sigma:=X_0/(\lambda C)$
+the products give $X_i=\sigma\lambda g_i$ and $Y_i=\lambda g_i/\sigma$ for every $i$.
+In particular $X_iY_j=X_jY_i$, so in $X_iK'+KY_i$ all terms other than $X_iZ'+ZY_i$
+cancel in pairs, and with $s:=Z/(\sigma\lambda)$ and $s':=\sigma Z'/\lambda$ we get
+\[
+\lambda^2\ell_i^2=X_iZ'+ZY_i=\lambda^2g_i(s+s')\,.
+\]
+For $i=0$ this is $(s+s')C=\tau^4h^2$, and for $i=2$ it is $L^2=U(s+s')$, so that
+$CL^2=U\tau^4h^2$, which is \eqref{eq:split}. Moreover $ss'=ZZ'/\lambda^2=\Delta^2$,
+and \eqref{eq:F-local} gives
+$\lambda^2F^2=A^2Z\lambda C/\sigma+G^2\sigma\lambda U\lambda C/\sigma=\lambda^2C(A^2s+G^2U)$.
+Finally $s^2+s(s+s')+ss'=0$, which is \eqref{eq:artin}.
+
+Suppose $C=0$. Then $X_iY_0=\lambda^2g_iC=0$ for every $i$. If $Y_0=0$, then $F=0$
+by \eqref{eq:F-local}. Otherwise $X_0=X_1=X_2=0$, so $K=Z$, and the polar identity
+for $i=0$ reads $ZY_0=\lambda^2\tau^4h^2$; then \eqref{eq:F-local} gives
+$\lambda^2F^2=A^2ZY_0=\lambda^2A^2\tau^4h^2$, so $F=\tau^2hA$.
+\end{proof}
+
+This is \lean{cusp\_local\_nonzero} and \lean{cusp\_local\_zero} in
+\lean{LowerBound/RegularTenFlatCuspLocal.lean}. Eliminating $s$ gives a polynomial
+that vanishes at every label.
+
+\begin{proposition}
+\label{prop:polynomial}
+The polynomial
+\begin{equation}
+\label{eq:contradiction}
+p:=F^2+CG^2U+X^2hAF+ACGL+CA^2\Delta
+\end{equation}
+vanishes at every parameter $\tau_t$.
+\end{proposition}
+
+\begin{proof}
+At a label with $C(\tau)=0$, the value of $p$ is $F(F+\tau^2hA)$, which vanishes by
+Proposition~\ref{prop:local}(2). At a label with $C(\tau)\ne0$, put
+$z:=F^2+CG^2U$, which equals $CA^2s$ by Proposition~\ref{prop:local}(1).
+Multiplying $s^2+s(s+s')+\Delta^2=0$ by $C^2A^4$ and using $(s+s')C=\tau^4h^2$ gives
+\[
+z^2+\tau^4h^2A^2z+C^2A^4\Delta^2=0\,.
+\]
+In the middle term,
+$\tau^4h^2A^2z=\tau^4h^2A^2F^2+A^2G^2C\cdot\tau^4h^2U=(\tau^2hAF)^2+(ACGL)^2$ by
+\eqref{eq:split}. The left side is therefore
+$(F^2+CG^2U)^2+(\tau^2hAF)^2+(ACGL)^2+(CA^2\Delta)^2=p(\tau)^2$, since squaring is
+additive, and so $p(\tau)=0$.
+\end{proof}
+
+This is \lean{six\_label\_scalar\_identity} in
+\lean{LowerBound/SixLabelPolynomialContradiction.lean}.
+
+\begin{theorem}
+\label{thm:terminal}
+Two sides with the normal forms of Section~\ref{sec:setting}, with the same $C$,
+cannot exist.
+\end{theorem}
+
+\begin{proof}
+The polynomial $p$ of \eqref{eq:contradiction} has degree at most eight: $F$ has
+degree at most four by Lemma~\ref{lem:F}, $C$ at most two, $A$, $G$, and $h$ at most
+one, and $U$, $L$, and $\Delta$ at most four. We compute its coefficient of $X$. For
+$f\in\mathcal E$, the coefficient of $X$ in $Cf$ is $f_1+\kappa f_0=0$, where $f_0$ and
+$f_1$ are the first two coefficients of $f$. A square has no coefficient of $X$, and
+the coefficient of $X$ in $f^2g$ is $f(0)^2$ times that of $g$. Hence $F^2$,
+$G^2\cdot CU$, $A^2\cdot C\Delta$, and $X^2hAF$ contribute nothing, and the
+coefficient of $X$ in $p$ is that of $AG\cdot CL$, which is the coefficient of $X$
+in $AG$ times $C(0)L(0)=L(0)$. Both factors are nonzero, so $p\ne0$. But $p$
+vanishes at the ten distinct parameters $\tau_t$ by
+Proposition~\ref{prop:polynomial}, which is a contradiction.
+\end{proof}
+
+This is \lean{six\_label\_polynomial\_contradiction} in
+\lean{LowerBound/SixLabelPolynomialContradiction.lean}, and the whole argument of
+Sections~\ref{sec:frame} and~\ref{sec:local} is \lean{cusp\_terminal} in
+\lean{LowerBound/RegularTenFlatCuspTerminal.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose that both sides of the flat have common-factor type. By the theorem on
+the sides along the quartic in \path{common_factor_quartic_intersection.tex}, the
+two sides have the normal forms of Section~\ref{sec:setting}, with the same $C$,
+and Theorem~\ref{thm:terminal} excludes them. In Lean this is
+\lean{regularTenFlat\_no\_common\_factor\_pair\_of\_cusp}, applied to
+\lean{regularTenFlat\_cusp\_side\_forms} and
+\lean{regularTenFlat\_cuspidal\_normal\_form}.
+\end{proof}
+
+\section{Consequences}
+\label{sec:consequences}
+
+Theorem~\ref{thm:main} is the last of three exclusions for the sides of a regular
+ten-label flat. By the polar classification of a side in
+\path{maximal_flat_polar_obstructions.tex}, each side has zero polar span, or a
+four-dimensional polar span with an irreducible Pfaffian, or common-factor type.
+A zero polar span is excluded in \path{maximal_flat_polar_obstructions.tex}, and a
+four-dimensional one in \path{regular_pencil_paired_quadrics.tex},
+\path{smooth_polar_pair_exclusion.tex}, \path{cone_polar_pair_exclusion.tex}, and
+\path{cone_with_common_factor_exclusion.tex}, which leaves the case of
+Theorem~\ref{thm:main}.
+
+\begin{corollary}
+\label{cor:flat}
+A decomposition of length $18$ of split octonion multiplication over $k$, with
+every six coefficients of each family linearly independent, has no regular
+ten-label flat.
+\end{corollary}
+
+In Lean this is \lean{zorn\_no\_regular\_ten\_flat} in
+\lean{Results/ExactRank.lean}, which assembles the three exclusions through
+\lean{zorn\_no\_regular\_ten\_flat\_of\_remaining} in
+\lean{LowerBound/RegularTenFlatExclusion.lean}.
+
+\begin{corollary}
+\label{cor:sixwise}
+There is no decomposition of length $18$ of split octonion multiplication over $k$
+in which every six coefficients of each family are linearly independent.
+\end{corollary}
+
+\begin{proof}
+Under six-wise independence, any ten coefficients of a family span at least six
+dimensions. If every ten coefficients of each family span at least seven, the
+decomposition is excluded by \path{no_ten_flat_mixed_covectors.tex}. Otherwise some
+ten coefficients of some family span exactly six dimensions; by the cyclic symmetry
+of the three families we may take it to be the first. By the theorem on maximal
+flats in \path{six_label_independence_and_maximal_flats.tex} and the exclusion of
+a singular annihilator in \path{maximal_flat_polar_obstructions.tex}, these ten
+labels form a regular ten-label flat, which Corollary~\ref{cor:flat} excludes.
+\end{proof}
+
+In Lean, Corollary~\ref{cor:sixwise} is the statement \lean{ZornSixWiseExcluded}
+of \lean{Statements/ExclusionStatements.lean}, and its proof is the case analysis
+inside \lean{zorn\_no\_eighteen} in \lean{Results/UnconditionalExactRank.lean}, which
+uses \lean{zorn\_noTenFlat\_impossible\_of\_no\_short} for the first case and
+\lean{zorn\_ten\_flat\_annihilator\_regular} with \lean{zorn\_no\_regular\_ten\_flat}
+for the second. Together with the exclusion of short circuits in the other notes of
+this directory, it shows that split octonion multiplication over $k$ has no
+decomposition of length $18$.
+
+\end{document}

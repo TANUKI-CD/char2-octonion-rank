@@ -1,0 +1,3 @@
+# Homogeneous residues modulo a linear form
+
+`homogeneous_linear_multiple_mem_range_iff_dvd`: a degree-`(n+1)` form is a multiple of a linear form `ell` by a degree-`n` form iff `ell` divides it. `ternary_linear_residue_degree_dimension` computes the dimension of degree-`(n+1)` forms modulo multiples of a nonzero linear form: `n+2`, the dimension of forms of that degree on a line. `cleared_group_poles_force_local_divisibility` holds in any commutative ring with distinct primes `ell_j`. If `∑_j (∏_{i≠j} ell_i) f_j = 0`, then `ell_j ∣ f_j` for every `j`. This is the algebraic content of "a cleared pole relation has zero residues".

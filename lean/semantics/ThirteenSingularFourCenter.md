@@ -1,0 +1,11 @@
+# The common line of the factor planes
+
+[ThirteenSingularFourCenter.lean](../OctonionRank/LowerBound/ThirteenSingularFourCenter.lean) completes a weak normal form of nine-term exterior algorithms over an algebraically closed field of characteristic two. It is the normal form of Lemma `lem:center` in [totally_singular_four_space_exclusion.tex](../../proofs/totally_singular_four_space_exclusion.pdf). Only the following properties are proved, and they suffice for the rank-one classification.
+
+`planes_common_line_or_hyperplane` is the classical statement that pairwise meeting two-planes in a four-dimensional space share a line or lie in a common three-space. `exists_center` applies it to the factor planes. A common three-space would give a nonzero vector killing all factors, so there is `a ≠ 0` with `a = σ • a l + τ • b l` for every label. This is the written statement `U = a ∧ V`.
+
+`first_ne_smul_center` and `second_ne_smul_center` say that no factor is proportional to `a`. On the hyperplane `ker a` every summand quadric is a square. If some first factor were proportional to `a`, the restrictions of three quadrics would be independent squares inside a two-dimensional image, by Frobenius independence (`squares_relation_eq_zero`). Otherwise the restricted first factors span at most two dimensions, and a pair of vectors in `ker a` annihilates every dyad. This is the written invertibility of the map `G`.
+
+`same_plane_swapped` says that a second summand whose factors vanish on the common kernel of summand `i₀` has factors `a i = β b i₀` and `b i = γ a i₀`. Polarization is injective on the quadric span, so the two quadrics are proportional, and Frobenius independence and dyad independence leave only the exchanged order. `dyad_ne_smul` is the dyad independence used here. Together these give at most two labels per plane, the written fact that a split direction carries at most two lifts.
+
+`exists_quadric_relation` states that for distinct `i₀, i₁` and arbitrary `t₀, t₁` some relation `∑ h l a l b l = 0` has `h i₀ = t₀` and `h i₁ = t₁`. The polar forms of the other seven labels span three dimensions. Otherwise seven first factors would vanish at one vector, contrary to `first_vanishing_card_le` (`seven_vanishing_impossible`). Polar injectivity converts the polar relation into a quadric relation.

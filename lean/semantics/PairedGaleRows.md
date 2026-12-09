@@ -1,0 +1,5 @@
+# Gale rows on paired labels
+
+`gale_row_rank_add_column_rank_after_cut` projects the relation space to the erased coordinates of an arbitrary linear map with a finite coordinate domain. The rank of that projection equals the rank of its coordinate evaluation forms. This gives the equation between the surviving column rank, number of erased labels, full column rank, and erased Gale row rank.
+
+At full rank seven, a deletion of two columns that leaves rank six therefore has Gale row rank one. A deletion of four columns that leaves rank at least five has Gale row rank at least two. `gale_paired_rows_nonzero_and_lines_distinct` uses these facts for a partition into five pairs. A zero row together with two other pairs would give at most two Gale dimensions on five erased labels, contrary to the required rank on the remaining five columns. Two equal pair lines would give too little rank on a four-label deletion. The final theorem identifies any two-label cut leaving column rank six as one of the original pairs, because each nonzero row spans its pair line and those lines are distinct.

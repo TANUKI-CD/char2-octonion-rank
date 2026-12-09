@@ -1,0 +1,939 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{R}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{Totally singular three-spaces are active on twelve labels}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two. This note
+shows that in a decomposition of length $18$ of split octonion multiplication
+over $k$, every totally singular three-dimensional subspace of inputs, in each
+of the three modes, is active on at least twelve labels. Restricting to such a
+subspace leaves rank at least eleven, so the content is the exclusion of
+exactly eleven active labels. In that case the decomposition restricted to the
+three-space is minimal, and its second and third coefficients define a
+rational matrix of rank one on the projective plane of the three-space, whose
+poles lie on the lines where groups of first coefficients vanish. A count of
+homogeneous polynomials bounds the degrees and the base points of this matrix,
+and a count of the intersection points of the pole lines shows that there are
+too many of them.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The proof that split octonion multiplication has rank $19$ over an
+algebraically closed field of characteristic two excludes a decomposition of
+length $18$ by showing that its first coefficients satisfy no short linear
+relation. The exclusions of circuits of four, five, and six coefficients, in
+\path{twelve_singular_and_four_circuits.tex},
+\path{five_circuit_compression.tex}, and the three notes
+\path{singular_six_circuit_supports.tex}, \path{reducible_six_circuit.tex}, and
+\path{smooth_six_circuit_two_short_roots.tex}, restrict the decomposition to the
+subspaces cut out by a few first coefficients and count the labels that remain
+active there. For totally singular subspaces they use two bounds: the bound on
+totally singular four-spaces, proved in
+\path{totally_singular_four_space_exclusion.tex}, and the following bound on
+totally singular three-spaces.
+
+\begin{theorem}[The bound on totally singular three-spaces]
+\label{thm:main}
+Let $k$ be an algebraically closed field of characteristic two. In a
+decomposition of length $18$ of split octonion multiplication over $k$, every
+totally singular three-dimensional subspace of first, second, or third inputs
+is active on at least twelve labels.
+\end{theorem}
+
+The following consequences are used as well.
+
+\begin{corollary}
+\label{cor:twelve}
+In a decomposition of length $18$ over $k$:
+\begin{enumerate}
+\item every three-dimensional subspace of first inputs is active on at least
+twelve labels;
+\item any seven coefficients of one family span at least six dimensions;
+\item no nonzero null first input is active on exactly seven labels.
+\end{enumerate}
+\end{corollary}
+
+Theorem~\ref{thm:main} for first inputs is
+\lean{zorn\_singular\_three\_uses\_twelve} in
+\lean{LowerBound/SingularThreeTwelveBound.lean}, where it is the proposition
+\lean{ZornSingularThreeUsesTwelve}; the other modes follow by the mode lemma
+of \path{totally_singular_four_space_exclusion.tex}.
+Corollary~\ref{cor:twelve} is \lean{zorn\_three\_space\_uses\_twelve},
+\lean{zorn\_seven\_labels\_span\_six} with its versions
+\lean{\_second} and \lean{\_output}, and
+\lean{zorn\_null\_seven\_active\_impossible} in
+\lean{LowerBound/SingularThreeTwelveCorollaries.lean}.
+
+Restricting the first input to a totally singular three-space leaves rank at
+least eleven, so Theorem~\ref{thm:main} only has to exclude exactly eleven
+active labels. The proof moves the three-space to the standard space
+$W_0=\spn(e_0,e_1,e_2)$. The restriction is then minimal, and its second and
+third coefficients factor left multiplication by $x\in W_0$ as
+$L_x=\Sigma D(x)\Lambda$, with $D(x)$ the diagonal matrix of the first
+coefficients. Section~\ref{sec:pole} studies such factorizations in general.
+Their Gale duals combine into a matrix of rational functions on the projective
+plane $\mathbb P(W_0)$ that has rank one and simple poles along the lines on
+which groups of proportional first coefficients vanish. Counting homogeneous
+polynomials of each degree bounds the degrees of the two vectors that make up
+this matrix and the orders of their common zeros, and at a point where many
+pole lines meet these orders must be large (Theorem~\ref{thm:pole}).
+Section~\ref{sec:eleven} uses the structure of the octonion product near
+$W_0$, and the bound on totally singular four-spaces, to show that there are at
+least nine pole lines and that the degrees are at least four.
+Section~\ref{sec:arrangements} shows that nine, ten, or eleven lines in the
+plane have too many intersections for these degrees, and
+Section~\ref{sec:proofs} completes the proofs.
+
+The bound of Theorem~\ref{thm:pole} is stated for third coefficients of rank
+seven or eight, because \path{singular_six_circuit_supports.tex} applies it to
+twelve labels as well.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two, and the notation is that of
+\path{totally_singular_four_space_exclusion.tex}: $\Oc=k^8$ is the split
+octonion algebra in Zorn's form with coordinates
+$(a,u_0,u_1,u_2,v_0,v_1,v_2,b)$ and standard basis $e_0,\dots,e_7$, $N$ is the
+norm, $B$ its polar form, $x\mapsto\cj x$ conjugation, and $L_x$ left
+multiplication. A decomposition $xy=\sum_t\alpha_t(x)\beta_t(y)\gamma_t$ has
+labels $t$; a label is active at a first input $x$ if $\alpha_t(x)\ne0$, at a
+second input $y$ if $\beta_t(y)\ne0$, and at a third input, a linear form
+$\zeta$ on $\Oc$, if $\zeta(\gamma_t)\ne0$. The third input $\zeta=B(w,\cdot)$ is
+null if $w$ is. For a set $S$ of labels, $K(S)$ is the common kernel of the
+first coefficients on $S$, and the rank of a family is the dimension of its
+span. Write $e_j^*$ for the coordinate forms, so that $\zeta=\sum_j\zeta_je_j^*$.
+
+From \path{lower_bound_eighteen.tex} we use the restriction inequality, the
+slice Sylvester inequality
+$\rank\{\beta_t\}_{t\in I}+\rank\{\gamma_t\}_{t\in I}\le\rank L_x+|I|$ for the
+set $I$ of labels active at $x$, the fact that $L_x$ has rank four when $x$ is
+null and nonzero, the plane bound, by which a subspace of dimension two is
+active on at least eight labels, and the non-null bound, by which a subspace of
+dimension $d\ge3$ containing a vector of nonzero norm is active on at least
+$d+9$ labels. From \path{totally_singular_four_space_exclusion.tex} we use the
+mode lemma, which moves the second or third coefficients into the first
+position label by label, composed with conjugation, and puts the first
+coefficients, composed with conjugation or not, in the second position; the
+minimality principle,
+by which the third coefficients of a minimal decomposition of a bilinear map lie
+in every subspace containing its values; the restriction bound, by which
+restricting the first input to a totally singular three-space leaves rank at
+least eleven, so that such a space is active on at least eleven labels; the bound on
+totally singular four-spaces, by which every totally singular four-space of
+inputs of any mode is active on at least fourteen labels; and the exclusion of
+nonzero null inputs, of any mode, active on exactly five labels. By the
+transport lemma of \path{lower_bound_eighteen.tex} and the mode lemma, a
+totally singular three-space of first inputs may be moved to any other one
+without changing the set of labels active on it.
+
+The minimality principle has a second form, for radicals of the second input.
+
+\begin{lemma}
+\label{lem:radical}
+Let $U$ be a subspace of first inputs on which exactly $\rk(T_U)$ labels are
+active. If $y_0$ is a second input with $Uy_0=0$, then $\beta_t(y_0)=0$ for every
+label $t$ active on $U$. If $\zeta$ is a third input with $\zeta(Uy)=0$ for every
+$y$, then $\zeta(\gamma_t)=0$ for every label $t$ active on $U$.
+\end{lemma}
+
+\begin{proof}
+The active labels give a minimal decomposition of $T_U$. If $\beta_i(y_0)\ne0$
+for an active label $i$, evaluate this decomposition at
+$y-(\beta_i(y)/\beta_i(y_0))y_0$ instead of $y$; since $Uy_0=0$, it still
+decomposes $T_U$, and the term of $i$ vanishes, which contradicts minimality.
+The second statement is the minimality principle for the subspace $\ker\zeta$.
+\end{proof}
+
+This is \lean{restrict\_rank\_succ\_le\_of\_second\_radical} and
+\lean{restrict\_rank\_succ\_le\_of\_output\_radical} in
+\lean{LowerBound/SingularThreeTwelveMinimality.lean}.
+
+The standard totally singular three-space is $W_0=\spn(e_0,e_1,e_2)$, which we
+identify with $k^3$ by $x=X_0e_0+X_1e_1+X_2e_2$. For a second input
+$y=(c,x',y',d)$ the product formula gives
+\begin{equation}
+\label{eq:product}
+xy=(X_0c+X_1y'_0+X_2y'_1)\,e_0+(X_0x'_0+X_1d)\,e_1+(X_0x'_1+X_2d)\,e_2
++x'_2\,(X_0e_3+X_2e_4+X_1e_5)+(X_1x'_1+X_2x'_0)\,e_6\,.
+\end{equation}
+Thus the restriction to $W_0$ is the sum of a nondegenerate pairing of $W_0$
+with the \emph{scalar block} $(c,y'_0,y'_1)$, the exterior product of $W_0$
+with the \emph{exterior block} $(d,x'_0,x'_1)$, and the map
+$(x,x'_2)\mapsto x'_2x$ on the \emph{vector block}, with values in disjoint sets
+of coordinates. In particular $W_0e_6=0$, every product $xy$ with $x\in W_0$ has
+zero coordinate $7$, and \eqref{eq:product} shows that the second inputs $y$
+with $W_0y=0$ are the multiples of $e_6$ and the third inputs $\zeta$ with
+$\zeta(W_0\Oc)=0$ are the multiples of $e_7^*$. We also use the following four
+totally singular four-spaces:
+\[
+\begin{aligned}
+P&=\spn(e_0,e_4,e_5,e_6)\,,&\qquad P'&=\spn(e_3^*,e_4^*,e_5^*,e_7^*)\,,\\
+U_1&=\spn(e_0,e_1,e_2,e_6)\,,&\qquad U_2&=\spn(e_0,e_1,e_2,e_3)\,.
+\end{aligned}
+\]
+Here $P'$ consists of third inputs, and it is totally singular because
+$e_3^*,e_4^*,e_5^*,e_7^*$ are $B(w,\cdot)$ for $w=e_6,e_1,e_2,e_0$. The last
+coordinate of $xy$ is $v\cdot x'+bd$ for $x=(a,u,v,b)$, so $P$ is the space of
+second inputs $y$ with $(xy)_7=0$ for every $x$, and $U_2$ is the space of first
+inputs $x$ with $(xy)_7=0$ for every $y$. Similarly
+$xe_6=x_3e_0+x_5e_1+x_4e_2+x_7e_6$, so $U_1$ is the space of $x$ with $xe_6=0$,
+and $P'$ is the space of third inputs $\zeta$ with $\zeta(xe_6)=0$ for every $x$.
+Direct computation gives
+\begin{equation}
+\label{eq:blocks}
+xy\in ke_0\quad(x\in U_2,\ y\in P)\,,\qquad
+\cj wx\in ke_6\quad(x\in U_1,\ B(w,\cdot)\in P')\,.
+\end{equation}
+These are \lean{canonical\_right\_annihilator} and
+\lean{canonical\_output\_annihilator} in
+\lean{LowerBound/SingularThreeTwelveGaleSetup.lean}, and
+\lean{zorn\_uTwo\_scalarBlock} and \lean{zorn\_partner\_uOne} in
+\lean{LowerBound/SingularThreeTwelveWideGeometry.lean}, with the coordinate
+identities of \lean{LowerBound/SingularThreeTwelveCanonical.lean}.
+
+\section{The graded pole bound}
+\label{sec:pole}
+
+This section is about an arbitrary factorization of left multiplication on
+$W_0$ through a finite set of labels. Let $\iota$ be a finite set, let
+$\alpha_i$, $i\in\iota$, be nonzero linear forms on $W_0=k^3$, and let
+$\Lambda\colon\Oc\to k^\iota$ and $\Sigma\colon k^\iota\to\Oc$ be linear maps with
+\begin{equation}
+\label{eq:factor}
+L_x=\Sigma\,D(x)\,\Lambda\quad(x\in W_0)\,,\qquad D(x)=\operatorname{diag}(\alpha_i(x))_{i\in\iota}\,,
+\end{equation}
+$\rank\Lambda=7$, $\rank\Sigma=c\ge7$, and $7+c=|\iota|+3$. In the application
+$\Lambda$ evaluates the second coefficients and $\Sigma$ sums the third
+coefficients of the labels active on $W_0$. Write $\Sigma^T\colon\Oc^*\to k^\iota$
+for the map $\zeta\mapsto(\zeta(\Sigma e_i))_i$, and regard $k^J\subseteq k^\iota$
+for $J\subseteq\iota$ by extension by zero.
+
+A \emph{group} is a class of labels whose forms are proportional; for each
+group $J$ fix a form $\ell_J$ with $\alpha_i\in k^\times\ell_J$ for $i\in J$, and
+call $\ker\ell_J$, a line of $\mathbb P(W_0)$, the line of $J$. The two
+\emph{losses} of a group are
+\[
+\lambda_2(J)=\dim(\im\Lambda\cap k^J)\,,\qquad\lambda_3(J)=\dim(\im\Sigma^T\cap k^J)\,,
+\]
+and $a_2$ and $a_3$ denote their sums over all groups. A group is a \emph{pole}
+if $\lambda_2(J)+\lambda_3(J)+1=|J|$, and $p(x)$ is the number of poles whose
+line contains the point $x$.
+
+Let $R=k[X_0,X_1,X_2]$, with homogeneous pieces $R_m$ of dimension
+$H(m)=\binom{m+2}2$, where $H(m)=0$ for $m<0$. For each nonzero $x\in k^3$ fix
+a basis $(x,a_x,b_x)$ of $k^3$. The \emph{order} $\ord_xf$ of a homogeneous
+$f\in R$ at $x$ is the least total degree of a monomial of
+$f(x+ua_x+vb_x)\in k[u,v]$, and the order of a vector of polynomials is the least
+order of its coordinates. Orders add under multiplication and do not decrease
+under addition.
+
+\begin{theorem}
+\label{thm:pole}
+In this situation, let $d_2=5-a_2$ and $d_3=c-2-a_3$. Then:
+\begin{enumerate}
+\item $d_2\ge0$ and $d_3\ge0$;
+\item every group satisfies $\lambda_2(J)+\lambda_3(J)\le|J|\le\lambda_2(J)+\lambda_3(J)+1$;
+\item for every finite set $X$ of pairwise non-proportional nonzero vectors of
+$k^3$ there are functions $s_2,s_3\colon X\to\mathbb N$ with
+$p(x)\le s_2(x)+s_3(x)+1$ for every $x\in X$ and
+\[
+\sum_{x\in X}\binom{s_2(x)+1}2\le\frac{d_2^2+d_2+2}2\,,\qquad
+\sum_{x\in X}\binom{s_3(x)+1}2\le\frac{d_3^2+d_3+2}2\,.
+\]
+\end{enumerate}
+\end{theorem}
+
+Since $c\le8$, there are two cases, $c=7$ with $|\iota|=11$ and $c=8$ with
+$|\iota|=12$. In Lean, parts (1) and (3) are the proposition
+\lean{ZornGradedPoleBound} of \lean{LowerBound/SingularSixCircuitPoleBound.lean},
+proved as \lean{stt\_zorn\_graded\_pole\_bound} in
+\lean{LowerBound/SingularThreeTwelveGaleSeven.lean}, which combines the case
+$c=7$, \lean{stt\_zorn\_graded\_pole\_bound\_seven}, with the case $c=8$,
+\lean{zorn\_graded\_pole\_bound\_eight} in
+\lean{LowerBound/SingularSixCircuitGalePoleProof.lean}. Part (2) is a conclusion
+of \lean{gale\_degree\_assembly} in
+\lean{LowerBound/SingularSixCircuitGaleDegrees.lean} in both cases, and is
+exported for $c=8$ as \lean{zorn\_graded\_pole\_bound\_eight\_detailed}. The
+proof occupies the rest of this section and uses three lemmas.
+
+\begin{lemma}
+\label{lem:derivative}
+If $x_0\in\Oc$ is null and nonzero, $B(x_0,x_1)=0$, and $x_0y=0$, then
+$x_1y\in\im L_{x_0}$.
+\end{lemma}
+
+\begin{proof}
+Since $\ker L_{x_0}=\im L_{\cj x_0}$, write $y=\cj x_0w$. Replacing $x$ and $y$ by
+their conjugates in the polarized composition identity gives
+$x(\cj yz)+y(\cj xz)=B(x,y)z$, so
+$x_1(\cj x_0w)+x_0(\cj x_1w)=B(x_1,x_0)w=0$, and $x_1y=x_0(\cj x_1w)$.
+\end{proof}
+
+This is \lean{zorn\_null\_slice\_derivative\_maps\_kernel\_into\_image} in
+\lean{LowerBound/SingularThreeGaleConciseness.lean}.
+
+For $m\ge0$, let $\mathcal L_m$ be the map that sends a second input with
+coordinates in $R_m$ and zero coordinate $6$ to its product with
+$X_0e_0+X_1e_1+X_2e_2$, given by \eqref{eq:product}, and let $\mathcal L^T_m$
+send a third input with coordinates $\zeta_j\in R_m$ to the composite
+$y\mapsto\zeta\bigl((X_0e_0+X_1e_1+X_2e_2)y\bigr)$, a linear form with coefficients
+in $R_{m+1}$.
+
+\begin{lemma}
+\label{lem:graded-kernel}
+For $m\ge1$, $\dim\ker\mathcal L_m=3H(m)-H(m+1)+H(m-1)$. The kernel of
+$\mathcal L^T_m$ on third inputs with $\zeta_7=0$ has the same dimension, and
+the kernel on all third inputs has dimension $4H(m)-H(m+1)+H(m-1)$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:product} the three blocks have values in disjoint coordinates, so
+the kernel is the sum of the kernels on the blocks. On the scalar block, the map
+$(c,y'_0,y'_1)\mapsto X_0c+X_1y'_0+X_2y'_1$ from $R_m^3$ to $R_{m+1}$ is onto,
+since every monomial of positive degree is divisible by a variable, so its
+kernel has dimension $3H(m)-H(m+1)$. On the exterior block the equations are
+$X_0x'_0=X_1d$, $X_0x'_1=X_2d$, and $X_1x'_1=X_2x'_0$. The first shows that $X_0$
+divides $d$, say $d=X_0r$, and then $x'_0=X_1r$ and $x'_1=X_2r$, so the kernel is
+$\{(X_0r,X_1r,X_2r):r\in R_{m-1}\}$, of dimension $H(m-1)$. On the vector block
+the map $x'_2\mapsto x'_2(X_0,X_2,X_1)$ is injective. For $\mathcal L_m^T$, the
+coefficients of $\zeta\circ L$ on $c,y'_0,y'_1$ are $X_0\zeta_0,X_1\zeta_0,X_2\zeta_0$,
+on $x'_2$ it is $X_0\zeta_3+X_2\zeta_4+X_1\zeta_5$, and on $x'_0,x'_1,d$ they are
+$X_0\zeta_1+X_2\zeta_6$, $X_0\zeta_2+X_1\zeta_6$, and $X_1\zeta_1+X_2\zeta_2$, while
+$\zeta_7$ does not occur. The same three computations apply, and a free
+coordinate $\zeta_7$ adds $H(m)$.
+\end{proof}
+
+This is \lean{singular\_three\_graded\_kernel\_dimension} in
+\lean{LowerBound/GradedSingularThreeKernel.lean}, with the blocks in
+\lean{LowerBound/HomogeneousPolynomialDimensions.lean} and
+\lean{LowerBound/HomogeneousExteriorKernel.lean}, and
+\lean{transpose\_graded\_kernel\_dimension} in
+\lean{LowerBound/SingularSixCircuitTransposeKernel.lean} for the transpose.
+
+\begin{lemma}
+\label{lem:jets}
+Let $X$ be a finite set of pairwise non-proportional nonzero vectors of $k^3$,
+let $s\colon X\to\mathbb N$, and let $D\ge\sum_xs(x)$. The forms $f\in R_D$ with
+$\ord_xf\ge s(x)$ for every $x\in X$ form a subspace of codimension at least
+$\sum_{x\in X}\binom{s(x)+1}2$.
+\end{lemma}
+
+\begin{proof}
+For each $x\in X$ let $m_x,u_x,v_x$ be the basis of linear forms dual to
+$(x,a_x,b_x)$, and for $y\ne x$ in $X$ choose a linear form $\sigma_{xy}$ with
+$\sigma_{xy}(y)=0$ and $\sigma_{xy}(x)=1$, which exists because $x$ and $y$ are
+independent. For $i+j<s(x)$ put
+\[
+F_{x,ij}=u_x^i\,v_x^j\,m_x^{\,D-i-j-\sum_{y\ne x}s(y)}\prod_{y\ne x}\sigma_{xy}^{s(y)}\in R_D\,.
+\]
+It has order at least $s(y)$ at every $y\ne x$, and at $x$ it becomes
+$u^iv^j g(u,v)$ with $g(0,0)=1$. If a combination $\sum c_{x,ij}F_{x,ij}$ had
+order at least $s(x)$ at every $x$, then at a fixed $x$ the terms $F_{y,ij}$
+with $y\ne x$ have order at least $s(x)$, so
+$\sum_{i+j<s(x)}c_{x,ij}u^iv^jg_{ij}(u,v)$ has no monomial of degree less than
+$s(x)$; its part of least degree $e$ is $\sum_{i+j=e}c_{x,ij}u^iv^j$, so all
+$c_{x,ij}$ vanish. Hence the $\sum_x\binom{s(x)+1}2$ forms $F_{x,ij}$ are
+independent modulo the subspace.
+\end{proof}
+
+This is \lean{jet\_codim\_lower} in
+\lean{LowerBound/SingularSixCircuitJetCodim.lean}, with the charts and orders
+of \lean{LowerBound/SingularSixCircuitJets.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:pole}]
+Put $r=|\iota|$ and $\varepsilon=c-7\in\{0,1\}$, so that $r-c=4$ and $r-7=4+\varepsilon$.
+
+\emph{Normalization.} For $x\in W_0$, \eqref{eq:factor} gives
+$\ker\Lambda\subseteq\ker L_x$, and the common kernel of all $L_x$ is $ke_6$, so
+$\ker\Lambda=ke_6$, and $\Lambda$ restricts to an injective map $\bar\Lambda$ on the
+space $O_6$ of vectors with zero coordinate $6$. If $c=7$, the kernel of
+$\Sigma^T$ is a line of third inputs that kill all products $W_0\Oc$, so it is
+$ke_7^*$; let $\bar\Sigma^T$ be the restriction of $\Sigma^T$ to third inputs with
+$\zeta_7=0$, and if $c=8$, let $\bar\Sigma^T=\Sigma^T$. Writing $\alpha_i=\mu_i\ell_J$
+for $i\in J$ and replacing $\Lambda$ by $\operatorname{diag}(\mu_i)\Lambda$ changes
+neither \eqref{eq:factor}, with $D(x)=\operatorname{diag}(\ell_{J(i)}(x))$, nor the
+losses, so we assume $\alpha_i=\ell_{J(i)}$, where $J(i)$ is the group of $i$.
+
+\emph{Gale matrices.} Choose a matrix $G$ with $4+\varepsilon$ rows and kernel
+$\im\Lambda$, and a matrix $F$ with four independent columns spanning
+$\ker\Sigma$. Then $\ker F^T=(\ker\Sigma)^\perp=\im\Sigma^T$ in $k^\iota$, and for a
+group $J$, with $G_J$ the columns of $G$ and $F_J$ the
+rows of $F$ indexed by $J$,
+\[
+\lambda_2(J)=\dim\ker G_J\,,\qquad\lambda_3(J)=|J|-\rank F_J\,.
+\]
+
+\emph{The rank-one matrix.} Let $\mathcal G$ be the set of groups,
+$\Pi=\prod_{J\in\mathcal G}\ell_J$, and $\Pi_J=\Pi/\ell_J$. Define the matrix of
+forms of degree $|\mathcal G|-1$
+\[
+\hat K=\sum_{i\in\iota}\Pi_{J(i)}\,G e_i\,e_i^TF=\sum_{J\in\mathcal G}\Pi_J\,G_JF_J\,,
+\]
+which equals $\Pi(x)\,G\,D(x)^{-1}F$ at every $x$ off the group lines. For such
+$x$ the kernel of $L_x$ on $O_6$ has dimension three, since $L_x$ has rank four
+and kills $e_6$. For $y$ in this kernel, $D(x)\bar\Lambda y\in\ker\Sigma$, say
+$D(x)\bar\Lambda y=Fw_y$, and $GD(x)^{-1}Fw_y=G\bar\Lambda y=0$; the map $y\mapsto w_y$
+is injective, so $\hat K(x)$, a matrix with four columns, has rank at most one.
+It is not zero: otherwise $D(x)^{-1}\im F\subseteq\ker G=\im\bar\Lambda$, and
+$w\mapsto\bar\Lambda^{-1}D(x)^{-1}Fw$ would map $k^4$ injectively into the
+three-dimensional kernel. Since $k$ is infinite, the $2\times2$ minors of $\hat K$
+vanish identically and $\hat K\ne0$. Over the factorial ring $R$, a nonzero
+matrix with vanishing $2\times2$ minors factors as $hg_3g_2^T$ with $h\in R$ and
+vectors $g_3\in R^{4+\varepsilon}$ and $g_2\in R^4$ whose coordinates have no
+common factor of positive degree. Factors of homogeneous polynomials are
+homogeneous, so $h$, $g_2$, and $g_3$ are homogeneous, and their degrees $\deg h$,
+$e_2=\deg g_2$, and $e_3=\deg g_3$ satisfy
+\begin{equation}
+\label{eq:degrees}
+\deg h+e_2+e_3=|\mathcal G|-1\,.
+\end{equation}
+
+\emph{Residues.} The \emph{residue} of a group $J$ is the constant matrix
+$G_JF_J$. Modulo $\ell_J$, every term of $\hat K$ but one is divisible by $\ell_J$,
+so $\hat K\equiv\Pi_J\,G_JF_J$. If the residue vanishes, $\ell_J$ divides every
+entry $hg_{3,t}g_{2,s}$; since $\ell_J$ is prime and neither $g_2$ nor $g_3$ has
+all its coordinates divisible by $\ell_J$, it divides $h$. We claim that
+$\ker G_J\subseteq\im F_J$. Let $u\in\ker G_J$, so that $u=\bar\Lambda y$ is supported
+on $J$. Choose $x_0\in W_0$ on the line of $J$ and off all other group lines,
+and $x_1\in W_0$ with $\ell_J(x_1)=1$. Then $D(x_0)u=0$, so $x_0y=0$; since $x_0$
+is null and $B(x_0,x_1)=0$, Lemma~\ref{lem:derivative} gives $x_1y=x_0y'$ for
+some $y'$, which may be taken in $O_6$ because $x_0e_6=0$. Then
+$\Sigma\bigl(D(x_1)u-D(x_0)\bar\Lambda y'\bigr)=0$, so this vector lies in $\im F$,
+and its coordinates on $J$ are those of $u$. This proves the claim. It follows
+that the residue $G_JF_J$ has rank $\rank F_J-\lambda_2(J)$, so
+\begin{equation}
+\label{eq:residue}
+\lambda_2(J)+\lambda_3(J)\le|J|\,,\quad\text{with equality if and only if the residue of $J$ vanishes.}
+\end{equation}
+
+\emph{The graded count.} For $m\ge2$, let $S_m$ be the space of $v\in R_m^4$ with
+$g_2^Tv=0$, and let $Q_2(m)$ be the codimension of $\{g_2^Tv:v\in R_m^4\}$ in
+$R_{m+e_2}$, so that $\dim S_m=4H(m)-H(m+e_2)+Q_2(m)$. For $v\in S_m$ put
+$u=Fv\in R_m^\iota$. Then $\Sigma u=0$ and
+$\sum_J\Pi_JG_Ju_J=\hat Kv=hg_3(g_2^Tv)=0$. Reducing modulo $\ell_J$ and
+cancelling $\Pi_J$, which is nonzero in the domain $R/(\ell_J)$, shows that
+$G_Ju_J\equiv0$, so $u_J$ modulo $\ell_J$ lies in $\ker G_J\otimes(R/\ell_J)_m$,
+a space of dimension $\lambda_2(J)(m+1)$. If $u_J$ is divisible by $\ell_J$ for
+every $J$, then $u=D u'$ with $u'\in R_{m-1}^\iota$, and $\Pi\,Gu'=0$ gives $Gu'=0$,
+so $u'=\bar\Lambda y'$ with $y'\in R_{m-1}^{O_6}$ and
+$\mathcal L_{m-1}y'=\Sigma D\bar\Lambda y'=\Sigma u=0$. The map $v\mapsto y'$ is
+injective, so by Lemma~\ref{lem:graded-kernel}
+\[
+4H(m)-H(m+e_2)+Q_2(m)\le3H(m-1)-H(m)+H(m-2)+a_2(m+1)\,,
+\]
+which, since $H(m-1)=H(m)-(m+1)$, $H(m-2)=H(m)-(2m+1)$, and
+$H(m+e)-H(m)=em+(e^2+3e)/2$, simplifies to
+\begin{equation}
+\label{eq:slope2}
+Q_2(m)\le(e_2+a_2-5)(m+1)+\frac{e_2^2+e_2+2}2\,.
+\end{equation}
+The transposed factorization $L_x^T=\Lambda^TD(x)\Sigma^T$, with input map
+$\bar\Sigma^T$, Gale matrices $F^T$ and $G^T$, and $\hat K^T=hg_2g_3^T$, gives in the
+same way, with $Q_3(m)$ the codimension of $\{g_3^Tv:v\in R_m^{4+\varepsilon}\}$ in
+$R_{m+e_3}$ and Lemma~\ref{lem:graded-kernel} for $\mathcal L^T_{m-1}$,
+\begin{equation}
+\label{eq:slope3}
+Q_3(m)\le(e_3+a_3-5-\varepsilon)(m+1)+\frac{e_3^2+e_3+2}2\,.
+\end{equation}
+
+\emph{Balance.} Since $Q_2(m)\ge0$ and $Q_3(m)\ge0$ for all $m\ge2$,
+\eqref{eq:slope2} and \eqref{eq:slope3} give $e_2+a_2\ge5$ and
+$e_3+a_3\ge5+\varepsilon$. Let $\pi$ be the number of groups with nonzero residue.
+By \eqref{eq:residue}, $a_2+a_3+\pi\le\sum_J|J|=r$, and since the forms of the
+other groups divide $h$, \eqref{eq:degrees} gives $e_2+e_3\le\pi-1$. Hence
+\[
+10+\varepsilon\le e_2+e_3+a_2+a_3\le(\pi-1)+(r-\pi)=r-1=10+\varepsilon\,,
+\]
+and all these inequalities are equalities: $e_2=5-a_2=d_2$, $e_3=5+\varepsilon-a_3=d_3$,
+which proves~(1); every group with nonzero residue has
+$\lambda_2(J)+\lambda_3(J)+1=|J|$, so the poles are exactly the groups with
+nonzero residue, and by \eqref{eq:residue} every other group has
+$\lambda_2(J)+\lambda_3(J)=|J|$, which proves~(2); $h$ is a nonzero constant times
+the product of the forms of the groups that are not poles; and
+\eqref{eq:slope2} and \eqref{eq:slope3} become
+$Q_2(m)\le(d_2^2+d_2+2)/2$ and $Q_3(m)\le(d_3^2+d_3+2)/2$ for all $m\ge2$.
+
+\emph{Jets.} Let $s_2(x)=\ord_xg_2$ and $s_3(x)=\ord_xg_3$. Every value $g_2^Tv$
+has order at least $s_2(x)$ at each $x\in X$, so for
+$m\ge\max(2,\sum_xs_2(x))$ Lemma~\ref{lem:jets} gives
+$\sum_x\binom{s_2(x)+1}2\le Q_2(m)\le(d_2^2+d_2+2)/2$, and likewise for $g_3$.
+
+\emph{Orders at a point.} Fix $x\in X$. Choose $(\kappa_0,\kappa_1)\in k^2$ such
+that $\kappa_0\ell_J(a_x)+\kappa_1\ell_J(b_x)\ne0$ for every group $J$ whose line
+contains $x$, and such that the parts of least degree of
+$g_{2,s}(x+ua_x+vb_x)$ and $g_{3,t}(x+ua_x+vb_x)$ do not vanish at
+$(\kappa_0,\kappa_1)$, for a coordinate $g_{2,s}$ of order $s_2(x)$ and a
+coordinate $g_{3,t}$ of order $s_3(x)$; these are finitely many nonzero
+polynomial conditions. Restrict to the line
+$\theta\mapsto x+\theta(\kappa_0a_x+\kappa_1b_x)$. There, each form $\ell_J$ whose line
+contains $x$ has order exactly one at $\theta=0$, and the others have order zero,
+so the entry $hg_{3,t}g_{2,s}$ has order
+$s_2(x)+s_3(x)+(\text{number of non-poles whose line contains }x)$. Each term
+$\Pi_{J(i)}$ of $\hat K$ omits only one form, so every entry of $\hat K$ has order
+at least (number of groups whose line contains $x$)$\,-1$. Comparing the two
+gives $p(x)\le s_2(x)+s_3(x)+1$, which with the jet bounds proves~(3).
+\end{proof}
+
+In Lean, the rank-one property is \lean{galeClearedMatrix\_minors} in
+\lean{LowerBound/SingularSixCircuitGaleRankOne.lean}, the factorization is
+\lean{galeClearedMatrix\_homogeneous\_factorization} in
+\lean{LowerBound/SingularSixCircuitGaleFactor.lean}, using
+\lean{LowerBound/PrimitiveRankOneFactors.lean} and
+\lean{LowerBound/HomogeneousInitialForms.lean}, and the residues are
+\lean{LowerBound/SingularSixCircuitGaleResidue.lean}, with the inclusion
+$\ker G_J\subseteq\im F_J$ proved as \lean{gale\_residue\_inclusion} in
+\lean{LowerBound/SingularSixCircuitGaleOctonion.lean}. The graded count is
+\lean{graded\_gale\_residue\_dimension\_bound} and
+\lean{graded\_gale\_divisibility\_kernel\_at\_most\_slice\_kernel} in
+\lean{LowerBound/GradedGaleResidueInjection.lean},
+\lean{graded\_gale\_hilbert\_dimension\_balance} in
+\lean{LowerBound/GradedGaleHilbert.lean}, and \lean{gale\_side\_quotient\_bound};
+the balance is \lean{gale\_degree\_assembly} with
+\lean{pole\_hilbert\_slope\_nonnegative} and
+\lean{pole\_hilbert\_bounds\_after\_degree\_balance} in
+\lean{LowerBound/PoleHilbertBounds.lean}. The jet bound is
+\lean{gale\_jet\_charge\_bound} and \lean{gale\_pole\_charge\_bound} in
+\lean{LowerBound/SingularSixCircuitGaleCharges.lean}, and the orders at a point
+are \lean{gale\_pointwise\_orders} in
+\lean{LowerBound/SingularSixCircuitPointOrders.lean}, with the restriction to
+lines in \lean{LowerBound/SingularSixCircuitLineOrder.lean}. For $c=7$,
+\lean{gale\_output\_seven\_zero} identifies $\im\Sigma$, and
+\lean{gale\_output\_graded\_kernel\_dimension\_seven} is the transposed kernel
+with $\zeta_7=0$.
+
+\section{Eleven active labels on the standard three-space}
+\label{sec:eleven}
+
+Throughout this section, $xy=\sum_{t=1}^{18}\alpha_t(x)\beta_t(y)\gamma_t$ is a
+decomposition of length $18$ in which exactly eleven labels are active on $W_0$.
+They form the set $I$ of \emph{local} labels, and the other seven form the set
+$E$ of \emph{extra} labels, whose first coefficients vanish on $W_0$. Let
+$\Lambda y=(\beta_t(y))_{t\in I}$ and $\Sigma u=\sum_{t\in I}u_t\gamma_t$. Then
+\eqref{eq:factor} holds with $\iota=I$ and the restrictions of the $\alpha_t$ to
+$W_0$, which are nonzero.
+
+\begin{lemma}
+\label{lem:local}
+\begin{enumerate}
+\item Every local label has $\beta_t(e_6)=0$ and $(\gamma_t)_7=0$. The labels
+active at the second input $e_6$, and those active at the third input $e_7^*$,
+are extra, and each of these two sets has at least four elements.
+\item The local second coefficients have common kernel $ke_6$, the third inputs
+killing all local third coefficients are the multiples of $e_7^*$, and so
+$\rank\Lambda=\rank\Sigma=7$.
+\item At a nonzero $x\in W_0$, at most seven local labels vanish.
+\item No two-dimensional subspace of $W_0$ lies in the common kernel of four
+local first coefficients.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By the restriction bound, $\rk(T_{W_0})\ge11=|I|$, so Lemma~\ref{lem:radical}
+applies with $y_0=e_6$ and $\zeta=e_7^*$. The labels active at $e_6$ or $e_7^*$ are
+therefore extra. Since $e_6$ and $e_7^*$ are null, each is active on at least
+four labels: by the mode lemma this reduces to the fact that a nonzero null
+first input $x$ is active on at least four labels, because $L_x$ has rank four.
+For~(2), if all local $\beta_t$ vanish at $y$, then $W_0y=0$, so $y\in ke_6$, and
+the third inputs are treated in the same way. For~(3), a nonzero $x\in W_0$ is
+null, so it is active on at least four labels, all of them local. For~(4), such
+a plane would be active on at most seven labels, against the plane bound.
+\end{proof}
+
+These are \lean{stt\_local\_b\_e6}, \lean{stt\_local\_c7},
+\lean{stt\_actB\_e6\_subset}, and \lean{stt\_actC\_e7\_subset} in
+\lean{LowerBound/SingularThreeTwelveWideKernels.lean}, based on
+\lean{zorn\_eleven\_label\_second\_radical} and
+\lean{zorn\_eleven\_label\_output\_radical} in
+\lean{LowerBound/SingularThreeTwelveRadicals.lean};
+\lean{stt\_finrank\_localKernel\_b}, \lean{stt\_finrank\_localKernel\_c}, and
+\lean{stt\_vanishing\_le\_seven} in
+\lean{LowerBound/SingularThreeTwelveWideLosses.lean}; and
+\lean{stt\_canonical\_plane\_killed} in
+\lean{LowerBound/SingularThreeTwelveWideGeometry.lean}.
+
+The next lemma collects facts about null inputs of the second and third modes.
+For a nonzero null second input $y$, the space $\{x:xy=0\}$ is
+$\cj{\ker L_{\cj y}}$, so it is totally singular of dimension four, and for a
+nonzero null third input $\zeta=B(w,\cdot)$, the identity $B(xy,w)=B(y,\cj xw)$
+shows that $\{x:\zeta(x\Oc)=0\}=\{x:\cj xw=0\}=\ker L_{\cj w}$, again totally
+singular of dimension four.
+
+\begin{lemma}
+\label{lem:null}
+Let $y$ be a nonzero null second input, and let $Z$ be the four-space
+$\{x:xy=0\}$. Then $y$ is active on at least four labels and not on exactly five.
+If it is active on exactly four labels $S$, then $K(S)=Z$. If it is active on
+exactly six labels $S$, then their first coefficients span at most five
+dimensions. The same holds for a nonzero null third input $\zeta=B(w,\cdot)$, with
+$Z=\ker L_{\cj w}$.
+\end{lemma}
+
+\begin{proof}
+By the mode lemma it suffices to prove the corresponding statements for a
+nonzero null first input $x$ active on a set $S$ of labels, with the second
+coefficients in place of the first and $\ker L_x$ in place of $Z$. It is active
+on at least four labels because $L_x$ has rank four, and not on exactly five by
+the exclusion of five active labels. The common kernel of the second
+coefficients on $S$ lies in $\ker L_x$, which has dimension four; if $|S|=4$, it
+has dimension at least four, so the two are equal. If $|S|=6$, the slice
+Sylvester inequality gives
+$\rank\{\beta_t\}_{t\in S}+\rank\{\gamma_t\}_{t\in S}\le10$. If the second
+coefficients on $S$ spanned at most four dimensions, their common kernel would
+be the totally singular four-space $\ker L_x$, active in the second mode on at
+most twelve labels, against the bound on totally singular four-spaces. If the
+third coefficients spanned at most four dimensions, the third inputs
+$B(w,\cdot)$ killing them would satisfy $B(y,\cj xw)=B(xy,w)=0$ for all $y$, so
+$w\in\ker L_{\cj x}$, and these third inputs would form a totally singular
+four-space active on at most twelve labels. So both ranks are at least five,
+and both are exactly five.
+\end{proof}
+
+These are \lean{stt\_second\_null\_activity}, \lean{stt\_output\_null\_activity},
+and the four- and six-label statements of
+\lean{LowerBound/SingularThreeTwelveNullSpans.lean}, such as
+\lean{stt\_null\_four\_active\_labelKernel} and
+\lean{stt\_null\_six\_active\_spans} with their versions for the second and
+third modes.
+
+Let $K$ be the common kernel of the second coefficients of the extra labels,
+and $K'$ the space of third inputs that kill the third coefficients of the
+extra labels.
+
+\begin{lemma}
+\label{lem:extras}
+The second coefficients of the extra labels span at most six dimensions, and so
+do their third coefficients. Hence $\dim K\ge2$ and $\dim K'\ge2$. Moreover
+$K\subseteq P$ and $K'\subseteq P'$, and every nonzero element of $K$ or $K'$ is
+active only on local labels, and on at least six of them.
+\end{lemma}
+
+\begin{proof}
+Let $A_2$ be the set of labels active at the second input $e_6$ and $A_3$ the set
+of labels active at the third input $e_7^*$; both lie in $E$ and have at least
+four elements by Lemma~\ref{lem:local}(1). Suppose the second coefficients of
+the extra labels are independent. Since $(\gamma_t)_7=0$ for local $t$,
+\[
+(xy)_7=\sum_{t\in E}\alpha_t(x)\,(\gamma_t)_7\,\beta_t(y)\,,
+\]
+so $x\in U_2$, which means $(xy)_7=0$ for all $y$, holds if and only if
+$\alpha_t(x)(\gamma_t)_7=0$ for every $t\in E$, that is, $x\in K(A_3)$. The
+four-space $U_2=K(A_3)$ is totally singular and active only outside $A_3$, so
+the bound on totally singular four-spaces gives $|A_3|\le4$. Hence $|A_3|=4$, and
+the first coefficients on $A_3$ are independent. Since $xe_6$ has zero coordinate
+$7$, the identity above with $y=e_6$ gives
+$\sum_{t\in A_3}\alpha_t(x)(\gamma_t)_7\beta_t(e_6)=0$ for all $x$, so
+$\beta_t(e_6)=0$ for $t\in A_3$. Then $A_2$ and $A_3$ are disjoint subsets of $E$
+with at least four elements each, which is impossible. The same argument with
+the roles of the second and third modes exchanged, using
+$xe_6=\sum_{t\in E}\alpha_t(x)\beta_t(e_6)\gamma_t$ and $U_1=\{x:xe_6=0\}$, bounds
+the rank of the third coefficients.
+
+For $y\in K$, $(xy)_7=\sum_t\alpha_t(x)\beta_t(y)(\gamma_t)_7=0$ for every $x$,
+because local labels have $(\gamma_t)_7=0$ and extra labels have $\beta_t(y)=0$;
+hence $y\in P$. For $\zeta\in K'$, $\zeta(xe_6)=0$ for every $x$ in the same way,
+so $\zeta\in P'$. Now let $y\in K$ be nonzero. It is null and active only on local
+labels, so by Lemma~\ref{lem:null} it is active on four or at least six labels.
+If it were active on exactly four labels $S$, then $K(S)=\{x:xy=0\}$. The
+subspace of $x\in W_0$ with $(xy)_0=0$ has dimension at least two, and by
+\eqref{eq:blocks} it consists of $x$ with $xy=0$, so it lies in $K(S)$, against
+Lemma~\ref{lem:local}(4). For a nonzero $\zeta=B(w,\cdot)\in K'$, the same argument
+uses $w\in U_1$, the plane of $x\in W_0$ with $(\cj wx)_6=0$, and
+$\ker L_{\cj w}$.
+\end{proof}
+
+These are \lean{stt\_extras\_b\_rank\_le\_six} and
+\lean{stt\_extras\_c\_rank\_le\_six} in
+\lean{LowerBound/SingularThreeTwelveWideKernels.lean}, and
+\lean{stt\_K\_le\_scalarBlock}, \lean{stt\_K'\_le\_vectorCoBlock},
+\lean{stt\_finrank\_K\_ge}, \lean{stt\_K\_activity}, and \lean{stt\_K'\_activity} in
+\lean{LowerBound/SingularThreeTwelveWidePencils.lean}.
+
+\begin{lemma}
+\label{lem:pencil}
+There are no nonzero $y\in K$ and $\zeta\in K'$ whose active labels lie in one set
+$S$ of six local labels.
+\end{lemma}
+
+\begin{proof}
+Suppose there are, and write $\zeta=B(w,\cdot)$ with $w\in U_1$. By
+Lemma~\ref{lem:extras}, $y$ is active on exactly the labels of $S$, so by
+Lemma~\ref{lem:null} their first coefficients span at most five dimensions and
+$U=K(S)$ has dimension at least three. Every $x\in U$ has $xy=0$, since each
+label lies in $S$ or is inactive at $y$, and $\zeta(xy')=0$ for every $y'$, so
+$\cj wx=0$. Let $H_y$ be the space of $x\in U_2$ with $(xy)_0=0$, and $H_\zeta$ the
+space of $x\in U_1$ with $(\cj wx)_6=0$; both have dimension at least three, and
+by \eqref{eq:blocks} they lie in the four-spaces $\{x:xy=0\}$ and
+$\ker L_{\cj w}$, which also contain $U$. Hence $U\cap H_y$ and $U\cap H_\zeta$ have
+dimension at least two. If every $x\in U\cap H_y$ had $x_3=0$, this plane would
+lie in $W_0$ and in $K(S)$, against Lemma~\ref{lem:local}(4), and similarly if
+every $x\in U\cap H_\zeta$ had $x_6=0$. Otherwise choose $x'\in U\cap H_y$ with
+$x'_3\ne0$ and $x''\in U\cap H_\zeta$ with $x''_6\ne0$. Since $x'\in U_2$ and
+$x''\in U_1$, the norm of $x'+x''\in U$ is $x'_3x''_6\ne0$, but $U$ lies in the
+totally singular space $\ker L_{\cj w}$.
+\end{proof}
+
+This is \lean{stt\_pencils\_six\_obstruction} in
+\lean{LowerBound/SingularThreeTwelveWidePencils.lean}, with
+\lean{stt\_kernel\_intersection\_obstruction} in
+\lean{LowerBound/SingularThreeTwelveWideGeometry.lean}.
+
+We now bound the groups and losses of Section~\ref{sec:pole} for the
+factorization by the local labels.
+
+\begin{lemma}
+\label{lem:losses}
+\begin{enumerate}
+\item Every group has at most three labels.
+\item Every group satisfies $|J|\le\lambda_2(J)+\lambda_3(J)+1$.
+\item Every group satisfies $\lambda_2(J)\le1$ and $\lambda_3(J)\le1$.
+\item No two distinct groups both have $\lambda_2\ge1$ and $\lambda_3\ge1$.
+\item The total losses satisfy $a_2\le1$ and $a_3\le1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), four labels of one group vanish on the plane $W_0\cap\ker\ell_J$,
+against Lemma~\ref{lem:local}(4). For~(2), choose $x\in W_0$ on the line of $J$
+and off the other group lines, so that the labels active at $x$ are those of
+$I\setminus J$. Since $\ker\Lambda=ke_6$ lies in the common kernel of the second
+coefficients on $I\setminus J$, the dimension of $\im\Lambda\cap k^J$, which is the
+image of that common kernel, is $7-\rank\{\beta_t\}_{t\in I\setminus J}$, and
+similarly for the third coefficients. The slice Sylvester inequality at $x$
+gives $(7-\lambda_2(J))+(7-\lambda_3(J))\le4+11-|J|$.
+
+If $\Lambda y\in k^J$ for a group $J$, then $xy=\ell_J(x)M$ for $x\in W_0$ and a fixed
+vector $M$, so $x\mapsto xy$ has rank at most one on $W_0$. By \eqref{eq:product}
+the vector block contributes rank three if $x'_2\ne0$ and the exterior block
+rank two if $(d,x'_0,x'_1)\ne0$, so $y\in P$. Likewise, if $\Sigma^T\zeta\in k^J$
+then $\zeta\in P'$, by the formulas for $\mathcal L^T$ in the proof of
+Lemma~\ref{lem:graded-kernel}. Now let $u_1,u_2$ be independent vectors of
+$\im\Lambda$ with $u_1\in k^{J_1}$ and $u_2\in k^{J_2}$ for groups $J_1,J_2$, and
+$u_i=\Lambda y_i$. Then $y_1,y_2\in P$ are independent modulo $ke_6=\ker\Lambda$, so
+$\spn(y_1,y_2,e_6)$ is a three-space in the four-space $P$, which meets $K$ in a
+nonzero vector $y$. Its local evaluations $\Lambda y$ lie in $k^{J_1\cup J_2}$, so
+$y$ is active only on labels of $J_1\cup J_2$. In the same way, independent
+vectors of $\im\Sigma^T$ supported on $J_1$ and $J_2$ give a nonzero $\zeta\in K'$
+active only on labels of $J_1\cup J_2$, using $e_7^*$ in place of $e_6$.
+
+For~(3), two independent vectors of $\im\Lambda\cap k^J$ give a nonzero $y\in K$
+active on at most three labels, against Lemma~\ref{lem:extras}. For~(4), two
+groups $J\ne J'$ with both losses positive give $y\in K$ and $\zeta\in K'$ active
+only on labels of $J\cup J'$, a set of at most six local labels, against
+Lemma~\ref{lem:pencil}. For~(5), if $a_2\ge2$, then by~(3) there are distinct
+groups $J,J'$ with $\lambda_2=1$, which give a nonzero $y\in K$ active only on
+$J\cup J'$. By Lemma~\ref{lem:extras} and~(1), $|J|=|J'|=3$, and then~(2)
+and~(3) give $\lambda_3(J)\ge1$ and $\lambda_3(J')\ge1$, against~(4). The bound
+$a_3\le1$ is proved in the same way.
+\end{proof}
+
+These are \lean{group\_card\_le\_three} in
+\lean{LowerBound/SingularThreeTwelveWideGroups.lean};
+\lean{stt\_group\_sylvester} and \lean{stt\_lossB\_formula} in
+\lean{LowerBound/SingularThreeTwelveWideLosses.lean};
+\lean{stt\_group\_input\_scalarBlock} and
+\lean{stt\_group\_covector\_vectorCoBlock} in
+\lean{LowerBound/SingularThreeTwelveGroupInputs.lean}; and
+\lean{stt\_two\_lossB\_element}, \lean{stt\_lossB\_le\_one},
+\lean{stt\_two\_groups\_both\_losses}, \lean{stt\_sum\_lossB\_le\_one}, and their
+versions for third coefficients in
+\lean{LowerBound/SingularThreeTwelveWideSums.lean}. The groups themselves are
+set up in \lean{LowerBound/SingularThreeTwelveFormGroups.lean}.
+
+\section{Arrangements of lines}
+\label{sec:arrangements}
+
+This section is combinatorial. For $m\ge0$ let $\chi(m)=\lfloor m^2/4\rfloor$, the
+\emph{charge} of $m$ lines through a point; $\chi(m)=0,0,1,2,4,6,9,12$ for
+$m=0,\dots,7$.
+
+\begin{lemma}
+\label{lem:charge}
+If $m\le a+b+1$, then $\chi(m)\le\binom{a+1}2+\binom{b+1}2$.
+\end{lemma}
+
+\begin{proof}
+With $s=a+b\ge m-1$, we have $a^2+b^2\ge s^2/2$, so
+$\binom{a+1}2+\binom{b+1}2=(a^2+b^2+s)/2\ge s(s+2)/4\ge(m^2-1)/4$. The left side
+is an integer, and the least integer at least $(m^2-1)/4$ is $\chi(m)$.
+\end{proof}
+
+This is \lean{stt\_charge\_le\_orders} in
+\lean{LowerBound/SingularThreeTwelveWide.lean}.
+
+An \emph{arrangement} consists of a finite set $\mathcal L$ of lines, a finite set
+$X$ of points, and for each $x\in X$ a set $T_x\subseteq\mathcal L$ of lines
+through $x$, such that two distinct lines pass through exactly one common point
+of $X$, two distinct points have at most one common line, and $|T_x|\le7$ for
+every $x$. Write $m_x=|T_x|$.
+
+\begin{proposition}
+\label{prop:arrangement}
+For an arrangement with nine, ten, or eleven lines,
+$\sum_{x\in X}\chi(m_x)$ is at least $23$, $28$, or $33$, respectively.
+\end{proposition}
+
+\begin{proof}
+Let $\epsilon(m)=5\chi(m)-3\binom m2$, so that $\epsilon(m)=0,0,2,1,2,0,0,-3$ for
+$m=0,\dots,7$. Since every pair of lines meets at exactly one point,
+$\sum_x\binom{m_x}2=\binom{|\mathcal L|}2$, and
+\begin{equation}
+\label{eq:excess}
+5\sum_x\chi(m_x)=3\binom{|\mathcal L|}2+\sum_x\epsilon(m_x)\,.
+\end{equation}
+We use four facts. Two points with seven lines each would need thirteen lines,
+so at most one point has seven lines. If a line $l$ does not pass through $x_0$,
+it meets the $m_{x_0}$ lines through $x_0$ at distinct points, since two of them
+meeting $l$ at the same point would share two points; each of these \emph{fan
+points} lies on exactly one line through $x_0$, so it has between $2$ and
+$1+|\mathcal L|-m_{x_0}$ lines. The points of a line $l$ partition the other lines,
+so $\sum_{x\in l}(m_x-1)=|\mathcal L|-1$. Finally, three points with five lines each
+would need at least twelve lines, so with at most eleven lines at most two
+points have five lines.
+
+For eleven lines, \eqref{eq:excess} and $\epsilon\ge-3$ at the single possible
+point with seven lines give $5\sum\chi\ge165-3$, so $\sum\chi\ge33$. For ten
+lines it suffices to show $\sum\epsilon\ge1$. If some point $x_0$ has seven lines,
+a line not through $x_0$ has seven fan points with two to four lines, each of
+excess at least one, and no other point has negative excess, so
+$\sum\epsilon\ge4$. Otherwise all excesses are nonnegative, and if their sum were
+zero, every point would have zero, one, five, or six lines. Then each line $l$
+has $\sum_{x\in l}(m_x-1)=9$ with terms in $\{0,4,5\}$, so it passes through a point
+with six lines. Two such points would need eleven lines, so there is exactly
+one, and the four lines not through it give a contradiction.
+
+For nine lines it suffices to show $\sum\epsilon\ge3$, since $5\cdot22<108+3$. If
+the largest number of lines at a point is seven, the fan of that point on one of
+the two other lines has seven points with at most three lines, and
+$\sum\epsilon\ge-3+7$. If it is six, the fan on one of the three other lines has
+six points with at most four lines, and $\sum\epsilon\ge6$. If it is five, the fan
+of a point $x_0$ with five lines on one of the four other lines has five points
+with at most five lines, of which at most one has five, so the other four have
+excess at least one and $\sum\epsilon\ge4$. If it is at most four, then
+$m-1\le3\epsilon(m)$ for $m\le4$, so for any line $l$,
+$8=\sum_{x\in l}(m_x-1)\le3\sum_{x\in l}\epsilon(m_x)$, and $\sum\epsilon\ge3$.
+\end{proof}
+
+These are \lean{charge\_nine}, \lean{charge\_ten}, and \lean{charge\_eleven} in
+\lean{LowerBound/SingularThreeTwelveArrangement.lean}, with
+\lean{pole\_arrangement\_at\_most\_two\_fivefold\_points} in
+\lean{LowerBound/PoleIncidenceCharges.lean}.
+
+\section{Proofs of the main results}
+\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By the mode lemma it suffices to treat first inputs. By the restriction bound, a
+totally singular three-space of first inputs is active on at least eleven
+labels; suppose it is active on exactly eleven. It may be moved to $W_0$, and we
+use the notation of Section~\ref{sec:eleven}. By Lemma~\ref{lem:local}(2),
+Theorem~\ref{thm:pole} applies with $c=7$ and $|\iota|=11$, and by
+Lemma~\ref{lem:losses}(5), $d_2=5-a_2$ and $d_3=5-a_3$ lie in $\{4,5\}$.
+
+Let $\mathcal P$ be the set of poles. By Lemma~\ref{lem:losses}(2), every group
+that is not a pole has $|J|\le\lambda_2(J)+\lambda_3(J)$, so
+$11=\sum_J|J|\le a_2+a_3+|\mathcal P|$ and $|\mathcal P|\ge11-a_2-a_3\ge9$; also
+$|\mathcal P|\le11$. Let $X$ contain one vector of each point of $\mathbb P(W_0)$
+where two lines of poles meet. Two distinct pole lines meet in exactly one
+point, two distinct points lie on at most one common group line, and by
+Lemma~\ref{lem:local}(3) at most seven local labels, and hence at most seven
+pole lines, pass through a point. So the poles and $X$ form an arrangement with
+$m_x=p(x)$. Theorem~\ref{thm:pole}(3) and Lemma~\ref{lem:charge} give
+\[
+\sum_{x\in X}\chi(p(x))\le\sum_{x\in X}\Bigl(\binom{s_2(x)+1}2+\binom{s_3(x)+1}2\Bigr)
+\le\frac{d_2^2+d_2+2}2+\frac{d_3^2+d_3+2}2=32-5(a_2+a_3)\,,
+\]
+because $(d^2+d+2)/2$ is $16$ for $d=5$ and $11$ for $d=4$. Proposition~\ref{prop:arrangement}
+gives
+$\sum_x\chi(p(x))\ge23+5(|\mathcal P|-9)\ge33-5(a_2+a_3)$, a contradiction.
+\end{proof}
+
+This is \lean{stt\_canonical\_eleven\_false} and
+\lean{zorn\_no\_eleven\_label\_wide\_extras\_of\_graded} in
+\lean{LowerBound/SingularThreeTwelveWide.lean}, with the arrangement of pole
+lines built by \lean{stt\_form\_arrangement}, and
+\lean{zorn\_singular\_three\_uses\_twelve} in
+\lean{LowerBound/SingularThreeTwelveBound.lean}. The transport to $W_0$ is
+\lean{zorn\_singular\_three\_canonical\_autotopy} in
+\lean{LowerBound/SingularSixCircuitTransport.lean}.
+
+\begin{remark}
+The Lean proof assembles the theorem through
+\lean{zorn\_singular\_three\_uses\_twelve\_of\_no\_wide\_extras} in
+\lean{LowerBound/SingularThreeTwelveReduction.lean}, which first disposes of
+the case in which the second, or the third, coefficients of the seven extra
+labels span at most five dimensions by a direct argument in
+\lean{LowerBound/SingularThreeTwelveNarrow.lean}. In that case the common
+kernel $Y$ of the extra second coefficients has dimension at least three. It
+lies in $P$, the space of second inputs with $x'=0$ and $d=0$, by the argument
+of Lemma~\ref{lem:extras}, and it does not contain $e_6$, which is active on
+extra labels by Lemma~\ref{lem:local}(1); so $P=Y\oplus ke_6$, and $Y$ is a
+totally singular three-space of second inputs. By the product formula, the
+first inputs $x$ with $xY=0$ form a line spanned by a vector
+$x_0\in e_3+W_0$. Since $Y$ is active only on local labels and, by the
+restriction bound in the second mode, on at least eleven, it is active on
+exactly the eleven local labels, and Lemma~\ref{lem:radical} in the second
+mode gives $\alpha_t(x_0)=0$ for every local $t$. Now let $\zeta$ be a nonzero
+third input killing the seven extra third coefficients. As in the proof of
+Lemma~\ref{lem:extras}, $\zeta(xe_6)=0$ for every $x$, so $\zeta\in P'$, and
+$\zeta(x_0y)=0$ for every $y$, because every label is inactive at $x_0$ or at
+$\zeta$; by the product formula these conditions force $\zeta$ to be a multiple
+of $e_7^*$. Then $\zeta$ kills every third coefficient, since $(\gamma_t)_7=0$
+for local $t$ by Lemma~\ref{lem:local}(1), which is impossible because
+$e_7e_7=e_7$. The case of third coefficients follows by exchanging the second
+and third modes. The proof above
+does not use this case distinction, and the Lean proof of the remaining case,
+\lean{zorn\_no\_eleven\_label\_wide\_extras\_of\_graded}, does not use its
+hypothesis.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:twelve}]
+A three-dimensional subspace that is not totally singular contains a vector of
+nonzero norm, so it is active on at least $3+9$ labels by the non-null bound;
+with Theorem~\ref{thm:main} this proves~(1). For~(2), if seven first
+coefficients spanned at most five dimensions, their common kernel would contain
+a three-space active only on the other eleven labels, against~(1); for the other
+families, apply this to the decompositions of the mode lemma, whose first
+coefficients are injective linear images of the second or third coefficients.
+For~(3), if a nonzero null $x$ were active on exactly seven labels, their second
+and third coefficients would each span at least six dimensions by~(2), and the
+slice Sylvester inequality would give $6+6\le4+7$.
+\end{proof}
+
+\end{document}

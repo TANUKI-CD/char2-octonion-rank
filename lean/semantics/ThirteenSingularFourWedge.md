@@ -1,0 +1,15 @@
+# Nine-term exterior decompositions
+
+[ThirteenSingularFourWedge.lean](../OctonionRank/LowerBound/ThirteenSingularFourWedge.lean) sets up the exact exterior algorithms that appear inside a thirteen-label restriction to a totally singular four-space. It is the first step of the formalization of [totally_singular_four_space_exclusion.tex](../../proofs/totally_singular_four_space_exclusion.pdf).
+
+`WedgeDecomposition F ι` has a finite label type `ι` and two families `a l`, `b l` of linear forms on `F⁴`. It also has output coefficients `z l : AlternatingPair 4 → F`. The field `slice` says that every elementary alternator `x_i y_j - x_j y_i` equals `∑ l, z l ij • (a l ⊗ b l)` as a bilinear form. This is exactly an ordinary decomposition of the four-dimensional exterior product `(x, y) ↦ x ∧ y`. Its six output coordinates are indexed by the pairs `i < j`, and labels are positions, so proportional summands are counted separately. In the application `ι` is the set of nine nonpivot labels and the output coefficients are the exterior output coordinates of the Zorn output factors.
+
+`factors_ne_zero` shows that in length nine every factor is nonzero. Otherwise the summands with nonzero factors would decompose the exterior product with at most eight terms, contrary to `exterior_four_length`. `dyads_independent` and `diagonal_finrank` repeat the nine-term equality case of the existing exterior bound: the nine dyads `a l ⊗ b l` are independent and their quadrics `a l x * b l x` span three dimensions.
+
+`not_all_dyads_vanish` is the basic contradiction used repeatedly in the following modules. If two independent vectors `x, y` satisfy `a l x * b l y = 0` for all labels, then the alternating form separating them would be a combination of dyads vanishing at `(x, y)`. `functional_alternating_eq_zero` is the same principle for an arbitrary linear functional on bilinear forms.
+
+`first_vanishing_card_le` states that at most six first factors vanish at a nonzero vector `x`. The slice `y ↦ x ∧ y` has rank three, so at least three labels are active. The proof finds `y` independent of `x` in the common kernel of the second factors of the at most two active labels. `second_vanishing_card_le` is the same statement for the transposed decomposition `transpose`, which exchanges `a` and `b` and negates `z`.
+
+`exchange` is the exchange of a summand. Suppose `∑ d l • a l ⊗ z l = β ⊗ ζ`, stated pointwise as `hrel`, and `d i0 ≠ 0`. The summand `i0` becomes `β ⊗ (d i0)⁻¹ b i0 ⊗ ζ`, and every other second factor `b l` becomes `b l - (d l / d i0) • b i0`. The result is again a decomposition. No characteristic assumption is needed.
+
+`coefficient_eq_of_alternating` and `rankOne_relation_weight` express the output coefficients through linear relations among the quadrics. If `∑ h l * a l x * b l x = 0` for all `x`, then `∑ h l • a l ⊗ b l` is alternating, and its coefficients are recovered from the slices by dyad independence. Consequently a rank-one relation `∑ d l • a l ⊗ z l = β ⊗ ζ` gives `∑ d l h l a l ∈ F β` for every such `h`.

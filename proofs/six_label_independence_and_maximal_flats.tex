@@ -1,0 +1,1397 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\Kb}{\overline{\mathbb F}_2}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\renewcommand{\_}{\textunderscore\allowbreak}
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+
+\title{Six-label independence and the ten-label flat}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two, and consider a
+decomposition with $18$ terms of the multiplication of the split octonions over
+$k$ in which every six coefficients of each family are linearly independent.
+This note proves two groups of results about such a decomposition. If in
+addition every ten coefficients of each family span at least seven dimensions,
+it determines the possible numbers of labels at which a null input is active:
+an input active on fewer than eight labels is active on exactly four, such
+inputs are unique up to scale in each mode and meet the corresponding inputs of
+the other modes in exactly one label, and a null input active on at most ten
+labels is active on four or ten. If instead some ten first coefficients span
+only six dimensions, it shows that their common kernel is a plane on which the
+polar form of the norm is nondegenerate, puts the decomposition in a normal
+form adapted to this plane, and proves that the two families of ten rank-one
+matrices that the plane cuts out of left multiplication are linearly
+independent.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+A decomposition of length $18$ of split octonion multiplication over an
+algebraically closed field of characteristic two has every six coefficients of
+each family linearly independent, by the exclusions of short circuits in the
+other notes of this directory. Under this independence any ten coefficients of
+a family span at least six dimensions, and the proof that no decomposition of
+length $18$ exists splits into two cases. In the first case every ten
+coefficients of every family span at least seven dimensions, and the
+contradiction is derived in \path{no_ten_flat_mixed_covectors.tex}. That
+argument rests on a description of the inputs with few active labels, which is
+the first main result of this note.
+
+\begin{theorem}
+\label{thm:main}
+Let $k$ be an algebraically closed field of characteristic two, and let a
+decomposition of length $18$ of split octonion multiplication over $k$ satisfy,
+in each of its three coefficient families, the following two conditions: every
+six coefficients are linearly independent, and every ten coefficients span at
+least seven dimensions. Then the following hold in each mode.
+\begin{enumerate}
+\item A nonzero input active on fewer than eight labels is null and active on
+exactly four labels.
+\item A nonzero null input active on at most ten labels is active on exactly
+four or exactly ten labels.
+\item If a nonzero null input is active on exactly ten labels, then the
+coefficients of each of the two other families on these labels span seven
+dimensions, and the inputs of these two modes that annihilate them form two
+lines, spanned by inputs that are active on exactly four labels and inactive on
+the ten labels.
+\item Any two inputs of the same mode that are active on exactly four labels
+are proportional.
+\item The supports of two inputs of different modes that are each active on
+exactly four labels meet in exactly one label, and the coefficients of the
+remaining family on the union of the two supports span at least seven
+dimensions.
+\item Any eight coefficients of any family span at least seven dimensions.
+\end{enumerate}
+Moreover, no totally singular two-dimensional space of inputs of any mode is
+active on at most ten labels. Items~(1) and~(5) hold under the first condition
+alone.
+\end{theorem}
+
+In the second case some ten coefficients of some family span exactly six
+dimensions, and by the cyclic symmetry of the three families it may be assumed
+that this family is the first one. The second main result of this note shows
+that the common kernel of such ten coefficients is as nondegenerate as
+possible, and describes the decomposition near it.
+
+\begin{theorem}
+\label{thm:flat}
+Let $k$ be an algebraically closed field of characteristic two, and let a
+decomposition of length $18$ of split octonion multiplication over $k$ have
+every six coefficients of each family linearly independent. If ten first
+coefficients span six dimensions, then their common kernel is a plane on which
+the polar form of the norm is nondegenerate, and the labels active at some
+vector of this plane are exactly the eight labels outside the ten.
+\end{theorem}
+
+Corollary~\ref{cor:pencil} adds that the two null lines of this plane are
+spanned by inputs active on four labels each, with complementary supports.
+Section~\ref{sec:blocks} then splits left multiplication by the orthogonal
+complement of the plane into two off-diagonal blocks, each of which is a sum of
+ten rank-one matrices, one for each of the ten labels, and
+Theorem~\ref{thm:independent} shows that each of these two families of ten
+rank-one matrices is linearly independent. The polar classification of these
+two families in \path{maximal_flat_polar_obstructions.tex} and the
+paired-geometry notes that follow it exclude this configuration.
+
+The results are formalized in Lean. Theorem~\ref{thm:main} collects
+\lean{zorn\_sixWise\_null\_first\_card}, \lean{zorn\_null\_first\_card\_four\_or\_ten},
+\lean{zorn\_ten\_active\_first\_opposing\_shorts},
+\lean{zorn\_four\_active\_unique\_of\_family},
+\lean{zorn\_short\_first\_second\_meet}, \lean{zorn\_eight\_first\_rank\_ge\_seven},
+and \lean{zorn\_no\_sparse\_singular\_pencil}, with their versions for the
+other modes, in the modules \lean{SixWiseFlat*} of
+\lean{lean/OctonionRank/LowerBound}. Theorem~\ref{thm:flat} is
+\lean{zorn\_ten\_flat\_annihilator\_regular} in
+\lean{LowerBound/\allowbreak{}SixWiseFlatExclusion.lean}, and
+Theorem~\ref{thm:independent} is \lean{RegularSide.dyad\_linearIndependent} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatIndependent.lean}. The verification notes with the
+same names in \lean{lean/semantics} explain how the formal statements match the
+statements here, except that the annihilator theorem in
+\lean{SixWiseFlatExclusion.lean} is explained in \lean{RegularTenFlatStages.md}.
+
+Section~\ref{sec:setting} fixes notation. Section~\ref{sec:few} treats inputs
+with few active labels under six-wise independence alone,
+Section~\ref{sec:unique} proves the uniqueness of short inputs,
+Section~\ref{sec:pencils} studies totally singular planes with few active
+labels, Section~\ref{sec:eight} rules out null inputs active on eight labels,
+and Section~\ref{sec:activity} completes the proof of
+Theorem~\ref{thm:main}. Section~\ref{sec:flat} proves Theorem~\ref{thm:flat},
+and Sections~\ref{sec:blocks} and~\ref{sec:independent} treat the off-diagonal
+blocks.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two and $\Oc=k^8$ is the split octonion algebra over $k$ in Zorn's
+vector-matrix form, with product
+\[
+(a,u,v,b)(c,x,y,d)=(ac+u\cdot y,\ ax+du+v\times y,\ cv+by+u\times x,\ v\cdot x+bd)\,.
+\]
+Its norm is $N(a,u,v,b)=ab+u\cdot v$, its polar form is
+$B(x,y)=N(x+y)+N(x)+N(y)$, and its conjugation is
+$(a,u,v,b)\mapsto(b,u,v,a)$, written $x\mapsto\cj x$. The polar form is
+nondegenerate and alternating. A vector $x$ is \emph{null} if $N(x)=0$, a
+subspace is \emph{totally singular} if $N$ vanishes on it, and a subspace is
+\emph{regular} if $B$ is nondegenerate on it. For $x\in\Oc$, let $L_x$ and $R_x$
+denote left and right multiplication by $x$. The algebra is alternative, and
+for all $x,y,z\in\Oc$,
+\begin{equation}
+\label{eq:identities}
+x(\cj xz)=(z\cj x)x=N(x)z\,,\qquad
+\cj x(yz)+\cj y(xz)=B(x,y)z\,,\qquad
+B(xy,z)=B(y,\cj xz)\,.
+\end{equation}
+By the first identity, $L_x$ and $R_x$ are invertible when $N(x)\ne0$, and
+$xy=0$ with $x\ne0$ and $y\ne0$ forces $N(x)=N(y)=0$. If $x$ is null and
+nonzero, then $L_x$ has rank four and $\ker L_x=\im L_{\cj x}$, by
+\path{lower_bound_eighteen.tex}; since $\cj{wy}=\cj y\,\cj w$, the map $R_y$ has
+the rank of $L_{\cj y}$, which is also four when $y$ is null and nonzero.
+
+Fix a decomposition of length $18$ of the octonion product,
+\[
+xy=\sum_{t=1}^{18}\alpha_t(x)\,\beta_t(y)\,\gamma_t\qquad(x,y\in\Oc)\,,
+\]
+with linear forms $\alpha_t$ and $\beta_t$ on $\Oc$ and vectors
+$\gamma_t\in\Oc$. The indices $t$ are called \emph{labels}, and $\alpha_t$,
+$\beta_t$, and $\gamma_t$ are the first, second, and third coefficients of the
+label $t$. A \emph{first input} is a vector $x\in\Oc$, a \emph{second input} is a
+vector $y\in\Oc$, and a \emph{third input} is a linear form $\zeta$ on $\Oc$. A label
+$t$ is \emph{active} at $x$, $y$, or $\zeta$ if $\alpha_t(x)\ne0$,
+$\beta_t(y)\ne0$, or $\zeta(\gamma_t)\ne0$, respectively, and the \emph{support}
+$\supp(w)$ of an input $w$ is the set of labels active at it. Since $B$ is
+nondegenerate, every third input has the form $\zeta=B(z,\cdot)$ for a unique
+vector $z$, and $\zeta$ is called \emph{null} if $z$ is null; a space of third
+inputs is totally singular if all its members are null. An input is
+\emph{short} if it is nonzero and active on exactly four labels. The support
+$\supp(W)$ of a subspace $W$ of inputs of one mode is the set of labels active
+at some vector of $W$, and $W$ is said to be active on the labels of its
+support. For a set $S$ of labels, write
+\[
+\rk_\alpha(S):=\dim\spn\{\alpha_s:s\in S\}\,,\qquad
+K(S):=\{x\in\Oc:\alpha_s(x)=0\text{ for all }s\in S\}\,,
+\]
+so that $\dim K(S)=8-\rk_\alpha(S)$, and define $\rk_\beta(S)$ and
+$\rk_\gamma(S)$ in the same way. The \emph{normal} of $t$ is the vector $n_t$
+with $\alpha_t=B(n_t,\cdot)$, so that $K(S)$ is the orthogonal complement of the
+span of the normals of $S$. The first coefficients separate points, since
+$x=x\cdot1$, and likewise the second coefficients separate points and the third
+coefficients span $\Oc$.
+
+The three families play symmetric roles. The trilinear form
+$(x,y,\zeta)\mapsto\zeta(xy)$ is invariant, up to norm-preserving linear changes
+of coordinates in each argument, under the cyclic permutation of its three
+arguments, and this turns a decomposition of length $18$ into another one whose
+first, second, and third families are the second, third, and first families of
+the original, transported by these coordinate changes. The changes preserve
+ranks of coefficient spans, supports of inputs and of subspaces, and nullity,
+so every statement below about one mode holds in each of the three, with the
+families permuted accordingly. In Lean this is the cycle \lean{zornCycle} of
+\lean{LowerBound/\allowbreak{}SixWiseFlatBasics.lean}, and \lean{ZornSixWise.cycle} and
+\lean{ZornNoTenFlat.cycle} transport the two hypotheses below.
+
+The following consequences of \path{lower_bound_eighteen.tex} are used
+throughout. If $x$ is a first input with support $I$, then the decomposition
+factors $L_x$ through the labels of $I$, and Sylvester's inequality gives
+\begin{equation}
+\label{eq:sylvester}
+\rk L_x\le\min\bigl(\rk_\beta(I),\rk_\gamma(I)\bigr)\,,\qquad
+\rk_\beta(I)+\rk_\gamma(I)\le\rk L_x+|I|\,.
+\end{equation}
+Hence every nonzero input of every mode is active on at least four labels, and
+every input of nonzero norm on at least eight. Restricting the first input to a
+subspace $W$ deletes the labels whose first coefficients vanish on $W$, so the
+bounds for restrictions in \path{lower_bound_eighteen.tex} become bounds for
+supports: every subspace of dimension at least two is active on at least eight
+labels, and every subspace that contains a vector $u$ with $N(u)\ne0$ and a
+nonzero null vector $p$ with $B(u,p)=0$ is active on at least twelve labels. By
+the cyclic symmetry, the same holds in the other two modes. In Lean these are
+\lean{zorn\_null\_opposing\_rank\_sum}, \lean{zorn\_nonzero\_first\_active\_card\_lower},
+\lean{zorn\_regular\_active\_card\_lower}, \lean{zorn\_two\_subspace\_support\_lower},
+and \lean{zorn\_tangent\_support\_lower}.
+
+Two simple observations are used repeatedly. First, if $x$ is a nonzero first
+input and $y$ a second input with $xy=0$, then $y$ is null, and if $\zeta$ is a
+third input with $\zeta(xw)=0$ for all $w$, then $\zeta$ is null: writing
+$\zeta=B(z,\cdot)$, the last identity of \eqref{eq:identities} gives
+$B(w,\cj xz)=0$ for all $w$, so $\cj xz=0$ and $z$ is null. Second, if a first
+input $x$ is inactive on a set $S$ of labels and a second input $y$ is inactive
+outside $S$, then every term of $xy=\sum_t\alpha_t(x)\beta_t(y)\gamma_t$
+vanishes, so $xy=0$; the same holds for the other pairs of modes.
+
+The decomposition is assumed to satisfy one or both of the following
+hypotheses in each of its three families:
+\begin{enumerate}
+\item[(H1)] every six coefficients are linearly independent;
+\item[(H2)] every ten coefficients span at least seven dimensions.
+\end{enumerate}
+They are \lean{ZornSixWise} and \lean{ZornNoTenFlat} in Lean. Each result states
+which of them it assumes. Under (H1), any set of at most six coefficients of a
+family is independent, any set of at least six labels has rank at least six in
+each family, and if two sets of labels both have rank six in some family and
+share at least six labels, then their union also has rank six in that family,
+since the shared labels already span both spans. These are
+\lean{finrank\_labelSpan\_eq\_card}, \lean{six\_le\_finrank\_labelSpan}, and
+\lean{finrank\_labelSpan\_union\_eq\_six}.
+
+\section{Inputs with few active labels}
+\label{sec:few}
+
+This section assumes only (H1). It shows that inputs with fewer than eight
+active labels are short and that the supports of short inputs in different
+modes always meet in a single label.
+
+\begin{lemma}
+\label{lem:few}
+Under (H1), a nonzero input of any mode that is active on fewer than eight
+labels is null and short.
+\end{lemma}
+
+\begin{proof}
+By the cyclic symmetry it suffices to treat a first input $x$, with support
+$I$. If $N(x)\ne0$, then $x$ is active on at least eight labels, so $x$ is null
+and $L_x$ has rank four. If $|I|\le6$, then (H1) gives
+$\rk_\beta(I)=\rk_\gamma(I)=|I|$, and \eqref{eq:sylvester} gives
+$2|I|\le4+|I|$, so $|I|\le4$; since every nonzero input is active on at least
+four labels, $|I|=4$. If $|I|=7$, then both ranks are at least six and
+\eqref{eq:sylvester} gives $12\le11$, which is false.
+\end{proof}
+
+This is \lean{zorn\_sixWise\_null\_first\_card} in
+\lean{LowerBound/\allowbreak{}SixWiseFlatBasics.lean}, with
+\lean{zorn\_sixWise\_null\_second\_card} and
+\lean{zorn\_sixWise\_null\_third\_card} for the other modes and
+\lean{zorn\_regular\_active\_card\_lower} for inputs of nonzero norm.
+
+The intersection of short supports rests on the following bound on the second
+inputs that are annihilated by a null first input and, through every first
+input, by a fixed third input. It is the main theorem of
+\path{short_null_supports.tex}, Theorem \lean{thm:main} there, which proves it
+by a computation in the frame of the split idempotent $(1,0,0,0)$ followed by
+an autotopy.
+
+\begin{lemma}
+\label{lem:line}
+Let $x$ be a nonzero null first input and $\zeta$ a third input such that the
+linear form $w\mapsto\zeta(xw)$ is not identically zero. Then the second inputs
+$w$ with $xw=0$ and $\zeta(x'w)=0$ for every $x'\in\Oc$ form a space of
+dimension at most one.
+\end{lemma}
+
+This is \lean{zorn\_null\_kernel\_meet\_line} in
+\lean{LowerBound/\allowbreak{}SixWiseFlatShortPairs.lean}, with the frame
+computation \lean{zorn\_frame\_kernel\_line} and the autotopy from
+\lean{zorn\_autotopy\_maps\_null}.
+
+\begin{lemma}[Support intersection]
+\label{lem:intersection}
+Under (H1), let $w_1$ and $w_2$ be short inputs of two different modes. Then
+their supports meet in exactly one label, and the coefficients of the remaining
+family on the union of the two supports span at least seven dimensions.
+\end{lemma}
+
+\begin{proof}
+Both inputs are null by Lemma~\ref{lem:few}. First let $x$ be a short first
+input and $y$ a short second input, with supports $A$ and $D$, and suppose
+that $A\cap D=\emptyset$. Then $xy=0$. The map $L_x$ factors through the four
+labels of $A$ and has rank four, so \eqref{eq:sylvester} shows that the third
+coefficients on $A$ span $\im L_x$, which is $\ker L_{\cj x}$. In the same way
+$R_y(a)=ay=\sum_{t\in D}\alpha_t(a)\beta_t(y)\gamma_t$ shows that the third
+coefficients on $D$ span $\im R_y$. For every $a\in\Oc$, the second identity of
+\eqref{eq:identities} gives
+\[
+\cj x(ay)=B(x,a)\,y+\cj a(xy)=B(x,a)\,y\,,
+\]
+so $L_{\cj x}$ maps $\im R_y$ into the line $ky$. Hence $\im L_x+\im R_y$ lies in
+the preimage of $ky$ under $L_{\cj x}$, whose dimension is at most
+$\dim\ker L_{\cj x}+1=5$, and the eight third coefficients on $A\cup D$ span at
+most five dimensions, which contradicts (H1). So the supports of a short first
+input and a short second input meet, and by the cyclic symmetry the same holds
+for any two short inputs of different modes.
+
+Now let $x$ be a short first input and $\zeta$ a short third input, with
+supports $A$ and $D$, which meet. The corollary on short inputs of
+\path{short_null_supports.tex}, Corollary \lean{cor:union} there, applies,
+since its hypothesis that every six second coefficients be independent is part
+of (H1). It is proved from Lemma~\ref{lem:line}: the form $w\mapsto\zeta(xw)$
+equals $\sum_{t\in A\cap D}\alpha_t(x)\zeta(\gamma_t)\beta_t$, a combination with
+nonzero coefficients of at most four independent second coefficients, so it is
+not zero, and every second input $w$ killed by the second coefficients on
+$A\cup D$ satisfies $xw=0$ and $\zeta(x'w)=0$ for every $x'$. The corollary
+shows that the second coefficients on $A\cup D$ span at least seven dimensions
+and that $|A\cap D|=1$, since $|A\cup D|=8-|A\cap D|$. By the cyclic symmetry
+this covers every pair of different modes.
+\end{proof}
+
+In Lean this is \lean{zorn\_short\_first\_second\_meet},
+\lean{zorn\_short\_first\_third\_meet}, and \lean{zorn\_short\_second\_third\_meet}
+in \lean{LowerBound/\allowbreak{}SixWiseFlatShortPairs.lean}, with the rank bound
+\lean{zorn\_short\_first\_third\_union\_rank}. The nonemptiness of the
+intersection is \lean{zorn\_opposite\_short\_supports\_intersect} in
+\lean{LowerBound/\allowbreak{}DisjointShorts.lean}, which does not assume (H1): there the
+bound five for $\im L_x+\im R_y$ is a computation in a frame, and the
+contradiction comes from the lower bound six for the rank of any eight third
+coefficients, which follows from the bound eleven for totally singular
+three-spaces in \path{totally_singular_four_space_exclusion.tex} and the bound
+$d+9$ for subspaces containing a vector of nonzero norm in
+\path{lower_bound_eighteen.tex}.
+
+\section{Uniqueness of short inputs}
+\label{sec:unique}
+
+\begin{lemma}
+\label{lem:unique}
+If every ten coefficients of a family span at least seven dimensions, then any
+two inputs of the corresponding mode that are each active on exactly four labels
+are proportional. In particular, under (H2) any two short inputs of the same
+mode are proportional.
+\end{lemma}
+
+\begin{proof}
+Let $x$ and $y$ be such first inputs, and suppose that they are not
+proportional. At least ten labels are inactive at both, and every first input
+in the plane $\spn(x,y)$ is killed by their first coefficients, which therefore
+span at most six dimensions. This contradicts the hypothesis. The other modes
+are the same.
+\end{proof}
+
+This is \lean{zorn\_four\_active\_unique\_of\_family} in
+\lean{LowerBound/\allowbreak{}SixWiseFlatBasics.lean}, with the instances
+\lean{zorn\_first\_four\_active\_unique}, \lean{zorn\_second\_four\_active\_unique},
+and \lean{zorn\_third\_four\_active\_unique}.
+
+\section{Sparse totally singular planes}
+\label{sec:pencils}
+
+A totally singular plane of inputs is active on at least eight labels. This
+section shows that under (H1) and (H2) one that is active on at most ten labels
+is active on exactly nine, with a rigid rank pattern;
+Section~\ref{sec:activity} then shows that it cannot exist at all. For a plane
+$W$ and a label $t$, a \emph{root} of $t$ in $W$ is a nonzero vector of $W$ at
+which $t$ is inactive. Such a root exists because $W$ has dimension two, and it
+is active only on labels of $\supp(W)$ other than $t$.
+
+\begin{lemma}
+\label{lem:ninepencils}
+Under (H1) and (H2), let $W$ be a totally singular plane of first inputs whose
+support $U$ has at most ten labels. Then $|U|=9$, and the second and the third
+coefficients on $U$ both span six dimensions. By the cyclic symmetry, the same
+holds for totally singular planes of second or third inputs, with the two other
+families in place of the second and third.
+\end{lemma}
+
+\begin{proof}
+The support has at least eight labels. For each $t\in U$ choose a root $r_t$ of
+$t$ in $W$; it is null, and it is active on at most $|U|-1$ labels. By
+Lemma~\ref{lem:few}, a root active on at most seven labels is short.
+
+There are three labels of $U$ whose roots are active on at least eight labels.
+If some root $r_{t_0}$ is short, its four active labels will do: for a label $t$
+active at $r_{t_0}$, a short root $r_t$ would be proportional to $r_{t_0}$ by
+Lemma~\ref{lem:unique}, which is impossible since $t$ is inactive at $r_t$ and
+active at $r_{t_0}$, so $r_t$ is not short and is active on at least eight
+labels. If no root is short, any three labels of $U$ will do. In either case
+$8\le|U|-1$, so $|U|\ge9$. Call these three labels $t_1$, $t_2$, and $t_3$.
+
+Suppose $|U|=9$. Then the roots of $t_1$ and $t_2$ are active exactly on
+$U\setminus\{t_1\}$ and $U\setminus\{t_2\}$. A nonzero null first input active
+on eight labels has both opposing ranks equal to six, since each is at least
+six by (H1) and their sum is at most twelve by \eqref{eq:sylvester}. The two
+sets of eight labels share seven labels, so their union $U$ has rank six in the
+second and in the third family.
+
+Suppose now that $|U|=10$, and write $I_t:=\supp(r_t)$. Each $r_{t_i}$ is active
+on eight or nine labels, and in the second or the third family the
+coefficients on $I_{t_i}$ span six dimensions: both do when $|I_{t_i}|=8$, as
+just shown, and when $|I_{t_i}|=9$ both ranks are at least six with sum at most
+thirteen. If two of the roots are not proportional, then every label of $U$ is
+active at one of them, since a label inactive at both would be inactive on all
+of $W$; so their supports cover $U$ and share at least six labels. If moreover
+both supports have rank six in the same family, then $U$ has rank six in that
+family, which contradicts (H2). Consider now the three roots. If two of them,
+say $r_{t_1}$ and $r_{t_2}$, are proportional, then $r_{t_1}$ is inactive at
+$t_1$ and at $t_2$, so it is active on exactly eight labels and both of its
+ranks are six. If $r_{t_3}$ is also proportional to $r_{t_1}$, then $r_{t_1}$ is
+active on at most seven labels, which is false; otherwise $r_{t_3}$ is not
+proportional to $r_{t_1}$ and shares a family of rank six with it, which was
+excluded. If the three roots are pairwise not proportional, two of them have
+rank six in the same family, which was excluded. Hence $|U|\ne10$.
+\end{proof}
+
+This is \lean{zorn\_singular\_pencil\_support\_nine} in
+\lean{LowerBound/\allowbreak{}SixWiseFlatNinePencils.lean}, with
+\lean{zorn\_second\_singular\_pencil\_support\_nine} and
+\lean{zorn\_third\_singular\_pencil\_support\_nine} for the other modes; the
+covering step is \lean{pencil\_proportional\_or\_cover}, and the contradiction
+with (H2) is \lean{zorn\_cover\_rank\_six\_contra}.
+
+\section{Ruling out an eight-active null input}
+\label{sec:eight}
+
+This section proves that, under (H1) and (H2), no nonzero null input is active
+on exactly eight labels. At such an input the opposing families have rank six,
+their annihilators are totally singular planes of the other two modes, and
+Lemma~\ref{lem:ninepencils} forces both planes to be active on the same nine
+labels. The first coefficients on these nine labels then have a two-dimensional
+kernel $P$, and the three planes annihilate one another. The contradiction comes
+from comparing the linear relations among the coefficients on the nine labels
+that these three planes produce. The first lemma describes three such planes in
+a frame.
+
+\begin{lemma}
+\label{lem:frame}
+Let $p$ and $q$ be linearly independent null vectors with $B(p,q)=0$, and let
+$P:=\spn(p,q)$. Let $Y_P$ be the space of second inputs $y$ with $py=qy=0$, and
+$Z_P$ the space of third inputs $\zeta$ with $\zeta(xw)=0$ for all $x\in P$ and
+$w\in\Oc$. Then $\zeta(xy)=0$ for all $x\in\Oc$, $y\in Y_P$, and $\zeta\in Z_P$,
+and there is a bilinear map $X\colon Y_P\times Z_P\to\Oc$ with the following
+properties: $X(y,\zeta)\,y=0$ and $\zeta(X(y,\zeta)w)=0$ for all $y$, $\zeta$,
+and $w$; and whenever $y_0,y_1\in Y_P$ and $\zeta_0,\zeta_1\in Z_P$ are pairs of
+linearly independent inputs, the four vectors $X(y_j,\zeta_l)$ are linearly
+independent modulo $P$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $p=e_0=(1,0,0,0)$ and $q=e_1:=(0,\epsilon_1,0,0)$, where
+$\epsilon_1,\epsilon_2,\epsilon_3$ is the standard basis of $k^3$. From
+$e_0(c,x,y,d)=(c,x,0,0)$ and $e_1(c,x,y,d)=(y_1,d\epsilon_1,\epsilon_1\times x,0)$
+it follows that $Y_P$ consists of the vectors $(0,0,(0,s,t),0)$, and that $Z_P$
+consists of the forms $\zeta(c,x,y,d)=e\,y_1+r\,d$, because the products
+$e_0w$ and $e_1w$ fill the coordinates $a$, $u$, $v_2$, and $v_3$. For
+$y=(0,0,(0,s,t),0)$ and $x'=(a,u,v,b)$, the product $x'y=(u\cdot y_v,v\times
+y_v,b\,y_v,0)$, with $y_v=(0,s,t)$, has zero $v_1$ and $b$ coordinates, so
+$\zeta(x'y)=0$. Define
+\[
+X(y,\zeta):=\bigl(0,(0,rt,rs),(0,es,et),0\bigr)
+\]
+for $y=(0,0,(0,s,t),0)$ and $\zeta=e\,y_1+r\,d$. Writing $X(y,\zeta)=(0,U,V,0)$,
+the product $X(y,\zeta)y=(U\cdot y_v,V\times y_v,0,0)$ vanishes, because
+$U\cdot y_v=2rst=0$ and $V$ is a multiple of $y_v$. For $w=(c,x,y',d)$, the
+$v_1$ and $b$ coordinates of $X(y,\zeta)w=(U\cdot y',dU+V\times y',cV+U\times
+x,V\cdot x)$ are $rt\,x_3+rs\,x_2$ and $es\,x_2+et\,x_3$, so
+$\zeta(X(y,\zeta)w)=2ers\,x_2+2ert\,x_3=0$. The coefficients of $rs$, $rt$, $es$,
+and $et$ in $X(y,\zeta)$ are the coordinate vectors of $u_3$, $u_2$, $v_2$,
+and $v_3$, which are independent modulo $P=\spn(e_0,e_1)$; since a change of
+basis on each side is invertible, the four vectors $X(y_j,\zeta_l)$ are
+independent modulo $P$ for every choice of bases.
+
+In general, $(p,q)$ and $(e_0,e_1)$ are pairs of orthogonal independent null
+vectors. Each pair extends to a frame, that is, to two mutually orthogonal
+hyperbolic pairs $(p,p')$ and $(q,q')$, and by the transport lemma of
+\path{lower_bound_eighteen.tex} an even product of reflections maps one frame to
+the other; it is the first component $f$ of an autotopy $(f,g,h)$ with
+$f(e_0)=p$ and $f(e_1)=q$. Then $Y_P=g(Y_{P_0})$ and
+$Z_P=\{\zeta:\zeta\circ h\in Z_{P_0}\}$ for $P_0=\spn(e_0,e_1)$, and the map
+$(y,\zeta)\mapsto f\bigl(X(g^{-1}y,\zeta\circ h)\bigr)$ has the stated
+properties, since $f(x_0)g(w_0)=h(x_0w_0)$.
+\end{proof}
+
+This is \lean{zorn\_singular\_pencil\_frame} in
+\lean{LowerBound/\allowbreak{}SixWiseFlatPencilFrame.lean}; the frame statements are
+\lean{frame\_kernel\_coords}, \lean{frame\_output\_coords},
+\lean{frame\_generator\_kills}, and \lean{frame\_generator\_independent}, and the
+autotopy comes from \lean{zorn\_quadFrame\_of\_two\_orthogonal\_nulls} and
+\lean{zorn\_autotopy\_maps\_quad\_frame}.
+
+The contradiction itself is linear algebra on functions on the labels. For a
+set $S$ of labels, a \emph{label vector supported on $S$} is a function
+$l\colon\{1,\dots,18\}\to k$ vanishing outside $S$; products of label vectors are
+taken pointwise.
+
+\begin{lemma}
+\label{lem:shift}
+Let $S$ be a set of nine labels, let $\tau$ and $b_0$ be label vectors such
+that $\tau$ takes distinct values on $S$ and $b_0$ vanishes nowhere on $S$, and
+let $R_\beta$ and $R_\gamma$ be spaces of label vectors supported on $S$, each of
+dimension at most three, with $\sum_tl_tb_{0,t}=0$ for every $l$ in either
+space. Then there are no linearly independent label vectors $\varphi_{00}$,
+$\varphi_{01}$, $\varphi_{10}$, $\varphi_{11}$ such that $\varphi_{00}$ vanishes
+on at most five labels of $S$ and
+\begin{gather*}
+\varphi_{00},\ \varphi_{10},\ \tau\varphi_{01},\ \tau\varphi_{11},\
+\tau\varphi_{00}+\varphi_{01},\ \tau\varphi_{10}+\varphi_{11}\in R_\beta\,,\\
+\varphi_{00},\ \varphi_{01},\ \tau\varphi_{10},\ \tau\varphi_{11},\
+\tau\varphi_{00}+\varphi_{10},\ \tau\varphi_{01}+\varphi_{11}\in R_\gamma\,.
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+Suppose such vectors exist. The intersection $R_\beta\cap R_\gamma$ contains
+\[
+\varphi_{00}\,,\quad\tau\varphi_{11}\,,\quad
+\tau\varphi_{00}+\varphi_{01}+\varphi_{10}\,,\quad
+\tau\varphi_{01}+\tau\varphi_{10}+\varphi_{11}\,,
+\]
+as one checks by adding the listed memberships, using that the characteristic
+is two. If this intersection had dimension at most one, all four vectors would
+be multiples of $\varphi_{00}\ne0$, say $\tau\varphi_{11}=c_1\varphi_{00}$,
+$\tau\varphi_{00}+\varphi_{01}+\varphi_{10}=c_2\varphi_{00}$, and
+$\tau(\varphi_{01}+\varphi_{10})+\varphi_{11}=c_3\varphi_{00}$. Multiplying the
+last relation by $\tau$ and substituting the first two gives
+$p(\tau)\varphi_{00}=0$ for the monic cubic $p(T)=T^3+c_2T^2+c_3T+c_1$. Since
+$\tau$ takes distinct values on $S$, the polynomial $p$ vanishes at $\tau_t$ for
+at most three labels $t\in S$, so $\varphi_{00}$ vanishes on at least six labels
+of $S$, which is false. Hence $R_\beta\cap R_\gamma$ has dimension at least two
+and $R_\beta+R_\gamma$ has dimension at most four.
+
+The sum $R_\beta+R_\gamma$ contains $\varphi_{00}$, $\varphi_{10}$, and
+$\varphi_{01}$, and also $\varphi_{11}=(\tau\varphi_{10}+\varphi_{11})+\tau\varphi_{10}$.
+These four vectors are independent, so their span $V$ equals $R_\beta+R_\gamma$.
+The space $V$ is invariant under multiplication by $\tau$, because
+$\tau\varphi_{00}=(\tau\varphi_{00}+\varphi_{01})+\varphi_{01}$,
+$\tau\varphi_{01}\in R_\beta$, $\tau\varphi_{10}\in R_\gamma$, and
+$\tau\varphi_{11}\in R_\beta$. Since $k$ is algebraically closed, multiplication by
+$\tau$ has an eigenvector $l\in V$, and since $\tau$ takes distinct values on
+$S$ and $l$ is supported on $S$, the eigenvector $l$ is supported on a single
+label $t_0\in S$. But $l$ lies in $R_\beta+R_\gamma$, so
+$0=\sum_tl_tb_{0,t}=l_{t_0}b_{0,t_0}$, and $l=0$.
+\end{proof}
+
+This is \lean{nine\_label\_shift\_contradiction} in
+\lean{LowerBound/\allowbreak{}SixWiseFlatShiftAlgebra.lean}.
+
+\begin{proposition}
+\label{prop:ninelabel}
+Under (H1), the following configuration does not exist: a set $S$ of nine
+labels with $\rk_\alpha(S)=6$; a plane $Y$ of second inputs and a plane $Z$ of
+third inputs, all inactive outside $S$, such that every label of $S$ is active
+at some vector of $Y$ and at some vector of $Z$, and such that $\zeta(xy)=0$ for
+all $x\in\Oc$, $y\in Y$, and $\zeta\in Z$; no pair of nonzero $y\in Y$ and
+$\zeta\in Z$ both active on at most seven labels; and a bilinear map
+$X\colon Y\times Z\to\Oc$ with $X(y,\zeta)\,y=0$ and $\zeta(X(y,\zeta)w)=0$ for all
+$y$, $\zeta$, and $w$, such that for any bases $y_0,y_1$ of $Y$ and
+$\zeta_0,\zeta_1$ of $Z$ the four vectors $X(y_j,\zeta_l)$ are linearly independent
+modulo $K(S)$.
+\end{proposition}
+
+\begin{proof}
+Suppose the configuration exists. Call a label vector
+$l$ a \emph{relation} of the first coefficients if $\sum_tl_t\alpha_t=0$, and
+similarly for the other families. A relation supported on $S$ that vanishes at
+three labels of $S$ is supported on six labels and is therefore zero by (H1).
+Hence, for any label vector $w$ that vanishes nowhere on $S$, the label vectors
+$l$ supported on $S$ for which $(l_tw_t)_t$ is a relation of a given family form a
+space of dimension at most three, since restriction to three labels of $S$ is
+injective on it.
+
+\emph{A bilinear relation.} For $y\in Y$ and $\zeta\in Z$, the identity
+$0=\zeta(xy)=\sum_t\alpha_t(x)\beta_t(y)\zeta(\gamma_t)$ for all $x$ says that the
+label vector $(\beta_t(y)\zeta(\gamma_t))_t$, which is supported on $S$, is a
+relation of the first coefficients. Fix bases $y_0,y_1$ of $Y$ and
+$\zeta_0,\zeta_1$ of $Z$. The four relations
+$(\beta_t(y_j)\zeta_l(\gamma_t))_t$ lie in a space of dimension at most three, so
+there is a nonzero $2\times2$ matrix $m$ with
+\[
+\sum_{j,l}m_{jl}\,\beta_t(y_j)\,\zeta_l(\gamma_t)=0\qquad\text{for every label }t\,.
+\]
+The matrix $m$ is invertible. Otherwise $m_{jl}=g_jh_l$ for nonzero vectors $g$
+and $h$, and $y:=\sum_jg_jy_j$ and $\zeta:=\sum_lh_l\zeta_l$ are nonzero inputs
+with $\beta_t(y)\zeta(\gamma_t)=0$ for every $t$, that is, with disjoint supports
+inside the nine labels of $S$; each is active on at least four labels, hence
+both are active on at most five, which the hypothesis excludes.
+
+\emph{Normalization.} Since $k$ is infinite and every label of $S$ is active at
+some vector of $Y$, the basis can be chosen so that $y_0$ is active at every
+label of $S$. The third inputs $\eta_j:=\sum_lm_{jl}\zeta_l$ form a basis of $Z$,
+because $m$ is invertible, and the bilinear relation reads
+$\beta_t(y_0)\eta_0(\gamma_t)+\beta_t(y_1)\eta_1(\gamma_t)=0$. With
+$\zeta'_0:=\eta_1$ and $\zeta'_1:=\eta_0$ it takes the form
+$\zeta'_1(\gamma_t)\beta_t(y_0)=\zeta'_0(\gamma_t)\beta_t(y_1)$ for all $t$, since
+the characteristic is two. For
+$t\in S$ put $\tau_t:=\beta_t(y_1)/\beta_t(y_0)$ and
+$\sigma_t:=\zeta'_0(\gamma_t)/\beta_t(y_0)$, and set both to zero outside $S$, so
+that
+\[
+\beta_t(y_1)=\tau_t\beta_t(y_0)\,,\qquad
+\zeta'_0(\gamma_t)=\sigma_t\beta_t(y_0)\,,\qquad
+\zeta'_1(\gamma_t)=\sigma_t\tau_t\beta_t(y_0)\qquad(t\in S)\,.
+\]
+Each $\sigma_t$ with $t\in S$ is nonzero, since otherwise $t$ would be inactive at
+$\zeta'_0$ and $\zeta'_1$, hence on all of $Z$. The values $\tau_t$ are distinct
+on $S$: if $\tau_t=\tau_{t'}$ for labels $t\ne t'$ of $S$, then
+$y:=y_1-\tau_ty_0$ and $\zeta:=\zeta'_1-\tau_t\zeta'_0$ are nonzero and both are
+inactive at $t$ and $t'$, so both are active on at most seven labels, which the
+hypothesis excludes.
+
+\emph{The relations of the bilinear map.} Write $X_{jl}:=X(y_j,\zeta'_l)$. For
+$y\in Y$ and $\zeta\in Z$, the vector $x:=X(y,\zeta)$ satisfies $xy=0$ and
+$\zeta(xw)=0$ for all $w$, that is,
+\[
+\sum_t\alpha_t(x)\beta_t(y)\gamma_t=0\qquad\text{and}\qquad
+\sum_t\alpha_t(x)\zeta(\gamma_t)\beta_t=0\,.
+\]
+Applying the second identity to $\zeta'_0$, to $\zeta'_1$, and to
+$\zeta'_0+\zeta'_1$, and using the bilinearity of $X$, gives also
+$\sum_t\bigl(\alpha_t(X(y,\zeta'_0))\zeta'_1(\gamma_t)+\alpha_t(X(y,\zeta'_1))\zeta'_0(\gamma_t)\bigr)\beta_t=0$,
+and in the same way the first identity gives
+$\sum_t\bigl(\alpha_t(X(y_0,\zeta))\beta_t(y_1)+\alpha_t(X(y_1,\zeta))\beta_t(y_0)\bigr)\gamma_t=0$.
+Define the label vectors
+\[
+\varphi_{jl}:=\bigl(\sigma_t\,\alpha_t(X_{jl})\,\beta_t(y_0)\bigr)_t\,,
+\]
+supported on $S$, let $R_\beta$ be the space of relations of the second
+coefficients supported on $S$, and let $R_\gamma$ be the space of label vectors
+$l$ supported on $S$ for which $(l_t\sigma_t^{-1})_{t\in S}$ is a relation of the
+third coefficients. Both have dimension at most three. Substituting the
+normalization into the relations above shows that the six vectors
+$\varphi_{00}$, $\varphi_{10}$, $\tau\varphi_{01}$, $\tau\varphi_{11}$,
+$\tau\varphi_{00}+\varphi_{01}$, and $\tau\varphi_{10}+\varphi_{11}$ lie in
+$R_\beta$, and that the six vectors $\varphi_{00}$, $\varphi_{01}$,
+$\tau\varphi_{10}$, $\tau\varphi_{11}$, $\tau\varphi_{00}+\varphi_{10}$, and
+$\tau\varphi_{01}+\varphi_{11}$ lie in $R_\gamma$. For example, the second
+identity for $(y_j,\zeta'_0)$ has coefficients
+$\alpha_t(X_{j0})\zeta'_0(\gamma_t)=\varphi_{j0,t}$, and the first identity for
+$(y_1,\zeta'_l)$ has coefficients
+$\alpha_t(X_{1l})\beta_t(y_1)=\sigma_t^{-1}\tau_t\varphi_{1l,t}$ on $S$.
+
+\emph{The remaining hypotheses of Lemma~\ref{lem:shift}.} Put
+$b_{0,t}:=\beta_t(y_0)$. Pairing a relation $l\in R_\beta$ with $y_0$ gives
+$\sum_tl_tb_{0,t}=0$, and pairing the relation of the third coefficients
+attached to $l\in R_\gamma$ with $\zeta'_0$ gives
+$\sum_tl_t\sigma_t^{-1}\zeta'_0(\gamma_t)=\sum_tl_tb_{0,t}=0$. The four vectors
+$\varphi_{jl}$ are independent: a vanishing combination
+$\sum c_{jl}\varphi_{jl}$ means that $\sum c_{jl}X_{jl}$ is killed by every first
+coefficient on $S$, since $\sigma_t\beta_t(y_0)\ne0$ for $t\in S$, and the
+hypothesis on $X$ forces $c=0$. Finally, if $\varphi_{00}$ vanished on a set $C$
+of six labels of $S$, then $X_{00}$ would lie in $K(C)$, which equals $K(S)$
+because $\rk_\alpha(C)=6=\rk_\alpha(S)$, and this contradicts the independence
+of the $X_{jl}$ modulo $K(S)$. Lemma~\ref{lem:shift} now gives a contradiction.
+\end{proof}
+
+This is \lean{zorn\_nine\_label\_configuration\_impossible} in
+\lean{LowerBound/\allowbreak{}SixWiseFlatNineLabel.lean}. The bilinear relation is
+\lean{zorn\_nine\_label\_relation}, its invertibility is
+\lean{zorn\_nine\_label\_det}, and the dimension bound for the spaces of
+relations is \lean{finrank\_labelRelations\_le\_three}.
+
+\begin{proposition}
+\label{prop:eight}
+Under (H1) and (H2), no nonzero null input of any mode is active on exactly
+eight labels.
+\end{proposition}
+
+\begin{proof}
+By the cyclic symmetry it suffices to treat a nonzero null first input $x$ with
+a set $J$ of eight active labels. Both opposing ranks on $J$ equal six, as in the
+proof of Lemma~\ref{lem:ninepencils}. Let $Y$ be the plane of second inputs
+killed by the second coefficients on $J$, and $Z$ the plane of third inputs
+killed by the third coefficients on $J$. For $y\in Y$ the product $xy$ vanishes,
+because every term has a factor $\alpha_t(x)$ with $t\notin J$ or $\beta_t(y)$
+with $t\in J$; so every member of $Y$ is null. In the same way
+$\zeta(xw)=0$ for all $w$ and $\zeta\in Z$, so every member of $Z$ is null. Both
+planes are therefore totally singular, and both are inactive on $J$, so their
+supports lie in the ten labels outside $J$. By Lemma~\ref{lem:ninepencils} in
+the second and third modes, $\supp(Y)$ and $\supp(Z)$ have nine labels each,
+and the first coefficients on each span six dimensions. The two supports
+coincide: otherwise their union is the ten labels outside $J$ and they share
+eight labels, so the union has first rank six, which contradicts (H2). Let $S$
+be this common support of nine labels.
+
+Let $P:=K(S)$, a plane. For $p\in P$ and $y\in Y$, the product $py$ vanishes,
+since $p$ is inactive on $S$ and $y$ outside $S$, and in the same way
+$\zeta(pw)=0$ for all $w$ and $\zeta\in Z$. Since $Y\ne0$, every member of $P$ is
+null, so $P$ is a totally singular plane, spanned by independent null vectors
+$p$ and $q$ with $B(p,q)=0$. With the notation of Lemma~\ref{lem:frame},
+$Y\subseteq Y_P$ and $Z\subseteq Z_P$, so that lemma gives $\zeta(x'y)=0$ for all
+$x'$, $y\in Y$, and $\zeta\in Z$, and a bilinear map $X$ on $Y\times Z$ with the
+properties required in Proposition~\ref{prop:ninelabel}. It remains to check
+that no nonzero $y\in Y$ and $\zeta\in Z$ are both active on at most seven
+labels. Such inputs would be short by Lemma~\ref{lem:few}, and by
+Lemma~\ref{lem:intersection} the first coefficients on the union of their
+supports would span at least seven dimensions; but this union lies in $S$,
+which has first rank six. Proposition~\ref{prop:ninelabel} now gives a
+contradiction.
+\end{proof}
+
+This is \lean{zorn\_no\_eight\_active\_first} in
+\lean{LowerBound/\allowbreak{}SixWiseFlatEightActive.lean}, with
+\lean{zorn\_no\_eight\_active\_second} and \lean{zorn\_no\_eight\_active\_third}
+for the other modes.
+
+\section{The activity of null inputs}
+\label{sec:activity}
+
+This section completes the proof of Theorem~\ref{thm:main}. Throughout, (H1)
+and (H2) are assumed. The first lemma isolates the argument that excludes
+totally singular planes all of whose roots have few active labels.
+
+\begin{lemma}
+\label{lem:roots}
+Let $W$ be a totally singular plane of inputs of some mode such that every
+nonzero vector of $W$ that is active on fewer labels than $W$ is active on at
+most seven labels. Then this is impossible.
+\end{lemma}
+
+\begin{proof}
+Treat first inputs. The support of $W$ is nonempty; let $t$ be one of its labels
+and $r$ a root of $t$ in $W$. It is active on fewer labels than $W$, hence on at
+most seven, so it is short by Lemma~\ref{lem:few}. Let $t'$ be a label active at
+$r$ and $r'$ a root of $t'$; it is short for the same reason, so by
+Lemma~\ref{lem:unique} it is proportional to $r$. This is impossible, because
+$t'$ is active at $r$ and inactive at $r'$.
+\end{proof}
+
+This is \lean{zorn\_singular\_pencil\_short\_roots\_contra} in
+\lean{LowerBound/\allowbreak{}SixWiseFlatEightActive.lean}, with its versions for the other
+modes.
+
+\begin{lemma}
+\label{lem:nine}
+No nonzero null input of any mode is active on exactly nine labels.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be a nonzero null first input with a set $J$ of nine active labels.
+Both opposing ranks on $J$ are at least six by (H1), and their sum is at most
+thirteen, so one of them is six; say the second, the third being similar. The
+second inputs killed by the second coefficients on $J$ form a plane $Y$, which
+is totally singular because $xy=0$ for $y\in Y$, and which is supported on the
+nine labels outside $J$. A nonzero vector of $Y$ that is active on fewer labels
+than $Y$ is active on at most eight labels, hence, being null, on at most seven
+by Proposition~\ref{prop:eight}. Lemma~\ref{lem:roots} gives a contradiction.
+\end{proof}
+
+This is \lean{zorn\_no\_nine\_active\_first} in
+\lean{LowerBound/\allowbreak{}SixWiseFlatEightActive.lean}, with its versions for the other
+modes. The last ingredient is the classification of planes by the polar form.
+
+\begin{lemma}
+\label{lem:trichotomy}
+Every two-dimensional subspace $W$ of $\Oc$ is totally singular, or regular, or
+contains a vector $u$ with $N(u)\ne0$ and a nonzero null vector $p$ with
+$B(u,p)=0$.
+\end{lemma}
+
+\begin{proof}
+If $B$ does not vanish on $W$, then, being alternating, it is nondegenerate on
+$W$. If $B$ vanishes on $W$ and $W$ is not totally singular, choose $u\in W$ with
+$N(u)\ne0$ and $w\in W$ independent of $u$. Then $N(w+\lambda u)=N(w)+\lambda^2N(u)$,
+and since $k$ is algebraically closed some $\lambda$ makes $p:=w+\lambda u$ null;
+it is nonzero, and $B(u,p)=0$.
+\end{proof}
+
+This is \lean{zorn\_two\_space\_trichotomy} in
+\lean{LowerBound/\allowbreak{}SixWiseFlatSmallFlats.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By the cyclic symmetry it suffices to prove each item for first inputs, with
+the families named accordingly; the last two items and the final assertion are
+symmetric statements. Item~(1) is Lemma~\ref{lem:few}, item~(4) is
+Lemma~\ref{lem:unique}, and item~(5) is Lemma~\ref{lem:intersection}; items~(1)
+and~(5) use only (H1).
+
+For item~(2), a nonzero null input active on at most seven labels is short by
+Lemma~\ref{lem:few}, eight and nine active labels are excluded by
+Proposition~\ref{prop:eight} and Lemma~\ref{lem:nine}, and so a nonzero null
+input active on at most ten labels is active on four or ten.
+
+For the final assertion, let $W$ be a totally singular plane of first inputs
+with at most ten active labels. A nonzero vector of $W$ that is active on fewer
+labels than $W$ is null and active on at most nine labels, hence by item~(2) on
+exactly four, and Lemma~\ref{lem:roots} gives a contradiction.
+
+For item~(6), let $E$ be a set of eight labels with $\rk_\alpha(E)\le6$; by (H1)
+the rank is six, so $P:=K(E)$ is a plane, supported on the ten labels outside
+$E$. By the final assertion $P$ is not totally singular, and since it is active
+on at most ten labels it does not contain a vector $u$ with $N(u)\ne0$ and a
+nonzero null $p$ with $B(u,p)=0$. By Lemma~\ref{lem:trichotomy}, $P$ is regular,
+so it contains a vector of nonzero norm and two independent null vectors, which
+may be taken as a hyperbolic pair. Each of the null vectors is active on at most
+ten labels, hence on four or ten by item~(2), and they are not both short by
+item~(4). So one of them, $n$, is active on exactly the ten labels outside $E$.
+By \eqref{eq:sylvester} the second and third ranks on these ten labels add up to
+at most fourteen, and each is at least seven by (H2), so the second rank is
+seven, and some nonzero second input $y$ is killed by the second coefficients
+outside $E$. For every $p\in P$, the product $py$ vanishes, because $p$ is
+inactive on $E$ and $y$ outside $E$. Taking $p$ of nonzero norm, $L_p$ is
+invertible, so $y=0$, a contradiction. Hence $\rk_\alpha(E)\ge7$.
+
+For item~(3), let $x$ be a nonzero null first input with a set $I$ of ten active
+labels. By \eqref{eq:sylvester} and (H2), $\rk_\beta(I)$ and $\rk_\gamma(I)$
+are at least seven and add up to at most fourteen, so both are seven. The second
+inputs killed by the second coefficients on $I$ therefore form a line, spanned
+by some $y\ne0$; then $xy=0$, so $y$ is null, and $y$ is active only on the
+eight labels outside $I$. By item~(2) it is active on four labels. In the same
+way the third inputs killed by the third coefficients on $I$ form a line,
+spanned by a null third input that is active only outside $I$, hence on four
+labels.
+\end{proof}
+
+In Lean, item~(2) is \lean{zorn\_null\_first\_card\_four\_or\_ten} in
+\lean{LowerBound/\allowbreak{}SixWiseFlatEightActive.lean}, the final assertion is
+\lean{zorn\_no\_sparse\_singular\_pencil} in the same module, item~(6) is
+\lean{zorn\_eight\_first\_rank\_ge\_seven}, and item~(3) is
+\lean{zorn\_ten\_active\_first\_opposing\_shorts}, both in
+\lean{LowerBound/\allowbreak{}SixWiseFlatSmallFlats.lean}; each has its versions for the
+other modes. The Lean statement of item~(3) records the two short inputs
+inactive on the ten labels, and the two ranks seven are established in its
+proof.
+
+\section{The ten-label flat}
+\label{sec:flat}
+
+This section and the next two assume (H1) only. A \emph{ten-label flat} is a
+set $T$ of ten labels with $\rk_\alpha(T)=6$; its kernel $K(T)$ is a plane, and
+since $K(T)$ is inactive on $T$, its support lies in the eight labels outside
+$T$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:flat}]
+Let $T$ be a ten-label flat. The plane $K(T)$ is active on at most eight labels.
+It is not totally singular, because by the bound for totally singular planes in
+\path{maximal_flat_polar_obstructions.tex} a totally singular plane of first
+inputs is active on at least nine labels under (H1). It does not contain a
+vector $u$ with $N(u)\ne0$ and a nonzero null $p$ with $B(u,p)=0$, since such a
+plane is active on at least twelve labels. By Lemma~\ref{lem:trichotomy}, $K(T)$
+is regular. Since every subspace of dimension two is active on at least eight
+labels, $K(T)$ is active on exactly the eight labels outside $T$.
+\end{proof}
+
+This is \lean{zorn\_ten\_flat\_annihilator\_regular} in
+\lean{LowerBound/\allowbreak{}SixWiseFlatExclusion.lean}; the bound for totally singular
+planes is \lean{zorn\_null\_pencil\_support\_ge\_nine} in
+\lean{LowerBound/\allowbreak{}EightLabelPencils.lean}, whose hypotheses on null inputs with
+five, six, or seven active labels are supplied by Lemma~\ref{lem:few}.
+
+A regular plane over $k$ is spanned by a \emph{hyperbolic pair}, that is, by
+null vectors $p$ and $q$ with $B(p,q)=1$, and its only null lines are $kp$ and
+$kq$, since $N(sp+tq)=st$.
+
+\begin{corollary}
+\label{cor:pencil}
+Let $T$ be a ten-label flat, and let $p,q$ be a hyperbolic pair spanning
+$K(T)$. Then $p$ and $q$ are short first inputs whose supports are disjoint and
+together form the eight labels outside $T$, and the second and the third
+coefficients on each of the two supports span four dimensions.
+\end{corollary}
+
+\begin{proof}
+Both $p$ and $q$ are active only outside $T$, and each is active on at least
+four labels. If a label $s$ were active at both, then for the nonzero scalar
+$\lambda=\alpha_s(p)/\alpha_s(q)$ the vector $p+\lambda q$, of norm
+$\lambda\ne0$, would be inactive at $s$, hence active on at most seven labels,
+which is impossible for a vector of nonzero norm. So the supports are disjoint
+subsets of an eight-element set, each has exactly four labels, and together they
+form the set. Finally, \eqref{eq:sylvester} at $p$, where $L_p$ has rank four,
+shows that the second and third coefficients on its four labels span four
+dimensions, and the same holds at $q$.
+\end{proof}
+
+In Lean this is \lean{regularTenFlat\_local\_cards} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatLocal.lean}, stated in the normal form described
+next, where $p$ and $q$ are the two split idempotents.
+
+The normal form uses the symmetries of the octonion product. Let
+$e_0:=(1,0,0,0)$ and $e_7:=(0,0,0,1)$ be the two split idempotents, which form a
+hyperbolic pair.
+
+\begin{lemma}
+\label{lem:canonical}
+Under (H1), if some family of a decomposition of length $18$ contains a
+ten-label flat, then there is a decomposition of length $18$ satisfying (H1)
+whose first family contains a ten-label flat $T$ with $K(T)=\spn(e_0,e_7)$.
+\end{lemma}
+
+\begin{proof}
+By the cyclic symmetry the flat may be taken in the first family; let $T$ be the
+flat and $p,q$ a hyperbolic pair spanning $K(T)$. The hyperbolic pairs
+$(e_0,e_7)$ and $(p,q)$ extend to frames, and by the transport lemma of
+\path{lower_bound_eighteen.tex} an even product of reflections maps the first
+frame to the second; it is the first component $f$ of an autotopy $(f,g,h)$,
+with $f(e_0)=p$ and $f(e_7)=q$. Replacing $\alpha_t$, $\beta_t$, and $\gamma_t$ by
+$\alpha_t\circ f$, $\beta_t\circ g$, and $h^{-1}\gamma_t$ gives a decomposition of
+length $18$ with the same labels, in which every set of labels has the same
+rank in each family as before. So (H1) still holds, $T$ is still a ten-label
+flat, and its kernel is $f^{-1}(K(T))=\spn(e_0,e_7)$.
+\end{proof}
+
+In Lean the normalization is \lean{zorn\_regular\_pencil\_idempotent\_frame} and
+\lean{zorn\_no\_regular\_ten\_flat\_of\_canonical} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatFrame.lean}; a flat in the second or third family
+is moved to the first by the cyclic symmetry. The conditions on the normalized
+decomposition are recorded as \lean{ZornRegularTenFlatCanonical}.
+
+\section{Off-diagonal blocks of a regular pencil}
+\label{sec:blocks}
+
+Throughout this section and the next, $T$ is a ten-label flat with
+$K(T)=\spn(e_0,e_7)$. Write $\Oc=O_1\oplus O_2$, where $O_1$ consists of the
+vectors $(a,u,0,0)$ and $O_2$ of the vectors $(0,0,v,b)$, and identify both
+with $k^4$ through the coordinates $(a,u)$ and $(b,v)$, in this order. Left
+multiplication by $e_0$ is the projection onto $O_1$ along $O_2$, and left
+multiplication by $e_7$ is the projection onto $O_2$ along $O_1$. By
+Corollary~\ref{cor:pencil}, the eight labels outside $T$ split into four labels
+active at $e_0$ and four labels active at $e_7$. The four terms of the first
+group add up to $L_{e_0}$, which has rank four, so their second coefficients
+span the forms vanishing on $O_2$ and their third coefficients span $O_1$; in
+the same way the second coefficients of the second group vanish on $O_1$ and
+their third coefficients span $O_2$. Hence the eight terms outside $T$ are
+supported in the two diagonal blocks $O_1\to O_1$ and $O_2\to O_2$.
+
+The orthogonal complement of $K(T)$ is the six-dimensional space
+$X_0:=\{(0,u,v,0)\}$, and for $(0,u,v,0)\in X_0$ left multiplication maps $O_1$ to
+$O_2$ and $O_2$ to $O_1$:
+\[
+(0,u,v,0)(c,x,0,0)=(0,0,cv+u\times x,v\cdot x)\,,\qquad
+(0,u,v,0)(0,0,y,d)=(u\cdot y,du+v\times y,0,0)\,.
+\]
+In the coordinates above, the block $O_1\to O_2$, written with rows indexed by
+the input coordinates $(c,x)$ and columns by the output coordinates $(b,v)$, and
+the block $O_2\to O_1$, with rows indexed by $(d,y)$ and columns by $(a,u)$,
+are the matrices
+\[
+A_+(u,v)=\begin{pmatrix}0&v^{\mathsf T}\\v&[u]_\times\end{pmatrix},\qquad
+A_-(u,v)=\begin{pmatrix}0&u^{\mathsf T}\\u&[v]_\times\end{pmatrix},
+\]
+where $[u]_\times$ is the matrix of the cross product with $u$, which in
+characteristic two is symmetric with zero diagonal. Write $\Alt$ for the space
+of alternating $4\times4$ matrices, which in characteristic two are the
+symmetric matrices with zero diagonal. Both $A_+$ and $A_-$ are linear
+isomorphisms from $X_0$ onto $\Alt$, and $A_-(u,v)=\ast A_+(u,v)$, where $\ast$
+is the Hodge duality of $\Alt$, which exchanges the entries at the complementary
+index pairs $\{0,1\}$ and $\{2,3\}$, $\{0,2\}$ and $\{1,3\}$, and $\{0,3\}$ and
+$\{1,2\}$.
+
+For $t\in T$, let $x_t\in k^4$ be the restriction of $\beta_t$ to $O_1$ and
+$y_t\in k^4$ the $O_2$ component of $\gamma_t$, and let $x'_t$ be the restriction
+of $\beta_t$ to $O_2$ and $y'_t$ the $O_1$ component of $\gamma_t$. Since the
+terms outside $T$ do not contribute to the off-diagonal blocks, the
+decomposition gives
+\begin{equation}
+\label{eq:blocks}
+\sum_{t\in T}\alpha_t(v)\,x_ty_t^{\mathsf T}=A_+(v)\,,\qquad
+\sum_{t\in T}\alpha_t(v)\,x'_t{y'_t}^{\mathsf T}=A_-(v)\qquad(v\in X_0)\,.
+\end{equation}
+Moreover, no nonzero $v\in X_0$ is killed by six of the forms $\alpha_t$ with
+$t\in T$: by (H1) the kernel of six first coefficients of $T$ is the plane
+$K(T)=\spn(e_0,e_7)$, which meets $X_0$ only in zero. These properties are
+abstracted in the following definition.
+
+\begin{definition}
+\label{def:side}
+A \emph{side} consists of ten linear forms $\alpha_t$ on a six-dimensional
+space $X$, indexed by a set $T$ of ten labels, such that no nonzero vector of $X$
+is killed by six of them; nonzero vectors $x_t,y_t\in k^4$; and a linear map $A$
+from $X$ onto $\Alt$ such that
+\[
+\sum_{t\in T}\alpha_t(v)\,x_ty_t^{\mathsf T}=A(v)\qquad(v\in X)\,.
+\]
+The matrices $d_t:=x_ty_t^{\mathsf T}$ are its \emph{dyads}, and $J$ is their span,
+which contains $\Alt$. The \emph{polar part} of $d_t$ is
+$\omega_t:=d_t+d_t^{\mathsf T}=x_t\wedge y_t\in\Alt$, and $U$ is the span of the
+polar parts. A label is \emph{square} if $\omega_t=0$, that is, if $y_t$ is a
+multiple of $x_t$, and \emph{nonsquare} otherwise; the \emph{factor plane} of a
+nonsquare label is $\spn(x_t,y_t)$. For a matrix $M$, let $q(M)$ be the quadratic
+form $\xi\mapsto\xi^{\mathsf T}M\xi$ on $k^4$, whose kernel as a map on matrices
+is $\Alt$, and let $W:=q(J)$.
+\end{definition}
+
+Covectors on $k^4$ act on the factors by the dot product. In Lean a side is the
+structure \lean{RegularSide} of \lean{LowerBound/\allowbreak{}RegularTenFlatSide.lean}, in
+which the nonvanishing of the factors is a separate hypothesis.
+
+\begin{proposition}
+\label{prop:sides}
+Let $T$ be a ten-label flat with $K(T)=\spn(e_0,e_7)$, in a decomposition of
+length $18$ satisfying (H1). Then the forms $\alpha_t|_{X_0}$ with the vectors
+$x_t,y_t$ and the map $A_+$, and the same forms with the vectors $x'_t,y'_t$ and
+the map $A_-=\ast A_+$, are two sides, the \emph{plus side} and the \emph{minus
+side} of $T$.
+\end{proposition}
+
+\begin{proof}
+It remains to show that the factors are nonzero. Suppose that $x_t=0$ for some
+$t\in T$, so that $\beta_t$ vanishes on $O_1$. The second coefficients of the
+four labels active at $e_7$ vanish on $O_1$ and span four dimensions, so they
+span all forms vanishing on $O_1$, and together with $\beta_t$ they form five
+dependent second coefficients, which contradicts (H1). The other three cases are
+the same, using the labels active at $e_0$ or the third coefficients.
+\end{proof}
+
+In Lean the paired data is \lean{RegularPairedData}, built by
+\lean{regularTenFlatPairedData}, the two sides are
+\lean{RegularPairedData.plusSide} and \lean{RegularPairedData.minusSide}, the
+matrices $A_\pm$ are \lean{zornAltPlus} and \lean{zornAltMinus}, and Hodge
+duality is \lean{hodgeAlt}, with \lean{zornAltMinus\_eq\_hodge}. The local
+structure of the eight labels outside $T$ is in
+\lean{LowerBound/\allowbreak{}RegularTenFlatLocal.lean}, and the nonvanishing of the factors
+is \lean{regularTenFlat\_factors\_ne\_zero} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatNonzero.lean}.
+
+\section{Independence of the dyads}
+\label{sec:independent}
+
+This section proves that the ten dyads of every side are linearly independent.
+Throughout, a side as in Definition~\ref{def:side} is fixed.
+
+\begin{theorem}
+\label{thm:independent}
+The ten dyads of a side are linearly independent. Consequently $\dim J=10$,
+$\dim W=4$, and any four of the ten quadrics $q(d_t)$ form a basis of $W$.
+\end{theorem}
+
+The proof analyzes how the factor planes of the nonsquare labels meet. The
+tools are a rule that controls subspaces containing four dyads, and a
+contradiction that arises whenever two covectors separate the factors.
+
+\begin{lemma}[Four-label rule]
+\label{lem:four-label}
+A linear functional on $4\times4$ matrices that vanishes on $\Alt$ and on four
+of the dyads vanishes on all ten. Consequently, a subspace of matrices that
+contains $\Alt$ and four of the dyads contains all ten, and a subspace of $\Alt$
+that contains four of the polar parts contains all ten.
+\end{lemma}
+
+\begin{proof}
+Let $\phi$ be such a functional. Applying it to the defining identity of the
+side gives $\sum_t\phi(d_t)\alpha_t(v)=\phi(A(v))=0$ for every $v$, so
+$\sum_t\phi(d_t)\alpha_t=0$. The coefficients vanish at four labels, so this is
+a relation among six of the forms, which are independent; hence all
+$\phi(d_t)$ vanish. The second statement follows by duality. For the third,
+apply the second to the preimage of the subspace under $M\mapsto M+M^{\mathsf T}$,
+which contains $\Alt$ because $M+M^{\mathsf T}=0$ for $M\in\Alt$.
+\end{proof}
+
+This is \lean{relation\_eq\_zero} and \lean{pairing\_eq\_zero\_of\_four} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatSide.lean}, and \lean{dyad\_mem\_of\_four} and
+\lean{polar\_mem\_of\_four} in \lean{LowerBound/\allowbreak{}RegularTenFlatSpan.lean}.
+
+\begin{lemma}[Cross pair]
+\label{lem:cross-pair}
+There are no linearly independent covectors $l$ and $m$ on $k^4$ with
+$(l\cdot x_t)(m\cdot y_t)=0$ for every label $t$.
+\end{lemma}
+
+\begin{proof}
+The functional $M\mapsto l^{\mathsf T}Mm$ would vanish on every dyad. Choose
+vectors $u$ and $w$ with $l\cdot u=m\cdot w=1$ and $m\cdot u=l\cdot w=0$; the
+alternating matrix $uw^{\mathsf T}+wu^{\mathsf T}$ takes the value $1$. But $\Alt$
+lies in the span of the dyads, because $A$ is onto.
+\end{proof}
+
+This is \lean{RegularSide.cross\_pair\_false} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatPlanes.lean}. The proof shows more
+generally that a linear functional that is nonzero on some alternating matrix is
+nonzero on some dyad, which is \lean{exists\_functional\_dyad\_ne\_zero} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatSpan.lean}. A side can be moved by a change of
+coordinates of $k^4$: for an invertible matrix $Z$, the vectors $Zx_t$ and $Zy_t$
+with the map $v\mapsto ZA(v)Z^{\mathsf T}$ form a side, whose dyads are
+$Zd_tZ^{\mathsf T}$, and its dyads are independent if and only if those of the
+original side are. This is \lean{RegularSide.congr} and
+\lean{congr\_linearIndependent} in \lean{LowerBound/\allowbreak{}RegularTenFlatCongruence.lean}.
+
+The next lemma counts square labels when the dyads are dependent.
+
+\begin{lemma}
+\label{lem:squares}
+If four labels are square, then every label is square. If the dyads are
+linearly dependent, then $\dim J\le9$, $\dim U\le3$, not every label is square,
+so at most three labels are square, and if $\dim U=3$ then no label is square.
+\end{lemma}
+
+\begin{proof}
+The first statement is the four-label rule for the zero subspace of $\Alt$.
+Suppose the dyads are dependent, so that $\dim J\le9$. The map
+$M\mapsto M+M^{\mathsf T}$ sends $J$ onto $U$ and kills $\Alt\subseteq J$, which
+has dimension six, so $\dim U\le3$. A square dyad $cx_tx_t^{\mathsf T}$ with
+$c\ne0$ has the nonzero diagonal $(cx_{t,i}^2)_i$, so it does not lie in $\Alt$;
+if some label were square, the kernel of $M\mapsto M+M^{\mathsf T}$ on $J$ would
+contain $\Alt$ and this dyad and so have dimension at least seven, which gives
+$\dim U\le2$. Finally suppose every label is square. The diagonal map kills
+$\Alt$, so the diagonals of the elements of $J$ span at most three dimensions,
+and there is a nonzero $\nu\in k^4$ orthogonal to all of them. Let $\mu$ be the
+coordinatewise square root of $\nu$. For a label with $y_t=cx_t$, the diagonal
+of $d_t$ is $c\,(x_{t,i}^2)_i$, and
+$0=\sum_i\nu_icx_{t,i}^2=c\,(\mu\cdot x_t)^2$, so $\mu$ kills $x_t$ and $y_t$.
+Then any covector $l$ independent of $\mu$ forms with $\mu$ a cross pair, which
+contradicts Lemma~\ref{lem:cross-pair}.
+\end{proof}
+
+These are \lean{finrank\_dyadSpan\_le\_nine}, \lean{finrank\_polarSpan\_le\_three},
+\lean{polarPart\_ne\_zero\_of\_three}, \lean{all\_square\_of\_four}, and
+\lean{not\_all\_square} in \lean{LowerBound/\allowbreak{}RegularTenFlatDims.lean}, and
+\lean{RegularSide.square\_card\_le\_three} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatCoplanar.lean}.
+
+Two factor planes of nonsquare labels meet in a nonzero vector unless they are
+complementary. The configurations of pairwise meeting planes are classical.
+
+\begin{lemma}
+\label{lem:meeting}
+Let a family of two-dimensional subspaces of $k^4$ be such that any two of them
+meet in a nonzero vector. Then either a nonzero vector lies in all of them, or
+all of them lie in a common three-dimensional subspace.
+\end{lemma}
+
+\begin{proof}
+If all the planes are equal there is nothing to prove. Otherwise take two
+distinct planes $P_1$ and $P_2$, which meet in a line $ka$ and span a
+three-dimensional space $H$. Every other plane either contains $a$, or meets
+$P_1$ and $P_2$ in two independent vectors and so lies in $H$. A plane $P_i$
+inside $H$ not containing $a$ and a plane $P_j$ through $a$ not inside $H$ cannot
+both occur: $P_j\cap H$ is the line $ka$, and $P_i\cap P_j$ is a nonzero vector of
+$P_j\cap H$, which would put $a$ in $P_i$.
+\end{proof}
+
+This is \lean{planes\_concurrent\_or\_coplanar} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatMeeting.lean}.
+
+\begin{lemma}[Coplanar exclusion]
+\label{lem:coplanar}
+If at most three labels are square, then no nonzero covector $l$ satisfies
+$l\cdot x_t=l\cdot y_t=0$ for every nonsquare label $t$.
+\end{lemma}
+
+\begin{proof}
+Suppose $l$ exists. The at most three square first factors span a proper
+subspace, so some nonzero covector $\mu$ kills them, and $\mu$ also kills the
+square second factors, which are proportional to them. If $l$ and $\mu$ are
+independent, they form a cross pair, since $l$ kills $x_t$ at every nonsquare
+label and $\mu$ kills $y_t$ at every square label. If $\mu$ is a multiple of $l$,
+then $l$ kills every first factor, and $l$ forms a cross pair with any covector
+independent of it. Both contradict Lemma~\ref{lem:cross-pair}.
+\end{proof}
+
+This is \lean{RegularSide.coplanar\_false\_of\_card} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatCoplanar.lean}. Complementary factor planes are
+treated through the following normal form, in which $e_0,\dots,e_3$ is the
+standard basis of $k^4$.
+
+\begin{lemma}[Complementary normal form]
+\label{lem:complementary}
+Suppose that $\dim U\le3$ and that two labels $a$ and $b$ satisfy $x_a=e_0$,
+$y_a=e_1$, $x_b=e_2$, and $y_b=e_3$. Then $\dim U=3$, and there are scalars
+$r_{02}$, $r_{03}$, $r_{12}$, and $r_{13}$ with
+$\delta:=r_{02}r_{13}+r_{03}r_{12}\ne0$ such that both factors of every nonsquare
+label lie in a plane of the form
+\[
+S_{(l:m)}:=\spn\bigl((l,0,mr_{12},mr_{13}),\ (0,l,mr_{02},mr_{03})\bigr)
+\qquad\bigl((l,m)\ne(0,0)\bigr)\,.
+\]
+The functional
+$f(M):=r_{13}M_{20}+r_{03}M_{21}+r_{12}M_{03}+r_{02}M_{13}$ vanishes on $xy^{\mathsf T}$
+whenever $x$ and $y$ lie in one plane $S_{(l:m)}$, and it takes the value $\delta$
+on an alternating matrix.
+\end{lemma}
+
+\begin{proof}
+Each polar part is decomposable, so its Pfaffian
+$\operatorname{Pf}(\omega)=\omega_{01}\omega_{23}+\omega_{02}\omega_{13}+\omega_{03}\omega_{12}$
+vanishes. The polar parts of $a$ and $b$ are $\omega_a=e_0\wedge e_1$ and
+$\omega_b=e_2\wedge e_3$. If every polar part lay in $\spn(\omega_a,\omega_b)$,
+then $\omega_t=\lambda\omega_a+\mu\omega_b$ with $\operatorname{Pf}(\omega_t)=\lambda\mu=0$,
+so every polar part would lie in one of the lines $k\omega_a$ and $k\omega_b$.
+Each line misses one polar part, so by the four-label rule each contains at most
+three polar parts, and $3+3<10$. Hence some $\omega_r$ lies outside
+$\spn(\omega_a,\omega_b)$, so that $U=\spn(\omega_a,\omega_b,\omega_r)$ has
+dimension three, and the entries of $\omega_r$ at the four mixed positions
+$02,03,12,13$, written $r_{02},r_{03},r_{12},r_{13}$, are not all zero. Every
+polar part has the form $\omega_t=\lambda\omega_a+\mu\omega_b+c_t\omega_r$, so its
+mixed entries are $c_t$ times those of $\omega_r$. Let $R$ be the alternating
+matrix with the mixed entries of $\omega_r$ and zeros at $01$ and $23$; then
+$\omega_t=\lambda'\omega_a+\mu'\omega_b+c_tR$ and
+$\operatorname{Pf}(\omega_t)=\lambda'\mu'+c_t^2\delta$.
+
+If $\delta=0$, then $\lambda'\mu'=0$ for every $t$, so every polar part lies in
+$\spn(\omega_a,R)$ or in $\spn(\omega_b,R)$; each of these planes misses one of
+$\omega_b$ and $\omega_a$, and the four-label rule gives the same contradiction
+as before. So $\delta\ne0$. Now let $t$ be nonsquare. For $(l,m)\ne(0,0)$, a
+direct computation gives
+\[
+(l,0,mr_{12},mr_{13})\wedge(0,l,mr_{02},mr_{03})=l^2\omega_a+lm\,R+m^2\delta\,\omega_b\,.
+\]
+If $\lambda'\ne0$, write $\lambda'=l^2$ and $m:=c_t/l$; then $\mu'=c_t^2\delta/l^2=m^2\delta$,
+so $\omega_t$ equals this bivector. If $\lambda'=0$, then $c_t^2\delta=0$, so
+$c_t=0$ and $\omega_t=\mu'\omega_b$, which is the bivector for $(l,m)=(0,1)$ up to
+scale. In both cases $x_t\wedge y_t$ is a nonzero multiple of the wedge of two
+vectors spanning $S_{(l:m)}$, and since $x_t$ and $y_t$ are independent they lie
+in $S_{(l:m)}$. For the functional, if
+$x=sP_1+s'P_2$ and $y=\sigma P_1+\sigma'P_2$ with $P_1$ and $P_2$ the two spanning
+vectors above, then
+\begin{align*}
+f(xy^{\mathsf T})&=x_2(r_{13}y_0+r_{03}y_1)+y_3(r_{12}x_0+r_{02}x_1)\\
+&=lm\bigl[(sr_{12}+s'r_{02})(r_{13}\sigma+r_{03}\sigma')+(\sigma r_{13}+\sigma'r_{03})(r_{12}s+r_{02}s')\bigr]=0\,.
+\end{align*}
+On the alternating matrix with entries $r_{03}$ at $\{0,3\}$, $r_{13}$ at
+$\{1,3\}$, and zeros elsewhere, $f$ takes the value
+$r_{12}r_{03}+r_{02}r_{13}=\delta$.
+\end{proof}
+
+This is \lean{complementary\_canonical\_structure} and
+\lean{equal\_blocks\_dyad\_zero} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatComplementary.lean}; the Pfaffian identity for
+polar parts is \lean{polarPart\_plucker}, and the inclusion of the factors in the
+plane is \lean{mem\_span\_of\_polarPart\_eq} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatPlanes.lean}.
+
+Finally, if all nonsquare factor planes contain a common nonzero vector, a
+change of coordinates makes it $e_0$, and the side has the following structure.
+For a vector $\xi\in k^4$, write $\bar\xi=(\xi_1,\xi_2,\xi_3)$ for its last three
+coordinates, and for a vector $w\in k^3$ write $w^{[2]}$ for its coordinatewise
+square.
+
+\begin{lemma}[Concurrent case]
+\label{lem:concurrent}
+Suppose that $e_0$ lies in the factor plane of every nonsquare label. Put
+\[
+\ell_t:=x_{t,0}\,\bar y_t+y_{t,0}\,\bar x_t\in k^3\,,\qquad
+G_t:=(x_{t,1}y_{t,1},\ x_{t,2}y_{t,2},\ x_{t,3}y_{t,3})\in k^3\,.
+\]
+Then for every label the lower $3\times3$ block $\bar x_t\bar y_t^{\mathsf T}$ of
+$d_t$ is symmetric, the polar part is $\omega_t=e_0\wedge(0,\ell_t)$, the vectors
+$G_t$ and $\ell_t^{[2]}$ are proportional, and $\dim U=\dim\spn\{\ell_t\}$.
+If moreover at most three labels are square, then the $\ell_t$ span $k^3$.
+\end{lemma}
+
+\begin{proof}
+For a nonsquare label, the factors are independent and their plane contains
+$e_0$, so modulo $e_0$ they span a line: $\bar x_t=\lambda w$ and $\bar y_t=\mu w$
+for some $w\in k^3$. Then $\bar x_t\bar y_t^{\mathsf T}=\lambda\mu\,ww^{\mathsf T}$ is
+symmetric, $\ell_t=(x_{t,0}\mu+y_{t,0}\lambda)w$, and $G_t=\lambda\mu\,w^{[2]}$,
+which is proportional to $\ell_t^{[2]}$. For a square label $y_t=cx_t$, the
+lower block $c\,\bar x_t\bar x_t^{\mathsf T}$ is symmetric and $\ell_t=0$. Since
+the lower block of $d_t$ is symmetric, the lower block of $\omega_t$ vanishes,
+and its first row is $(0,\ell_t)$, so $\omega_t=e_0\wedge(0,\ell_t)$; the map
+$\ell\mapsto e_0\wedge(0,\ell)$ is injective, so $\dim U=\dim\spn\{\ell_t\}$.
+
+Suppose that at most three labels are square and that some nonzero $\nu\in k^3$
+is orthogonal to all $\ell_t$. Put $l:=(0,\nu)$. The symmetry of the lower block
+gives, for each $i$,
+\[
+\ell_{t,i}\,(l\cdot x_t)-x_{t,i}\,(\nu\cdot\ell_t)
+=\sum_j\nu_j\,x_{t,0}\,(y_{t,i}x_{t,j}-x_{t,i}y_{t,j})=0\,,
+\]
+so $\ell_{t,i}(l\cdot x_t)=0$, and in the same way $\ell_{t,i}(l\cdot y_t)=0$. For
+a nonsquare label $\omega_t\ne0$, so some $\ell_{t,i}\ne0$, and $l$ kills both
+factors. This contradicts the coplanar exclusion.
+\end{proof}
+
+These are \lean{RegularSide.conc\_proj}, \lean{conc\_polar}, \lean{conc\_rel},
+\lean{finrank\_polarSpan\_firstRow}, and \lean{conc\_low\_false\_of\_card} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatConcurrent.lean}, where $\ell_t$ and $G_t$ are
+\lean{concLine} and \lean{concDiag}. When the $\ell_t$ span $k^3$, the count of
+the possible directions of the $\ell_t$ rests on a property of
+Frobenius-twisted linear maps.
+
+\begin{lemma}
+\label{lem:frobenius}
+Let $G$ be a $3\times3$ matrix over $k$ and $b_0,b_1,b_2\in k^3$ independent
+vectors with $Gb_i=b_i^{[2]}$. If $f\in k^3$ satisfies $Gf=f^{[2]}$, then
+$f=\sum_ic_ib_i$ with every $c_i\in\{0,1\}$. In particular at most seven
+nonzero vectors $f$ satisfy $Gf=f^{[2]}$.
+\end{lemma}
+
+\begin{proof}
+Write $f=\sum_ic_ib_i$. In characteristic two, $f^{[2]}=\sum_ic_i^2b_i^{[2]}$,
+while $Gf=\sum_ic_ib_i^{[2]}$. The vectors $b_i^{[2]}$ are independent, since a
+relation $\sum_id_ib_i^{[2]}=0$ is the coordinatewise square of
+$\sum_i\sqrt{d_i}\,b_i=0$. Hence $c_i^2=c_i$ for every $i$.
+\end{proof}
+
+This is \lean{frobenius\_fixed\_binary} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatSemilinear.lean}, with \lean{vsq\_linearIndependent}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:independent}]
+Suppose the dyads are dependent. By Lemma~\ref{lem:squares}, at most three
+labels are square and $\dim U\le3$. Consider the factor planes of the nonsquare
+labels.
+
+\emph{Complementary planes.} If two of them, of labels $a$ and $b$, are
+complementary, then $x_a,y_a,x_b,y_b$ is a basis of $k^4$, and after a change of
+coordinates $x_a=e_0$, $y_a=e_1$, $x_b=e_2$, and $y_b=e_3$. Lemma~\ref{lem:complementary}
+gives $\dim U=3$, so by Lemma~\ref{lem:squares} no label is square, and the
+functional $f$ of Lemma~\ref{lem:complementary} vanishes on all ten dyads. Since
+it does not vanish on $\Alt$, which lies in the span of the dyads, this is a
+contradiction.
+
+\emph{Coplanar planes.} Otherwise any two of the planes meet, and by
+Lemma~\ref{lem:meeting} they either lie in a common three-dimensional subspace
+or contain a common nonzero vector. In the first case a nonzero covector kills
+this subspace, which the coplanar exclusion forbids.
+
+\emph{Concurrent planes.} In the remaining case a change of coordinates puts the
+common vector at $e_0$, and Lemma~\ref{lem:concurrent} applies: the $\ell_t$ span
+$k^3$, so $\dim U=3$, and no label is square by Lemma~\ref{lem:squares}. The
+diagonal of the lower block of $d_t$ is $G_t$. Choose three labels whose vectors
+$\ell_t$ form a basis, and write any $\ell_t$ as a combination
+$\sum_ic_i\ell_{t_i}$. The matrix $d_t-\sum_ic_id_{t_i}$ lies in $J$ and has zero
+polar part. The kernel of $M\mapsto M+M^{\mathsf T}$ on $J$ has dimension at most
+$9-3=6$ and contains $\Alt$, so it equals $\Alt$, and this matrix has zero
+diagonal. Hence $G_t=\sum_ic_iG_{t_i}$, and the linear map $G$ of $k^3$ that sends
+each $\ell_{t_i}$ to $G_{t_i}$ satisfies $G\ell_t=G_t$ for every label.
+
+If $G$ is singular, choose $\nu\ne0$ with $\nu^{\mathsf T}G=0$, let $r$ be its
+coordinatewise square root, and fix an index $i_0$ with $r_{i_0}\ne0$ and an
+index $j\ne i_0$. Then $0=\nu\cdot G_t=\sum_i\nu_ix_{t,i}y_{t,i}=(r\cdot\bar
+x_t)(r\cdot\bar y_t)$, because the lower block is symmetric of rank at most one.
+Put $l:=(0,r)$ and $m:=e_j$, which are independent. The symmetry of the lower
+block gives $(r\cdot\bar x_t)\,y_{t,j}=x_{t,j}\,(r\cdot\bar y_t)$, so whenever
+$l\cdot x_t\ne0$ we have $l\cdot y_t=0$ and then $m\cdot y_t=0$. Thus
+$(l\cdot x_t)(m\cdot y_t)=0$ for every label, and $(l,m)$ is a cross pair,
+contradicting Lemma~\ref{lem:cross-pair}.
+
+If $G$ is invertible, then every $\ell_t$ is nonzero, since no label is square,
+and $G_t=\kappa_t\ell_t^{[2]}$ by Lemma~\ref{lem:concurrent}, with $\kappa_t\ne0$
+because $G\ell_t=G_t$ and $G$ is invertible. The vectors $f_t:=\kappa_t\ell_t$
+satisfy $Gf_t=\kappa_t^2\ell_t^{[2]}=f_t^{[2]}$, and three of them are
+independent. By Lemma~\ref{lem:frobenius}, the ten vectors $f_t$ take at most
+seven values. So two labels $u_1\ne u_2$ have $f_{u_1}=f_{u_2}$, and among the
+remaining eight labels two more, $u_3\ne u_4$, have $f_{u_3}=f_{u_4}$. Equal
+vectors $f$ give proportional $\ell$ and hence proportional polar parts, so the
+four polar parts of $u_1,\dots,u_4$ lie in the plane
+$\spn(\omega_{u_1},\omega_{u_3})$. By the four-label rule all ten polar parts lie
+in it, so $\dim U\le2$, a contradiction.
+
+So the dyads are independent and $\dim J=10$. The kernel of $q$ on $J$ is
+$\Alt$, so $\dim W=10-6=4$. By the four-label rule, the preimage under $q$ of
+the span of any four quadrics $q(d_t)$ contains $\Alt$ and four dyads, hence all
+of $J$, so any four of these quadrics span $W$ and form a basis of it.
+\end{proof}
+
+In Lean this is \lean{RegularSide.dyad\_linearIndependent} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatIndependent.lean}. The three cases are
+\lean{complementary\_canonical\_false} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatComplementary.lean},
+\lean{RegularSide.coplanar\_false} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatCoplanar.lean}, and, for concurrent planes,
+\lean{conc\_low\_false}, \lean{conc\_diag\_linear} with \lean{mem\_alt\_of\_three},
+\lean{conc\_singular\_false}, and \lean{conc\_invertible\_false} in
+\lean{LowerBound/\allowbreak{}RegularTenFlatConcurrent.lean},
+\lean{LowerBound/\allowbreak{}RegularTenFlatConcurrentHigh.lean}, and
+\lean{LowerBound/\allowbreak{}RegularTenFlatConcurrentCount.lean}. The quadrics of any four
+labels spanning $W$ is the four-label rule \lean{dyad\_mem\_of\_four}.
+
+\end{document}

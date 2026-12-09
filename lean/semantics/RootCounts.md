@@ -1,0 +1,5 @@
+# Smooth root graph degree counts
+
+`smoothRootCounts` proves the numerical step in the smooth-conic reduction. The four naturals count vertices of degrees two, three, four, and eight, respectively. Degree counts refer to the multigraph of simple zeros with one edge per surviving label. The equality (2u+3v+4w+8h=24) counts twelve edges at their two endpoints.
+
+The first four restrictions say there is a degree-four vertex and give the low-degree counts permitted by the degree-four vertices. The next three hypotheses forbid the saturated patterns with zero or one degree-eight vertex. The last hypothesis says that two degree-eight vertices leave no vertices of degrees two or three. Lean proves from these hypotheses that the only degree multiset is (8,8,4,4). [SmoothRootGraph.md](SmoothRootGraph.md) derives the hypotheses from the incidence constraints of the root graph. [Lean arithmetic](../OctonionRank/LowerBound/RootCounts.lean), [written graph proof](../../proofs/smooth_six_circuit_two_short_roots.pdf)

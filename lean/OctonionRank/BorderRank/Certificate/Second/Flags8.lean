@@ -1,0 +1,29 @@
+import OctonionRank.BorderRank.Certificate.Second.Flags9
+
+/-! Generated finite certificate. See `code/generate_border_certificate.py`. -/
+set_option Elab.async false
+
+namespace OctonionRank.BorderApolarity.Certificate
+open BorderPartition Module Submodule
+
+namespace Second
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 7000000
+
+private def cases_p0 : List Branch := [⟨39,p7⟩]
+private theorem cert_p0 : flagCheck 1 p0 cases_p0 1185364431097951758624434383882258176324181737327909137022356133138502683634802921700675921593099962502974006684348396297932042834417027001622520685932192033514335139902475640296188172758629386769654454607270760984325950766605009867770847667636197208789687882477011133659060327542720622000155454919079095698962987821258668256537685780203665005830265863966772033718932769968705335791159669787623496115925285855035537 = true := by decide +kernel
+
+theorem from_p0 {K : Type*} [Field K] [CharP K 2] {E : PairSpace K} (h : PairConditions 1 E)
+    (hLE : pairPlane K p0 ≤ E) : Fits E := by
+  have hno : ¬ E ≤ pairPlane K p0 := fun he => by
+    have hd := finrank_mono he; rw [h.dim, dim_p0] at hd; omega
+  apply via_flag h.invariant p0 hno cases_p0 1185364431097951758624434383882258176324181737327909137022356133138502683634802921700675921593099962502974006684348396297932042834417027001622520685932192033514335139902475640296188172758629386769654454607270760984325950766605009867770847667636197208789687882477011133659060327542720622000155454919079095698962987821258668256537685780203665005830265863966772033718932769968705335791159669787623496115925285855035537 cert_p0
+  intro b hb z hx hn hq
+  simp only [cases_p0, List.mem_cons, List.not_mem_nil, or_false] at hb
+  rcases hb with rfl
+  exact from_p7 h (fill (space_le pairIndex (by decide : refines p0 p7 = true)) hLE (by rw [dim_p7, dim_p0]) hq hx hn)
+
+end Second
+
+end OctonionRank.BorderApolarity.Certificate

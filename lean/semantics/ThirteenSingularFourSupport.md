@@ -1,0 +1,7 @@
+# A scalar three-space with at most six local labels
+
+[ThirteenSingularFourSupport.lean](../OctonionRank/LowerBound/ThirteenSingularFourSupport.lean) proves `SingularFourLocal.exists_small_scalar_space`. Suppose exactly thirteen labels of a decomposition of the Zorn tensor are active on the standard totally singular four-space, over an algebraically closed field of characteristic two. Then some three-dimensional space `Y` of scalar second inputs has at most six of these labels with `scalar d t` not identically zero on `Y`. This is Lemma `lem:small` of [totally_singular_four_space_exclusion.tex](../../proofs/totally_singular_four_space_exclusion.pdf).
+
+Each pivot row `c_k·` of the nonpivot coefficients satisfies the rank-one relation `row_relation`. By [`rankOne_classification`](ThirteenSingularFourRankOne.md), each row has at most one nonzero entry or is a multiple of one fixed vector `τ`. If at least two rows are full, `Y` is the kernel of the combination `∑_{k full} lam_k • scalar d (J k)`. On `Y` the full rows cancel, and only the at most two thin rows contribute nonpivot labels, so at most `4 + 2` labels survive. If at most one row is full, `Y` is the kernel of one pivot covector `scalar d (J k₀)` with all other rows thin. This kills that pivot and leaves at most `3 + 3` labels.
+
+The count is by positions (`Finset` cardinalities of labels in `Fin r`), and pivots and nonpivots are counted separately.

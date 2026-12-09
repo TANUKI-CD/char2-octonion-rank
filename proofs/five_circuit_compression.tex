@@ -1,0 +1,722 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{R}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{No five dependent first coefficients}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two. This note
+shows that in a decomposition of length $18$ of split octonion multiplication
+over $k$, every five first coefficients are linearly independent. Five
+dependent coefficients have a four-dimensional common kernel $W$ whose polar
+radical $R$ is a plane. If $R$ is totally singular, two exceptional labels
+allow left multiplication on $W$ to be compressed to a family of maps computed
+by eleven labels, and then by eight; a second-order expansion at a null vector
+of $R$ shows that these labels are too few. If $R$ contains a vector of nonzero
+norm, at least four labels vanish at the null line of $R$, they all vanish on
+one totally singular plane of $W$, and that plane would then be nonzero on at
+most nine labels, while an argument with products of its common kernel shows
+that it needs ten.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The proof that split octonion multiplication has tensor rank $19$ over an
+algebraically closed field $k$ of characteristic two shows that a
+decomposition of length $18$ would have every six coefficients of each family
+linearly independent, and then excludes that case. This note proves the
+independence of every five first coefficients, which by the symmetry of the
+three families gives the same for the second and third coefficients, and which
+is one of the inputs to the independence of every six coefficients.
+
+\begin{theorem}
+\label{thm:no-five}
+Let $k$ be an algebraically closed field of characteristic two. In every
+decomposition of length $18$ of split octonion multiplication over $k$, every
+five first coefficients are linearly independent.
+\end{theorem}
+
+The starting point is the description of the common kernel of five dependent
+first coefficients in \path{twelve_singular_and_four_circuits.tex}: it is a
+four-space $W$ supported on the thirteen other labels, of polar rank two, with
+a radical plane $R$. Section~\ref{sec:singular} excludes a totally singular
+$R$. There, two exceptional labels carry sparse opposing inputs, and removing
+them compresses left multiplication on $W$ to a family $A_w$ of maps between
+seven-dimensional spaces computed by eleven labels, with an explicit adjugate
+involving the form $\lambda(w)$ of~\eqref{eq:lambda}.
+Theorem~\ref{thm:lambda} shows that $\lambda$ vanishes on $R$, a further
+compression removes three more labels, and the second-order obstruction of
+\path{null_radical_schur_obstruction.tex} excludes the resulting eight-label
+family. Section~\ref{sec:nonsingular} excludes an $R$ that contains a vector of
+nonzero norm: at least four labels vanish on the null line of $R$, they vanish
+on a common totally singular plane of $W$, and every totally singular plane of
+$W$ is nonzero on at least ten labels.
+
+The proof uses the bound on totally singular three-spaces (Theorem
+\lean{thm:main} of \path{singular_three_space_gale_poles.tex}), which says that a
+totally singular three-space of inputs of any mode has at least twelve active
+labels, and the bound on totally singular four-spaces (Corollary
+\lean{cor:fourteen} of \path{totally_singular_four_space_exclusion.tex}), which
+says that a totally singular four-space has at least fourteen active labels. Theorem~\ref{thm:no-five} is
+\lean{zorn\_no\_five\_circuit\_unconditional} in
+\lean{Results/FivePencilNoFiveCircuit.lean}, which is
+\lean{zorn\_no\_five\_circuit\_of\_singular\_bounds} in
+\lean{LowerBound/FivePencilExclusion.lean} with these two bounds supplied.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two and $\Oc=k^8$ is the split octonion algebra over $k$ in Zorn's
+vector-matrix form, with product
+\[
+(a,u,v,b)(c,x,y,d)=(ac+u\cdot y,\ ax+du+v\times y,\ cv+by+u\times x,\ v\cdot x+bd)\,,
+\]
+norm $N(a,u,v,b)=ab+u\cdot v$, nondegenerate alternating polar form
+$B(x,y)=N(x+y)+N(x)+N(y)$, and conjugation $(a,u,v,b)\mapsto(b,u,v,a)$, written
+$x\mapsto\cj x$. Null vectors, totally singular and polar-zero subspaces, and
+hyperbolic pairs are as in \path{twelve_singular_and_four_circuits.tex}. Write
+$L_x$ for left multiplication by $x$. For all $x,y,z$,
+\begin{equation}
+\label{eq:identities}
+\cj x(xz)=x(\cj xz)=N(x)z\,,\qquad
+\cj x(yz)+\cj y(xz)=B(x,y)z\,,\qquad
+B(xy,z)=B(y,\cj xz)\,,
+\end{equation}
+and if $x$ is null and nonzero, then $L_x$ has rank four and
+$\ker L_{\cj x}=\im L_x$.
+
+Fix a decomposition $xy=\sum_{t=1}^{18}\alpha_t(x)\beta_t(y)\gamma_t$, with labels
+$t$, first and second coefficients $\alpha_t$ and $\beta_t$, which are linear forms,
+and third coefficients $\gamma_t\in\Oc$. A label $t$ is active at a first input
+$x$ if $\alpha_t(x)\ne0$. A third input is a linear form on $\Oc$. For a set $S$
+of labels, $K(S)$ is the common kernel of the first coefficients of $S$; the
+support of a subspace $U$ is the set of labels nonzero somewhere on $U$, and
+$s(U)$ is its number of elements. A set of labels is local for a subspace if
+it contains the support. For a set $L$ of labels, $B_L(y)=(\beta_t(y))_{t\in L}$
+and $C_L(u)=\sum_{t\in L}u_t\gamma_t$, and if $L$ is local for $w$, then
+\begin{equation}
+\label{eq:local}
+wy=\sum_{t\in L}\alpha_t(w)\beta_t(y)\gamma_t\qquad(y\in\Oc)\,.
+\end{equation}
+The support bounds of \path{twelve_singular_and_four_circuits.tex} are used
+freely: a plane is nonzero on at least eight labels, a polar-zero subspace of
+dimension $d\ge2$ containing a vector of nonzero norm on at least $d+10$, a
+subspace of dimension at least three on at least twelve, and these bounds
+hold for each family by the symmetry of the modes.
+
+The following facts about a nonzero null first input are used below. If a
+nonzero null $x$ has exactly seven active labels, then the second coefficients
+of these seven labels span at least six dimensions, since otherwise their
+common kernel would be a three-space of second inputs nonzero on at most
+eleven second coefficients, and similarly for the third coefficients; but
+Sylvester's inequality of \path{lower_bound_eighteen.tex} at $x$ gives
+$6+6\le4+7$. Hence
+\begin{equation}
+\label{eq:not-seven}
+\text{no nonzero null first input has exactly seven active labels.}
+\end{equation}
+It is also part of Corollary \lean{cor:twelve} of
+\path{singular_three_space_gale_poles.tex}; the form used here is
+\lean{zorn\_null\_not\_seven\_active} in \lean{LowerBound/FiveCircuitModes.lean}.
+
+From now on, $E$ is a set of five labels whose first coefficients are linearly
+dependent, $W:=K(E)$, and $L$ is the set of the thirteen labels outside $E$. By
+the description of five dependent coefficients in
+\path{twelve_singular_and_four_circuits.tex}, $W$ has dimension four, its
+support is $L$, it contains a hyperbolic pair $u,v$, and the plane $R$ of
+vectors of $W$ orthogonal to $u$ and $v$ is orthogonal to all of $W$, so that
+$W=R\oplus\spn(u,v)$. Since $N(u+v)=1$, the map $B_L$ is injective and $C_L$ is
+surjective. Two distinct labels $t,t'\in L$ have a common kernel in $W$ of
+dimension at most two, because a three-space needs twelve labels and only
+eleven are left; in particular $\alpha_{t'}$ is nonzero on $W\cap\ker\alpha_t$. In Lean
+these data are \lean{FiveFrame} in \lean{LowerBound/FiveCircuitFrame.lean}, and
+the last statement is \lean{FiveFrame.mem\_span\_of\_two\_vanish} in
+\lean{LowerBound/FiveCircuitCollinear.lean}.
+
+\section{Totally singular radical}
+\label{sec:singular}
+
+In this section $R$ is totally singular, so that $N(r+au+bv)=ab$ for $r\in R$, and
+the \emph{halves} of $W$ are the totally singular three-spaces $T_u:=R+ku$ and
+$T_v:=R+kv$. By the description of five dependent coefficients in
+\path{twelve_singular_and_four_circuits.tex}, exactly two labels $e_1$ and $e_2$
+of $L$ vanish on $R$, they vanish on different halves, and there are a second
+input $y$ and a third input $\zeta$ with
+\[
+\beta_{e_1}(y)=1\,,\quad\beta_t(y)=0\ (t\in L\setminus\{e_1\})\,,\qquad
+\zeta(\gamma_{e_2})=1\,,\quad\zeta(\gamma_t)=0\ (t\in L\setminus\{e_2\})\,,
+\]
+and $\zeta(xy)=0$ for every $x\in\Oc$. Write $\eta:=\beta_{e_1}$ and $c:=\gamma_{e_2}$, and
+let $S:=L\setminus\{e_1,e_2\}$ be the set of the eleven \emph{core} labels. These
+data are \lean{FiveSparse} in \lean{LowerBound/FiveCircuitCompressed.lean}.
+
+\begin{lemma}
+\label{lem:sparse-facts}
+\begin{enumerate}
+\item For $w\in W$ and $t\in\Oc$, $wy=\alpha_{e_1}(w)\gamma_{e_1}$ and
+$\zeta(wt)=\alpha_{e_2}(w)\beta_{e_2}(t)$. Consequently
+$\alpha_{e_1}(w)\,\eta(\cj w\gamma_{e_1})=N(w)$ and
+$\alpha_{e_2}(w)\,\beta_{e_2}(\cj wt)=N(w)\zeta(t)$.
+\item For $x\in R$, $xy=0$ and $\zeta(xt)=0$ for all $t$, so $\im L_x\subseteq\ker\zeta$.
+\item Every core label is nonzero on $R$, and each of $e_1$ and $e_2$ is nonzero
+at one of the null vectors $u$ and $v$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (1) is \eqref{eq:local} for the local set $L$, with the sparse inputs; the
+consequences follow by applying $\eta(\cj w\,\cdot\,)$ to $wy$ and replacing $t$ by
+$\cj wt$, using $w(\cj wt)=N(w)t$ and $\eta(y)=1$. Part (2) follows from (1),
+since $e_1$ and $e_2$ vanish on $R$. In (3), the core labels are nonzero on $R$
+because only $e_1$ and $e_2$ vanish there. If $e_1$ vanishes on $T_u$, then
+$\alpha_{e_1}(v)\ne0$, since $e_1$ would otherwise vanish on $T_u+kv=W$; the other
+cases are the same.
+\end{proof}
+
+These facts are \lean{yprod\_W}, \lean{zdot\_W}, \lean{e1\_identity},
+\lean{e2\_identity}, \lean{e1\_frame}, and \lean{e2\_frame} in
+\lean{LowerBound/FiveCircuitFinalChoice.lean}, and
+\lean{y\_in\_radical\_kernel} and \lean{z\_kills\_radical\_products} in
+\lean{LowerBound/FiveCircuitLambda.lean}.
+
+\subsection{The eleven-term compression}
+
+Let $U:=\ker\eta$ and $V:=\ker\zeta$, two hyperplanes of $\Oc$, and let
+$P(t):=t+\zeta(t)c$ be the projection onto $V$ along $c$, which is defined because
+$\zeta(c)=1$. For $w\in W$ put
+\begin{equation}
+\label{eq:lambda}
+A_w:=PL_w|_U\colon U\to V\,,\qquad \lambda(w):=\eta(\cj wc)\,,
+\end{equation}
+and define $\operatorname{Adj}(w)\colon V\to U$ by
+\[
+\operatorname{Adj}(w)t:=\lambda(w)\,\cj wt+\eta(\cj wt)\,\cj wc\,.
+\]
+
+\begin{lemma}
+\label{lem:compression}
+For $w\in W$ and $t\in U$,
+$A_wt=\sum_{s\in S}\alpha_s(w)\beta_s(t)\gamma_s$, and the third coefficients of the
+core labels lie in $V$. The map $\operatorname{Adj}(w)$ takes values in $U$, and
+\[
+A_w\operatorname{Adj}(w)=N(w)\lambda(w)\ \text{on }V\,,\qquad
+\operatorname{Adj}(w)A_w=N(w)\lambda(w)\ \text{on }U\,.
+\]
+\end{lemma}
+
+\begin{proof}
+In the expansion \eqref{eq:local} of $wt$ over $L$, the term of $e_1$ vanishes
+because $\eta(t)=0$, the term of $e_2$ is a multiple of $c$, which $P$ kills, and
+$\zeta(\gamma_s)=0$ for $s\in S$, so $P$ fixes the other terms. Next,
+$\eta(\operatorname{Adj}(w)t)=2\lambda(w)\eta(\cj wt)=0$. For $t\in V$,
+$w\operatorname{Adj}(w)t=N(w)(\lambda(w)t+\eta(\cj wt)c)$, and applying $P$ gives
+$N(w)\lambda(w)t$. For $t\in U$, $\cj w P(wt)=N(w)t+\zeta(wt)\cj wc$, so
+$\eta(\cj wP(wt))=\zeta(wt)\lambda(w)$ because $\eta(t)=0$, and
+$\operatorname{Adj}(w)P(wt)=\lambda(w)N(w)t$.
+\end{proof}
+
+This is \lean{slice\_eq}, \lean{slice\_adj}, and \lean{adj\_slice} in
+\lean{LowerBound/FiveCircuitCompressed.lean}. The map $\operatorname{Adj}$ is
+quadratic in $w$, so for $x,w\in W$ and a scalar $s$,
+$\operatorname{Adj}(x+sw)=\operatorname{Adj}(x)+sG_1(w)+s^2\operatorname{Adj}(w)$
+with $G_1$ linear in $w$; this is \lean{adj\_expand} in
+\lean{LowerBound/FiveCircuitLambdaSetup.lean}.
+
+\begin{theorem}
+\label{thm:lambda}
+The form $\lambda$ vanishes on $R$.
+\end{theorem}
+
+\begin{proof}
+Since $\lambda$ is linear and the core labels are nonzero on $R$, it suffices to
+show $\lambda(x)=0$ for $x\in R$ at which every core label is active. Suppose that
+$\lambda(x)\ne0$ for such an $x$. We apply the abstract second-order obstruction of
+\path{null_radical_schur_obstruction.tex}, with its input and output counts, to the index set $S$, the spaces
+$Y:=U$ and $Z:=V$, the maps $B:=B_S|_U$ and $C:=C_S\colon k^S\to V$, the base
+weights $a:=(\alpha_s(x))_{s\in S}$, the directions $W$, and
+\[
+G_0:=\operatorname{Adj}(x)\,,\qquad G_1(w)\,,\qquad G_2(w):=\operatorname{Adj}(w)\,,
+\qquad n(w):=\lambda(x)N(w)\,.
+\]
+By Lemma~\ref{lem:compression}, the product of
+$A_{x+sw}=CD_{a+s\alpha(w)}B$ and $\operatorname{Adj}(x+sw)$ in either order is
+$N(x+sw)\lambda(x+sw)=s^2N(w)(\lambda(x)+s\lambda(w))$, because $x$ is null and
+orthogonal to $W$; so the identities required there hold up to order two. No
+core label is inactive at $x$, and
+$n(u+v)+n(u)+n(v)=\lambda(x)B(u,v)\ne0$.
+
+The maps $B$ and $C$ are injective and surjective: some $w\in W$ has
+$N(w)\lambda(w)\ne0$, since both factors are nonzero polynomials on $W$, and then
+$A_w$ is invertible by Lemma~\ref{lem:compression}. By
+Lemma~\ref{lem:sparse-facts}(2), $\im L_x\subseteq V$, so $A_x$ agrees with $L_x$ on
+$U$, and since $\Oc=U+ky$ and $xy=0$, its image is $\im L_x$, of dimension four.
+The kernel of $\operatorname{Adj}(x)$ is $\im L_x$ as well: it contains $\im L_x$,
+which is killed by $L_{\cj x}$, and if $\operatorname{Adj}(x)t=0$, then
+$\cj x(\lambda(x)t+\eta(\cj xt)c)=0$, so $\lambda(x)t+\eta(\cj xt)c$ lies in
+$\ker L_{\cj x}=\im L_x\subseteq V$; since $t\in V$ and $\zeta(c)=1$, the coefficient
+of $c$ vanishes and $t\in\im L_x$. Hence $\operatorname{Adj}(x)$ has rank
+$7-4=3$, and $\ker G_0=\im A_x$. The input count of the abstract obstruction,
+with no inactive labels, now reads
+\[
+\rank G_0+2\dim U\le2\bigl(\dim\ker C+\rank A_x\bigr)\,,\quad\text{that is,}\quad
+3+14\le2(4+4)\,,
+\]
+which is false.
+\end{proof}
+
+This is \lean{lam\_eq\_zero\_of\_active} and \lean{lam\_vanishes} in
+\lean{LowerBound/FiveCircuitLambdaMain.lean}, where the count appears as
+$3\le\rank X_0\le2\rank K_0\le2(4-3)$, with the regular point
+\lean{exists\_good\_point} and the kernel computation \lean{adj\_kernel}.
+
+\subsection{Groups of core labels}
+
+For a nonzero $x\in R$, the \emph{group} of $x$ is the set of core labels that
+vanish at $x$. Each core label restricts to a nonzero form on the plane $R$ and
+so belongs to the group of exactly one line of $R$.
+
+\begin{lemma}
+\label{lem:groups}
+Every group has at most three labels. Consequently some nonzero $x\in R$ has a
+group with one or two labels.
+\end{lemma}
+
+\begin{proof}
+Let $i\ne j$ be labels in the group of $x$. Their common kernel $K$ in $W$
+contains $x$ and is a plane. It is polar-zero, because $x$ is orthogonal to $W$,
+and totally singular, because a polar-zero plane with a vector of nonzero norm
+needs twelve labels and only eleven are nonzero on $K$. Its image in
+$W/R\cong\spn(u,v)$ is totally singular, hence contained in $ku$ or in $kv$, so $K$
+lies in a half $T$; as $\alpha_i$ and $\alpha_j$ are nonzero on $R\subseteq T$, we get
+$T\cap\ker\alpha_i=K=T\cap\ker\alpha_j$. Say that $i$ and $j$ \emph{share} the half $T$.
+They cannot share both halves: the planes $T_u\cap\ker\alpha_i$ and $T_v\cap\ker\alpha_i$
+are different, since neither is $R$, so they span a three-space on which both
+forms would vanish.
+
+If $i$ and $j$ share $T_u$ while $i$ and $j'$ share $T_v$, then $j$ and $j'$ share
+one of the halves, and either way two of the three labels share both halves.
+So all labels of the group share the same half $T$ and vanish on a plane
+$\Pi\subseteq T$, on which the label among $e_1,e_2$ that vanishes on $T$ also
+vanishes. A plane needs eight labels, so the group has at most
+$13-1-8=4$ labels. If it had four, then $x$ would be inactive on those four
+labels and on $e_1$ and $e_2$, hence active on exactly seven, against
+\eqref{eq:not-seven}.
+
+The groups of the different lines of $R$ partition the eleven core labels, and
+since eleven is not a multiple of three, some group has one or two labels.
+\end{proof}
+
+These are \lean{pair\_shares}, \lean{not\_both\_planes},
+\lean{group\_le\_three}, and \lean{exists\_small\_group} in
+\lean{LowerBound/FiveCircuitGroups.lean}.
+
+\subsection{The choice of three core labels}
+
+Fix a nonzero $x\in R$ whose group has one or two labels, and a label $i$ in it.
+By Theorem~\ref{thm:lambda}, $\lambda(x)=0$. Put
+\[
+u_0:=\cj xc\,,\qquad \varphi(t):=\eta(\cj xt)\,,\qquad H:=W\cap\ker\alpha_i\,.
+\]
+Then $u_0\in U$, because $\eta(u_0)=\lambda(x)=0$, and $\varphi(c)=0$.
+
+\begin{lemma}
+\label{lem:choice}
+\begin{enumerate}
+\item The vector $u_0$ and the form $\varphi$ are nonzero, $\beta_{e_2}(u_0)=0$, and
+$\varphi(\gamma_{e_1})=0$.
+\item The space $H$ contains vectors $h$ and $x+h$ of norm one.
+\item No nonzero $t\in U$ satisfies $\beta_s(t)=0$ for all core labels $s\ne i$,
+and $\varphi(\gamma_s)\ne0$ for some core label $s\ne i$.
+\item There are distinct core labels $j,k\ne i$ with $\beta_j(u_0)\ne0$ and
+$\varphi(\gamma_k)\ne0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), if $u_0=0$ then $c\in\ker L_{\cj x}=\im L_x\subseteq\ker\zeta$, against
+$\zeta(c)=1$. If $t_0$ satisfies $B(x,t_0)=1$, the polarized identity
+\eqref{eq:identities} and $xy=0$ give $\cj x(t_0y)=y$, so $\varphi(t_0y)=\eta(y)=1$. By
+Lemma~\ref{lem:sparse-facts}(3), $e_2$ is nonzero at a null vector $h'\in W$. The
+identity of Lemma~\ref{lem:sparse-facts}(1) at $h'$ with $t=c$ gives
+$\beta_{e_2}(\cj{h'}c)=0$, and at the null vector $x+h'$, at which $e_2$ is also
+nonzero because it vanishes on $R$, it gives $\beta_{e_2}((\cj x+\cj{h'})c)=0$;
+subtracting, $\beta_{e_2}(u_0)=0$. The same argument with the identity for $e_1$
+gives $\varphi(\gamma_{e_1})=0$.
+
+For (2), choose $r_1\in R$ with $\alpha_i(r_1)=1$ and put
+$h:=u+v+(\alpha_i(u)+\alpha_i(v))r_1$. Then $h\in H$, $N(h)=B(u,v)=1$ because $r_1$ is
+null and orthogonal to $W$, and $N(x+h)=N(h)=1$ for the same reason.
+
+For (3), let $t\in U$ with $\beta_s(t)=0$ for core $s\ne i$, and let $w\in H$ have
+$N(w)=1$. By Lemma~\ref{lem:compression}, $P(wt)=\alpha_i(w)\beta_i(t)\gamma_i=0$, so
+$wt=\zeta(wt)c$ and $t=\cj w(wt)=\zeta(wt)\cj wc$. With $w=h$ and $w=x+h$ this gives
+$c_1\cj hc=c_2(u_0+\cj hc)$ for scalars $c_1,c_2$. Applying $\beta_{e_2}$, and using
+$\beta_{e_2}(u_0)=0$ and $\alpha_{e_2}(h)\beta_{e_2}(\cj hc)=N(h)\zeta(c)=1$, gives
+$c_1=c_2$, so $c_2u_0=0$, $c_2=0$, and $t=0$. For the second statement, suppose
+that $\varphi(\gamma_s)=0$ for every core $s\ne i$. For $t\in U$, since $\varphi(c)=0$,
+$\varphi(ht)=\varphi(P(ht))=\alpha_i(h)\beta_i(t)\varphi(\gamma_i)=0$. Every $t$ is
+$t'+\eta(t)y$ with $t'\in U$, so $\varphi(ht)=\eta(t)\varphi(hy)$, and then
+$\varphi(t)=\varphi(h(\cj ht))=\eta(\cj ht)\varphi(hy)$ for all $t$. At $t=\gamma_{e_1}$
+the left side vanishes by (1) and $\eta(\cj h\gamma_{e_1})\ne0$ by
+Lemma~\ref{lem:sparse-facts}(1), so $\varphi(hy)=0$ and $\varphi=0$, against (1).
+
+For (4), by (3) applied to $t=u_0$ there is a core label $j\ne i$ with
+$\beta_j(u_0)\ne0$, and there is a core label $k\ne i$ with $\varphi(\gamma_k)\ne0$.
+Suppose that no such pair is distinct. Then a single core label $l\ne i$ has
+$\beta_l(u_0)\ne0$, and it is also the only core label $s\ne i$ with
+$\varphi(\gamma_s)\ne0$. For $w\in W$, the polarized identity gives
+$\cj x(wu_0)=B(x,w)u_0+\cj w(x\cj xc)=0$, so by Lemma~\ref{lem:compression}
+\[
+0=\varphi(P(wu_0))=\sum_{s\in S}\alpha_s(w)\beta_s(u_0)\varphi(\gamma_s)
+=\alpha_i(w)\beta_i(u_0)\varphi(\gamma_i)+\alpha_l(w)\beta_l(u_0)\varphi(\gamma_l)\,.
+\]
+Choosing $w\in H$ with $\alpha_l(w)\ne0$ gives $\beta_l(u_0)\varphi(\gamma_l)=0$, a
+contradiction.
+\end{proof}
+
+These are \lean{u0\_ne\_zero}, \lean{phi\_ne\_zero}, \lean{e2\_u0},
+\lean{e1\_phi}, \lean{regular\_in\_hyper}, \lean{no\_axis\_input},
+\lean{no\_axis\_output}, \lean{phi\_slice\_u0}, and \lean{exists\_jk} in
+\lean{LowerBound/FiveCircuitFinalChoice.lean}.
+
+\subsection{The eight-term compression}
+
+Fix $j$ and $k$ as in Lemma~\ref{lem:choice}(4), and let
+\[
+Y_2:=U\cap\ker\beta_j\,,\qquad Z_2:=V\cap\ker\varphi\,,\qquad
+P_2(t):=t+\zeta(t)c+\varphi(\gamma_k)^{-1}\varphi(t)\gamma_k\,.
+\]
+The forms $\eta$ and $\beta_j$ are independent, as $y$ and $u_0$ show, and so are
+$\zeta$ and $\varphi$, as $c$ and $\gamma_k$ show, so $Y_2$ and $Z_2$ have dimension
+six. Since $\zeta(\gamma_k)=0$ and $\varphi(c)=0$, the map $P_2$ is the projection onto
+$Z_2$ along $\spn(c,\gamma_k)$. Let $S_2:=S\setminus\{i,j,k\}$, a set of eight
+labels. For $w\in H$, put $A^{(2)}_w:=P_2L_w|_{Y_2}\colon Y_2\to Z_2$, and let
+\[
+m(w):=\begin{pmatrix}\lambda(w)&\mu(w)\\ \tau(w)&\omega(w)\end{pmatrix},\qquad
+\mu(w):=\eta(\cj w\gamma_k)\,,\quad\tau(w):=\beta_j(\cj wc)\,,\quad
+\omega(w):=\beta_j(\cj w\gamma_k)\,,
+\]
+and, for $t\in Z_2$,
+\[
+\operatorname{Adj}_2(w)t:=\det m(w)\,\cj wt
++\bigl(\omega(w)\eta(\cj wt)+\mu(w)\beta_j(\cj wt)\bigr)\cj wc
++\bigl(\lambda(w)\beta_j(\cj wt)+\tau(w)\eta(\cj wt)\bigr)\cj w\gamma_k\,.
+\]
+
+\begin{lemma}
+\label{lem:compression-two}
+For $w\in H$ and $t\in Y_2$,
+$A^{(2)}_wt=\sum_{s\in S_2}\alpha_s(w)\beta_s(t)P_2(\gamma_s)$. The map
+$\operatorname{Adj}_2(w)$ takes values in $Y_2$, and
+\[
+A^{(2)}_w\operatorname{Adj}_2(w)=N(w)\det m(w)\ \text{on }Z_2\,,\qquad
+\operatorname{Adj}_2(w)A^{(2)}_w=N(w)\det m(w)\ \text{on }Y_2\,.
+\]
+\end{lemma}
+
+\begin{proof}
+In the expansion of $wt$ over $L$, the labels $e_1$ and $j$ vanish because
+$\eta(t)=\beta_j(t)=0$, the label $i$ because $w\in H$, and the labels $e_2$ and $k$
+because $P_2$ kills $c$ and $\gamma_k$. The vector $\operatorname{Adj}_2(w)t$ has the
+form $\cj w(\det m(w)\,t+a\,c+b\,\gamma_k)$, and the scalars $a$ and $b$ are those
+given by Cramer's rule for which $\eta$ and $\beta_j$ vanish on it; this is a
+direct check, using $\det m=\lambda\omega+\mu\tau$. Hence
+$w\operatorname{Adj}_2(w)t=N(w)(\det m(w)\,t+a\,c+b\,\gamma_k)$, and $P_2$ maps it to
+$N(w)\det m(w)\,t$. For $t\in Y_2$, the vector $P_2(wt)=wt+a'c+b'\gamma_k$ satisfies
+$\cj wP_2(wt)=N(w)t+a'\cj wc+b'\cj w\gamma_k$, and substituting into the definition
+of $\operatorname{Adj}_2(w)$ the coefficients of $\cj wc$ and $\cj w\gamma_k$ cancel,
+again by Cramer's rule, which leaves $N(w)\det m(w)\,t$.
+\end{proof}
+
+These are \lean{slice2} in \lean{LowerBound/FiveCircuitFinalSpaces.lean} and
+\lean{slice\_adj2}, \lean{adj\_slice2}, and \lean{adjTri\_diag\_mem} in
+\lean{LowerBound/FiveCircuitFinalAdj.lean}, where $\operatorname{Adj}_2$ is the
+diagonal of the explicit trilinear map \lean{adjTri} of
+\lean{LowerBound/FiveCircuitFinalSetup.lean}.
+
+\begin{proposition}
+\label{prop:singular}
+The radical $R$ is not totally singular.
+\end{proposition}
+
+\begin{proof}
+We apply the abstract obstruction of \path{null_radical_schur_obstruction.tex}
+to the index set $S_2$, the spaces $Y_2$ and $Z_2$, the maps
+$B_2:=B_{S_2}|_{Y_2}$ and $C_2\colon u\mapsto\sum_{s\in S_2}u_sP_2(\gamma_s)$, the base
+weights $a:=(\alpha_s(x))_{s\in S_2}$, the directions $H$, the coefficients of
+$\operatorname{Adj}_2(x+sw)$ in $s$ as $G_0$, $G_1(w)$, $G_2(w)$, and
+$n(w):=N(w)\det m(x)$. Since $x$ is null and orthogonal to $W$, Lemma
+\ref{lem:compression-two} gives
+$A^{(2)}_{x+sw}\operatorname{Adj}_2(x+sw)=s^2N(w)\det m(x+sw)$, which is
+$s^2n(w)$ up to order two, and similarly in the other order. Since $\lambda(x)=0$,
+$\det m(x)=\mu(x)\tau(x)=\varphi(\gamma_k)\beta_j(u_0)\ne0$. With $r_1$ as in the proof of
+Lemma~\ref{lem:choice}, the vectors $u':=u+\alpha_i(u)r_1$ and $v':=v+\alpha_i(v)r_1$ lie
+in $H$ and $B(u',v')=1$, so $n(u'+v')+n(u')+n(v')\ne0$. Moreover
+$N(x+s(u'+v'))=s^2$, and $\det m(x+s(u'+v'))\ne0$ for all but finitely many $s$,
+so some $A^{(2)}_w$ is invertible, $B_2$ is injective, and $C_2$ is surjective;
+in particular $\ker C_2$ has dimension two.
+
+Next, $\im L_x\subseteq Z_2$, since $\zeta$ vanishes on it and
+$\varphi(xt)=\eta(N(x)t)=0$, so $A_0:=A^{(2)}_x$ is the restriction of $L_x$ to
+$Y_2$. Its kernel is $\ker L_x\cap Y_2$, which has dimension two because
+$\ker L_x$ contains $y$ and $u_0$, on which $(\eta,\beta_j)$ take the independent
+values $(1,0)$ and $(0,\beta_j(u_0))$. So $A_0$ has rank four and image $\im L_x$.
+The map $G_0=\operatorname{Adj}_2(x)$ kills $\im L_x=\ker L_{\cj x}$, and if
+$G_0t=0$, then $\det m(x)\,t+a\,c+b\,\gamma_k\in\ker L_{\cj x}\subseteq Z_2$, which forces
+$a=b=0$ by evaluating $\zeta$ and $\varphi$, so $t\in\im L_x$. Hence
+$\ker G_0=\im A_0$, $G_0$ has rank two, and $\im G_0=\ker A_0$, because $A_0G_0=0$
+and both have dimension two.
+
+Since the group of $x$ has at most two labels, at most one label $l$ of $S_2$ is
+inactive at $x$, and $\alpha_l$ is nonzero on $H$. Say that $l$ is isolated in
+$B_2$ if some $y_l\in Y_2$ has $B_2y_l=e_l$, and isolated in $C_2$ if every
+$u\in\ker C_2$ has $u_l=0$. If no label is inactive, the input count of the
+abstract obstruction gives $\rank G_0+2\dim Y_2\le2(\dim\ker C_2+\rank A_0)$,
+that is, $2+12\le12$. Suppose now that $l$ is inactive. If $l$ is isolated in
+both, then $A_0y_l=\alpha_l(x)C_2e_l=0$, so $y_l=G_0t$ for some $t$; the first-order
+identity in a direction $w$ with $\alpha_l(w)\ne0$ shows that
+$D_aB_2G_1(w)t+D_{\alpha(w)}B_2G_0t$ lies in $\ker C_2$, and its $l$-th entry
+$\alpha_l(w)\beta_l(y_l)=\alpha_l(w)$ must vanish, a contradiction. If $l$ is isolated in
+neither, the second coefficients of the seven labels of $S_2\setminus\{l\}$ have no
+common kernel on $Y_2$ and the vectors $P_2(\gamma_s)$ for these labels span $Z_2$, so
+Sylvester's inequality gives $\rank A_0\ge6+6-7=5$, which is false. If $l$ is
+isolated in $B_2$ only, the remaining columns span $Z_2$, and the input count
+gives $2+12\le12+1$. If $l$ is isolated in $C_2$ only, the remaining second
+coefficients have no common kernel, and the output count gives
+$\rank(G_0C_2D_a)\le2(\dim\ker C_2-\dim\ker A_0)=0$; but the image of $C_2D_a$ is
+the span of seven of the eight vectors $P_2(\gamma_s)$, of dimension at least five,
+and $G_0$ kills only the four-dimensional space $\im A_0$ in it, so
+$\rank(G_0C_2D_a)\ge1$. Every case is contradictory.
+\end{proof}
+
+The hypotheses are checked in \lean{LowerBound/FiveCircuitFinalHyps.lean},
+including \lean{det0\_ne}, and the case analysis is
+\lean{FiveFinal.impossible} in \lean{LowerBound/FiveCircuitFinalMain.lean},
+with \lean{adj2\_kernel}. The proposition is
+\lean{five\_frame\_singular\_radical\_impossible} in
+\lean{LowerBound/FiveCircuitAssembly.lean}, which combines
+Lemma~\ref{lem:groups}, Lemma~\ref{lem:choice}, Theorem~\ref{thm:lambda}, and
+\lean{FiveFinal.impossible}.
+
+\section{Radical with a vector of nonzero norm}
+\label{sec:nonsingular}
+
+In this section $R$ contains a vector $r$ with $N(r)\ne0$. The norm is additive
+on the polar-zero plane $R$, so its null vectors form a line $kx_0$. A label of
+$L$ is \emph{central} if it vanishes at $x_0$.
+
+\begin{lemma}
+\label{lem:central-basic}
+\begin{enumerate}
+\item No label of $L$ vanishes on $R$.
+\item For a central label $j$, the space $W\cap\ker\alpha_j$ is spanned by $x_0$ and a
+hyperbolic pair $p,q$, and every central label other than $j$ vanishes at
+exactly one of $p$ and $q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), if $\alpha_t$ vanished on $R$, its kernel in $W$ would be a polar-zero
+three-space containing $R$, hence the vector $r$, with at most twelve labels in
+its support, while thirteen are needed. For (2), since $\alpha_j$ is nonzero on
+$R$, the space $H_j:=W\cap\ker\alpha_j$ satisfies $H_j+R=W$, so $B$ is not identically
+zero on $H_j$, and $H_j$ contains a hyperbolic pair $p,q$. It also contains $x_0$,
+which is orthogonal to $p$ and $q$, so $x_0,p,q$ span $H_j$. A central label
+$i\ne j$ vanishes at $x_0$; if it also vanished at $p$ and $q$, its common kernel
+with $\alpha_j$ in $W$ would be three-dimensional. If it vanished at neither, the
+vector $w:=\alpha_i(q)p+\alpha_i(p)q\in H_j$ would satisfy $\alpha_i(w)=0$ and
+$N(w)=\alpha_i(p)\alpha_i(q)\ne0$, and the polar-zero plane $\spn(x_0,w)$ would be
+nonzero on at most eleven labels, while twelve are needed.
+\end{proof}
+
+These are \lean{label\_nonzero\_on\_radical} in
+\lean{LowerBound/FiveCircuitCentral.lean} and \lean{FiveFrame.hyper\_pair} in
+\lean{LowerBound/FiveCircuitCollinear.lean}.
+
+\begin{proposition}
+\label{prop:central-four}
+At least four labels of $L$ are central.
+\end{proposition}
+
+\begin{proof}
+Some label is central by the corollary on central labels in
+\path{null_radical_schur_obstruction.tex}, applied to $W$, the thirteen labels of
+$L$, and $R$. Let $j$ be central, and let $p,q$ be as in
+Lemma~\ref{lem:central-basic}(2). The twelve labels of $L\setminus\{j\}$ are local
+for $x_0$, $p$, and $q$; none vanishes at all three, since it would then vanish
+on $W\cap\ker\alpha_j$, and its common kernel with $\alpha_j$ in $W$ would be
+three-dimensional; and every one of them that vanishes at $x_0$ is central and
+vanishes at $p$ or at $q$. The twelve-label threshold of
+\path{null_radical_schur_obstruction.tex} shows that at least three of them
+vanish at $x_0$.
+\end{proof}
+
+This is \lean{FiveFrame.central\_ge\_four} in
+\lean{LowerBound/FiveCircuitCentralCount.lean}, where the existence of one
+central label is \lean{FiveFrame.no\_central\_impossible} and the residues of
+the two classes of central labels are cancelled by \lean{zorn\_class\_residue}
+of \lean{LowerBound/FiveCircuitResidue.lean}.
+
+\begin{proposition}
+\label{prop:central-pencil}
+There is a totally singular plane $P\subseteq W$ containing $x_0$ on which every
+central label vanishes. In particular $s(P)\le9$.
+\end{proposition}
+
+\begin{proof}
+Fix a central label $i$ and let $p,q$ be as in Lemma~\ref{lem:central-basic}(2).
+The central labels other than $i$ split into the class $C_p$ of those vanishing
+at $p$ and the class $C_q$ of those vanishing at $q$. If $C_q$ is empty, every
+central label vanishes on the totally singular plane $\spn(x_0,p)$, because $i$
+vanishes on $W\cap\ker\alpha_i$, and similarly if $C_p$ is empty. Suppose that both
+classes are nonempty, with $l\in C_p$ and $\kappa\in C_q$. By
+Proposition~\ref{prop:central-four} there is a fourth central label, and we may
+assume that it lies in $C_p$, so that three central labels $i$, $l$, and $m$
+vanish on $\spn(x_0,p)$. Lemma~\ref{lem:central-basic}(2) applied to $\kappa$ gives
+a hyperbolic pair $p',q'$ in $W\cap\ker\alpha_\kappa$, and two of $i$, $l$, and $m$
+vanish at the same one of $p'$ and $q'$, say $p'$. These two labels vanish on
+$\spn(x_0,p)$ and on $\spn(x_0,p')$, and since two labels of $L$ have a common
+kernel of dimension at most two in $W$, the two planes coincide. But $\kappa$
+vanishes at $x_0$ and $p'$, hence at $p$, while it vanishes at exactly one of $p$
+and $q$, namely $q$. The last statement follows, since the support of $P$
+consists of non-central labels of $L$.
+\end{proof}
+
+These are \lean{FiveFrame.central\_pencil} and
+\lean{FiveFrame.central\_pencil\_support} in
+\lean{LowerBound/FiveCircuitCollinear.lean}.
+
+The remaining step bounds the support of totally singular planes in $W$ from
+below. It uses the identity
+\begin{equation}
+\label{eq:polar-products}
+B(xy,x'y')+B(xy',x'y)=B(x,x')B(y,y')\qquad(x,x',y,y'\in\Oc)\,,
+\end{equation}
+which is the multiplicativity $N(xy)=N(x)N(y)$ polarized in both arguments.
+
+\begin{lemma}
+\label{lem:products}
+Let $P\subseteq W$ be a totally singular plane, and let $y_1,y_2$ be independent
+second inputs with $py_1=py_2=0$ for every $p\in P$. Then the space
+$Wy_1+Wy_2$ of products has dimension four.
+\end{lemma}
+
+\begin{proof}
+Suppose that $u',v'\in W$ satisfy $u'y_1+v'y_2=0$. For $p\in P$ and $w\in\Oc$,
+\eqref{eq:polar-products} with $py_1=0$ gives $B(u'y_1,pw)=B(u',p)B(y_1,w)$, and
+similarly for $v'$, so
+$B(B(u',p)y_1+B(v',p)y_2,w)=B(u'y_1+v'y_2,pw)=0$ for all $w$, and $u'$ and $v'$ are
+orthogonal to $P$. Now $W\cap P^\perp$ contains $P\oplus kr$, and it is not all of $W$,
+since otherwise $P$ would lie in the radical $R$ of $W$ and equal it, although
+$N(r)\ne0$; so $W\cap P^\perp=P\oplus kr$. Write $u'=p_1+ar$ and $v'=p_2+br$ with
+$p_1,p_2\in P$. Then $r(ay_1+by_2)=0$, and multiplying by $\cj r$ gives
+$N(r)(ay_1+by_2)=0$, so $a=b=0$ and $u',v'\in P$. Taking $v'=0$ shows that the
+kernel of $w\mapsto wy_1$ on $W$ is $P$, so $Wy_1$ has dimension two, and likewise
+$Wy_2$; and a common vector $u'y_1=v'y_2$ of the two spaces vanishes because
+$u'\in P$.
+\end{proof}
+
+These are \lean{zorn\_polar\_products}, \lean{FiveFrame.perp\_pencil\_decomp},
+\lean{FiveFrame.pencil\_products\_cancel}, and
+\lean{FiveFrame.pencil\_products\_finrank} in
+\lean{LowerBound/FivePencilProducts.lean}.
+
+\begin{proposition}
+\label{prop:pencil-support}
+Every totally singular plane $P\subseteq W$ satisfies $s(P)\ge10$.
+\end{proposition}
+
+\begin{proof}
+Let $S_P$ be the support of $P$, let $Y$ be the common kernel of the second
+coefficients on $S_P$, and let $J:=L\setminus S_P$. For $p\in P$ and $t\in Y$, the
+expansion $pt=\sum_{s\in S_P}\alpha_s(p)\beta_s(t)\gamma_s$ vanishes, so $Y$ lies in the
+common kernel of the maps $L_p$, which has dimension two by the lemma on
+totally singular planes in \path{null_radical_schur_obstruction.tex}; hence the
+second coefficients on $S_P$ span at least six dimensions. By the same lemma,
+every product $xt$ with $t\in Y$ lies in $\sum_{p\in P}L_p(\Oc)$, which is contained in
+the span $\Gamma_S$ of the third coefficients on $S_P$. A point of $P$ at which
+every label of $S_P$ is active is a nonzero null vector with $S_P$ as its set of
+active labels, and Sylvester's inequality there gives
+\begin{equation}
+\label{eq:pencil-sylvester}
+\rank\{\beta_s\}_{s\in S_P}+\rank\{\gamma_s\}_{s\in S_P}\le4+|S_P|\,.
+\end{equation}
+
+Suppose that the second coefficients on $S_P$ span exactly six dimensions, so
+that $Y$ is spanned by two independent vectors $y_1$ and $y_2$. The space
+$Q:=Wy_1+Wy_2$ has dimension four by Lemma~\ref{lem:products}. It lies in
+$\Gamma_S$, and also in the span $\Gamma_J$ of the third coefficients on $J$, because
+for $x\in W$ and $t\in Y$ the expansion of $xt$ over $L$ has no terms from $S_P$.
+Since the third coefficients on $L$ span $\Oc$, we get
+$8\le\dim\Gamma_S+\dim\Gamma_J-4$, and \eqref{eq:pencil-sylvester} gives
+$\dim\Gamma_S\le|S_P|-2$, while $\dim\Gamma_J\le13-|S_P|$; so $8\le7$, a contradiction.
+Hence the second coefficients on $S_P$ span at least seven dimensions.
+
+The same holds for the third coefficients. Conjugating the first input and
+using $B(xy,z)=B(y,\cj xz)$ turns the decomposition into one of length $18$
+with first coefficients $\alpha_t(\cj{\,\cdot\,})$, second coefficients
+$B(\gamma_t,\cdot)$, and third coefficients the vectors representing $\beta_t$. In it
+the labels of $E$ are still dependent, their common kernel is $\cj W$, whose
+radical $\cj R$ contains the vector $\cj r$ of nonzero norm, and $\cj P$ is a
+totally singular plane in $\cj W$ with support $S_P$. The previous paragraph,
+applied to the new decomposition, shows that the third coefficients on $S_P$ span
+at least seven dimensions. Now \eqref{eq:pencil-sylvester} gives
+$14\le4+|S_P|$.
+\end{proof}
+
+This is \lean{zorn\_five\_circuit\_null\_pencil} in
+\lean{LowerBound/FivePencilExclusion.lean}, with the two rank bounds
+\lean{fivePencil\_second\_rank\_ge\_seven} and
+\lean{fivePencil\_output\_rank\_ge\_seven}. The Lean statement holds for every
+totally singular plane in the common kernel of five dependent first
+coefficients; when $R$ is totally singular, the proof there appeals to
+Proposition~\ref{prop:singular}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:no-five}]
+Suppose that five first coefficients are dependent. By
+Proposition~\ref{prop:singular}, the radical $R$ of their common kernel contains a
+vector of nonzero norm. Proposition~\ref{prop:central-pencil} then gives a
+totally singular plane $P\subseteq W$ with $s(P)\le9$, against
+Proposition~\ref{prop:pencil-support}.
+\end{proof}
+
+In Lean the two cases are \lean{zorn\_no\_five\_circuit\_of\_radical\_singular}
+and \lean{zorn\_five\_circuit\_radical\_singular} in
+\lean{LowerBound/FiveCircuitExclusion.lean}, combined in
+\lean{zorn\_no\_five\_circuit\_of\_null\_pencil} there and in
+\lean{zorn\_no\_five\_circuit\_of\_singular\_bounds} in
+\lean{LowerBound/FivePencilExclusion.lean}.
+
+\end{document}

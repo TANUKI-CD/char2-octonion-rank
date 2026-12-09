@@ -1,0 +1,377 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\BR}{\underline{\operatorname{R}}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{The border rank of split octonion multiplication in characteristic two}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $T$ be the multiplication tensor of the split octonions over a field of
+characteristic two. This note proves that $T$ is not in the fifteenth secant
+variety of the Segre variety, so that its geometric border rank is at least
+$16$; together with an explicit degeneration with sixteen terms, the border
+rank is exactly $16$. The proof uses the incidence conditions of border
+apolarity, which are derived here by specializing a generic sum of fifteen
+pure tensors along a valuation ring. A triangular group of symmetries of $T$
+reduces the possible spaces to finitely many, and a finite computation shows
+that the three spaces that the incidence conditions require never meet in
+fifteen dimensions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $K$ be a field and let $T\in K^8\otimes K^8\otimes K^8$ be the multiplication
+tensor of the split octonions over $K$. The \emph{geometric border rank} of $T$
+is the least $r$ such that $T$ lies in the Zariski closure, over the algebraic
+closure of $K$, of the set of sums of $r$ pure tensors. Equivalently, every
+polynomial with coefficients in $K$ that vanishes on all such sums vanishes at
+$T$; the two descriptions agree because the ideal of polynomials vanishing on
+sums of $r$ pure tensors is the kernel of a substitution homomorphism, which
+commutes with extension of scalars. This is the definition
+\lean{OctonionRank.BorderRankLE} in \lean{BorderRank/Basic.lean}.
+
+\begin{theorem}
+\label{thm:main}
+Let $K$ be a field of characteristic two. The geometric border rank of $T$ over
+$K$ is $16$, and the least length of a degeneration of $T$ over the Laurent
+series field $K((t))$ is also $16$.
+\end{theorem}
+
+The upper bound is the degeneration of \path{border_rank_degeneration.tex}, and
+the lower bound is the following theorem, which is the subject of this note.
+
+\begin{theorem}
+\label{thm:lower}
+Let $K$ be a field of characteristic two. The tensor $T$ does not lie in the
+fifteenth secant variety; that is, its geometric border rank over $K$ is at
+least $16$.
+\end{theorem}
+
+The proof follows the method of border apolarity of Buczy\'nska and
+Buczy\'nski~\cite{BB}, in a form that avoids the multigraded Hilbert scheme and
+the Borel fixed point theorem. Section~\ref{sec:incidence} shows that a tensor of
+border rank at most $15$ carries three fifteen-dimensional spaces of pair
+tensors satisfying certain incidence conditions, possibly after extending the
+field. Section~\ref{sec:symmetry} shows that the spaces may be chosen invariant
+under a group of triangular symmetries of $T$. Section~\ref{sec:classification}
+shows that, under this invariance, each space is one of six explicit coordinate
+spaces, and Section~\ref{sec:triple} shows that no triple of these meets in
+fifteen dimensions. Theorem~\ref{thm:lower} is
+\lean{OctonionRank.zorn\_not\_borderRankLE\_fifteen} and Theorem~\ref{thm:main} is
+\lean{OctonionRank.borderRank\_eq\_16\_characteristicTwo} together with
+\lean{OctonionRank.zorn\_least\_laurent\_length}, all in
+\lean{BorderRank/Exact.lean}.
+
+\section{The incidence conditions}
+\label{sec:incidence}
+
+Write $T\in A\otimes B\otimes C$ with $A=B=C=K^8$, and index the three factors
+cyclically by the modes $0,1,2$, so that the \emph{pair} of mode $a$ is the
+product of the factors $a$ and $a+1$, namely $A\otimes B$, $B\otimes C$, or
+$C\otimes A$. For a subspace $E\subseteq A\otimes B$ of the first pair, define:
+\begin{enumerate}
+\item the \emph{slice condition}: $E$ contains the eight slices
+$T(\gamma):=\sum_k\gamma_k T_{\cdot\cdot k}$ for $\gamma\in C^*$;
+\item the two \emph{prolongations}
+$E_A:=(E\otimes A)\cap(\mathrm{Sym}_{1,3}\,A\otimes B\otimes A)$ and
+$E_B:=(E\otimes B)\cap(A\otimes\mathrm{Sym}_{2,3}\,B\otimes B)$, the tensors in
+$E\otimes A$ symmetric in the two copies of $A$, and in $E\otimes B$ symmetric
+in the two copies of $B$.
+\end{enumerate}
+In characteristic two the symmetric tensors in $A\otimes A$ are spanned by the
+squares $x\otimes x$, so $E_A$ is the kernel of the map
+$E\otimes A\to\Lambda^2A\otimes B$ that wedges the two copies of $A$, and
+similarly for $E_B$. The same definitions apply to the other two pairs with the
+factors permuted cyclically. For spaces $E_0$, $E_1$, $E_2$ of the three pairs,
+the \emph{triple intersection} is
+$(E_0\otimes C)\cap(E_1\otimes A)\cap(E_2\otimes B)$, with the factors reordered
+into $A\otimes B\otimes C$.
+
+\begin{definition}
+\label{def:incidence}
+A triple $(E_0,E_1,E_2)$ of subspaces of the three pairs \emph{satisfies the
+incidence conditions for $T$} if each $E_a$ has dimension $15$ and contains the
+slices of $T$ in its pair, both prolongations of each $E_a$ have dimension at
+least $15$, and the triple intersection has dimension at least $15$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:incidence}
+If $T$ has geometric border rank at most $15$ over $K$, then there are a field
+$L$ containing $K$ and a triple of subspaces over $L$ that satisfies the
+incidence conditions for $T$.
+\end{theorem}
+
+\begin{proof}
+Let $P:=K[a_{t,i},b_{t,j},c_{t,k}]$ be the polynomial ring in the coordinates of
+fifteen triples of vectors, with fraction field $Q$, and let
+$G:=\sum_{t=1}^{15}a_t\otimes b_t\otimes c_t$ be the generic sum. Over $Q$, the
+spaces $E_a$ spanned by the fifteen pair products of the pure terms, such as
+$a_t\otimes b_t$ for the first pair, satisfy the incidence conditions for $G$:
+they contain the slices of $G$, their prolongations contain the fifteen tensors
+$a_t\otimes b_t\otimes a_t$ and $a_t\otimes b_t\otimes b_t$, the triple
+intersection contains the fifteen terms $a_t\otimes b_t\otimes c_t$, and in each
+case the fifteen tensors are linearly independent. Independence holds because
+it holds after the specialization that sends the vectors of the term $t$ to
+coordinate vectors at the positions $(\lfloor t/8\rfloor,\ t\bmod 8,\
+(\lfloor t/8\rfloor+t)\bmod 8)$, which are pairwise distinct in each pair of
+factors, so that a fifteen-by-fifteen minor becomes the identity matrix.
+
+The hypothesis says that the kernel of the homomorphism from the polynomial
+ring in the coordinates of $K^8\otimes K^8\otimes K^8$ to $Q$ that substitutes $G$
+is contained in the kernel of evaluation at $T$. The image of the first
+homomorphism is therefore a domain with a homomorphism onto $K$ that sends $G$ to
+$T$, and the kernel of this homomorphism is a maximal ideal. By Chevalley's
+extension theorem there is a valuation ring $V$ of $Q$ that dominates its
+localization, so that $G$ has coordinates in $V$ and its residue in the residue
+field $L$ of $V$ is $T$, with $K$ embedded in $L$.
+
+For a subspace $W$ of a coordinate space $Q^n$, let $\bar W\subseteq L^n$ be the set
+of residues of the vectors of $W$ with coordinates in $V$. Then
+$\dim_L\bar W=\dim_QW$: choose $w\in W$ and a coordinate at which $w$ has maximal
+valuation, scale $w$ to have value $1$ there, and note that the residues of
+the integral vectors of $W$ with a zero in that coordinate are exactly the
+vectors of $\bar W$ with a zero there, so induction on the dimension applies to
+the intersection of $W$ with that coordinate hyperplane. Taking residues commutes
+with forming slices, and residues of vectors in a prolongation or in the triple
+intersection lie in the corresponding space for the residues, so the residues
+$\bar E_a$ satisfy the incidence conditions for $T$.
+\end{proof}
+
+In Lean, the valuation ring is \lean{borderRankLE\_valuative} in
+\lean{BorderRank/Specialization.lean}, the preservation of dimension is
+\lean{BorderLimit.finrank\_reduction} in \lean{BorderRank/SubspaceLimit.lean},
+and the theorem is \lean{incidence\_of\_borderRankLE} in
+\lean{BorderRank/Incidence.lean}, with the generic independence in
+\lean{BorderRank/GenericTerms.lean}.
+
+\section{Weights and triangular symmetries}
+\label{sec:symmetry}
+
+The tensor $T$ is homogeneous for a torus of rank four and is fixed by four
+unipotent transformations, and this section uses them to choose the incidence
+spaces in a special form. Label the basis vectors of the three factors by
+weights in $\mathbb Z^4$: in the first factor the weights are $\pm2e_i$ for
+$0\le i<4$, in the second they are the sign vectors of the subsets of
+$\{0,1,2,3\}$ of odd size, with members having sign $+1$, and in the third they are
+the negatives of the sign vectors of the subsets of even size. Each weight has
+multiplicity one in its factor, and $T$ has coefficient $1$ exactly at the
+triples of basis vectors whose weights sum to zero, which is a direct check of
+the $512$ coefficients. Order the weights by a linear functional
+$w\mapsto\langle w,\lambda\rangle$ that is injective on the weights of each factor,
+of each pair, and of each triple; in Lean
+$\lambda=(4096,256,16,1)$ and the weights are shifted into the natural numbers.
+
+For each of the four simple roots $\rho\in\{2(e_0-e_1),2(e_1-e_2),2(e_2-e_3),
+2(e_2+e_3)\}$, let $D_\rho$ be the endomorphism of each factor sending the basis
+vector of weight $w$ to that of weight $w+\rho$, if present, and to zero
+otherwise. Each $D_\rho$ squares to zero, and the transformation $g_\rho:=1+D_\rho$
+applied simultaneously to the three factors fixes $T$, which is again a direct
+check of all coefficients. Since $\langle\rho,\lambda\rangle>0$, each $g_\rho$
+is \emph{unitriangular}: it maps every basis vector to itself plus vectors of
+strictly larger weight, in each factor, in each pair, and in each triple. In
+Lean these are \lean{rootMatrix}, \lean{root\_fixes}, \lean{root\_square}, and
+\lean{root\_triangular} in \lean{BorderRank/ZornWeights.lean}.
+
+A subspace of a pair is \emph{graded} if it is the sum of its intersections with
+the weight spaces of the pair. For a subspace $E$, its \emph{leading space}
+$\operatorname{in}(E)$ is spanned by the top-weight components of the vectors of
+$E$; it is graded and has the dimension of $E$. Its \emph{score} is
+$\sum_x\dim(E\cap F_{\le w(x)})$, where the sum is over the basis vectors $x$ of the
+pair, $w(x)$ is the weight of $x$, and $F_{\le w}$ is spanned by the basis vectors of
+weight at most $w$.
+
+\begin{lemma}
+\label{lem:fixed}
+If some triple satisfies the incidence conditions for $T$, then some triple of
+graded subspaces satisfies them and is invariant under the four transformations
+$g_\rho$.
+\end{lemma}
+
+\begin{proof}
+Choose a triple satisfying the incidence conditions with minimal total score,
+and replace each space by its leading space. Since $T$ and its slices are
+homogeneous, the slice condition survives, and since taking leading spaces
+commutes with forming prolongations and triple intersections up to inclusion
+while preserving dimensions, the other conditions survive as well; the
+filtered dimensions, and hence the scores, are unchanged. The transformations
+$g_\rho$ fix $T$ and act on all three factors at once, so they carry triples
+satisfying the incidence conditions to triples satisfying them. For a graded
+space $E$ and a unitriangular $g$, the intersection of $g(E)$ with each
+$F_{\le w}$ is contained in the image of $E\cap F_{\le w}$ under $g$ followed by
+truncation to the weights at most $w$, so the score of $g(E)$ is at most that of
+$E$; and if the scores are equal, then each of these containments is an equality,
+which forces $g(E)=E$. By minimality the scores are equal, so the graded triple is invariant.
+\end{proof}
+
+This is \lean{fixed\_incidence} in \lean{BorderRank/FixedSpaces.lean}, with the
+leading spaces in \lean{BorderRank/InitialSpace.lean} and
+\lean{BorderRank/GradedIncidence.lean}, and the comparison of scores in
+\lean{BorderRank/Triangular.lean}; \lean{zorn\_fixed\_spaces} in
+\lean{BorderRank/ZornWeights.lean} applies it to $T$.
+
+\section{Classification of the invariant pair spaces}
+\label{sec:classification}
+
+This section shows that an invariant graded fifteen-dimensional space of a pair
+that contains the slices of $T$ and has both prolongations of dimension at least
+$15$ is contained in one of six explicit coordinate subspaces. A
+\emph{coordinate subspace} is a subspace of the $64$-dimensional pair defined by
+equations of the form $x_p=x_q$ and $x_p=0$ between coordinates; it is described
+by a table assigning to each coordinate a representative or zero, and its
+dimension is the number of coordinates that represent themselves. The six spaces
+for each pair, and all the intermediate spaces below, are coordinate subspaces
+whose equations have coefficients in $\F_2$.
+
+The slices of $T$ in a pair span an eight-dimensional coordinate subspace $S$.
+The argument builds every invariant graded space containing $S$ one weight vector
+at a time. If $E$ is an invariant graded space and $F\supseteq E$ is a larger
+one, choose the largest weight $w$ for which $F$ contains a vector $x$ of weight
+$w$ outside $E$. Every $g_\rho x-x$ lies in $F$ and has components only of weight
+larger than $w$, so it lies in $E$ by the choice of $w$, and $E+\spn(x)$ is again
+invariant. Such a vector $x$ is called a \emph{head} over $E$. A head lies in the
+weight space of $w$, which has at most four coordinates, and the condition that
+$g_\rho x-x\in E$ for all four roots is a system of linear equations in these
+coordinates with coefficients in $\F_2$. This is \lean{exists\_head} in
+\lean{BorderRank/WeightFlag.lean} and \lean{head\_parameter} in
+\lean{BorderRank/HeadTest.lean}.
+
+For the first steps of the construction, from $S$ up to dimension thirteen, a
+direct computation shows that at each coordinate subspace $E$ reached and each
+weight, the heads over $E$ of that weight span at most one line modulo $E$, and
+that this line is defined over $\F_2$. Because the equations have coefficients
+in $\F_2$, their solution space over any field of characteristic two is the
+extension of the binary solution space, so the computation covers every field
+at once. Each step therefore leads to finitely many explicit coordinate
+subspaces. These are the flag certificates of
+\lean{BorderRank/FlagCertificate.lean}, checked by binary row reduction in
+\lean{BorderRank/BinaryElimination.lean}.
+
+The last two steps may involve a two-dimensional space of heads, and then the
+added line need not be defined over $\F_2$. Such a line is spanned by a vector of
+one weight space, with at most four coordinates $z_1,\dots,z_4$ in the field. All
+the conditions that matter from this point on are membership of the vector in
+coordinate subspaces, and membership in a coordinate subspace depends only on
+which coordinates vanish and which are equal. Assigning to each $z_i$ one of five
+labels, one of them reserved for zero, records exactly this pattern, so the
+$5^4=625$ label assignments cover every vector over every field. At this step the
+space is the sum of a fixed binary coordinate subspace of dimension fourteen and
+the new line, and the two prolongation conditions are tested slice by slice:
+adding one line to a space can raise the dimension of a prolongation by at most
+one for each slice in which the new line can occur, which bounds both
+prolongations from above by numbers that depend only on the pattern. For every
+pattern that passes both bounds, the new line, and with it the whole space, lies
+in one of the six coordinate subspaces of Proposition~\ref{prop:six}. These are the line
+certificates of \lean{BorderRank/LinePatterns.lean},
+\lean{BorderRank/ProlongationBound.lean}, and \lean{BorderRank/LineCertificate.lean}.
+
+\begin{proposition}
+\label{prop:six}
+For each of the three pairs there are six coordinate subspaces of dimension
+fifteen with the following property: every invariant graded fifteen-dimensional
+space of the pair, over any field of characteristic two, that contains the slices
+of $T$ and has both prolongations of dimension at least $15$ is contained in one
+of them.
+\end{proposition}
+
+\begin{proof}
+Combine the flag certificates, which follow every possible head from $S$ up to
+dimension thirteen or fourteen, with the line certificates for the last line. At
+every leaf of the resulting finite tree, either the space is one of the six, or
+one of the two prolongations of the coordinate subspace containing it has
+dimension at most $14$, which contradicts the hypothesis.
+\end{proof}
+
+This is \lean{First.classification}, \lean{Second.classification}, and
+\lean{Third.classification} in \lean{BorderRank/Certificate/*/Classification.lean},
+with the six spaces listed as \lean{family} in the corresponding
+\lean{Spaces.lean}. An independent computation, \path{code/check_border_apolarity.py},
+finds the same six spaces for each pair by enumerating the invariant spaces
+directly.
+
+\section{The triple intersection}
+\label{sec:triple}
+
+\begin{proposition}
+\label{prop:triple}
+For each of the $6^3=216$ triples of spaces from Proposition~\ref{prop:six}, the
+triple intersection has dimension at most $14$.
+\end{proposition}
+
+\begin{proof}
+The triple intersection of three coordinate subspaces is contained in the
+coordinate subspace of the $512$-dimensional triple space defined by all the
+equations that the three pair spaces impose on the slices of a triple tensor.
+For each triple, an explicit forest joins each coordinate to a representative or
+to zero along such equations, and at most $14$ coordinates represent themselves.
+The exact dimensions, computed by row reduction over $\F_2$, which agree with the
+dimensions over every field of characteristic two, are distributed as follows:
+\[
+\begin{array}{lcccc}
+\toprule
+\text{dimension of the triple intersection}&11&12&13&14\\
+\midrule
+\text{number of triples}&135&69&6&6\\
+\bottomrule
+\end{array}
+\]
+\end{proof}
+
+This is \lean{common\_bound} in \lean{BorderRank/Certificate/Common/Bound.lean},
+with the forests checked by \lean{intersection\_paths} in
+\lean{BorderRank/PartitionIncidence.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+If $T$ had geometric border rank at most $15$, Theorem~\ref{thm:incidence} and
+Lemma~\ref{lem:fixed} would give, over a field of characteristic two containing
+$K$, a triple of invariant graded spaces satisfying the incidence conditions.
+By Proposition~\ref{prop:six} each would be contained in one of the six spaces for
+its pair, so the triple intersection would be contained in the triple
+intersection of three of those spaces, which has dimension at most $14$ by
+Proposition~\ref{prop:triple}. This contradicts the incidence condition that it
+has dimension at least $15$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The border rank is at most $16$ by \path{border_rank_degeneration.tex} and at
+least $16$ by Theorem~\ref{thm:lower}. A degeneration over $K((t))$ of length $r$
+puts $T$ in the closure of the tensors of rank at most $r$, so its length is at
+least $16$, and the degeneration of \path{border_rank_degeneration.tex} has length
+$16$ and is defined over $K$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BB} W.~Buczy\'nska and J.~Buczy\'nski, \emph{Apolarity, border rank,
+and multigraded Hilbert scheme}, Duke Math.\ J.\ \textbf{170} (2021), 3659--3702,
+\url{https://doi.org/10.1215/00127094-2021-0048}.
+\end{thebibliography}
+
+\end{document}

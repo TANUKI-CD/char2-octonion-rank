@@ -1,0 +1,7 @@
+# Gale comparison for a slice and its coordinate cuts
+
+[GaleCompression.lean](../OctonionRank/LowerBound/GaleCompression.lean) takes the input evaluation map (B), output column map (C), and a linear isomorphism (D) acting on the summand coordinate space. The intended (D) is the diagonal of evaluations of the first factors at a point where all of those evaluations are nonzero. The slice is the composition (CDB).
+
+The Gale comparison on (ker C) sends a term relation through (D^{-1}) and then takes its class modulo (operatorname{im}B). The kernel statement does not choose bases. The checked equivalence takes the right kernel of (CDB) to the Gale kernel by (x\mapsto DBx). Its inverse takes the unique (B)-preimage of (D^{-1}y), using the injectivity hypothesis on (B). Rank-nullity then gives the Gale comparison rank as the dimension of (ker C) minus the dimension of the slice kernel.
+
+`rank_after_coordinate_cut` treats a term-coordinate projection (P) onto the erased labels as a linear surjection. The label restriction (C|_{ker P}) loses rank by (dim(operatorname{target}P)-dim P(ker C)). The second dimension is the rank of the projected Gale rows. Lean compares the two copies of the intersection of (ker C) with (ker P) and applies rank-nullity. These theorems give the linear algebra beneath the Gale residue calculations. Residues, pole orders, and bundle degree estimates require separate results.

@@ -1,0 +1,575 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Oc}{\mathbb O}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\leanbreak}{\textunderscore\allowbreak}
+\newcommand{\lean}[1]{{\let\_\leanbreak\texttt{#1}}}
+\setlength{\emergencystretch}{6em}
+\newcommand{\Mat}{\operatorname{Mat}_2}
+\newcommand{\T}{\mathsf T}
+
+\title{Two paired smooth quadrics}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be an algebraically closed field of characteristic two. When both
+off-diagonal sides of a regular ten-label flat in a hypothetical decomposition
+of length $18$ of split octonion multiplication over $k$ have a smooth polar
+quadric, the comparison of the two sides reduces to ten rank-one $2\times2$
+matrices, a twisted transposition $X\mapsto X^\T H$, and a linear map $D$ that
+acts on each of the ten matrices as a combination of the identity and the twist.
+This note shows that such data do not exist. The twist is normalized to a
+diagonal matrix or a Jordan block, and in each case the ten matrices are shown
+to lie in too few fibres of an auxiliary parameter, by determinants of
+polynomial matrices, by a quartic equation, or by a polynomial of degree eight.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+In the exclusion of the regular ten-label flat, the two off-diagonal sides of
+the flat are classified by their polar spans, and the case in which one side has
+a four-dimensional polar span with irreducible Pfaffian is reduced in
+\path{regular_pencil_paired_quadrics.tex} to a short list of pairings. One of
+them is a pair of Hodge-paired \emph{smooth} sides, whose polar spans are both
+the space of bivectors meeting two complementary planes $P$ and $Q$. The theorem
+on two smooth sides in that note reduces this pairing to \emph{core data},
+recalled in Section~\ref{sec:setting}, and normalizes the twist $H$ appearing
+in them to one of three forms, the first of which, a scalar, it excludes. This
+note excludes the other two.
+
+\begin{theorem}
+\label{thm:main}
+Core data do not exist. Consequently, two Hodge-paired sides are never both
+smooth.
+\end{theorem}
+
+The first statement is \lean{SmoothPairCore.false} and the second
+\lean{RegularSide.smooth\_smooth\_pair\_false}, both in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothSmooth.lean}; the second is the
+case of two smooth sides in \lean{four\_dim\_pair\_false\_of}, which proves the
+second statement of the main theorem of \path{regular_pencil_paired_quadrics.tex}.
+
+By the normal form in \path{regular_pencil_paired_quadrics.tex}, we may assume
+$G=1$ and that $H$ is scalar, diagonal with distinct entries, or a multiple of a
+Jordan block, and the scalar case is excluded there. With
+$\sigma^2=\det H$, the remaining cases are a diagonal $H$ with $\sigma\ne1$
+(Section~\ref{sec:nonunit}), a diagonal $H$ with $\sigma=1$
+(Section~\ref{sec:unit}), and a Jordan block (Section~\ref{sec:jordan}).
+Section~\ref{sec:tools} collects the tools common to the three cases.
+
+\section{Setting and notation}
+\label{sec:setting}
+
+Throughout this note, $k$ is an algebraically closed field of characteristic
+two, matrices are $2\times2$ with indices $0,1$ unless stated otherwise,
+$E_{ij}$ are the matrix units, and $\Mat$ is the space of $2\times2$ matrices.
+For a matrix $u$ we call $u_{00},u_{11}$ its \emph{pure} entries and
+$u_{01},u_{10}$ its \emph{mixed} entries.
+
+The data are those of \path{regular_pencil_paired_quadrics.tex}, Section ``Two
+smooth sides''. There are ten \emph{nodes} $u_t\in\Mat$, indexed by a set $T$ of
+ten labels, each of rank one, any four of them linearly independent, together
+with linear maps $L_P,L_Q\colon\Mat\to k^2$, the square coefficients, which
+satisfy the splitting equations: $v_0^2L_P(u_t)_0+v_1^2L_P(u_t)_1=0$ whenever
+$v^\T u_t=0$, and $w_0^2L_Q(u_t)_0+w_1^2L_Q(u_t)_1=0$ whenever $u_tw=0$. The
+\emph{core data} add invertible matrices $G,H$, a linear map $D\colon\Mat\to\Mat$,
+and scalars $r_t,r'_t$ with
+\begin{gather}
+\label{eq:eigen}
+D(u_t)=r'_tu_t+r_t\,Gu_t^\T H\,,\\
+\label{eq:rk}
+L_P(u_t)_iL_Q(u_t)_j=(r_t^2+r_t)(u_t)_{ij}^2\,,\qquad
+r_t'^2+r'_t=\det G\det H\,(r_t^2+r_t)\,,
+\end{gather}
+and such that for every $X\in\Mat$ there is $c\in k^T$ with $\sum_tc_tu_t=0$ and
+$\sum_tc_tr_tu_t=X$. They are \lean{SmoothPairCore} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothCoreDef.lean}. We use the following results of
+\path{regular_pencil_paired_quadrics.tex}:
+\begin{enumerate}
+\item[(U)] the uniqueness of equations through the nodes: a linear map
+satisfying the first (second) splitting equation at every node is a multiple of
+$L_P$ ($L_Q$), and a quadratic form on $\Mat$ vanishing at every node is a
+multiple of $\det$, so a quadratic relation among linear forms that holds at the
+nodes holds at every rank-one matrix;
+\item[(K)] distinct nodes have distinct left kernels and distinct right kernels,
+and the polar form of the determinant,
+$u_{00}u'_{11}+u_{11}u'_{00}+u_{01}u'_{10}+u_{10}u'_{01}$, is nonzero at every pair of
+distinct nodes;
+\item[(N)] the normal form: after a change of coordinates, $G=1$, and $H$ is not
+scalar;
+\item[(S)] the spread lemma: if $G=1$, then for every $\sigma,z_0\in k$ and
+$X\in\Mat$ there is $c\in k^T$ with
+$X^\T H+\sigma X=\sum_tc_t(r'_t+\sigma r_t+z_0)u_t$.
+\end{enumerate}
+From now on $G=1$, and $\sigma\in k$ is the square root of $\det H$, which is
+nonzero. Put
+\[
+W(u):=u^\T H+\sigma u\,,\qquad z_t:=r'_t+\sigma r_t\,,\qquad q:=\sigma^2+\sigma\,.
+\]
+In each case below, $W$ is singular, and its left kernel drives the argument.
+
+\section{Common tools}
+\label{sec:tools}
+
+\begin{lemma}
+\label{lem:eigen}
+For every node, $D(u_t)=z_tu_t+r_tW(u_t)$ and $z_t^2+z_t=q\,r_t$. Consequently, if
+$q\ne0$, every node lies in the kernel of the quadratic pencil
+\begin{equation}
+\label{eq:quadratic}
+\mathcal B(w):=q\,(D+w)+(w^2+w)\,W
+\end{equation}
+at the parameter $w=z_t$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:eigen} with $G=1$, $D(u_t)=r'_tu_t+r_t(W(u_t)+\sigma u_t)$. By
+\eqref{eq:rk}, $r_t'^2+r'_t=\sigma^2(r_t^2+r_t)$, so
+$z_t^2+z_t=\sigma^2r_t^2+\sigma^2r_t+\sigma^2r_t^2+\sigma r_t=qr_t$. Then
+$\mathcal B(z_t)u_t=q(z_tu_t+r_tW(u_t)+z_tu_t)+qr_tW(u_t)=0$.
+\end{proof}
+
+This is \lean{eigen\_W} in \lean{LowerBound/\allowbreak PairedQuadricSmoothCoreBasic.lean},
+\lean{z\_sq} in \lean{LowerBound/\allowbreak PairedQuadricSmoothSS2.lean}, and
+\lean{jordanB\_node} in \lean{LowerBound/\allowbreak SmoothJordanPencil.lean}, where the
+pencil is normalized by $q^{-1}$.
+
+The next identity replaces the analysis of kernels of the pencil by a single
+quadratic relation. It uses a linear form $\nu$ that kills the image of $W$,
+together with a linear form $l$ with $l\circ W=\nu$.
+
+\begin{lemma}
+\label{lem:theta}
+Let $\nu,l$ be linear forms on $\Mat$ with $\nu(W(u))=0$ and $l(W(u))=\nu(u)$ for
+every $u$. Then for every rank-one matrix $u$,
+\[
+\Theta(u):=q\bigl(l(D(u))\,\nu(u)+\nu(D(u))\,l(u)\bigr)+\nu(D(u))^2+\nu(D(u))\,\nu(u)=0\,.
+\]
+\end{lemma}
+
+\begin{proof}
+At a node, Lemma~\ref{lem:eigen} gives $\nu(D(u_t))=z_t\nu(u_t)$ and
+$l(D(u_t))=z_tl(u_t)+r_t\nu(u_t)$, so
+$\Theta(u_t)=qr_t\nu(u_t)^2+(z_t^2+z_t)\nu(u_t)^2=0$, the two terms with $l(u_t)$
+cancelling. Since $\Theta$ is a quadratic form vanishing at the nodes, it vanishes
+at every rank-one matrix by (U).
+\end{proof}
+
+This is \lean{SmoothPairCore.theta} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothCoreBasic.lean}. A product of two linear forms
+that vanishes at every rank-one matrix has a vanishing factor
+(\lean{bilin\_prod\_zero}), since the rank-one matrices $pq^\T$ with $q$ fixed fill
+a plane on which the product is a product of two linear forms in $p$.
+
+The last tool bounds the number of nodes in the kernel of a polynomial matrix.
+
+\begin{lemma}
+\label{lem:det-count}
+Let $\mathcal B$ be an $n\times n$ matrix of polynomials over $k$ with
+$\det\mathcal B\ne0$ and $\mathcal B(w)\ne0$ for every $w\in k$, and let
+$(z_s,y_s)_{s\in S}$ be pairs of scalars and vectors with $\mathcal B(z_s)y_s=0$,
+such that any $n$ of the $y_s$ are linearly independent. Then
+$|S|\le\deg\det\mathcal B$.
+\end{lemma}
+
+\begin{proof}
+Fix $w$, and let $j$ be the number of $s$ with $z_s=w$. These $y_s$ are
+independent kernel vectors of $\mathcal B(w)\ne0$, so $j<n$, and completing them to
+a basis and using it as the columns of a constant invertible matrix shows that
+$j$ columns of $\mathcal B$ times this matrix vanish at $w$, so $(X-w)^j$ divides
+$\det\mathcal B$. Summing over $w$ gives the bound.
+\end{proof}
+
+This is \lean{card\_le\_natDegree\_det} in
+\lean{LowerBound/\allowbreak PolyMatMult.lean}.
+
+\section{A diagonal twist with nonunit multiplier}
+\label{sec:nonunit}
+
+In this section $H=\left(\begin{smallmatrix}t&0\\0&t'\end{smallmatrix}\right)$ with
+$t\ne t'$ and $\sigma^2=tt'\ne1$, so $\sigma\ne0,1$ and $q\ne0$. Also $t+\sigma\ne0$,
+since $t=\sigma$ would give $t'=\sigma^2/t=t$, and likewise $t'+\sigma\ne0$. Here
+\[
+W(u)=\begin{pmatrix}(t+\sigma)u_{00}&t'u_{10}+\sigma u_{01}\\
+tu_{01}+\sigma u_{10}&(t'+\sigma)u_{11}\end{pmatrix}\,,
+\]
+so $W$ preserves the pure and the mixed matrices, and its restriction to the
+mixed matrices, $\left(\begin{smallmatrix}\sigma&t'\\t&\sigma\end{smallmatrix}\right)$ in the
+basis $(E_{01},E_{10})$, has determinant $\sigma^2+tt'=0$ and square zero. Write
+\[
+d_{11}:=D(E_{01})_{01}\,,\quad d_{12}:=D(E_{10})_{01}\,,\quad
+d_{21}:=D(E_{01})_{10}\,,\quad d_{22}:=D(E_{10})_{10}
+\]
+for the mixed block of $D$.
+
+\begin{lemma}
+\label{lem:mixed-rows}
+The mixed entries of $D(E_{00})$ and of $D(E_{11})$ vanish.
+\end{lemma}
+
+\begin{proof}
+The forms $\nu(X):=tX_{01}+\sigma X_{10}$ and $l(X):=X_{10}$ satisfy the hypotheses
+of Lemma~\ref{lem:theta}: $\nu(W(u))=(tt'+\sigma^2)u_{10}=0$ and
+$l(W(u))=\nu(u)$. At $u=E_{00}$, where $\nu$ and $l$ vanish, $\Theta=0$ gives
+$\nu(D(E_{00}))=0$, that is, $tD(E_{00})_{01}+\sigma D(E_{00})_{10}=0$. Combining
+this with $\Theta=0$ at the rank-one matrices $E_{00}+E_{01}$ and $E_{01}$ gives
+$qt\,D(E_{00})_{10}=0$, and since $qt\ne0$ both mixed entries of $D(E_{00})$
+vanish. The matrices $E_{11}$, $E_{10}+E_{11}$, and $E_{10}$ give the same for
+$D(E_{11})$.
+\end{proof}
+
+This is \lean{ss\_mixed\_rows} in \lean{LowerBound/\allowbreak PairedQuadricSmoothSS1.lean}.
+
+\begin{lemma}
+\label{lem:det-rel}
+The mixed block of $D$ satisfies
+\[
+d_{11}+d_{22}=1\,,\qquad td_{12}+t'd_{21}=\sigma^2\,,\qquad d_{11}d_{22}=d_{12}d_{21}\,.
+\]
+\end{lemma}
+
+\begin{proof}
+In the basis $(E_{00},E_{11},E_{01},E_{10})$, the pencil $\mathcal B(w)$ of
+\eqref{eq:quadratic} is block upper triangular, because $W$ preserves the pure
+and mixed matrices and, by Lemma~\ref{lem:mixed-rows}, $D$ maps pure matrices to
+pure matrices. So $\det\mathcal B=\det\mathcal B_{\mathrm{pure}}\det\mathcal B_{\mathrm{mix}}$. The pure
+block has diagonal entries of degree two with leading coefficients $t+\sigma$
+and $t'+\sigma$, so its determinant has degree exactly four. With
+$s:=w^2+w$, the mixed block is
+\[
+\mathcal B_{\mathrm{mix}}(w)=\begin{pmatrix}q(d_{11}+w)+s\sigma&qd_{12}+st'\\
+qd_{21}+st&q(d_{22}+w)+s\sigma\end{pmatrix},
+\]
+and since $\sigma^2=tt'$ its determinant is $c_0+c_1w+c_2w^2$ with
+$c_0=q^2(d_{11}d_{22}+d_{12}d_{21})$, $c_1=q^2(d_{11}+d_{22})+q\kappa$, and
+$c_2=q^2+q\kappa$, where $\kappa:=\sigma(d_{11}+d_{22})+td_{12}+t'd_{21}$.
+
+Suppose $(c_0,c_1,c_2)\ne0$. Then $\det\mathcal B\ne0$ has degree at most six. We
+claim that $\mathcal B(w)\ne0$ for every $w$. If $\mathcal B(w)=0$, then for a node with
+$z_t\ne w$, subtracting $\mathcal B(z_t)u_t=0$ from $\mathcal B(w)u_t=0$ and dividing by
+$w+z_t$ gives $qm_t+(w+z_t+1)W_{\mathrm{mix}}m_t=0$ for the mixed part $m_t$ of $u_t$;
+applying $q+(w+z_t+1)W_{\mathrm{mix}}$ and using $W_{\mathrm{mix}}^2=0$ gives $q^2m_t=0$. So every
+node with $z_t\ne w$ is pure, and (S) with $z_0=w$ and $X=E_{01}$ gives
+$\sigma=(E_{01}^\T H+\sigma E_{01})_{01}=\sum_tc_t(z_t+w)(u_t)_{01}=0$, a contradiction.
+Lemma~\ref{lem:det-count}, applied to $\mathcal B$ and the ten nodes, then gives
+$10\le6$. Hence $c_0=c_1=c_2=0$; the last gives $\kappa=q$, the second then gives
+$d_{11}+d_{22}=1$ and $\kappa=\sigma+td_{12}+t'd_{21}$, whence $td_{12}+t'd_{21}=\sigma^2$, and
+the first gives the third relation.
+\end{proof}
+
+This is \lean{ss\_det\_relations} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothSS2.lean}.
+
+\begin{lemma}
+\label{lem:quartic}
+There is a nonzero polynomial $\mathcal P$ of degree at most four with
+$\mathcal P(z_t)=0$ for every node with $(u_t)_{00}\ne0$ or $(u_t)_{11}\ne0$.
+\end{lemma}
+
+\begin{proof}
+At a node, \eqref{eq:eigen} gives $D(u_t)_{00}=(r'_t+tr_t)(u_t)_{00}$ and
+$D(u_t)_{11}=(r'_t+t'r_t)(u_t)_{11}$, and its mixed entries, by
+Lemma~\ref{lem:mixed-rows}, are linear equations in the mixed entries of $u_t$
+with coefficients $d_{ij}$. With $c_1:=td_{12}+t'd_{22}$, $c_2:=d_{11}+d_{21}$,
+$c'_1:=td_{11}+t'd_{21}$, and $c'_2:=d_{12}+d_{22}$, define linear maps
+\[
+L(u):=\bigl(t'D(u)_{00}+c_1u_{00},\ tD(u)_{11}+c'_1u_{11}\bigr)\,,\qquad
+M(u):=\bigl(D(u)_{00}+c_2u_{00},\ D(u)_{11}+c'_2u_{11}\bigr)\,.
+\]
+A direct computation with these four equations shows that $L$ satisfies the
+first splitting equation and $M$ the second at every node, so $L=\alpha L_P$ and
+$M=\beta L_Q$ by (U). The relation \eqref{eq:rk} at the entry $(0,0)$ then gives
+\[
+\bigl(t'(r'_t+tr_t)+c_1\bigr)\bigl(r'_t+tr_t+c_2\bigr)(u_t)_{00}^2
+=\alpha\beta\,(r_t^2+r_t)(u_t)_{00}^2\,,
+\]
+and the entry $(1,1)$ gives the same with $t,c_1,c_2,(u_t)_{00}$ replaced by
+$t',c'_1,c'_2,(u_t)_{11}$. Substitute $r_t=(z_t^2+z_t)/q$ and
+$r'_t+tr_t=z_t+(t+\sigma)r_t$, and multiply by $q^2$. For nodes with
+$(u_t)_{00}\ne0$ this says that $z_t$ is a root of
+\[
+\mathcal P:=\bigl(t'(qX+(t+\sigma)s)+c_1q\bigr)\bigl(qX+(t+\sigma)s+c_2q\bigr)
++\alpha\beta\,(s^2+qs)\,,\qquad s:=X^2+X\,,
+\]
+and a direct computation using all three relations of Lemma~\ref{lem:det-rel}
+shows that the polynomial of the chart $(u_t)_{11}\ne0$ is the same. Finally,
+$\mathcal P\ne0$: by Lemma~\ref{lem:det-rel}, $t'c_2+c_1=t'+\sigma^2$, and if the
+coefficients of $X^4$ and $X$ in $\mathcal P$ both vanished, the first would give
+$\alpha\beta=t'(t+\sigma)^2$ and the second would then reduce to
+$q\sigma^2(\sigma+1)^2=0$, which is false.
+\end{proof}
+
+This is \lean{ss\_node\_relations} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothSS3.lean} and \lean{ss\_quartic},
+\lean{chartQuartic\_charts}, and \lean{chartQuartic\_ne\_zero} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothSS3b.lean}.
+
+\begin{proposition}
+\label{prop:nonunit}
+A diagonal twist with $tt'\ne1$ is impossible.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:eigen}, each node satisfies $\mathcal B(z_t)u_t=0$, whose four
+rows are the two \emph{pure rows}, involving all entries of $u_t$, and the two
+\emph{mixed rows}, involving only its mixed entries. The pure rows have
+coefficients $\mathcal B_{\mathrm{pure}}(z_t)$ on the pure entries and coefficients
+$qx$ on the mixed entries, where $x$ runs over the four pure entries
+$D(E_{01})_{00}$, $D(E_{10})_{00}$, $D(E_{01})_{11}$, $D(E_{10})_{11}$; write $\mathcal X$
+for this quadruple. We bound the number of nodes with a given value $w$ of
+$z_t$, their \emph{fibre}.
+
+The mixed block $\mathcal B_{\mathrm{mix}}(w)$ is never zero, since otherwise its
+off-diagonal entries and the second relation of Lemma~\ref{lem:det-rel} give
+$q\sigma^2=0$. So the nodes in a fibre satisfy a nonzero linear equation in their
+mixed entries, and there are at most three of them, because any four nodes are
+independent. If moreover $\mathcal B_{\mathrm{pure}}(w)\ne0$, they satisfy an independent
+second equation with nonzero pure part, and there are at most two. If in
+addition $\mathcal X=0$, then $\mathcal B(w)$ is block diagonal, two nodes in the fibre have
+proportional pure parts and proportional mixed parts, and the polar form of the
+determinant vanishes at them, contrary to (K); so there is at most one. The pure
+block vanishes for at most one value $w$: its diagonal entries at two such values
+$w,w'$ give $(w^2+w+w'^2+w')(t+t')=0$ and then $q(w+w')=0$.
+
+Nodes with $(u_t)_{00}=(u_t)_{11}=0$ are rank-one matrices with zero diagonal,
+so multiples of $E_{01}$ or of $E_{10}$, and by (K) there is at most one of each
+kind. The pure rows at a multiple of $E_{01}$ give
+$D(E_{01})_{00}=D(E_{01})_{11}=0$, and at a multiple of $E_{10}$ they give
+$D(E_{10})_{00}=D(E_{10})_{11}=0$. All other nodes have their $z_t$ among the at
+most four roots of $\mathcal P$, by Lemma~\ref{lem:quartic}.
+
+If $\mathcal X=0$, there are at most $3+3\cdot1=6$ nodes with nonzero diagonal and at
+most two others, eight in all. If $\mathcal X\ne0$, there is at most one node with
+zero diagonal. Without one, there are at most $3+3\cdot2=9$ nodes. With one, say
+a multiple of $E_{01}$, the entries $D(E_{10})_{00},D(E_{10})_{11}$ are not both
+zero, and in the fibre where the pure block vanishes the pure rows give
+$(u_t)_{10}=0$, so this fibre together with the extra node lies in the
+three-dimensional space $u_{10}=0$ and has at most two nodes; then there are at
+most $4\cdot2+1=9$ nodes. The case of a multiple of $E_{10}$ is symmetric. Every
+case gives fewer than ten nodes.
+\end{proof}
+
+This is \lean{SmoothPairCore.false\_of\_diag\_nonunit} in
+\lean{LowerBound/\allowbreak PairedQuadricSmoothSS4c.lean}, with the node equations
+\lean{ss\_node\_eqs} in \lean{LowerBound/\allowbreak PairedQuadricSmoothSS4b.lean} and the
+counting tools \lean{card\_le\_three\_mixed}, \lean{card\_le\_two\_mixed\_pure}, and
+\lean{polar\_ne} in \lean{LowerBound/\allowbreak PairedQuadricSmoothSS4a.lean}.
+
+\section{A diagonal twist with unit multiplier}
+\label{sec:unit}
+
+In this section $H=\left(\begin{smallmatrix}t&0\\0&t'\end{smallmatrix}\right)$ with
+$t\ne t'$ and $tt'=1$, so $\sigma=1$, $q=0$, and $t,t'\ne1$. Then
+\[
+W(u)=\begin{pmatrix}(t+1)u_{00}&u_{01}+t'u_{10}\\tu_{01}+u_{10}&(t'+1)u_{11}\end{pmatrix}\,,
+\]
+whose kernel is spanned by $t'E_{01}+E_{10}$, a matrix of nonzero determinant;
+so $W(u)\ne0$ for every rank-one $u$.
+
+\begin{proposition}
+\label{prop:unit}
+A diagonal twist with $tt'=1$ is impossible.
+\end{proposition}
+
+\begin{proof}
+The form $\nu(X):=tX_{01}+X_{10}$ kills the image of $W$, and $\nu=l\circ W$ with
+$l(X):=X_{10}$. Since $q=0$, Lemma~\ref{lem:theta} says that
+$\nu(D(u))\bigl(\nu(D(u))+\nu(u)\bigr)=0$ for every rank-one $u$, so one factor
+vanishes identically: $\nu\circ D=\varepsilon\nu$ with $\varepsilon\in\{0,1\}$. By
+Lemma~\ref{lem:eigen}, $z_t=r'_t+r_t$ satisfies $z_t^2=z_t$ and
+$D(u_t)=z_tu_t+r_tW(u_t)$, so $(z_t+\varepsilon)\nu(u_t)=0$. The nodes with
+$z_t\ne\varepsilon$ lie in the three-dimensional kernel of $\nu$, so there are at most
+three, and the set $S$ of nodes with $z_t=\varepsilon$ has at least seven elements.
+For these, $M(u_t)=r_tW(u_t)$ with $M:=D+\varepsilon$, and $\nu\circ M=0$.
+
+Choose $c\in k$ different from every $r_t$ and put $s_t:=1/(r_t+c)$. Then
+$\mathcal Q(s_t)u_t=0$ for the linear pencil $\mathcal Q(s):=s(M+cW)+W$. Both $M$ and $W$
+take values in the kernel of $\nu$, on which the entry $X_{10}$ is determined by
+$X_{01}$, so we may regard $\mathcal Q$ as a $3\times4$ pencil, with rows the entries
+$00$, $01$, $11$, acting on the coordinates $(u_{00},u_{01},u_{10},u_{11})$. Let
+$v_j(s)$ be the determinant of $\mathcal Q(s)$ completed by the $j$-th unit row, a
+polynomial of degree at most three, and $f:=v_{00}v_{11}+v_{01}v_{10}$, of degree at
+most six. We claim that $f\ne0$, that $\mathcal Q(w)\ne0$ for every $w$, and that
+under these conditions at most six rank-one kernel vectors $u_t$ of $\mathcal Q$, any
+four independent, can occur; this contradicts $|S|\ge7$.
+
+For the count, fix $w$ and let $j$ be the number of nodes with $s_t=w$. Since
+$\mathcal Q(w)\ne0$ has a kernel of dimension at most three, $j\le3$. If $j=1$, the
+kernel vector $u$ satisfies $u_iv_l(w)=u_lv_i(w)$ for all coordinates, by
+expanding the determinant of a matrix that kills $u$, so $v(w)$ is a multiple of
+$u$ and $f(w)$ is a multiple of $\det u=0$. If $j\ge2$, the span of the $j$ nodes
+meets each coordinate hyperplane in dimension at least $j-1$, inside the kernel
+of $\mathcal Q(w)$ completed by the corresponding unit row, so $(X-w)^{j-1}$ divides
+every $v_l$ and $(X-w)^{2j-2}$ divides $f$, with $2j-2\ge j$. In all cases
+$(X-w)^j$ divides $f$, and summing over $w$ gives at most six nodes.
+
+At $s=0$ the pencil is $W$, whose Cramer vector is a multiple of the kernel
+vector $(0,t',1,0)$ of $W$, and a computation gives
+$f(0)=(t+1)^2(t'+1)^2t'\ne0$. If $\mathcal Q(w)=0$, then $w\ne0$ and $M=(c+1/w)W$, so
+$(r_t+c+1/w)W(u_t)=0$ and $r_t=c+1/w$ for every $t\in S$. The spread condition of
+the core data gives $c'\in k^T$ with $\sum_tc'_tu_t=0$ and
+$\sum_tc'_tr_tu_t=E_{10}$; applying $\nu$, which vanishes at the nodes outside
+$S$,
+\[
+1=\nu(E_{10})=\sum_{t\in S}c'_tr_t\nu(u_t)=(c+1/w)\,\nu\Bigl(\sum_tc'_tu_t\Bigr)=0\,,
+\]
+a contradiction.
+\end{proof}
+
+This is \lean{SmoothPairCore.false\_of\_diag\_unit} in
+\lean{LowerBound/\allowbreak SmoothDiagUnitMain.lean}, with the count
+\lean{card\_le\_six\_of\_pencil} in \lean{LowerBound/\allowbreak SmoothDiagUnitCount.lean}
+and the value \lean{twist\_cramer\_value} in
+\lean{LowerBound/\allowbreak SmoothDiagUnitSetup.lean}.
+
+\section{A Jordan twist}
+\label{sec:jordan}
+
+In this section $H=\sigma\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ with
+$\sigma\ne0$, and $e:=\sigma+1$. Then
+\[
+W(u)=\sigma\begin{pmatrix}0&u_{00}+u_{01}+u_{10}\\u_{01}+u_{10}&u_{01}\end{pmatrix}\,,
+\]
+of rank three and nilpotent, so $1+\kappa W$ is injective for every scalar
+$\kappa$. Write $d_{ij}:=D(E_{ij})_{00}$, so that
+$D(u)_{00}=\sum_{ij}d_{ij}u_{ij}$.
+
+\begin{lemma}
+\label{lem:jordan-coeffs}
+$d_{11}=0$, and $d_{01},d_{10}\in\{0,e\}$. At every node,
+$(z_t+d_{00})(u_t)_{00}=d_{01}(u_t)_{01}+d_{10}(u_t)_{10}$.
+\end{lemma}
+
+\begin{proof}
+The forms $\nu(X):=\sigma X_{00}$ and $l(X):=X_{01}+X_{10}$ satisfy $\nu\circ W=0$ and
+$l\circ W=\nu$, and after division by $\sigma^2$ Lemma~\ref{lem:theta} reads
+\[
+e\bigl(D(u)_{01}+D(u)_{10}\bigr)u_{00}+e\,D(u)_{00}(u_{01}+u_{10})+D(u)_{00}^2+D(u)_{00}u_{00}=0
+\]
+for every rank-one $u$. At $u=E_{11}$ it gives $d_{11}^2=0$, and at $u=E_{01}$ and
+$u=E_{10}$ it gives $d_{01}(d_{01}+e)=0$ and $d_{10}(d_{10}+e)=0$. The last
+statement is the entry $(0,0)$ of Lemma~\ref{lem:eigen}, since $W(u)_{00}=0$.
+\end{proof}
+
+This is \lean{jordan\_theta} and \lean{jordan\_coeffs} in
+\lean{LowerBound/\allowbreak SmoothJordanTheta.lean}. If $\sigma=1$, then $e=0$ and
+$d_{01}=d_{10}=0$. Two further identities come from the splitting equations. For
+$a\in k^2$ let $a^\perp:=(a_1,a_0)$, so that $a\cdot a^\perp=0$. At a node $u=pq^\T$,
+Lemma~\ref{lem:eigen} gives $D(u)=z\,pq^\T+r(qp^\T H+\sigma pq^\T)$, so the scalars
+$p^{\perp\T}D(u)\,(H^\T p)^\perp$ and $q^{\perp\T}D(u)\,q^\perp$ vanish. Written with
+annihilating vectors, these vanishings say that two linear maps
+$L',M'\colon\Mat\to k^2$, built from the entries of $D$, satisfy the first and
+the second splitting equation at every node, so $L'=\kappa L_P$ and
+$M'=\kappa'L_Q$ by (U) (\lean{jordanL\_eq} and \lean{jordanM\_eq} in
+\lean{LowerBound/\allowbreak SmoothJordanSplit.lean}).
+
+\begin{proposition}
+\label{prop:jordan}
+A Jordan twist is impossible.
+\end{proposition}
+
+\begin{proof}
+There are four cases, according to the values of $d_{01}$ and $d_{10}$.
+
+\emph{Case $d_{01}=d_{10}=0$}, which includes $\sigma=1$. By
+Lemma~\ref{lem:jordan-coeffs}, every node with $z_t\ne d_{00}$ has $(u_t)_{00}=0$,
+hence, being of rank one, a zero first row or a zero first column; by (K) there
+is at most one node of each kind. By (S) with $z_0=d_{00}$, the image of $W$ lies
+in the span of these at most two nodes, but it contains the three independent
+matrices $W(E_{00})$, $W(E_{01})$, $W(E_{10})$.
+
+In the remaining cases $e\ne0$, so $q=\sigma e\ne0$ and the pencil $\mathcal B$ of
+\eqref{eq:quadratic} is defined. We use it in the normalized form
+$q^{-1}\mathcal B(w)=D+w+q^{-1}(w^2+w)W$; for a node with parameter $z_1$, a
+computation from Lemma~\ref{lem:eigen} gives
+$q^{-1}\mathcal B(z_0)u_t=(z_0+z_1)\bigl(u_t+\kappa W(u_t)\bigr)$ with
+$\kappa:=q^{-1}(z_0+z_1+1)$.
+
+\emph{Case $d_{01}=d_{10}=e$.} A node with $(u_t)_{00}=0$ has
+$(u_t)_{01}=(u_t)_{10}$ by Lemma~\ref{lem:jordan-coeffs}, hence
+$(u_t)_{01}^2=\det u_t=0$, and it is a multiple of $E_{11}$; there is at most one
+such node. At the other nodes, a computation gives $L'(u_t)_0=(z_t+\sigma+d_{00})(u_t)_{00}$
+and $M'(u_t)_0=(z_t+d_{00}+1)(u_t)_{00}$, with $\kappa,\kappa'\ne0$, as evaluation at
+$E_{00}$ shows. Then \eqref{eq:rk} at the entry $(0,0)$, with
+$r_t=(z_t^2+z_t)/q$, says that $z_t$ is a root of a polynomial of degree four with
+leading coefficient $\kappa\kappa'/q^2\ne0$, so these nodes occupy at most four
+fibres. The linear form $\ell(u):=(\mathcal B(z_0)u)_{00}$ has coefficient $e\ne0$ on
+$u_{01}$. If three nodes lie in the fibre of $z_0$, they span the
+three-dimensional kernel of $\ell$, so $\mathcal B(z_0)$ vanishes there and
+$\mathcal B(z_0)(u)=\ell(u)\Lambda$ for a fixed matrix $\Lambda$. Two nodes $u,u'$ in another
+fibre $z_1$ would then satisfy
+$(1+\kappa W)\bigl(\ell(u')u+\ell(u)u'\bigr)=0$, so $\ell(u')u+\ell(u)u'=0$, which by
+independence forces $\ell(u)=\ell(u')=0$ and puts four nodes in the kernel of
+$\ell$; so every other fibre has at most one node. Hence at most $3+3$ or
+$2\cdot4$ nodes have $(u_t)_{00}\ne0$, and with the node at $E_{11}$ there are at
+most nine.
+
+\emph{Case $d_{01}=e$, $d_{10}=0$.} A node with $(u_t)_{00}=0$ has
+$(u_t)_{01}=0$, so a zero first row, and there is at most one. On the others use
+the affine coordinates $y:=u_{01}/u_{00}$ and $x:=u_{10}/u_{00}$, so that
+$u_t=(u_t)_{00}\left(\begin{smallmatrix}1&y_t\\x_t&x_ty_t\end{smallmatrix}\right)$. By
+Lemma~\ref{lem:jordan-coeffs}, $z_t=d_{00}+ey_t$, and distinct nodes have distinct
+$y_t$, since $(y_t,1)$ spans the right kernel. The entry $(0,1)$ of
+\eqref{eq:eigen} reads $\alpha(y_t)+\beta(y_t)x_t=0$ with $\alpha$ cubic and $\beta$
+quadratic, both with leading coefficient $e$, and $\sigma r_t=c_0+y_t+ey_t^2$ for
+a constant $c_0$, by Lemma~\ref{lem:eigen}. The relation \eqref{eq:rk} at the
+entry $(0,0)$, with $L_Q=\kappa'^{-1}M'$, reads
+$\lambda(x_t,y_t)\,(g+ey_t+ex_t)=k(r_t^2+r_t)$ for a bilinear polynomial $\lambda$ and
+constants $g$ and $k\ne0$. Multiplying by $\beta(y_t)^2$ and substituting
+$\beta(y_t)x_t=\alpha(y_t)$ gives a polynomial in $y_t$ of degree exactly eight, with
+leading coefficient $ke^4/\sigma^2$, which vanishes at the distinct $y_t$. So at most
+eight nodes have $(u_t)_{00}\ne0$, and there are at most nine in all.
+
+\emph{Case $d_{01}=0$, $d_{10}=e$.} This is the mirror image of the previous case,
+with $x$ in place of $y$, the entry $(1,0)$ of \eqref{eq:eigen}, the first
+contraction $L'$, and the left kernels of the nodes.
+\end{proof}
+
+This is \lean{SmoothPairCore.false\_of\_jordan} in
+\lean{LowerBound/\allowbreak SmoothJordanMain.lean}, with the four cases
+\lean{jordan\_false\_00} in \lean{LowerBound/\allowbreak SmoothJordanZero.lean},
+\lean{jordan\_false\_ee} in \lean{LowerBound/\allowbreak SmoothJordanEE.lean},
+\lean{jordan\_false\_e0} in \lean{LowerBound/\allowbreak SmoothJordanEZ.lean}, and
+\lean{jordan\_false\_0e} in \lean{LowerBound/\allowbreak SmoothJordanZE.lean}; the pencil
+lemmas \lean{jordanB\_shift}, \lean{jordan\_inj}, \lean{vanish\_on\_ker}, and
+\lean{jordan\_class} are in \lean{LowerBound/\allowbreak SmoothJordanPencil.lean} and
+\lean{LowerBound/\allowbreak SmoothJordanEE.lean}, and the degree count
+\lean{jordan\_poly\_count} is in \lean{LowerBound/\allowbreak SmoothJordanCount.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By (N), core data can be normalized to $G=1$ with $H$ diagonal with distinct
+entries or a nonzero multiple of a Jordan block. The diagonal case is excluded by
+Proposition~\ref{prop:nonunit} when $\det H\ne1$ and by Proposition~\ref{prop:unit}
+when $\det H=1$, and the Jordan case by Proposition~\ref{prop:jordan}. Two
+Hodge-paired smooth sides would produce core data by the theorem on two smooth
+sides in \path{regular_pencil_paired_quadrics.tex}.
+\end{proof}
+
+\end{document}
