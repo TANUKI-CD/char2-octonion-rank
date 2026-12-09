@@ -1,4 +1,4 @@
-name = "char2_octonion_rank"
+name = "char2-octonion-rank"
 version = "0.1.0"
 defaultTargets = ["OctonionRank"]
 

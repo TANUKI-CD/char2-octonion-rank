@@ -1,4 +1,4 @@
-# char2_octonion_rank
+# char2-octonion-rank
 
 The tensor rank of a bilinear map is the least number of products, each of a linear form in the first input with a linear form in the second, from which the map can be computed when additions and scalar multiplications are free, and it is the basic measure of the multiplicative complexity of the map ([Bürgisser, Clausen, and Shokrollahi](https://doi.org/10.1007/978-3-662-03338-8), Chapter 14). The border rank is the corresponding count for approximate computation, in which the products may depend on a parameter t and the map is recovered in the limit t -> 0. This repository determines both quantities for the multiplication of the split octonions, the eight-dimensional algebra given by Zorn's vector-matrix product ([Springer and Veldkamp](https://doi.org/10.1007/978-3-662-12622-6)), over every field of characteristic two.
 
